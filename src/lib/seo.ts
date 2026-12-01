@@ -199,6 +199,7 @@ export function noteJsonLd(note: FieldNote) {
     publisher: { "@id": personId },
     datePublished: note.published,
     articleSection: note.kind === "case-study" ? "Product case study" : "Note",
+    keywords: note.keywords?.join(", "),
     inLanguage: "en",
     isPartOf: { "@id": siteId },
     // Wordcount helps the crawler weigh it as a real article, not a stub.

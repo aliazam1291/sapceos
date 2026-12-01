@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Cover for /field-notes/quick-commerce-drip-pricing (2026-12-01). Drawn, not
+  screenshotted: two wireframe phones (today's bill, the redesigned cart) on
+  the site's ground. No product logos or screens. Render with
+  `node tools/covers/render-cover.mjs quick-commerce-drip-pricing`.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 810px; background: #060606; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif; color: #f5f5f5;
+    background:
+      radial-gradient(900px 520px at 78% 55%, rgba(60, 221, 158, 0.10), transparent 70%),
+      radial-gradient(700px 400px at 30% 60%, rgba(232, 163, 74, 0.07), transparent 70%),
+      #060606;
+    position: relative;
+  }
+  .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(190,230,215,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(190,230,215,0.05) 1px, transparent 1px);
+    background-size: 48px 48px; }
+  .copy { position: absolute; left: 88px; top: 96px; width: 430px; }
+  .tag { font: 500 15px/1 Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: #3cdd9e;
+    border: 1px solid rgba(60,221,158,.4); display: inline-block; padding: 8px 12px; }
+  h1 { margin-top: 36px; font-size: 64px; line-height: 1.02; font-weight: 600; letter-spacing: -0.02em; }
+  h1 .a { color: #e8a34a; }
+  h1 .g { color: #3cdd9e; }
+  .sub { margin-top: 28px; font-size: 22px; line-height: 1.45; color: #9a9a9a; }
+  .phone { position: absolute; top: 110px; width: 330px; height: 600px; border: 2px solid rgba(190,230,215,.28);
+    border-radius: 34px; padding: 54px 26px 26px; background: rgba(6,6,6,.85); }
+  .phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 70px; height: 6px; margin-left: -35px; border-radius: 3px; background: rgba(190,230,215,.28); }
+  .p1 { left: 600px; transform: rotate(-4deg); }
+  .p2 { left: 1000px; top: 90px; border-color: rgba(60,221,158,.6); box-shadow: 0 0 80px rgba(60,221,158,.12); }
+  .name { font: 500 14px/1 Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; color: #9a9a9a; margin-bottom: 18px; }
+  .row { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid rgba(190,230,215,.12); font-size: 19px; color: #b5b5b5; }
+  .row:first-of-type { border-top: 0; }
+  .row b { font: 500 19px Consolas, monospace; color: #b5b5b5; }
+  .fee b { color: #e8a34a; }
+  .total { border-top: 1px solid rgba(190,230,215,.3); margin-top: 8px; padding-top: 18px; color: #f5f5f5; font-weight: 600; }
+  .total b { color: #f5f5f5; font-size: 24px; }
+  .meter { margin: 6px 0 10px; font-size: 15px; color: #3cdd9e; }
+  .meter i { display: block; margin-top: 8px; height: 5px; background: rgba(190,230,215,.12); }
+  .meter i::after { content: ""; display: block; height: 100%; width: 32%; background: #3cdd9e; }
+  .btn { margin-top: 22px; border: 1px solid rgba(60,221,158,.5); color: #3cdd9e; text-align: center; padding: 14px; font: 500 15px Consolas, monospace; letter-spacing: .14em; }
+  .lbl { position: absolute; font: 500 14px/1 Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; }
+  .l1 { left: 640px; top: 734px; color: #7f7f7f; }
+  .l2 { left: 1040px; top: 724px; color: #3cdd9e; }
+  .arrow { position: absolute; left: 948px; top: 380px; color: #3cdd9e; font-size: 44px; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="copy">
+    <span class="tag">Case study · Checkout UX</span>
+    <h1><span class="a">₹32</span> milk.<br><span class="a">₹97</span> bill.</h1>
+    <p class="sub">Drip pricing in quick commerce, and a checkout where the price arrives <span style="color:#3cdd9e">before</span> the decision.</p>
+  </div>
+
+  <div class="phone p1">
+    <p class="name">Bill summary</p>
+    <div class="row"><span>Item total</span><b>₹32</b></div>
+    <div class="row fee"><span>Delivery fee</span><b>+₹25</b></div>
+    <div class="row fee"><span>Handling fee</span><b>+₹10</b></div>
+    <div class="row fee"><span>Small cart fee</span><b>+₹15</b></div>
+    <div class="row fee"><span>Rain fee</span><b>+₹15</b></div>
+    <div class="row total"><span>To pay</span><b>₹97</b></div>
+  </div>
+  <span class="arrow">→</span>
+  <div class="phone p2">
+    <p class="name">Cart</p>
+    <div class="row"><span>Milk, 500 ml</span><b>₹32</b></div>
+    <div class="meter">Add ₹67 more · small cart fee goes<i></i></div>
+    <div class="row fee"><span>Delivery</span><b>₹25</b></div>
+    <div class="row fee"><span>Handling</span><b>₹10</b></div>
+    <div class="row fee"><span>Small cart</span><b>₹15</b></div>
+    <div class="row fee"><span>Rain</span><b>₹15</b></div>
+    <div class="row total"><span>To your door</span><b>₹97</b></div>
+    <div class="btn">PAY ₹97</div>
+  </div>
+  <span class="lbl l1">Today · last screen</span>
+  <span class="lbl l2">Redesign · first screen</span>
+</body>
+</html>

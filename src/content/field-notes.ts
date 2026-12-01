@@ -17,6 +17,458 @@ import type { FieldNote } from "./types";
 
 export const fieldNotes: FieldNote[] = [
   {
+    /*
+     * 2026-12-01. Ali: "write a case study I think that works, something
+     * useful, and maybe with UI improvements", then "I need a case study on
+     * some UI and improvements". Every claim about the products is sourced
+     * in the body and was read on 2026-12-01; the amounts in the drawings are
+     * illustrative and the captions say so. The one number from the record
+     * (₹32 milk, ₹97 bill) is the arXiv participants' own example.
+     */
+    slug: "quick-commerce-drip-pricing",
+    cover: "/notes/quick-commerce-drip-pricing.jpg",
+    title: "Drip Pricing in Quick Commerce Checkout",
+    kind: "case-study",
+    premise: "A ₹32 packet of milk, a ₹97 bill. Redesigning checkout so the price arrives before the decision.",
+    published: "2026-12-01",
+    keywords: [
+      "drip pricing",
+      "dark patterns in quick commerce",
+      "checkout UX case study",
+      "quick commerce UX",
+      "Blinkit Zepto Instamart checkout",
+    ],
+    figures: [
+      {
+        id: "journey",
+        kind: "journey",
+        title: "Where the full price first appears",
+        steps: ["Home", "Product", "Cart", "Bill summary", "Pay"],
+        lanes: [
+          {
+            label: "Today",
+            cells: [
+              { text: "Delivery time only", tone: "dim" },
+              { text: "₹32" },
+              { text: "₹32 item total" },
+              { text: "+ delivery, handling, small cart, rain", tone: "fee" },
+              { text: "₹97", tone: "fee" },
+            ],
+          },
+          {
+            label: "Redesign",
+            cells: [
+              { text: "Rain fee on now: ₹15", tone: "good" },
+              { text: "₹32 · ₹97 to your door with this cart", tone: "good" },
+              { text: "₹97 to your door, fees itemised", tone: "good" },
+              { text: "Same ₹97, nothing new", tone: "good" },
+              { text: "₹97" },
+            ],
+          },
+        ],
+        caption:
+          "A model, not any one app's flow. The ₹32 to ₹97 jump is the example participants gave in the arXiv study; how the ₹65 splits across fees is illustrative.",
+      },
+      {
+        id: "cart",
+        kind: "compare",
+        title: "The cart carries the real total",
+        before: {
+          label: "Today",
+          screens: [
+            {
+              name: "Cart",
+              lines: [
+                { label: "Milk, 500 ml", value: "₹32" },
+                { label: "Item total", value: "₹32", kind: "total" },
+                { label: "Proceed to pay", value: "₹32", kind: "button" },
+              ],
+            },
+            {
+              name: "Bill summary",
+              lines: [
+                { label: "Item total", value: "₹32" },
+                { label: "Delivery fee", value: "+₹25", tone: "fee" },
+                { label: "Handling fee", value: "+₹10", tone: "fee" },
+                { label: "Small cart fee", value: "+₹15", tone: "fee" },
+                { label: "Rain fee", value: "+₹15", tone: "fee" },
+                { label: "To pay", value: "₹97", kind: "total" },
+              ],
+            },
+          ],
+        },
+        after: {
+          label: "Redesign",
+          screens: [
+            {
+              name: "Cart",
+              lines: [
+                { label: "Milk, 500 ml", value: "₹32" },
+                {
+                  label: "Add ₹67 more and the small cart fee goes",
+                  kind: "meter",
+                  fill: 32 / 99,
+                  tone: "good",
+                  tag: "New",
+                },
+                { label: "Delivery", note: "A rider for this order", value: "₹25", tone: "fee" },
+                { label: "Handling", note: "Picking and packing at the store", value: "₹10", tone: "fee" },
+                { label: "Small cart", note: "Orders under ₹99", value: "₹15", tone: "fee" },
+                { label: "Rain", note: "On until conditions ease", value: "₹15", tone: "fee" },
+                { label: "To your door", value: "₹97", kind: "total", tag: "Was on the bill" },
+                { label: "Pay ₹97", kind: "button", tone: "good" },
+              ],
+            },
+          ],
+        },
+        caption:
+          "Illustrative amounts, a composite of the pattern reported across Blinkit, Zepto and Swiggy Instamart. The fees stay; they move to the screen where the user is still choosing, each with its reason and, where there is one, the way to drop it.",
+      },
+      {
+        id: "defaults",
+        kind: "compare",
+        title: "Defaults the user would choose anyway",
+        before: {
+          label: "Today",
+          screens: [
+            {
+              name: "Checkout",
+              lines: [
+                { label: "Membership, 1 month", value: "₹29", kind: "toggle", on: true, tone: "fee" },
+                { label: "Tip your rider", value: "₹10", kind: "toggle", on: true, tone: "fee" },
+                { label: "Claim free delivery (members)", kind: "toggle", on: false, tone: "dim" },
+                { label: "To pay", value: "₹136", kind: "total" },
+              ],
+            },
+          ],
+        },
+        after: {
+          label: "Redesign",
+          screens: [
+            {
+              name: "Checkout",
+              lines: [
+                { label: "Member benefits apply themselves", note: "No checkbox to claim free delivery", kind: "banner", tone: "good", tag: "New" },
+                {
+                  label: "Add a membership, 1 month",
+                  note: "Would take ₹25 off this order",
+                  value: "₹29",
+                  kind: "toggle",
+                  on: false,
+                  tag: "Opt in",
+                },
+                { label: "Tip your rider", note: "Choose an amount, or none", kind: "toggle", on: false, tag: "Opt in" },
+                { label: "To pay", value: "₹97", kind: "total" },
+              ],
+            },
+          ],
+        },
+        caption:
+          "Illustrative amounts. The patterns are on the record: a membership added at checkout (the CCPA's finding against Zepto), a free-delivery benefit that had to be claimed with a checkbox and a tip set as a default (Inc42, 2025). Nothing paid enters the basket without a tap.",
+      },
+      {
+        id: "home",
+        kind: "compare",
+        title: "Conditions on the home screen, not the bill",
+        before: {
+          label: "Today",
+          screens: [
+            {
+              name: "Home",
+              lines: [
+                { label: "Delivery in 14 min", tone: "dim" },
+                { label: "Milk, 500 ml", value: "₹32" },
+                { label: "Bread, 400 g", value: "₹45" },
+                { label: "Add", kind: "button" },
+              ],
+            },
+          ],
+        },
+        after: {
+          label: "Redesign",
+          screens: [
+            {
+              name: "Home",
+              lines: [
+                {
+                  label: "Rain fee on now",
+                  note: "Lifts when the rain eases. Orders placed now pay it.",
+                  value: "₹15",
+                  kind: "banner",
+                  tone: "fee",
+                  tag: "New",
+                },
+                { label: "Delivery in 14 min", tone: "dim" },
+                { label: "Milk, 500 ml", note: "₹97 to your door as a single item", value: "₹32", tag: "New" },
+                { label: "Bread, 400 g", value: "₹45" },
+                { label: "Add", kind: "button", tone: "good" },
+              ],
+            },
+          ],
+        },
+        caption:
+          "Illustrative. Rain, surge and late-night fees depend on conditions a user cannot see from the cart. Stated before the first item is chosen, they become information the user can act on, by waiting, instead of a surprise they can only abandon.",
+      },
+      {
+        id: "rollout",
+        kind: "journey",
+        chip: "Plan",
+        title: "How I would ship it, in order",
+        steps: ["Honest defaults", "Total in the cart", "A reason on every fee", "Conditions on home", "Threshold meter"],
+        lanes: [
+          {
+            label: "Ships",
+            cells: [
+              { text: "Nothing paid pre-ticked; benefits apply themselves", tone: "good" },
+              { text: "Cart bar and cart show the to-your-door total", tone: "good" },
+              { text: "One line of reason and, where one exists, the way to drop it", tone: "good" },
+              { text: "Rain, surge and late-night status with the amount", tone: "good" },
+              { text: "Progress to the small-cart threshold, in rupees", tone: "good" },
+            ],
+          },
+          {
+            label: "Guardrail",
+            cells: [
+              { text: "Membership renewals, not sign-ups alone" },
+              { text: "Carts started and orders per user, against a holdout" },
+              { text: "Fee complaints per thousand orders" },
+              { text: "Orders placed in surge windows" },
+              { text: "Cancellations and complaints on items added to clear it" },
+            ],
+          },
+        ],
+        caption:
+          "My sequencing, not a plan any of these companies has announced. Each step ships behind a holdout and is judged on its guardrail before the next one goes.",
+      },
+      {
+        id: "try",
+        kind: "simulator",
+        title: "Build a basket, then pay for it",
+        items: [
+          { id: "milk", name: "Milk, 500 ml", price: 32, start: 1 },
+          { id: "bread", name: "Bread, 400 g", price: 45 },
+          { id: "eggs", name: "Eggs, 6", price: 54 },
+          { id: "coffee", name: "Coffee, 100 g", price: 180 },
+        ],
+        fees: { delivery: 25, freeDeliveryFrom: 199, handling: 10, smallCart: 15, smallCartUnder: 99, rain: 15 },
+        caption:
+          "Illustrative fees, a composite of the pattern, not any app's schedule. In Today, press Proceed to pay to see what the bill adds. The chart plots the north-star metric for your basket: the total each step shows against what you pay.",
+      },
+      {
+        id: "bet",
+        kind: "hypotheses",
+        title: "The bet, metric by metric",
+        weeks: 8,
+        metrics: [
+          {
+            id: "orders",
+            name: "Orders per user",
+            role: "Success",
+            shape: [0, -0.25, -0.2, -0.05, 0.1, 0.2, 0.3, 0.35, 0.4],
+            stop: 0,
+            stopLabel: "Must end above",
+            notes: [
+              "A dip here is the cost of the honest cart: some users see the full price and drop the order.",
+              "The bet is tested here. Users who stayed order again without bracing for the bill.",
+              "Decision point. Below the holdout at week eight, the honest cart is costing more than it earns.",
+            ],
+          },
+          {
+            id: "abandon",
+            name: "Bill-step abandonment",
+            role: "Success",
+            shape: [0, 0.5, 0.6, 0.65, 0.7, 0.7, 0.72, 0.72, 0.73],
+            stop: 0,
+            stopLabel: "Must stay above",
+            notes: [
+              "With no surprise left on the bill, fewer people should leave there from the first week. Up means fewer leaving.",
+              "If this does not move, the bill was not where people were leaving; look earlier in the flow.",
+              "A flat, high line is the end state: the bill stops being a second decision.",
+            ],
+          },
+          {
+            id: "complaints",
+            name: "Fee complaints",
+            role: "Success",
+            shape: [0, 0.2, 0.4, 0.55, 0.6, 0.65, 0.7, 0.7, 0.7],
+            stop: 0,
+            stopLabel: "Must stay above",
+            notes: [
+              "Complaints lag orders by days, so this line moves slowly at first. Up means fewer complaints.",
+              "Complaints about charges, per thousand orders, should keep falling as the explanations land.",
+              "What remains is the floor: complaints about a fee itself, not about being surprised by it.",
+            ],
+          },
+          {
+            id: "carts",
+            name: "Carts started",
+            role: "Guardrail",
+            shape: [0, -0.3, -0.25, -0.2, -0.15, -0.12, -0.1, -0.1, -0.1],
+            stop: -0.2,
+            stopLabel: "Pause line",
+            notes: [
+              "Expect a drop: some users see the full price for one item and leave. Still under the pause line after week three, stop and rethink.",
+              "It should climb back towards the holdout as users learn the total is the total.",
+              "A small, steady gap is acceptable if orders per user end above the holdout. That is the trade.",
+            ],
+          },
+        ],
+        caption:
+          "A hypothesis, not a result: no test has been run and no values are shown. Each line is the shape I would expect against a holdout if the bet is right; the amber line is where I would stop. Drag across the chart or use the slider.",
+      },
+      {
+        id: "voices",
+        kind: "stats",
+        title: "What users say about the bill",
+        items: [
+          {
+            value: "60%",
+            label: "of quick commerce users say fees very often (42%) or often (18%) push the bill above what they expected",
+            source: "LocalCircles · Oct 2026",
+            tone: "fee",
+          },
+          {
+            value: "43%",
+            label: "weigh low or no additional charges when choosing a platform for festive shopping",
+            source: "LocalCircles · Oct 2026",
+          },
+          {
+            value: "2.5 of 5",
+            label: "Blinkit's rating for value and transparency of charges; Amazon Now and Zepto scored 4.5 on transparency",
+            source: "LocalCircles via Business Today",
+          },
+          {
+            value: "63%",
+            label: "of online payment users meet hidden charges or drip pricing, up from 52% in 2024",
+            source: "Datum Intelligence · Q1 2026",
+            tone: "fee",
+          },
+          {
+            value: "81% · 85%",
+            label: "say they can spot dark patterns · say they have still been misled by them",
+            source: "Datum Intelligence · Q1 2026",
+          },
+          {
+            value: "74%",
+            label: "say they would pay a premium for an ethical platform",
+            source: "Datum Intelligence · Q1 2026",
+            tone: "good",
+          },
+        ],
+        caption:
+          "Published survey figures, quoted as reported. LocalCircles: over 204,000 responses from quick commerce users in 130 districts. Datum Intelligence: over 2,590 consumers in 50 cities, 12 platforms across e-commerce, quick commerce and travel. Stated intentions, not measured behaviour.",
+      },
+      {
+        id: "scorecard",
+        kind: "scorecard",
+        title: "How I would know it worked",
+        rows: [
+          {
+            role: "North star",
+            metric: "Price gap",
+            how: "Final amount paid minus the first to-your-door total shown for that cart",
+            target: "₹0 on every order",
+          },
+          {
+            role: "Success",
+            metric: "Orders per user",
+            how: "Over eight weeks, redesign against a holdout",
+            target: "Up",
+          },
+          {
+            role: "Success",
+            metric: "Bill-step abandonment",
+            how: "Sessions that reach the bill summary and leave without paying",
+            target: "Down",
+          },
+          {
+            role: "Success",
+            metric: "Fee complaints",
+            how: "Support contacts and refund requests about charges, per thousand orders",
+            target: "Down",
+          },
+          {
+            role: "Guardrail",
+            metric: "Carts started",
+            how: "Sessions with a first add, against the holdout",
+            target: "Hold",
+          },
+          {
+            role: "Guardrail",
+            metric: "Order value, net",
+            how: "Average order value after cancellations and returns on items added to clear a threshold",
+            target: "Hold or up",
+          },
+          {
+            role: "Guardrail",
+            metric: "Membership renewals",
+            how: "Second-month renewals, not sign-ups",
+            target: "Hold or up",
+          },
+          {
+            role: "Watch",
+            metric: "Surge deferrals",
+            how: "Users who see a condition fee on home and order after it lifts",
+            target: "Know it",
+          },
+        ],
+        caption:
+          "Directions, not forecasts. Nothing public would support putting a percentage on any of these before a test, so none is given.",
+      },
+    ],
+    body: [
+      "Quick commerce sells one thing above groceries: the sense that nothing stands between you and the shelf. Ten minutes, one tap, done. Checkout is where that promise is kept or broken, and for two years it has mostly been broken in the same way. The price on the product card is not the price you pay. Delivery, handling, small-cart and surge fees arrive on the bill summary, the last screen before payment, after the user has already decided.",
+      "In a [CHI 2026 workshop study of students who use Zepto, Blinkit and Swiggy Instamart](https://arxiv.org/abs/2604.02257), participants described a ₹32 packet of milk becoming a ₹97 or ₹132 order at checkout. The same paper names what makes it work. People recognise the pattern and pay anyway, because by the last screen walking away costs more effort than the fee. This note is about those screens, and about a redesign that keeps the fees (most of them pay for something real) and moves the price to where the decision is made.",
+      "## In one minute",
+      "The problem: the price on the product card is not the price you pay, and the difference appears on the last screen, after the decision.",
+      "The fix: keep every fee, move it to where the user is still choosing, give it a reason, and stop pre-ticking anything paid.",
+      "The bet: slightly fewer carts on the last screen in exchange for trust that shows up as repeat orders and fewer complaints, tested one change at a time.",
+      "## What the record shows",
+      "The regulator has a name for it. India's 2023 Guidelines for Prevention and Regulation of Dark Patterns include drip pricing: a lower price shown first, with mandatory charges revealed later in the flow. The Central Consumer Protection Authority [fined Zepto ₹7 lakh](https://www.outlookbusiness.com/news/inside-indias-dark-pattern-crackdown-why-zepto-bookmyshow-and-others-are-under-ccpa-scanner) after finding it showed lower prices first and added handling charges and a membership fee during checkout. It classed the first as drip pricing and the second as basket sneaking. The government later told the Rajya Sabha that Zepto had discontinued the pattern.",
+      "It is not one company's habit. [Inc42's reporting on quick commerce dark patterns](https://inc42.com/features/zepto-swiggy-blinkit-dark-patterns-quick-commerce-boom/), from March 2025, described handling and small-cart charges inflating Blinkit bills, a Zepto packaging charge that showed in the bill summary but not the cart, free delivery above ₹99 that a member had to claim with a checkbox, and an Instamart tip set as a default for future orders. Fees and screens change often, so read these as the pattern rather than today's bill.",
+      "And there is a date on it now. The [Consumer Protection (E-Commerce) (Amendment) Rules, 2026](https://internetfreedom.in/a-certificate-is-not-compliance-and-the-e-commerce-amendment-rules-2026-forget-that/), notified on 9 September 2026, require every platform to run a yearly self-audit for dark patterns and display a certificate saying it is clean, from 1 January 2027. As the Internet Freedom Foundation puts it, a certificate is not compliance. A checkout that is honest by construction is.",
+      "## What users say now",
+      "Users notice, and say so. A [LocalCircles study of quick commerce users](https://www.outlookmoney.com/personal-finance/localcircles-study-quick-commerce-fees-can-quietly-stretch-festive-budgets), published in October 2026, found six in ten saying fees often push the bill above what they expected. The same survey [rated platforms on how clearly they show charges](https://www.businesstoday.in/india/story/the-10-minute-delivery-promise-is-losing-its-charm-heres-what-diwali-shoppers-actually-want-563864-2026-10-27), and the spread between them shows transparency is already something customers compare. A [Datum Intelligence report from June 2026](https://www.businesstoday.in/india/story/dark-patterns-cost-indians-up-to-rs28000-cr-a-year-88-of-online-buyers-affected-report-535812-2026-06-09) found most people say they can spot a dark pattern and most say they have been misled by one anyway, the same gap the students described.",
+      "@figure voices",
+      "## Why the fees land last",
+      "My read is that drip pricing is rarely designed in one meeting. It accretes. Each fee is added for a defensible reason (handling pays for the dark store, the small-cart fee pays for a rider on a tiny order, surge pays for rain) and each one is placed where it is cheapest to build: as a new line in the bill summary, the one screen that already adds things up. The cart, the product card and the home screen were designed before the fees existed and were never revisited. That is good news, because a structural problem has a structural fix.",
+      "There is a real tension, and a case study that ignores it is not worth much. The fees exist because delivering one item in ten minutes loses money. Hiding them helps conversion on the last screen and spends trust on every order after it. Showing them early may mean fewer carts started. The redesign below bets that the trade is worth making, and the last section is how you would find out.",
+      "## The redesign",
+      "@figure journey",
+      "The quickest way to feel the difference is to use it. Add things to the basket, turn the rain on and off, and switch between today's checkout and the redesign.",
+      "@figure try",
+      "### One number, from the first tap",
+      "Replace the cart's item subtotal with a single figure: the price to your door. It includes every mandatory fee for this cart, right now, and it is the number on the floating cart bar from the first add. The item subtotal stays, one line down. When a fee changes the total, the total changes where the user is already looking, not three screens later.",
+      "@figure cart",
+      "### Every fee says why, and how to lose it",
+      "A fee with no reason reads as a tax. In the redesign each fee line carries one line of reason and, where one exists, the action that removes it. The small-cart threshold becomes a progress meter on the cart, which turns a penalty into a goal. That meter will raise basket sizes, which is exactly why its numbers have to be honest: it shows the amount left, never a vague nudge.",
+      "### Conditions before shopping, not at payment",
+      "Fees that depend on time or weather, such as surge or late-night charges, belong on the home screen as a status line with the amount, before the first item is chosen. Someone who sees a rain fee at the start can decide to wait. Someone who meets it on the bill can only decide to leave. The product card can carry the same honesty in one quiet line: what this item costs to the door if it is the only thing in the basket.",
+      "@figure home",
+      "### Defaults the user would choose anyway",
+      "Nothing paid goes into the basket without a tap. A membership is offered as an unticked row that says what it would save on this order. A benefit the user already has, like free delivery for members, applies itself. The test for every default is a plain question: would this user pick it if asked? If not, it is not a default.",
+      "@figure defaults",
+      "## Design principles",
+      "Show the full price at the moment of choice. Explain every charge in one line. Turn thresholds into goals with honest numbers. Put conditions before commitment. Make every default the choice the user would make anyway. None of this needs a single fee removed. It needs them moved.",
+      "## What it could bring",
+      "For the user: no surprise at the last step, a reason for every rupee, and the power to wait out a rain fee or add one more item on purpose rather than by accident. That is the whole point of a ten-minute promise, delivered on the bill as well as the doorstep.",
+      "For the business: trust that compounds into repeat orders, fewer support contacts about charges, a checkout that passes the self-audit from 1 January 2027 on its own design rather than on a certificate, and no exposure to the kind of finding Zepto received. And a position on the one dimension users already rate platforms on and the leaders differ on most: how clear the charges are.",
+      "What I will not do is put a number on it. No public data would support a forecast of conversion or retention, and a projected lift in a case study is a guess with a percentage sign. The surveys size the problem; the test below sizes the fix.",
+      "## How I would ship it",
+      "Not all at once, and not in the order the screens appear. Defaults go first: they cost almost nothing to build and they are the change with a regulator's finding behind it. The cart total is next, because it moves no price, only where the price is shown, so it is the cleanest test of the whole bet. The threshold meter goes last. It is the change most likely to lift order value, which is exactly why it needs the most care, and it should be judged on what happens to the items people add to clear it.",
+      "@figure rollout",
+      "## What I would measure",
+      "One number leads: the gap between the first total a user sees for a cart and the amount they pay. Today it is the whole fee stack. After the change it should be zero, and any order where it is not is a bug to fix, not a number to optimise. Success is judged over weeks, not on the day, because the honest version may convert slightly less on day one and keep more customers by week six.",
+      "@figure scorecard",
+      "And the bet itself, drawn. These are the shapes I would expect each metric to take against the holdout, and the line where I would stop. They are hypotheses to test, so the chart carries no values.",
+      "@figure bet",
+      "### What would change my mind",
+      "If showing the total early cuts carts started by more than it adds in repeat orders over a full quarter, the honest cart is costing more than it earns. Even then, the answer is to look hard at the fees themselves. Hiding them again is not on the list.",
+      "## The learning",
+      "Most dark patterns are product debt rather than a plot: costs added one line at a time to the only screen that sums them. Regulation will produce certificates. Design can do better, by treating the total price as interface that belongs on every screen where the user is deciding.",
+    ],
+  },
+  {
     slug: "linear-vs-jira",
     cover: "/notes/linear-vs-jira.jpg",
     title: "Linear vs Jira",

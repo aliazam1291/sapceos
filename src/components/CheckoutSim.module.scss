@@ -1,0 +1,404 @@
+@use "../styles/tokens.scss" as *;
+
+/* The working cart: controls (a panel of text), the phone (an instrument),
+   the chart (an instrument). Amber is a charge, emerald the user's side. */
+
+$amber: #e8a34a;
+
+.sim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "controls phone"
+    "chart chart";
+  gap: var(--space-6);
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "controls" "phone" "chart";
+  }
+}
+
+.controls { grid-area: controls; display: grid; align-content: start; gap: var(--space-4); }
+.phone { grid-area: phone; }
+.chart { grid-area: chart; }
+
+/* ── Controls ─────────────────────────────────────────────────────────── */
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-strong);
+}
+
+.switchKey {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: max(0.6875rem, var(--micro-floor));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+
+  & + & { border-left: 1px solid var(--line-strong); }
+  &:hover { color: var(--text-primary); }
+  &[aria-pressed="true"] { background: var(--accent-dim); color: var(--accent); }
+  &:focus-visible { outline: 1px solid var(--accent); outline-offset: -3px; }
+}
+
+.shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.shelfItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--type-small);
+}
+
+.shelfName { color: var(--text-primary); }
+.shelfPrice { font-family: var(--font-mono); color: var(--text-secondary); }
+
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 36px 2ch 36px;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+
+  button {
+    height: 36px;
+    background: transparent;
+    border: 0;
+    color: var(--accent);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.15s;
+
+    &:hover:not(:disabled) { background: var(--accent-dim); }
+    &:disabled { color: var(--text-tertiary); cursor: default; }
+    &:focus-visible { outline: 1px solid var(--accent); outline-offset: -3px; }
+  }
+
+  output { font-family: var(--font-mono); color: var(--text-primary); }
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  font-size: var(--type-small);
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+}
+
+.toggleBox {
+  position: relative;
+  width: 2.4rem;
+  height: 1.3rem;
+  border: 1px solid var(--line-strong);
+  transition: border-color 0.2s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(1.3rem - 8px);
+    height: calc(1.3rem - 8px);
+    background: var(--text-tertiary);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+
+  input:checked + & { border-color: rgba(232, 163, 74, 0.6); }
+  input:checked + &::after { transform: translateX(1.1rem); background: $amber; }
+  input:focus-visible + & { outline: 1px solid var(--accent); outline-offset: 2px; }
+}
+
+/* ── Phone ────────────────────────────────────────────────────────────── */
+.phone {
+  position: relative;
+  align-self: start;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  transition: border-color 0.3s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    left: 50%;
+    width: 2.4rem;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+
+  [data-mode="redesign"] & { border-color: var(--accent-line); }
+}
+
+.screenName {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: max(0.6875rem, var(--micro-floor));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.empty { margin: var(--space-3) 0; font-size: var(--type-small); color: var(--text-tertiary); }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--type-small);
+  line-height: 1.4;
+
+  &[data-tone="fee"] .rowValue { color: $amber; }
+
+  &[data-kind="total"] {
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top-color: var(--line-strong);
+    .rowLabel, .rowValue { color: var(--text-primary); font-weight: 500; }
+    .rowValue { font-size: var(--type-body); }
+  }
+
+  &[data-kind="banner"] {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed rgba(232, 163, 74, 0.5);
+  }
+
+  /* Today's fees arrive on the bill: they land one after another. */
+  &[data-reveal-fee] {
+    animation: fee-in 0.45s both;
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i + 2}) { animation-delay: #{$i * 0.12}s; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-reveal-fee] { animation: none; }
+  }
+}
+
+@keyframes fee-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.rowLabel { display: grid; gap: 0.15rem; color: var(--text-secondary); min-width: 0; }
+.rowNote { font-size: max(0.75rem, var(--micro-floor)); color: var(--text-tertiary); }
+.rowValue { font-family: var(--font-mono); color: var(--text-secondary); white-space: nowrap; }
+
+.meter {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: max(0.8125rem, var(--micro-floor));
+  color: var(--accent);
+}
+
+.meterTrack {
+  display: block;
+  height: 4px;
+  background: var(--line);
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+}
+
+.cta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: max(0.6875rem, var(--micro-floor));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:hover:not(:disabled) { border-color: var(--text-secondary); }
+  &[data-good] { border-color: var(--accent-line); color: var(--accent); cursor: default; }
+  &:disabled { opacity: 0.5; cursor: default; }
+  &:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+}
+
+.surprise {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid $amber;
+  font-size: var(--type-small);
+  color: $amber;
+  animation: fee-in 0.45s 0.6s both;
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+.back {
+  min-height: 36px;
+  margin-top: var(--space-2);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+  cursor: pointer;
+
+  &:hover { color: var(--text-primary); }
+}
+
+/* ── Chart: what each step shows against what you pay ─────────────────── */
+.chart {
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--type-small);
+  color: var(--text-primary);
+}
+
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: max(0.6875rem, var(--micro-floor));
+  color: var(--text-tertiary);
+
+  > span { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+
+  i {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    &[data-k="today"] { background: rgba(232, 163, 74, 0.55); }
+    &[data-k="redesign"] { background: var(--accent); }
+    &[data-k="pay"] { height: 0; border-top: 1px dashed var(--text-secondary); }
+  }
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.barStep { display: grid; gap: var(--space-2); }
+
+.barPair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  height: 11rem;
+  padding-top: 2.6rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.payLine {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 0;
+  border-top: 1px dashed var(--text-secondary);
+  /* --p is a share of the plotting area, which sits below the padding. */
+  bottom: calc(var(--p) * (100% - 2.6rem));
+  transition: bottom 0.4s ease;
+}
+
+.bar {
+  position: relative;
+  height: 100%;
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom;
+  transform: scaleY(var(--h));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  [data-k="today"] > & { background: rgba(232, 163, 74, 0.55); }
+  [data-k="redesign"] > & { background: var(--accent); }
+}
+
+.barValue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) * 100% + 4px);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: max(0.6875rem, var(--micro-floor));
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.barGap { color: $amber; }
+
+.barLabel {
+  font-family: var(--font-mono);
+  font-size: max(0.6875rem, var(--micro-floor));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.chartNote {
+  margin: 0;
+  font-size: var(--type-small);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barFill, .barValue, .payLine, .meterTrack span { transition: none; }
+}

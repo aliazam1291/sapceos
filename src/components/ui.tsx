@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { DRAFT } from "@/content/types";
-import { BODY_LINK } from "@/lib/bodyText";
+import { BODY_FIGURE, BODY_LINK } from "@/lib/bodyText";
 import TextReveal from "./TextReveal";
 import Decode from "./Decode";
 import Counter from "./Counter";
@@ -138,16 +138,24 @@ export function Body({
   // A note's copy sits straight under the page h1, so its "## " subheads
   // are h2 there; inside a report's rows they stay h3.
   subheadLevel: Sub = "h3",
+  // Drawn figures a "@figure <id>" line places (field notes). An id with no
+  // figure renders nothing rather than the marker.
+  figures,
 }: {
   value: string | string[];
   subheadLevel?: "h2" | "h3";
+  figures?: Record<string, ReactNode>;
 }) {
   const parts = Array.isArray(value) ? value : [value];
   const Minor = Sub === "h2" ? "h3" : "h4";
   return (
     <div className={styles.rowBody}>
       {parts.map((part, i) =>
-        part.startsWith(DRAFT) ? (
+        BODY_FIGURE.test(part) ? (
+          <div key={i} className={styles.bodyFigure}>
+            {figures?.[part.replace(BODY_FIGURE, "$1")] ?? null}
+          </div>
+        ) : part.startsWith(DRAFT) ? (
           <p key={i}>
             <DraftFlag note={part.slice(DRAFT.length).replace(/^\s*—\s*/, "")} />
           </p>

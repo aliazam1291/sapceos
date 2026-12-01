@@ -26,6 +26,10 @@ describe("plainBody", () => {
       "The learning An entry Read the PRD first.",
     );
   });
+
+  it("drops figure lines", () => {
+    expect(plainBody(["One.", "@figure cart", "Two."])).toBe("One. Two.");
+  });
 });
 
 describe("sectionSlug", () => {

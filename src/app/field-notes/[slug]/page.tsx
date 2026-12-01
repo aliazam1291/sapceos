@@ -5,6 +5,7 @@ import { plainKind } from "@/content/pages";
 import RelatedWriting from "@/components/RelatedWriting";
 import AuthorBio from "@/components/AuthorBio";
 import Drone from "@/components/Drone";
+import UiSketch from "@/components/UiSketch";
 import { fieldNotes, getFieldNote } from "@/content/field-notes";
 import { DRAFT } from "@/content/types";
 import { breadcrumbJsonLd, clipDescription, jsonLd, namedTitle, noteJsonLd } from "@/lib/seo";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
-    keywords: keywordsFor([note.title, `${note.title} case study`, `${note.title} analysis`], contentKeywords, identityKeywords, roleKeywords.slice(0, 6)),
+    keywords: keywordsFor([...(note.keywords ?? []), note.title, `${note.title} case study`, `${note.title} analysis`], contentKeywords, identityKeywords, roleKeywords.slice(0, 6)),
     alternates: { canonical: `/field-notes/${note.slug}` },
     openGraph: {
       type: "article",
@@ -99,7 +100,11 @@ export default async function FieldNote({ params }: Params) {
           </div>
         ) : (
           <div className={ui.prose}>
-            <Body value={note.body} subheadLevel="h2" />
+            <Body
+              value={note.body}
+              subheadLevel="h2"
+              figures={Object.fromEntries((note.figures ?? []).map((f) => [f.id, <UiSketch key={f.id} figure={f} />]))}
+            />
           </div>
         )}
 

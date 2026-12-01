@@ -1048,6 +1048,13 @@
   }
 }
 
+// A drawn figure placed in body copy ("@figure <id>"): air above and below,
+// the copy's measure as its width.
+.bodyFigure {
+  margin-block: var(--space-10);
+  color: var(--text-primary);
+}
+
 // A link inside body copy: the copy's own colour, raised a step, with an
 // emerald underline — visible as a link without becoming the screen's accent.
 .bodyLink {

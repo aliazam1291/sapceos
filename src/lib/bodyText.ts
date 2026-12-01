@@ -8,7 +8,13 @@
  */
 export const BODY_LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/(?!\/)[^)\s]*)\)/g;
 
-/** Body copy as plain words: link markup reduced to its label, subhead markers dropped. */
+/** A body line that places a drawn figure: `@figure <id>` (field notes). */
+export const BODY_FIGURE = /^@figure ([a-z0-9-]+)$/;
+
+/** Body copy as plain words: link markup reduced to its label, subhead markers and figure lines dropped. */
 export function plainBody(parts: string[]) {
-  return parts.map((p) => p.replace(BODY_LINK, "$1").replace(/^#{2,3} /, "")).join(" ");
+  return parts
+    .filter((p) => !BODY_FIGURE.test(p))
+    .map((p) => p.replace(BODY_LINK, "$1").replace(/^#{2,3} /, ""))
+    .join(" ");
 }

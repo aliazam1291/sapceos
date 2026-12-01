@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { BODY_FIGURE } from "@/lib/bodyText";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import * as missionsMod from "@/content/missions";
@@ -132,6 +133,17 @@ describe("what a reader sees", () => {
     for (const s of visible) {
       expect(s).not.toContain(DRAFT);
       expect(s).not.toMatch(/\bundefined\b|\bTODO\b|\bTBD\b|lorem ipsum/i);
+    }
+  });
+
+  it("every @figure line in a field note names a figure the note carries", () => {
+    for (const n of fieldNotes) {
+      const ids = new Set((n.figures ?? []).map((f) => f.id));
+      for (const p of n.body) {
+        const m = p.match(BODY_FIGURE);
+        if (p.startsWith("@")) expect(m, `${n.slug}: ${p}`).not.toBeNull();
+        if (m) expect(ids.has(m[1]), `${n.slug} has no figure "${m[1]}"`).toBe(true);
+      }
     }
   });
 

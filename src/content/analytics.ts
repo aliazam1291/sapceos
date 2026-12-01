@@ -109,7 +109,7 @@ export const reportWords = missions.reduce(
   (n, m) => n + m.report.reduce((w, s) => w + (Array.isArray(s.body) ? s.body.join(" ") : s.body).split(/\s+/).length, 0),
   0,
 );
-export const noteWords = fieldNotes.reduce((n, f) => n + f.body.join(" ").split(/\s+/).length, 0);
+export const noteWords = fieldNotes.reduce((n, f) => n + plainBody(f.body).split(/\s+/).length, 0);
 export const essayWords = hostedWriting.filter(isLive).reduce((n, p) => n + plainBody(p.body ?? []).split(/\s+/).length, 0);
 
 export const written: Series = [
