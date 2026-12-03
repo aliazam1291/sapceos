@@ -1,0 +1,15 @@
+/* Landscape covers for hosted writing (1200×630: the share-card shape, also
+   shown at the top of the piece). Rendered by tools/covers/render-writing.mjs. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;background:#060606;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#f5f5f5}
+body{position:relative;background:radial-gradient(700px 500px at 88% 80%,rgba(60,221,158,.10),transparent 70%),radial-gradient(600px 420px at 8% 10%,rgba(232,163,74,.07),transparent 70%),#060606}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(190,230,215,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(190,230,215,.05) 1px,transparent 1px);background-size:45px 45px}
+.wrap{position:absolute;inset:56px;display:grid;grid-template-columns:430px 1fr;gap:56px}
+.left{display:flex;flex-direction:column}
+.tag{align-self:flex-start;font:500 15px/1 Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#3cdd9e;border:1px solid rgba(60,221,158,.4);padding:9px 12px}
+h1{margin-top:28px;font-size:52px;line-height:1.06;font-weight:600;letter-spacing:-.02em}
+.sub{margin-top:18px;font-size:21px;line-height:1.4;color:#a5a5a5}
+.by{margin-top:auto;font:500 14px Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#7f7f7f}
+.a{color:#e8a34a}.g{color:#3cdd9e}
+.lbl{font:500 14px Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#7f7f7f}
+.right{display:flex;flex-direction:column;justify-content:center}

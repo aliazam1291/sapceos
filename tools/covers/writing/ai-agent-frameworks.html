@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.right{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center}
+.stack{display:grid;gap:10px}
+.layer{border:1.5px solid #3cdd9e;padding:11px 14px}.layer .lbl{display:block;margin-bottom:6px;color:#3cdd9e;font-size:12px}
+.layer p{font-size:15px;line-height:1.4;color:#c5c5c5}
+.layer.pr{border-color:rgba(232,163,74,.6)}.layer.pr .lbl{color:#e8a34a}
+</style></head><body><div class="grid"></div><div class="wrap">
+<div class="left"><span class="tag">Guide · Agent frameworks</span><h1>Every agent is a loop. <span class="g">Import the rest.</span></h1><p class="sub">The SDKs and frameworks worth importing, and how to choose one.</p><span class="by">Ali Azam Kazmi</span></div>
+<div class="right">
+<svg width="260" height="260" viewBox="0 0 440 440" fill="none" font-family="Segoe UI" font-size="24">
+<circle cx="220" cy="220" r="140" stroke="rgba(60,221,158,.45)" stroke-width="2.5" stroke-dasharray="6 8"/>
+<rect x="150" y="52" width="140" height="56" fill="#060606" stroke="#3cdd9e" stroke-width="2.5"/><text x="220" y="88" fill="#eee" text-anchor="middle">Goal</text>
+<rect x="300" y="192" width="130" height="56" fill="#060606" stroke="#3cdd9e" stroke-width="2.5"/><text x="365" y="228" fill="#eee" text-anchor="middle">Model</text>
+<rect x="150" y="332" width="140" height="56" fill="#060606" stroke="#3cdd9e" stroke-width="2.5"/><text x="220" y="368" fill="#eee" text-anchor="middle">Tool call</text>
+<rect x="10" y="192" width="130" height="56" fill="#060606" stroke="#3cdd9e" stroke-width="2.5"/><text x="75" y="228" fill="#eee" text-anchor="middle">Result</text>
+<text x="220" y="228" fill="#7f7f7f" text-anchor="middle" font-size="20" font-family="Consolas">until done</text>
+</svg>
+<div class="stack">
+ <div class="layer"><span class="lbl">Vendor SDKs</span><p>OpenAI Agents SDK · Claude Agent SDK · Google ADK · Microsoft Agent Framework</p></div>
+ <div class="layer"><span class="lbl">Any model</span><p>LangGraph · CrewAI · Pydantic AI · smolagents · Strands</p></div>
+ <div class="layer"><span class="lbl">TypeScript</span><p>Vercel AI SDK · Mastra</p></div>
+ <div class="layer pr"><span class="lbl">Underneath</span><p>MCP · A2A · Agent Skills</p></div>
+</div>
+</div></div></body></html>

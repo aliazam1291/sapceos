@@ -22,6 +22,13 @@ export type Piece = {
   related?: { label: string; href: string };
   /** Hosted pieces: the searches the piece is written to answer. Lead the page's keywords and its JSON-LD. */
   keywords?: string[];
+  /**
+   * Hosted pieces: a drawn 1200×630 cover (2026-12-03, tools/covers/writing/,
+   * rendered by tools/covers/render-writing.mjs). It is the link preview when
+   * the page is shared and sits at the top of the piece. Without one the page
+   * falls back to the site's share card and shows no image.
+   */
+  cover?: string;
 };
 
 export const writing: Piece[] = [
@@ -366,6 +373,7 @@ export const writing: Piece[] = [
     date: "2026-10-11",
     slug: "get-cited-by-ai-search",
     href: "/writing/get-cited-by-ai-search",
+    cover: "/writing/get-cited-by-ai-search.jpg",
     status: "published",
     kind: "guide",
     line: "What OpenAI, Google, Anthropic, Perplexity and Microsoft actually document about appearing in AI answers, what is folklore, and what I did on this site.",
@@ -431,6 +439,7 @@ export const writing: Piece[] = [
     date: "2026-10-01",
     slug: "ai-agents-you-can-use",
     href: "/writing/ai-agents-you-can-use",
+    cover: "/writing/ai-agents-you-can-use.jpg",
     status: "published",
     kind: "guide",
     line: "The AI agents worth using in 2026, sorted by the job they do, with what each is good for and how I'd choose between them.",
@@ -502,6 +511,7 @@ export const writing: Piece[] = [
     date: "2026-10-01",
     slug: "ai-agent-frameworks",
     href: "/writing/ai-agent-frameworks",
+    cover: "/writing/ai-agent-frameworks.jpg",
     status: "published",
     kind: "guide",
     line: "The agent SDKs worth importing in 2026, from OpenAI, Anthropic and Google to LangGraph, CrewAI and Mastra, and how to pick one.",
@@ -613,6 +623,7 @@ export const writing: Piece[] = [
     date: "2026-09-23",
     slug: "prd-for-an-ai-feature",
     href: "/writing/prd-for-an-ai-feature",
+    cover: "/writing/prd-for-an-ai-feature.jpg",
     status: "published",
     kind: "essay",
     line: "A PRD works because software is deterministic. A model is not. What acceptance criteria become when the same input can produce a different answer on Tuesday.",
@@ -714,6 +725,7 @@ export const writing: Piece[] = [
     date: "2026-09-21",
     slug: "ai-product-manager-four-jobs",
     href: "/writing/ai-product-manager-four-jobs",
+    cover: "/writing/ai-product-manager-four-jobs.jpg",
     status: "published",
     kind: "essay",
     line: "What the 2026 market is actually hiring when it says “AI PM”, why the junior rung has gone missing, and what an engineer moving into product should read in a posting before applying.",

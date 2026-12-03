@@ -120,6 +120,19 @@
   }
 }
 
+// A hosted piece's drawn cover, above the prose and as wide as it.
+.cover {
+  margin: 0 0 var(--space-10);
+  max-width: 760px;
+  border: 1px solid var(--line);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
 .related {
   @include mono-label;
   margin: var(--space-1) 0 0;

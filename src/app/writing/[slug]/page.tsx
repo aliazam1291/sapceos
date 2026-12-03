@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageForm from "@/components/space/PageForm";
@@ -50,9 +51,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `/writing/${piece.slug}`,
       publishedTime: piece.date,
       authors: ["Ali Azam Kazmi"],
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi — Space OS" }],
+      // A drawn cover where the piece has one (2026-12-03); the site card otherwise.
+      images: [
+        piece.cover
+          ? { url: piece.cover, width: 1200, height: 630, alt: piece.title }
+          : { url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi — Space OS" },
+      ],
     },
-    twitter: { card: "summary_large_image", title: piece.title, description },
+    twitter: { card: "summary_large_image", title: piece.title, description, ...(piece.cover ? { images: [piece.cover] } : {}) },
   };
 }
 
@@ -94,6 +100,13 @@ export default async function WritingPiece({ params }: Params) {
             <DraftFlag note="draft — development only" />
             <p className={ui.noticeText}>This piece is a draft. It renders here for review and is not published, indexed or in the sitemap.</p>
           </div>
+        ) : null}
+        {piece.cover ? (
+          // The piece's drawn cover: a wireframe figure, so a hairline frame
+          // and no card. Below the header, so lazy: the title stays the LCP.
+          <figure className={styles.cover}>
+            <Image src={piece.cover} alt={`Cover: ${piece.title}`} width={1200} height={630} sizes="(max-width: 900px) 100vw, 760px" />
+          </figure>
         ) : null}
         <div className={ui.prose}>
           <Body value={piece.body} subheadLevel="h2" />

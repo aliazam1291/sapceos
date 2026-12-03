@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.crit{border:1.5px solid rgba(232,163,74,.55);padding:14px 16px;font-size:17px;line-height:1.35;color:#bbb}
+.crit .lbl{display:block;margin-bottom:8px;color:#e8a34a;font-size:12px}
+.crit.ok{border-color:#3cdd9e;color:#eee}.crit.ok .lbl{color:#3cdd9e}
+.head{display:flex;justify-content:space-between;margin:24px 0 10px}
+.sq{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.sq i{display:block;height:38px;border:1.2px solid #3cdd9e;background:rgba(60,221,158,.18)}
+.sq i.n{border-color:rgba(232,163,74,.8);background:rgba(232,163,74,.12)}
+.sq i.s{border:1.2px dashed #f5f5f5;background:rgba(245,245,245,.06)}
+.legend{margin-top:12px;display:flex;gap:22px;font-size:14px;color:#a5a5a5}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:14px;height:14px;display:inline-block;border:1.2px solid #3cdd9e;background:rgba(60,221,158,.18)}
+.legend i.n{border-color:#e8a34a;background:rgba(232,163,74,.12)}.legend i.s{border:1.2px dashed #f5f5f5;background:none}
+</style></head><body><div class="grid"></div><div class="wrap">
+<div class="left"><span class="tag">Essay · PRDs for AI</span><h1>A PRD for a feature that <span class="a">can be wrong.</span></h1><p class="sub">Choosing the thirty test inputs is the product decision.</p><span class="by">Ali Azam Kazmi · illustrative</span></div>
+<div class="right">
+ <div class="vs"><div class="crit"><span class="lbl">✕ Not a criterion</span>“The summary is accurate.”</div><div class="crit ok"><span class="lbl">✓ A criterion</span>80% of 30 real cases pass. The safety set never fails.</div></div>
+ <div class="head"><span class="lbl">Thirty real inputs</span><span class="lbl" style="color:#3cdd9e">26 / 30 acceptable</span></div>
+ <div class="sq"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i></div>
+ <div class="legend"><span><i></i>Acceptable</span><span><i class="n"></i>Not acceptable</span><span><i class="s"></i>Safety set</span></div>
+</div></div></body></html>

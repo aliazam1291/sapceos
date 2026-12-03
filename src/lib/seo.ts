@@ -173,6 +173,7 @@ export function pieceJsonLd(p: Piece) {
     url: `${siteUrl}/writing/${p.slug}`,
     headline: p.title,
     description: p.line,
+    image: p.cover ? `${siteUrl}${p.cover}` : undefined,
     author: { "@id": personId },
     publisher: { "@id": personId },
     datePublished: p.date,
