@@ -14,9 +14,9 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    width: 210mm; height: 297mm; padding: 11mm 15mm 11mm;
+    width: 210mm; height: 297mm; padding: 9.5mm 15mm 8mm;
     font-family: "Segoe UI", "Inter", -apple-system, Helvetica, Arial, sans-serif;
-    font-size: 9pt; line-height: 1.38; color: #111; background: #fff;
+    font-size: 9pt; line-height: 1.34; color: #111; background: #fff;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   a { color: inherit; text-decoration: none; }
@@ -29,13 +29,16 @@
   .contact > * { white-space: nowrap; }
   .contact > * + *::before { content: "|"; margin: 0 1.4mm; color: #999; }
 
-  h2 { margin: 3.3mm 0 1.3mm; padding-bottom: 0.6mm; border-bottom: 0.8px solid #111; font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  h2 { margin: 2.9mm 0 1.2mm; padding-bottom: 0.6mm; border-bottom: 0.8px solid #111; font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   p { margin: 0; }
 
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .org { font-size: 9.6pt; font-weight: 700; }
   .org span { font-weight: 400; }
-  .when { font-size: 8.6pt; color: #222; white-space: nowrap; }
+  .when { font-weight: 400; color: #222; }
+  .role { margin: 0; font-size: 9.6pt; }
+  .role b { font-weight: 700; }
+  .sub { margin: 0.4mm 0 0; color: #333; font-style: italic; }
   .title { font-style: italic; color: #222; }
   .note { margin-top: 0.5mm; font-size: 8.6pt; color: #333; }
   .group { margin: 1.9mm 0 0.2mm; font-size: 8.2pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #333; }
@@ -47,90 +50,76 @@
 </style>
 </head>
 <body>
-
 <header>
   <h1>Ali Azam Kazmi</h1>
-  <p class="tag">Associate Project Owner, MapMyIndia · B2B SaaS, Fleet &amp; Geospatial Products</p>
+  <p class="tag">Associate Project Owner | MapMyIndia | Targeting Associate Product Manager and Product Manager roles</p>
   <p class="contact">
     <span>New Delhi, India</span><a href="tel:+919648077773">+91 96480 77773</a><a href="mailto:aliazamkazmi1291@gmail.com">aliazamkazmi1291@gmail.com</a><a href="https://www.linkedin.com/in/ali-azam-kazmi">linkedin.com/in/ali-azam-kazmi</a><a href="https://aliazamkazmi.vercel.app/hire">aliazamkazmi.vercel.app</a>
   </p>
 </header>
 
 <h2>Summary</h2>
-<p>Associate Project Owner at MapMyIndia, owning three products (Mappls Shop, Mappls Intouch, Indane Yatra Mitra) as associate product manager on B2B SaaS fleet platforms (200,000+ users), in a 10-person team: designs user flows and wireframes, writes the PRD, then leads the React and Angular frontend to launch. Mappls Shop delivered 4× collections; Intouch and Indane Yatra Mitra are live on Google Play. Seeking Product Manager and Technical PM roles.</p>
+<p>Product owner with an engineering foundation and <b>2+ years</b> at MapMyIndia, owning three live B2B and B2C fleet and geospatial products for customers including Indian Oil, Tata Power and VinFast. Mappls Shop delivered <b>4x collections</b> and <b>80% less manual operations work</b>; platforms built there serve <b>200,000+ users</b>. Bridges discovery, PRDs and technical execution, shipping specs with working prototypes.</p>
 
 <h2>Experience</h2>
 
 <div class="job">
-  <div class="row">
-    <span class="org">MapMyIndia (Gtropy) <span>· New Delhi</span></span>
-    <span class="when">Sep 2024 – Present</span>
-  </div>
-  <div class="row"><p class="title"><b>Associate Project Owner</b> · owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra</p><span class="when">Jul 2026 – Present</span></div>
-  <div class="row"><p class="title">Associate Software Developer, Product &amp; Platform</p><span class="when">Sep 2024 – Jul 2026</span></div>
-  <p class="note"><b>Enterprise customers:</b> Indian Oil, VinFast, Tata Power, Toyota Logistics, Telangana Government (TGSRTC)</p>
-
-  <p class="group">Product management</p>
+  <p class="role"><b>Associate Project Owner</b> | MapMyIndia (Gtropy) | New Delhi | <span class="when">Jul 2026 – Present</span></p>
+  <p class="sub">Product owner for Mappls Shop, Mappls Intouch and Indane Yatra Mitra; promoted from Associate Software Developer.</p>
   <ul>
-    <li><b>Mappls Shop (owned product):</b> Led the self-serve subscription billing product from PRD to launch (Oct 2026), replacing a manual process; drove cross-functional delivery with engineering, finance and ops. Increased collections <b>4×</b>, cut manual operations work <b>80%</b>; now revenue-generating with 30+ daily users.</li>
-    <li><b>Admin Platform:</b> Wrote the next-phase PRD and roadmap unifying Billing, Gadgets Catalog and Operations in one console with role-based access, one payments layer and an audit log.</li>
-    <li><b>Driver Safety (Mappls Intouch, for VinFast and SM Green):</b> Owned the PRD that turns in-cab, road and vehicle signals into one safety score and a ranked driver list, compared fairly by distance driven; validated it with an 11-iteration prototype and an API contract, then built it.</li>
-    <li><b>Contract dashboard (Tata Power):</b> Designed and prototyped a vehicle-contract dashboard; fixed a utilization measure that compared month-to-date usage with a full month’s limit, so vehicles on pace stopped reading as under-used. In client review.</li>
-    <li><b>Fleet product model:</b> Defined vehicle states, map behaviour (rotation, fit-to-route, playback) and the alarm → geofence → ticket workflow, standardised across Vahan Shakti, Mappls Intouch and Control Tower.</li>
-  </ul>
-
-  <p class="group">Products shipped</p>
-  <ul>
-    <li><b><a href="https://play.google.com/store/apps/details?id=intouch.mappls.app">Mappls Intouch</a> (owned · Google Play, 1K+ installs):</b> Led frontend for the fleet-operator app managing <b>10,000+</b> active vehicles, architected to scale to 50,000.</li>
-    <li><b><a href="https://play.google.com/store/apps/details?id=iocl.cvtms.mappls">Indane Yatra Mitra</a> for Indian Oil (owned · Google Play, 1K+ installs, 4.5★):</b> Built LPG-tanker fleet tracking with safety alarms, geofencing, route playback and role-based access; delivered the GeoRTD pipeline loading <b>30,000+</b> routes into AWS S3.</li>
-    <li><b>Vahan Shakti (government):</b> Built live tracking, clustering and heatmaps for a fleet platform serving <b>200,000+ users</b>.</li>
-    <li><b>Toyota Logistics and TGSRTC:</b> Built a device-health dashboard that surfaces silent trackers; delivered data work for TGSRTC.</li>
-    <li><b>Performance:</b> Improved dashboard load time <b>~40%</b> (caching, RxJS); building the Technician App (React Native).</li>
+    <li>Increased collections <b>4x</b> and cut manual operations work <b>80%</b> by launching Mappls Shop, a self-serve subscription renewal product (Razorpay, Odoo), to <b>10,000+</b> users; renewal conversion is the North Star metric.</li>
+    <li>Authored the Driver Safety PRD for VinFast and SM Green, merging <b>11</b> camera alarm types and vehicle sensor data into one safety score; validated it through <b>11</b> prototype iterations.</li>
+    <li>Redefined a flawed utilization KPI for Tata Power's vendor contract dashboard that flagged on-pace vehicles as under-used; prototyped <b>90% / 110%</b> bill-approval bands, now in client review.</li>
+    <li>Wrote the PRD and prioritized roadmap for an admin platform unifying billing, catalog and operations, with role-based access and an audit log.</li>
+    <li>Drove cross-functional delivery with engineering, QA and operations in a <b>10-person</b> team across <b>3</b> products, prioritizing the backlog and writing release SOPs from spec to release.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="row">
-    <span class="org">DumbMoney <span>· <i>Co-founder &amp; Chief Product Officer</i> · dumbmoney.in</span></span>
-    <span class="when">Present</span>
-  </div>
+  <p class="role"><b>Associate Software Developer</b> | MapMyIndia (Gtropy) | New Delhi | <span class="when">Sep 2024 – Jul 2026</span></p>
   <ul>
-    <li>Own product strategy and roadmap for a coupon platform; defined the quality bar every code passes (automated checks, then human review).</li>
+    <li>Shipped the frontend of <a href="https://play.google.com/store/apps/details?id=intouch.mappls.app">Mappls Intouch</a>, a fleet-operator app running <b>10,000+</b> active vehicles architected to scale to <b>50,000</b>, from wireframes to build.</li>
+    <li>Built <a href="https://play.google.com/store/apps/details?id=iocl.cvtms.mappls">Indane Yatra Mitra</a> for Indian Oil (<b>4.5/5</b> rating on Google Play): LPG-tanker tracking with safety alarms, geofencing, route playback and role-based access.</li>
+    <li>Processed about <b>200,000</b> Indian Oil records across RITES, GeoRTD and JRMS, including a pipeline that loads <b>30,000+</b> routes into AWS S3, plus FASTag toll data.</li>
+    <li>Cut dashboard load time <b>~40%</b> on Vahan Shakti, a government GPS telematics platform serving <b>200,000+</b> users, through caching and RxJS optimization.</li>
+    <li>Prototyped a device-health dashboard for Toyota Logistics that flags silent trackers, and standardized the alarm, geofence and ticket workflow across <b>3</b> fleet platforms.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="row">
-    <span class="org">Smaak.ux <span>· <i>Founder, Product &amp; Design Studio</i> · Remote</span></span>
-    <span class="when">2023 – Present</span>
-  </div>
+  <p class="role"><b>Co-founder, Product</b> | DumbMoney (dumbmoney.in) | India | <span class="when">Present</span></p>
   <ul>
-    <li>Delivered website UI, branding and go-to-market strategy for 10+ clients, including Sunder Masala and Lean Multiverse.</li>
+    <li>Built a coupon and deals platform 0-to-1 with a co-founder, owning the roadmap, a deal-verification workflow (automated checks plus human review) and the store, category and blog structure for search.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="row">
-    <span><b>Internships:</b> Datamatics R&amp;D: improved OCR accuracy <b>30%</b> and task completion <b>15%</b> · Wise Work, full-stack · Tech Analogy, design</span>
-    <span class="when">2023</span>
-  </div>
+  <p class="role"><b>Founder, Product &amp; Design Studio</b> | Smaak.ux | Remote | <span class="when">2023 – Present</span></p>
+  <ul>
+    <li>Delivered project-based website UI, branding and go-to-market strategy for <b>10+</b> clients, including Wolf Casa and Lean Multiverse.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <p class="role"><b>R&amp;D Project Intern</b> | Datamatics | Mumbai | <span class="when">Jun 2023 – Aug 2023</span></p>
+  <ul>
+    <li>Improved OCR extraction accuracy <b>30%</b> with AI-driven OCR, and task completion <b>15%</b> through UX research and usability testing; also interned at Wise Work and Tech Analogy.</li>
+  </ul>
 </div>
 
 <h2>Skills</h2>
 <div class="lines">
-  <p><b>Product:</b> Product strategy, roadmapping, PRDs, user stories, acceptance criteria, prioritisation, KPIs, user research, stakeholder management, Agile/Scrum, go-to-market</p>
-  <p><b>Technical:</b> SQL, REST APIs, TypeScript, React, React Native, Angular, Node.js, Java / Spring Boot, AWS S3, Git · <b>AI:</b> Claude, Gemini, ChatGPT, AI prototyping · <b>Design:</b> Figma, user flows, wireframing, prototyping</p>
+  <p><b>Product:</b> PRDs, product discovery, roadmapping, backlog prioritization, user stories, acceptance criteria, KPIs and North Star metrics, Agile/Scrum, cross-functional delivery, stakeholder management, go-to-market, SOPs</p>
+  <p><b>Design and Research:</b> Figma, wireframing, rapid prototyping, user flows, usability testing, user research, AI prototyping with Claude, Gemini and ChatGPT</p>
+  <p><b>Technical and Tools:</b> SQL, REST APIs, API contracts, data pipelines, dashboards, TypeScript, React, React Native, Angular, Node.js, Java, Spring Boot, AWS S3, Jira, Git</p>
 </div>
 
 <h2>Education</h2>
-<div class="row">
-  <span><b>B.Tech, Computer Science Engineering</b> · SRM Institute of Science and Technology · CGPA 8.76/10</span>
-  <span class="when">2020 – 2024</span>
-</div>
-<p class="note"><b>Leadership:</b> Technical Convener, SRMIST: directed Milan, a national festival of 20,000+ attendees, leading a 50+ person team · Vice President, Alexa Developers SRM</p>
+<p class="role"><b>B.Tech, Computer Science and Engineering</b> | SRM Institute of Science and Technology | Chennai | <span class="when">Aug 2020 – Jun 2024</span></p>
+<p class="note">CGPA 8.76/10. <b>Leadership:</b> Technical Convener at SRMIST, directing Milan, a national festival with 20,000+ attendees and a 50+ person team. Vice President, Alexa Developers SRM.</p>
 
 <h2>Certifications</h2>
-<p>Technical Product Management (Aha!) · Google UX Design · AWS Cloud Foundations · AWS ML Foundations</p>
+<p>Technical Product Management (Aha!) | Google UX Design | AWS Cloud Foundations | AWS ML Foundations</p>
 
 </body>
 </html>
