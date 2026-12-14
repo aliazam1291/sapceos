@@ -22,7 +22,8 @@ export const profile = {
 /** The products he owns as Associate Project Owner (PROFILE.md "Current title", 2026-11-17). */
 export const ownedProducts = ["Mappls Shop", "Mappls Intouch", "Indane Yatra Mitra"];
 
-export const lookingFor = "Product Manager and Technical PM roles";
+// 2026-12-14: Ali is applying for APM and PM roles (Naukri, LinkedIn, Indeed).
+export const lookingFor = "Associate Product Manager and Product Manager roles";
 
 /** Where (PROFILE.md "The job search": "anywhere"). */
 export const openTo = "Based in New Delhi, open to roles anywhere";
@@ -289,8 +290,8 @@ export const skills = [
   {
     group: "Product",
     items: [
-      "PRD writing", "User story mapping", "Roadmapping", "A/B testing", "Prioritisation",
-      "Competitive analysis", "Agile / Scrum", "Stakeholder management", "SEO & growth",
+      "PRD writing", "User story mapping", "Roadmapping", "Prioritisation", "Sprint planning",
+      "Requirements gathering", "Agile / Scrum", "Stakeholder management", "SEO & growth",
     ],
   },
 ];

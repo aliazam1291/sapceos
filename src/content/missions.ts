@@ -79,7 +79,7 @@ export const missions: Mission[] = [
     group: "owned",
     seo: {
       description: "Mappls Shop case study: subscription billing that cut manual ops work 80% and grew collections 4×. Product owner Ali Azam Kazmi, MapMyIndia.",
-      keywords: ["subscription billing case study", "B2B SaaS billing admin", "product owner case study", "Mappls Shop", "billing automation product"],
+      keywords: ["subscription billing case study", "B2C subscription store", "product owner case study", "Mappls Shop", "billing automation product"],
     },
     links: [{ label: "shop.mappls.com", href: "https://shop.mappls.com" }],
     updated: "2026-10-24",
@@ -92,7 +92,7 @@ export const missions: Mission[] = [
     results: [
       { value: "4×", label: "Collections", source: "vs the manual process" },
       { value: "80%", label: "Less manual ops work", source: "Billing & accounts" },
-      { value: "30+", label: "Users", source: "shop.mappls.com" },
+      { value: "6,500+", label: "Users", source: "since the 5 Oct 2026 launch" },
       { value: "Live", label: "Generating revenue" },
     ],
     title: "Mappls Shop Admin & Automated Billing",
@@ -108,6 +108,7 @@ export const missions: Mission[] = [
     signals: [
       { label: "Collections", value: "4× the manual process" },
       { label: "Manual ops", value: "80% less" },
+      { label: "Users", value: "6,500+ since the Oct 2026 launch" },
       { label: "Replaces", value: "A fully manual billing process" },
       { label: "Model", value: "Device subscription renewals" },
     ],
@@ -170,7 +171,7 @@ export const missions: Mission[] = [
           "In October 2026 I wrote the PRD that grows the admin into one platform for three teams: Billing, a new Gadgets Catalog, and Operations for orders, shipping and installation. It replaces all-or-nothing super-admin access with role-based feature permissions, puts subscriptions and gadget orders on one payments layer, and records every change in an audit log. The gadgets storefront it serves is being built in four phases, with checkout off until the catalog is right.",
         ],
       },
-      { label: "Outcome", body: "Live and generating revenue, with 30+ users. Collections are four times what the manual process brought in, and the operations work it needed is down 80%: the lookups, re-keying and re-checking that filled a manual cycle are now the system's job, and what is left for a person is the flagged decisions." },
+      { label: "Outcome", body: "Live inside the Mappls app since 5 October 2026 and generating revenue, with 6,500+ users so far. Collections are four times what the manual process brought in, and the operations work it needed is down 80%: the lookups, re-keying and re-checking that filled a manual cycle are now the system's job, and what is left for a person is the flagged decisions." },
       {
         label: "Learnings",
         body: "The PRD's most valuable section was the list of things the previous process decided silently. Making those decisions explicit was most of the product work; the code was the smaller part.",
@@ -1109,7 +1110,18 @@ export const missions: Mission[] = [
   },
 ];
 
-export const featuredMissions = missions.filter((m) => m.featured);
+/*
+ * Featured order (2026-12-14): Mappls Shop leads, because it is the product
+ * Ali owns end to end and the one with measured business results; a
+ * recruiter reading for PM work should meet it first.
+ */
+const FEATURED_ORDER = ["mappls-shop-admin", "intouch", "iocl-geortd", "vahan-shakti", "technician-app"];
+export const featuredMissions = missions
+  .filter((m) => m.featured)
+  .sort((a, b) => {
+    const ia = FEATURED_ORDER.indexOf(a.slug), ib = FEATURED_ORDER.indexOf(b.slug);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
 export const activeMissions = missions.filter((m) => m.status === "active");
 
 export function getMission(slug: string) {

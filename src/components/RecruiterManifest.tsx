@@ -58,7 +58,7 @@ export default function RecruiterManifest() {
       </div>
       <div className={ui.manifestCell}>
         <dt>Product craft</dt>
-        <dd>PRDs, user story mapping, roadmapping, prioritisation, A/B testing, stakeholder management, UX research</dd>
+        <dd>PRDs, user story mapping, roadmapping, prioritisation, sprint planning, stakeholder management, UX research</dd>
       </div>
       <div className={ui.manifestCell}>
         <dt>Languages</dt>

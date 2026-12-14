@@ -44,9 +44,9 @@ describe("headline and reach", () => {
 
   it("leads with the report's first number but measures reach in sizes only", () => {
     const shop = bySlug("mappls-shop-admin");
-    // 4× collections leads; it is a multiple, so reach is the 30+ users.
+    // 4× collections leads; it is a multiple, so reach is the 6,500+ users.
     expect(headlineOf(shop)?.value).toBe("4×");
-    expect(reachOf(shop)?.n).toBe(30);
+    expect(reachOf(shop)?.n).toBe(6500);
   });
 
   it("falls back to a listing's installs, labelled as installs", () => {

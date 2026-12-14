@@ -4,6 +4,7 @@ import MissionFlight from "@/components/MissionFlight";
 import PortfolioHero from "@/components/PortfolioHero";
 import Toolkit from "@/components/Toolkit";
 import Building from "@/components/Building";
+import LeadCase from "@/components/LeadCase";
 import { dossier } from "@/content/portfolio";
 import LogLeg from "@/components/LogLeg";
 import StudioLeg from "@/components/StudioLeg";
@@ -26,9 +27,12 @@ export const metadata: Metadata = {
   // The title carries what a recruiter types (product manager portfolio,
   // New Delhi); the H1 carries who he is; the description proves the first
   // with the second (2026-09-21 meta strategy).
-  title: { absolute: `${profile.name} — Product Owner · Design · Engineering` },
+  // 2026-12-14 ("we need more reach"): the title leads with what a
+  // recruiter searches for, then the proof; the description names the role
+  // he wants and Mappls Shop's measured results.
+  title: { absolute: `${profile.name} — Product Manager Portfolio · Associate Project Owner, MapMyIndia` },
   description:
-    "Product owner who designs, builds and ships: owns three fleet products at MapMyIndia, 4× collections on Mappls Shop, 200,000+ users. Seeking PM roles.",
+    "Associate Project Owner at MapMyIndia: owns Mappls Shop (6,500+ users, 4× collections), Mappls Intouch and Indane Yatra Mitra. Open to APM and PM roles.",
   keywords: allKeywords,
   alternates: { canonical: "/" },
 };
@@ -46,6 +50,8 @@ export const metadata: Metadata = {
  * one link away — and every section ends on its door:
  *
  *   01 Intro        who, what role, the counts, the résumé   PortfolioHero
+ *      Product work Mappls Shop as problem → did → result,     LeadCase
+ *                   then the rest he owned, as a list
  *                   + now: the toolkit (and the ace), what he is building
  *   02 Work         five projects, one world at a time       → all projects
  *   03 Results      the measured numbers                     → the full ledger
@@ -67,6 +73,11 @@ export default function Home() {
     <>
       {/* 01 — Intro: whose portfolio this is, before anything flies. */}
       <PortfolioHero data={dossier()} />
+
+      {/* Product work (2026-12-14): the lead case in problem, what I did,
+          result form, and the rest of the product work as a list, before
+          the toolkit. A recruiter reads the PM story on the first scroll. */}
+      <LeadCase />
 
       {/* Still the intro — what he builds with, and what he is building now. */}
       <Toolkit />
