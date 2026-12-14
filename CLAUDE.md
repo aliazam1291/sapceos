@@ -1973,4 +1973,15 @@ When implementing UI, components, or feature branches, follow this 4-step MCP ex
   .gridCell {
     background-color: #0b0b0b;
     padding: 1.75rem 1.5rem;
-  }
+  }- *Product work since March 2025* (2026-12-14). Ali: "i joined as a
+  developer but working like a pm since the beginning", "i have been like a
+  pm since march 2025", "officially it was july". Official titles keep their
+  official dates (Associate Software Developer Sep 2024 – Jul 2026,
+  Associate Project Owner Jul 2026 – present); March 2025 is written as work
+  done under the developer title, never as a title start (background checks
+  go by the letter). Changed: the MapMyIndia experience entry, the FAQ
+  answer that said "two years under an engineering title", the JSON-LD
+  description, and the résumé (one company block with both titles, then
+  "Product management" and "Products shipped"). The public PDF in this
+  commit was rendered from a Word version with LibreOffice (no Chromium in
+  that session); `node tools/resume-build.mjs` renders the HTML twin.

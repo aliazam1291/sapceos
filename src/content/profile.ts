@@ -170,7 +170,7 @@ export const experience = [
     place: "New Delhi",
     href: "/missions",
     points: [
-      "Promoted in Jul 2026 from Associate Software Developer (Product & Platform) to Associate Project Owner. Owns three products as their associate product manager: Mappls Shop (subscription billing: 4× collections and 80% less manual ops work against the manual process), Mappls Intouch and Indane Yatra Mitra (both live on Google Play).",
+      "Joined in Sep 2024 as Associate Software Developer (Product & Platform) and took on product work from Mar 2025: PRDs, user flows, customer requirements, backlog and release planning, alongside the frontend. Promoted in Jul 2026 to Associate Project Owner. Owns three products as their associate product manager: Mappls Shop (subscription billing: 4× collections and 80% less manual ops work against the manual process), Mappls Intouch and Indane Yatra Mitra (both live on Google Play).",
       "Built and scaled enterprise fleet and telematics platforms: Vahan Shakti (government, 200,000+ users), OEM platforms (20,000+ users), fleet operators (10,000+ vehicles).",
       "Wrote the Driver Safety PRD for Intouch and created its DMS, ADAS and driver sections for the clients VinFast and SM Green: driver scorecard, per-driver reports, video and map evidence, customer-weighted scoring.",
       "Built a device health dashboard for Toyota Logistics that classifies every vehicle by time since its last GPRS data, so silent trackers are found before they are missed.",
