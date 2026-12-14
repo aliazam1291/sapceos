@@ -10,7 +10,7 @@ import Bars from "@/components/Bars";
 import { gallery } from "@/content/gallery";
 import Comms from "@/components/Comms";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
-import { studio, studioAlso, studioKindLabel, studioPieces, type StudioKind } from "@/content/studio";
+import { studio, studioAlso, studioKindLabel, studioPieces, studioServices, type StudioKind } from "@/content/studio";
 import { results } from "@/content/results";
 import { plainName } from "@/content/pages";
 import { profile } from "@/content/profile";
@@ -156,13 +156,6 @@ export default function SmaakPage() {
           Run by {profile.name} alongside a full-time job building fleet software, which is either a red flag or the
           whole pitch, depending on how you feel about people who cannot sit still.
         </p>
-        {/* What the studio makes, in Ali's list (2026-12-14). Plain tags,
-            so a client sees the offer before the gallery. */}
-        <ul className={styles.services} aria-label="What Smaak.ux makes">
-          {studio.services.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
         <div className={ui.buttonRow}>
           <ButtonLink href="/contact" primary>
             Start something
@@ -185,6 +178,71 @@ export default function SmaakPage() {
             ]}
           />
         </div>
+      </Section>
+
+      {/* ── What the studio makes (2026-12-14). Ali: "in nice graphics,
+             plus my work is there on Behance and Figma". Each tile is a
+             real piece of his, and opens it. ─────────────────────────────── */}
+      <Section id="services" data-section="Services">
+        <SectionHead
+          label={`Services · ${studioServices.length}`}
+          title="What the studio makes"
+          action={
+            <p className={ui.sectionNote}>
+              Every tile is a real piece, not a stock picture. Open one to see the full project on Behance, or the code on
+              GitHub. The Figma files are on{" "}
+              <a href={studio.figma} target="_blank" rel="noreferrer noopener" className={styles.clientLink}>
+                Figma <span aria-hidden="true">↗</span>
+              </a>
+              .
+            </p>
+          }
+        />
+        <ul className={styles.serviceGrid}>
+          {studioServices.map((sv, i) => {
+            const external = sv.href.startsWith("http");
+            return (
+              <li key={sv.name} className={`${styles.service} flies`} data-flight={i % 2 ? "right" : "left"}>
+                <a
+                  href={sv.href}
+                  className={styles.serviceLink}
+                  {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                >
+                  <span className={styles.serviceArt} aria-hidden={sv.cover ? undefined : true}>
+                    {sv.cover ? (
+                      <Image
+                        src={sv.cover}
+                        alt={sv.piece ?? sv.name}
+                        fill
+                        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                      />
+                    ) : sv.glyph === "code" ? (
+                      <span className={styles.codeGlyph}>
+                        <span>{"<Studio"}</span>
+                        <span>{"  stack={['next', 'react', 'node']}"}</span>
+                        <span>{"  ships"}</span>
+                        <span>{"/>"}</span>
+                      </span>
+                    ) : (
+                      <svg className={styles.teeGlyph} viewBox="0 0 120 100">
+                        <path d="M38 8 L18 18 L4 40 L22 50 L28 40 L28 94 L92 94 L92 40 L98 50 L116 40 L102 18 L82 8 C78 20 42 20 38 8 Z" />
+                        <circle cx="60" cy="52" r="12" />
+                      </svg>
+                    )}
+                    <span className={styles.serviceIndex}>{`S-${pad(i + 1)}`}</span>
+                  </span>
+                  <span className={styles.serviceBody}>
+                    <span className={styles.serviceName}>{sv.name}</span>
+                    <span className={styles.serviceLine}>{sv.line}</span>
+                    <span className={styles.serviceCta}>
+                      {sv.linkLabel} <span aria-hidden="true">{external ? "↗" : "→"}</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
       {/* ── The work, spinning down a vortex (2026-11-23). ───────────────── */}
