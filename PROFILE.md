@@ -120,6 +120,7 @@ Read from D:/lap165/Projects and Downloads. Product-level facts only. ⚠️ The
 
 **Smaak.ux** — Founder & Product Designer · 2023–present · Remote/freelance
 - Product and design studio; 10+ clients across SaaS, creator brands, e-commerce, home décor, services
+- Services offered (Ali, 2026-12-14): websites, code and software, logos, posters, brand identity, brand guidelines, graphic design, T-shirt design. An offer list only, not a claim about results.
 - Clients (10 named, 2026-09-26): **Sunder Masala** (website UI, content, branding, market strategy) · **Wolf Casa** (website UI, content, branding, market strategy) · **Atmos** (brand identity) · **Mintair** (investor pitch deck) · **Ravenouxs** (responsive website) · **Lean Multiverse** (brand identity + web UI for a creator-led brand with 600K+ followers) · **Ekal** (brand identity, pitch decks) · **Urban Livin** (product catalogues) · **Sorted Blinds** (website, Australia-based) · **Posh Dikur** (luxury home décor marketing creatives)
 
 ### Client industries (Ali, 2026-09-26: "Mintair was a web3 company … we can be industry specific")

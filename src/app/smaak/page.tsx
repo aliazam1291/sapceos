@@ -10,12 +10,13 @@ import Bars from "@/components/Bars";
 import { gallery } from "@/content/gallery";
 import Comms from "@/components/Comms";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
-import { studio, studioAlso, studioKindLabel, studioPieces, type StudioKind } from "@/content/studio";
+import { studio, studioAlso, studioKindLabel, studioPieces, studioServices, type StudioKind } from "@/content/studio";
 import { results } from "@/content/results";
 import { plainName } from "@/content/pages";
 import { profile } from "@/content/profile";
 import { breadcrumbJsonLd, jsonLd, personId } from "@/lib/seo";
 import { identityKeywords, keywordsFor } from "@/lib/keywords";
+import { siteUrl } from "@/lib/site";
 import styles from "./smaak.module.scss";
 
 /*
@@ -63,7 +64,7 @@ const delivered = KINDS.map((k) => ({ label: studioKindLabel[k], value: clients.
   .filter((d) => d.value > 0)
   .sort((a, b) => b.value - a.value);
 
-const description = `Smaak.ux — the design studio Ali Azam Kazmi runs on the side: branding, website UI and pitch decks for ${clients.length} clients across spices, interiors and web3.`;
+const description = `Smaak.ux, the studio Ali Azam Kazmi runs on the side: websites, code and software, logos, brand identity and guidelines, posters, graphic and T-shirt design. ${clients.length} clients so far, across spices, interiors and web3.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Smaak.ux — Freelance Design Studio · Ali Azam Kazmi" },
@@ -73,6 +74,11 @@ export const metadata: Metadata = {
       "Smaak.ux",
       "Smaak ux studio",
       "freelance designer portfolio India",
+      "freelance web developer India",
+      "logo designer India",
+      "brand guidelines design",
+      "poster and graphic design",
+      "T-shirt design",
       "freelance UI UX designer New Delhi",
       "brand identity designer India",
       "pitch deck designer",
@@ -101,13 +107,18 @@ export default function SmaakPage() {
             {
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": `${siteUrl}/smaak#studio`,
               name: studio.name,
               description: `Freelance product and design studio founded by ${profile.name} in ${studio.since}. Branding, website UI, product design and pitch decks.`,
               foundingDate: String(studio.since),
               founder: { "@id": personId },
-              url: "/smaak",
+              url: `${siteUrl}/smaak`,
               sameAs: [studio.behance, studio.figma],
               knowsAbout: [...studio.sectors],
+              makesOffer: studio.services.map((name) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name },
+              })),
             },
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
@@ -167,6 +178,71 @@ export default function SmaakPage() {
             ]}
           />
         </div>
+      </Section>
+
+      {/* ── What the studio makes (2026-12-14). Ali: "in nice graphics,
+             plus my work is there on Behance and Figma". Each tile is a
+             real piece of his, and opens it. ─────────────────────────────── */}
+      <Section id="services" data-section="Services">
+        <SectionHead
+          label={`Services · ${studioServices.length}`}
+          title="What the studio makes"
+          action={
+            <p className={ui.sectionNote}>
+              Every tile is a real piece, not a stock picture. Open one to see the full project on Behance, or the code on
+              GitHub. The Figma files are on{" "}
+              <a href={studio.figma} target="_blank" rel="noreferrer noopener" className={styles.clientLink}>
+                Figma <span aria-hidden="true">↗</span>
+              </a>
+              .
+            </p>
+          }
+        />
+        <ul className={styles.serviceGrid}>
+          {studioServices.map((sv, i) => {
+            const external = sv.href.startsWith("http");
+            return (
+              <li key={sv.name} className={`${styles.service} flies`} data-flight={i % 2 ? "right" : "left"}>
+                <a
+                  href={sv.href}
+                  className={styles.serviceLink}
+                  {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                >
+                  <span className={styles.serviceArt} aria-hidden={sv.cover ? undefined : true}>
+                    {sv.cover ? (
+                      <Image
+                        src={sv.cover}
+                        alt={sv.piece ?? sv.name}
+                        fill
+                        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                      />
+                    ) : sv.glyph === "code" ? (
+                      <span className={styles.codeGlyph}>
+                        <span>{"<Studio"}</span>
+                        <span>{"  stack=\"next\""}</span>
+                        <span>{"  ships"}</span>
+                        <span>{"/>"}</span>
+                      </span>
+                    ) : (
+                      <svg className={styles.teeGlyph} viewBox="0 0 120 100">
+                        <path d="M38 8 L18 18 L4 40 L22 50 L28 40 L28 94 L92 94 L92 40 L98 50 L116 40 L102 18 L82 8 C78 20 42 20 38 8 Z" />
+                        <circle cx="60" cy="52" r="12" />
+                      </svg>
+                    )}
+                    <span className={styles.serviceIndex}>{`S-${pad(i + 1)}`}</span>
+                  </span>
+                  <span className={styles.serviceBody}>
+                    <span className={styles.serviceName}>{sv.name}</span>
+                    <span className={styles.serviceLine}>{sv.line}</span>
+                    <span className={styles.serviceCta}>
+                      {sv.linkLabel} <span aria-hidden="true">{external ? "↗" : "→"}</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
       {/* ── The work, spinning down a vortex (2026-11-23). ───────────────── */}

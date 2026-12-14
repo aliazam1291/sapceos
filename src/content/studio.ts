@@ -54,9 +54,107 @@ export const studio = {
   /** Named on the site, of the 10+ PROFILE.md counts. */
   named: 10,
   sectors: ["SaaS", "creator brands", "e-commerce", "home décor", "services"],
+  /**
+   * What the studio sells, in Ali's words (2026-12-14): "Smaak.ux WEBSITES
+   * CODES SOFTWARE LOGOS POSTERS BRAND IDENTITY BRAND GUIDELINES GRAPHIC
+   * DESIGN TSHIRT DESIGN". An offer, not a claim about past results.
+   */
+  services: [
+    "Websites",
+    "Code & software",
+    "Logos",
+    "Brand identity",
+    "Brand guidelines",
+    "Posters",
+    "Graphic design",
+    "T-shirt design",
+  ],
   behance: "https://www.behance.net/aliak8",
   figma: "https://www.figma.com/@aliak",
 } as const;
+
+/**
+ * The offer, shown as work (2026-12-14). Ali: "in nice graphics, plus my
+ * work is there on Behance and Figma". Each service points at a real piece
+ * of his on Behance, Figma or GitHub, never at a stand-in. Code and T-shirt
+ * design have no piece on file yet, so they show a drawn panel instead of
+ * a borrowed picture.
+ */
+export type StudioService = {
+  name: string;
+  line: string;
+  cover?: string;
+  /** The piece the cover is, so the picture and the link always match. */
+  piece?: string;
+  href: string;
+  linkLabel: string;
+  glyph?: "code" | "tee";
+};
+
+export const studioServices: StudioService[] = [
+  {
+    name: "Websites",
+    line: "Designed in Figma, built to ship.",
+    cover: "/studio/ar-vr-web-design-map-ar-vr.png",
+    piece: "AR/VR web design",
+    href: "https://www.behance.net/gallery/223216627/ARVR-Web-Design-Map-ARVR",
+    linkLabel: "See it on Behance",
+  },
+  {
+    name: "Code & software",
+    line: "Next.js, React, React Native, Angular, Node.js.",
+    href: "https://github.com/aliazam1291",
+    linkLabel: "See the code on GitHub",
+    glyph: "code",
+  },
+  {
+    name: "Logos",
+    line: "A mark that still works at 16 pixels.",
+    cover: "/studio/rois-logo-clothing-brand.png",
+    piece: "Rois, clothing brand logo",
+    href: "https://www.behance.net/gallery/218066519/Rois-Logo-Clothing-brand",
+    linkLabel: "See it on Behance",
+  },
+  {
+    name: "Brand identity",
+    line: "Logo, colour, type and voice, as one system.",
+    cover: "/studio/leanmultiverse-logo-and-branding.png",
+    piece: "Lean Multiverse logo and branding",
+    href: "https://www.behance.net/gallery/241373065/Leanmultiverse-Logo-Branding",
+    linkLabel: "See it on Behance",
+  },
+  {
+    name: "Brand guidelines",
+    line: "The rules that keep the brand the same everywhere.",
+    cover: "/studio/talent-connect-logo-brand-identity-visua.png",
+    piece: "Talent Connect visual identity",
+    href: "https://www.behance.net/gallery/220441161/Talent-Connect-Logo-Brand-Identity-Visual-Identity",
+    linkLabel: "See it on Behance",
+  },
+  {
+    name: "Posters",
+    line: "Print and screen, A3 to Instagram.",
+    cover: "/studio/a3-poster.png",
+    piece: "A3 poster",
+    href: "https://www.behance.net/gallery/217777301/A3-Poster",
+    linkLabel: "See it on Behance",
+  },
+  {
+    name: "Graphic design",
+    line: "Campaign creatives, templates and social posts.",
+    cover: "/studio/independence-day-template.png",
+    piece: "Independence Day template",
+    href: "https://www.behance.net/gallery/228917555/Independence-Day-Template",
+    linkLabel: "See it on Behance",
+  },
+  {
+    name: "T-shirt design",
+    line: "Merch and apparel graphics, print-ready.",
+    href: "/contact",
+    linkLabel: "Ask for samples",
+    glyph: "tee",
+  },
+];
 
 export const studioPieces: StudioPiece[] = [
   // ── Client work (PROFILE.md) ──────────────────────────────────────────────

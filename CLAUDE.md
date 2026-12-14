@@ -1996,3 +1996,13 @@ When implementing UI, components, or feature branches, follow this 4-step MCP ex
 - A/B testing and competitive analysis removed from skills, keywords and JSON-LD: not evidenced. Replaced with sprint planning and requirements gathering.
 - `lookingFor` is "Associate Product Manager and Product Manager roles"; the hero says "Open to …".
 - Titles, descriptions and the OG card lead with "Product Manager Portfolio", the current title and the Mappls Shop numbers, so search results and link previews read as a PM, not a space game.
+
+## 2026-12-14 — A way in for freelance clients, and the studio as one entity
+
+Ali: "I need more visibility on my website" and "I do freelance too". The site is still not findable by name in search; the 2026-10-24 diagnosis holds (discovery and authority, not markup), so the levers are mostly his: Search Console, Bing Webmaster Tools, a custom domain, and links from his own profiles. Site-side, three small changes:
+- Hero: a quiet "Freelance design →" text link to /smaak after "For recruiters", so a client has a way in from the first screen without the hero stopping reading PM first.
+- Smaak.ux Organization JSON-LD gets an absolute url and an @id (`/smaak#studio`); the Person's affiliation points at the same @id, so engines read the studio and its founder as one linked pair. The url was relative before, which JSON-LD does not resolve.
+- /contact's description names design projects with Smaak.ux as well as PM roles, since the studio page's "Start something" lands there.
+Still open: /studio and /smaak list the same clients and compete for the same searches; merging them is Ali's call.
+- Later the same day, Ali listed what the studio sells: "Smaak.ux WEBSITES CODES SOFTWARE LOGOS POSTERS BRAND IDENTITY BRAND GUIDELINES GRAPHIC DESIGN TSHIRT DESIGN". These live in `studio.services` (PROFILE.md has the line), show as tags under the /smaak intro, go into the Organization's `makesOffer`, and widen /smaak's description and keywords. The hero link now reads "Freelance work" since the offer is more than design.
+- Then Ali: "in nice graphics, plus my work is there on Behance and Figma". The tags became a Services section on /smaak, ahead of the vortex gallery: eight panel tiles (`studioServices` in content/studio.ts), each with a real piece of his as its picture and a link to that piece on Behance, the code on GitHub, or /contact for T-shirt samples. Code and T-shirt design have no piece on file, so they get a drawn glyph rather than a borrowed picture. The section note links his Figma profile.
