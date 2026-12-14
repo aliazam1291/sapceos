@@ -1985,3 +1985,5 @@ When implementing UI, components, or feature branches, follow this 4-step MCP ex
   "Product management" and "Products shipped"). The public PDF in this
   commit was rendered from a Word version with LibreOffice (no Chromium in
   that session); `node tools/resume-build.mjs` renders the HTML twin.
+
+*Résumé skills for ATS* (2026-12-14): Ali listed his stack as "vibe coder, next.js, react native, angular, angular ionic, node.js, sql, flutter, react vite" and wants an average ATS score of 85+. Skills now name them in the forms ATS matches: Next.js, React (Vite), React Native, Angular, Ionic (Angular), Flutter, and "AI-assisted development and prototyping (vibe coding)". Product line gained requirements gathering, release planning and B2B SaaS, all evidenced in the Experience bullets. A/B testing and analytics tools stay off: not evidenced.

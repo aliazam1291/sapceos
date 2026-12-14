@@ -273,10 +273,10 @@ export const skills = [
   {
     group: "Technical",
     items: [
-      "JavaScript", "TypeScript", "HTML", "CSS", "React", "Next.js", "Angular", "Ionic",
+      "JavaScript", "TypeScript", "HTML", "CSS", "React", "React Native", "Next.js", "Angular", "Ionic", "Flutter",
       "Node.js", "Nest.js", "Spring Boot", "Java", "Python", "C++", "RxJS", "D3.js",
       "Three.js", "Mappls SDK", "OpenCV", "TensorFlow", "MongoDB", "MySQL", "SQL",
-      "REST APIs", "Git", "Postman", "Vite", "AWS S3",
+      "REST APIs", "Git", "Postman", "Vite", "AWS S3", "AI-assisted development",
     ],
   },
   {
