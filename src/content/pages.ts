@@ -40,6 +40,7 @@ export const plainKind = {
   note: "Product teardown",
   essay: "Essay",
   guide: "Guide",
+  caseStudy: "Case study",
 } as const;
 
 /** The plain name for a path, falling back to its section's. */
