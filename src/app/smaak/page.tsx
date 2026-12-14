@@ -219,7 +219,7 @@ export default function SmaakPage() {
                     ) : sv.glyph === "code" ? (
                       <span className={styles.codeGlyph}>
                         <span>{"<Studio"}</span>
-                        <span>{"  stack={['next', 'react', 'node']}"}</span>
+                        <span>{"  stack=\"next\""}</span>
                         <span>{"  ships"}</span>
                         <span>{"/>"}</span>
                       </span>
