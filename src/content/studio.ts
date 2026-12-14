@@ -54,6 +54,21 @@ export const studio = {
   /** Named on the site, of the 10+ PROFILE.md counts. */
   named: 10,
   sectors: ["SaaS", "creator brands", "e-commerce", "home décor", "services"],
+  /**
+   * What the studio sells, in Ali's words (2026-12-14): "Smaak.ux WEBSITES
+   * CODES SOFTWARE LOGOS POSTERS BRAND IDENTITY BRAND GUIDELINES GRAPHIC
+   * DESIGN TSHIRT DESIGN". An offer, not a claim about past results.
+   */
+  services: [
+    "Websites",
+    "Code & software",
+    "Logos",
+    "Brand identity",
+    "Brand guidelines",
+    "Posters",
+    "Graphic design",
+    "T-shirt design",
+  ],
   behance: "https://www.behance.net/aliak8",
   figma: "https://www.figma.com/@aliak",
 } as const;

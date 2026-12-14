@@ -114,7 +114,7 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
               clients get one quiet way in, after the recruiter's, so the
               first screen still reads PM first. */}
           <Link href="/smaak" className={styles.textLink}>
-            Freelance design <span aria-hidden="true">→</span>
+            Freelance work <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

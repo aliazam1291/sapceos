@@ -64,7 +64,7 @@ const delivered = KINDS.map((k) => ({ label: studioKindLabel[k], value: clients.
   .filter((d) => d.value > 0)
   .sort((a, b) => b.value - a.value);
 
-const description = `Smaak.ux — the design studio Ali Azam Kazmi runs on the side: branding, website UI and pitch decks for ${clients.length} clients across spices, interiors and web3.`;
+const description = `Smaak.ux, the studio Ali Azam Kazmi runs on the side: websites, code and software, logos, brand identity and guidelines, posters, graphic and T-shirt design. ${clients.length} clients so far, across spices, interiors and web3.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Smaak.ux — Freelance Design Studio · Ali Azam Kazmi" },
@@ -74,6 +74,11 @@ export const metadata: Metadata = {
       "Smaak.ux",
       "Smaak ux studio",
       "freelance designer portfolio India",
+      "freelance web developer India",
+      "logo designer India",
+      "brand guidelines design",
+      "poster and graphic design",
+      "T-shirt design",
       "freelance UI UX designer New Delhi",
       "brand identity designer India",
       "pitch deck designer",
@@ -110,6 +115,10 @@ export default function SmaakPage() {
               url: `${siteUrl}/smaak`,
               sameAs: [studio.behance, studio.figma],
               knowsAbout: [...studio.sectors],
+              makesOffer: studio.services.map((name) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name },
+              })),
             },
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
@@ -147,6 +156,13 @@ export default function SmaakPage() {
           Run by {profile.name} alongside a full-time job building fleet software, which is either a red flag or the
           whole pitch, depending on how you feel about people who cannot sit still.
         </p>
+        {/* What the studio makes, in Ali's list (2026-12-14). Plain tags,
+            so a client sees the offer before the gallery. */}
+        <ul className={styles.services} aria-label="What Smaak.ux makes">
+          {studio.services.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
         <div className={ui.buttonRow}>
           <ButtonLink href="/contact" primary>
             Start something
