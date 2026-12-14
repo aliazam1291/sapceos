@@ -166,7 +166,9 @@ export const experience = [
   },
   {
     org: "MapMyIndia [Gtropy]",
-    role: "Associate Project Owner · owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra",
+    role: "Associate Project Owner since Jul 2026 (developer from Sep 2024) · owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra",
+    // Company tenure. The title dates sit in the role line so the Sep 2024
+    // start never reads as the Associate Project Owner start (2026-12-14).
     period: "Sep 2024 — present",
     place: "New Delhi",
     href: "/missions",
