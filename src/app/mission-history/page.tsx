@@ -1,3 +1,4 @@
+import { withOpenGraph } from "@/lib/seo";
 import Crumbs from "@/components/Crumbs";
 import type { Metadata } from "next";
 import { plainName } from "@/content/pages";
@@ -8,13 +9,13 @@ import PageForm from "@/components/space/PageForm";
 import { NextStep, PageHeader, Row, Section, SectionHead, ui } from "@/components/ui";
 import { achievements, certifications, education, experience } from "@/content/profile";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   // Was "Resume — Product Manager": a title he does not hold (PROFILE.md).
   title: { absolute: "Résumé & Experience · Ali Azam Kazmi, Associate Project Owner" },
   description:
     "Experience: DumbMoney (Founder & CPO), MapMyIndia (Product & Platform), Smaak.ux, Wise Work, Datamatics. B.Tech CSE, SRM. Aha! TPM, Google UX, AWS certified.",
   alternates: { canonical: "/mission-history" },
-};
+});
 
 export default function MissionHistoryPage() {
   return <><Crumbs name="Mission history" path="/mission-history" /><PageHeader label="Mission History"

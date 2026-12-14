@@ -6,7 +6,7 @@ import { NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui"
 import { plainName } from "@/content/pages";
 import { listedWriting } from "@/content/writing";
 import { links } from "@/content/profile";
-import { breadcrumbJsonLd, jsonLd, personId } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLd, personId, withOpenGraph } from "@/lib/seo";
 import { aiKeywords, contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 import { siteUrl } from "@/lib/site";
 import styles from "./writing.module.scss";
@@ -18,13 +18,13 @@ import styles from "./writing.module.scss";
  * line each. Text-only content, so a panel of rows is the right instrument;
  * the header object is the wireframe truss — a transmitter.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Writing — AI Agents & Product Management · Ali Azam Kazmi" },
   description:
     "Essays and guides by Ali Azam Kazmi on AI product management: AI agents you can use, agent frameworks, PRDs for AI features and AI in fleet software.",
   keywords: keywordsFor(aiKeywords, contentKeywords, identityKeywords, roleKeywords.slice(0, 8)),
   alternates: { canonical: "/writing" },
-};
+});
 
 const medium = links.find((l) => l.label === "Medium")?.href ?? "https://medium.com/@aliazamkazmi1291";
 const fmt = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });

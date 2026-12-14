@@ -1,3 +1,4 @@
+import { withOpenGraph } from "@/lib/seo";
 import Crumbs from "@/components/Crumbs";
 import type { Metadata } from "next";
 import { ButtonLink, NextStep, PageHeader, Section, Status, ui } from "@/components/ui";
@@ -10,11 +11,11 @@ import ContactForm from "@/components/ContactForm";
 import RecruiterManifest from "@/components/RecruiterManifest";
 import { plainName } from "@/content/pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Contact Ali Azam Kazmi — Technical PM roles, New Delhi" },
   description: `Contact Ali Azam Kazmi about product manager or technical PM roles, in New Delhi or anywhere: ${profile.email}, the form, or a Calendly slot.`,
   alternates: { canonical: "/contact" },
-};
+});
 
 // Initials for the vcard avatar — derived once from the profile name rather
 // than hardcoded, so it stays correct if PROFILE.md's name ever changes.

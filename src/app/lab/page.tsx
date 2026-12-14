@@ -1,3 +1,4 @@
+import { withOpenGraph } from "@/lib/seo";
 import Crumbs from "@/components/Crumbs";
 import type { Metadata } from "next";
 import Hologram from "@/components/Hologram";
@@ -8,12 +9,12 @@ import { labEntries } from "@/content/lab";
 import { identityKeywords, keywordsFor, skillKeywords } from "@/lib/keywords";
 import Comms from "@/components/Comms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: "Lab — Experiments & Open Source",
   description: "Independent builds by Ali Azam Kazmi: open-source D3 analytics, handwriting OCR with OpenCV and Tesseract, ultrasound detection, a carbon calculator.",
   keywords: keywordsFor(identityKeywords, skillKeywords, ["open source projects", "OCR pipeline", "medical imaging deep learning", "carbon footprint calculator", "D3 dashboards"]),
   alternates: { canonical: "/lab" },
-};
+});
 
 export default function LabPage() {
   return (

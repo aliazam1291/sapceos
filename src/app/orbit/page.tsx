@@ -1,14 +1,15 @@
+import { withOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 import OrbitStage from "./OrbitStage";
 import { DraftFlag, NextStep, PageHeader, Row, Section, ui } from "@/components/ui";
 import { orbitSlots } from "@/content/orbit";
 import styles from "./orbit.module.scss";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: "Orbit",
   description: "What currently holds attention — reading, tools, questions being chewed on.",
   alternates: { canonical: "/orbit" },
-};
+});
 
 // PROFILE.md: "Orbit topics / reading list / music — no verified data.
 // Must come from Ali directly." Nothing is invented here. The slots now live

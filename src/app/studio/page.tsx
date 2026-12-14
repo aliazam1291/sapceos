@@ -11,10 +11,10 @@ import { plainName } from "@/content/pages";
 import { studio, studioAlso, studioKindLabel, studioPieces } from "@/content/studio";
 import { results } from "@/content/results";
 import { identityKeywords, keywordsFor, skillKeywords } from "@/lib/keywords";
-import { breadcrumbJsonLd, jsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
 import styles from "./studio.module.scss";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: "Studio — Smaak.ux, Brand & Product Design",
   description:
     "Smaak.ux, Ali Azam Kazmi's design studio since 2023: brand identities, pitch decks, websites and product UI for ten clients, Lean Multiverse among them.",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     ...studioPieces.map((p) => p.title),
   ]),
   alternates: { canonical: "/studio" },
-};
+});
 
 /**
  * The studio — the freelance practice, as a deck of its own (2026-09-19).

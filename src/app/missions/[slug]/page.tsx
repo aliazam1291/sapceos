@@ -56,6 +56,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: `${mission.title} — Case Study`,
       description,
       url: `/missions/${mission.slug}`,
+      // The report's own revision date where one is on file; none is invented.
+      modifiedTime: mission.updated,
+      authors: ["Ali Azam Kazmi"],
       // Only when there is a cover: an explicit `images: undefined` removed
       // the root opengraph-image from the four missions without one.
       // The root opengraph-image is not inherited once a route sets its own

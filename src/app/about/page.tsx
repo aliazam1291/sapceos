@@ -13,16 +13,16 @@ import Landing from "@/components/Landing";
 import ClientGrid from "@/components/ClientGrid";
 import Transmissions from "@/components/Transmissions";
 import { identityKeywords, keywordsFor, placeKeywords, roleKeywords } from "@/lib/keywords";
-import { jsonLd, personId } from "@/lib/seo";
+import { jsonLd, personId, withOpenGraph } from "@/lib/seo";
 import Comms from "@/components/Comms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: { absolute: "About Ali Azam Kazmi — Associate Project Owner, Delhi" },
   description:
     "Writes the PRD, then builds it. Product & platform at MapMyIndia (fleet telematics, 200,000+ users), founder & CPO of DumbMoney, Smaak.ux. B.Tech CSE, SRM.",
   keywords: keywordsFor(identityKeywords, roleKeywords, placeKeywords, ["about Ali Azam Kazmi", "product owner bio", "Smaak.ux founder"]),
   alternates: { canonical: "/about" },
-};
+});
 
 export default function AboutPage() {
   return (

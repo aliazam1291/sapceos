@@ -2,6 +2,7 @@ import { aiTools, links, profile } from "@/content/profile";
 import type { FieldNote, Mission } from "@/content/types";
 import type { Venture } from "@/content/venture";
 import type { Piece } from "@/content/writing";
+import type { Metadata } from "next";
 import { siteUrl } from "./site";
 import { plainBody } from "./bodyText";
 import { contentKeywords, domainKeywords, skillKeywords } from "./keywords";
@@ -122,7 +123,9 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 export function missionJsonLd(mission: Mission) {
   return {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    // An Article (a CreativeWork subtype): the page is a written case study,
+    // and its og:type was already "article" (Ahrefs, 2026-12-11).
+    "@type": "Article",
     "@id": `${siteUrl}/missions/${mission.slug}`,
     url: `${siteUrl}/missions/${mission.slug}`,
     name: mission.title,
@@ -263,4 +266,37 @@ export function jsonLd(...graphs: object[]) {
   // in any string would end the block. < is the same character to a
   // JSON parser and nothing at all to the HTML tokenizer.
   return JSON.stringify(graphs.length === 1 ? graphs[0] : graphs).replace(/</g, "\\u003c");
+}
+
+/**
+ * Gives a page its own Open Graph block, built from its own metadata.
+ * A route without one inherits the layout's, whose og:url is the home page,
+ * so eight pages told sharers (and Ahrefs, 2026-12-11 audit) that they were
+ * the front door while their canonical said otherwise. The site card is
+ * named explicitly: a route that sets openGraph does not inherit the root
+ * opengraph-image.
+ */
+export function withOpenGraph(meta: Metadata): Metadata {
+  const path = String(meta.alternates?.canonical ?? "/");
+  const t = meta.title;
+  const title =
+    typeof t === "string"
+      ? `${t} — ${profile.name}`
+      : t && "absolute" in t
+        ? t.absolute
+        : t && "default" in t
+          ? t.default
+          : profile.name;
+  return {
+    ...meta,
+    openGraph: {
+      type: "website",
+      siteName: `${profile.name} — Space OS`,
+      locale: "en_IN",
+      title,
+      description: meta.description ?? undefined,
+      url: path,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name} — Space OS` }],
+    },
+  };
 }

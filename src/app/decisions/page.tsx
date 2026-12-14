@@ -4,15 +4,15 @@ import PageForm from "@/components/space/PageForm";
 import { NextStep, PageHeader, Section, ui } from "@/components/ui";
 import { plainName } from "@/content/pages";
 import { decisions } from "@/content/decisions";
-import { breadcrumbJsonLd, jsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
 import Comms from "@/components/Comms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Flight Rules — Product Decisions · Ali Azam Kazmi" },
   description:
     "Seven product management principles Ali Azam Kazmi used on shipped work — states before screens, PRDs early, manual processes replaced — each with evidence.",
   alternates: { canonical: "/decisions" },
-};
+});
 
 /**
  * The flight rules — how the operator decides. A page of judgement, not
