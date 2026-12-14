@@ -88,7 +88,7 @@ export default async function WritingPiece({ params }: Params) {
       />
       <PageHeader
         label={`Writing · ${piece.kind} · ${fmt(piece.date)}`}
-        plain={piece.kind === "guide" ? plainKind.guide : plainKind.essay}
+        plain={piece.kind === "guide" ? plainKind.guide : piece.kind === "case study" ? plainKind.caseStudy : plainKind.essay}
         title={piece.title}
         lede={piece.line}
         figure={<PageForm form="truss" label="A slowly turning wireframe transmitter truss." size={240} />}
