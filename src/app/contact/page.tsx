@@ -12,7 +12,7 @@ import { plainName } from "@/content/pages";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact Ali Azam Kazmi — APM and PM roles, New Delhi" },
-  description: `Contact Ali Azam Kazmi about product manager or technical PM roles, in New Delhi or anywhere: ${profile.email}, the form, or a Calendly slot.`,
+  description: `Contact Ali Azam Kazmi about product manager or technical PM roles, in New Delhi or anywhere, or about a design project with his studio Smaak.ux: ${profile.email}, the form, or a Calendly slot.`,
   alternates: { canonical: "/contact" },
 };
 

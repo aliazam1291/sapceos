@@ -110,6 +110,12 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
           <Link href="/hire" className={styles.textLink}>
             For recruiters <span aria-hidden="true">→</span>
           </Link>
+          {/* The second audience (2026-12-14, Ali: "I do freelance too"):
+              clients get one quiet way in, after the recruiter's, so the
+              first screen still reads PM first. */}
+          <Link href="/smaak" className={styles.textLink}>
+            Freelance design <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
 

@@ -83,7 +83,7 @@ export function personJsonLd() {
     ],
     affiliation: [
       { "@type": "Organization", name: "DumbMoney", url: "https://www.dumbmoney.in/" },
-      { "@type": "Organization", name: "Smaak.ux" },
+      { "@type": "Organization", "@id": `${siteUrl}/smaak#studio`, name: "Smaak.ux", url: `${siteUrl}/smaak` },
     ],
     alumniOf: { "@type": "CollegeOrUniversity", name: "SRM Institute of Science and Technology" },
     nationality: "IN",

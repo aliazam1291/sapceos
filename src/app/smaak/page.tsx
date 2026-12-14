@@ -16,6 +16,7 @@ import { plainName } from "@/content/pages";
 import { profile } from "@/content/profile";
 import { breadcrumbJsonLd, jsonLd, personId } from "@/lib/seo";
 import { identityKeywords, keywordsFor } from "@/lib/keywords";
+import { siteUrl } from "@/lib/site";
 import styles from "./smaak.module.scss";
 
 /*
@@ -101,11 +102,12 @@ export default function SmaakPage() {
             {
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": `${siteUrl}/smaak#studio`,
               name: studio.name,
               description: `Freelance product and design studio founded by ${profile.name} in ${studio.since}. Branding, website UI, product design and pitch decks.`,
               foundingDate: String(studio.since),
               founder: { "@id": personId },
-              url: "/smaak",
+              url: `${siteUrl}/smaak`,
               sameAs: [studio.behance, studio.figma],
               knowsAbout: [...studio.sectors],
             },
