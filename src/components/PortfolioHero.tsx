@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Dossier, SkillCount } from "@/content/portfolio";
+import { lookingFor } from "@/content/profile";
 import HeroOrbit from "./HeroOrbit";
 import HoloFigure from "./HoloFigure";
 import HoloReadout from "./HoloReadout";
@@ -91,6 +92,11 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
         </p>
         <p className={styles.owns}>
           Owns <strong>{owned.join(" · ")}</strong>
+        </p>
+        {/* The role he wants, said on the first screen (2026-12-14): a
+            recruiter should not have to scroll to learn what to offer him. */}
+        <p className={styles.meta}>
+          <span>Open to {lookingFor}</span>
         </p>
 
         <div className={styles.actions}>

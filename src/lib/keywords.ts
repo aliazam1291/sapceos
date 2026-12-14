@@ -138,8 +138,8 @@ export const skillKeywords = [
   "wireframing and prototyping",
   "user story mapping",
   "roadmapping",
-  "A/B testing",
-  "competitive analysis",
+  "sprint planning",
+  "requirements gathering",
   "stakeholder management",
   "Agile Scrum",
 ];

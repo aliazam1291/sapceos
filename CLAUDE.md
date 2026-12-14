@@ -1987,3 +1987,12 @@ When implementing UI, components, or feature branches, follow this 4-step MCP ex
   that session); `node tools/resume-build.mjs` renders the HTML twin.
 
 *Résumé skills for ATS* (2026-12-14): Ali listed his stack as "vibe coder, next.js, react native, angular, angular ionic, node.js, sql, flutter, react vite" and wants an average ATS score of 85+. Skills now name them in the forms ATS matches: Next.js, React (Vite), React Native, Angular, Ionic (Angular), Flutter, and "AI-assisted development and prototyping (vibe coding)". Product line gained requirements gathering, release planning and B2B SaaS, all evidenced in the Experience bullets. A/B testing and analytics tools stay off: not evidenced.
+
+*PM-first front door, for reach* (2026-12-14). Ali rated the live site 7/10 with us and asked: "UPDATE THE WEBSITE CONTENT AND FLOW MAKE IT 9 WE NEED MORE REACH". Changed:
+- The launch countdown no longer gates a first visit; it plays only with `?launch` or the palette's replay. A recruiter lands on the hero, not a hold-to-launch screen.
+- New "Product work" section (`LeadCase`, `src/content/lead-case.ts`) right after the hero: Mappls Shop as problem → what I did → result (4× collections, 80% less manual ops, 6,500+ users since the Oct 2026 launch), then Intouch, IOCL GeoRTD, Indane Yatra Mitra, MyKids and the Cars24 auto-emailer as a list. Facts from PROFILE.md answers only; the revenue amount stays off.
+- Selected work now leads with Mappls Shop (`FEATURED_ORDER`), not the Technician App.
+- Mappls Shop is B2C with 6,500+ users (was "30+ users" and "B2B SaaS billing admin").
+- A/B testing and competitive analysis removed from skills, keywords and JSON-LD: not evidenced. Replaced with sprint planning and requirements gathering.
+- `lookingFor` is "Associate Product Manager and Product Manager roles"; the hero says "Open to …".
+- Titles, descriptions and the OG card lead with "Product Manager Portfolio", the current title and the Mappls Shop numbers, so search results and link previews read as a PM, not a space game.

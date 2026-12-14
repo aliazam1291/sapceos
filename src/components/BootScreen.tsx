@@ -74,7 +74,14 @@ export default function BootScreen({ dossier }: { dossier?: Dossier }) {
     let force = false;
     try {
       force = new URLSearchParams(location.search).has("launch") || location.hash === "#launch";
-      if (!force && sessionStorage.getItem(KEY)) return;
+      /*
+       * Opt-in only (2026-12-14). Ali asked for a 9/10 PM portfolio with
+       * "more reach": most visitors are recruiters arriving from a shared
+       * LinkedIn or Naukri link, and the countdown stood between them and
+       * his name. The site now opens straight on the hero; `?launch` (or
+       * the palette's replay) still plays the full sequence.
+       */
+      if (!force) return;
       if (force) sessionStorage.removeItem(KEY);
     } catch {}
     /*
