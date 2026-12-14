@@ -60,7 +60,7 @@ export function personJsonLd() {
     image: `${siteUrl}/images/ali.jpg`,
     jobTitle: profile.currentRole,
     description:
-      "Associate Project Owner at MapMyIndia: owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra as their associate product manager, on enterprise fleet and telematics platforms; founder and CPO of DumbMoney. Seeking Product Manager and Technical PM roles.",
+      "Associate Project Owner at MapMyIndia since July 2026, doing product work there since March 2025: owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra as their associate product manager, on enterprise fleet and telematics platforms; founder and CPO of DumbMoney. Seeking Associate Product Manager and Product Manager roles.",
     worksFor: {
       "@type": "Organization",
       name: "MapMyIndia",
@@ -78,7 +78,7 @@ export function personJsonLd() {
         "@type": "Occupation",
         name: "Associate Project Owner",
         occupationLocation: { "@type": "City", name: "New Delhi" },
-        skills: "PRD writing, user story mapping, roadmapping, prioritisation, A/B testing, stakeholder management, UX research, React, Next.js, Angular, TypeScript",
+        skills: "PRD writing, user story mapping, roadmapping, prioritisation, sprint planning, stakeholder management, UX research, React, Next.js, Angular, TypeScript",
       },
       { "@type": "Occupation", name: "Chief Product Officer", occupationLocation: { "@type": "Country", name: "India" } },
     ],

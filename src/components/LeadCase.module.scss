@@ -1,0 +1,140 @@
+@use "../styles/tokens.scss" as *;
+
+// The product story as an instrument readout: three panels in a row
+// (problem, what he did, result), then the rest of the product work as a
+// hairline list. Plain type, the house panel, one accent: the numbers.
+
+.lead {
+  @include shell;
+  padding-block: var(--space-16) var(--space-12);
+}
+
+.head {
+  margin-bottom: var(--space-8);
+}
+
+.label {
+  @include mono-label;
+  margin: 0 0 var(--space-3);
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  max-width: 28ch;
+  font-size: var(--type-large);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  @include panel(14px);
+  padding: var(--space-6);
+}
+
+.stepLabel {
+  @include mono-label;
+  margin: 0 0 var(--space-3);
+}
+
+.body {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.results {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.result {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+}
+
+.value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-medium);
+  color: var(--accent);
+}
+
+.resultLabel {
+  font-size: var(--type-small);
+  color: var(--text-secondary);
+}
+
+.more {
+  margin: var(--space-5) 0 0;
+
+  a {
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-line);
+
+    @include hover-only {
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+}
+
+.subTitle {
+  @include mono-label;
+  margin: var(--space-12) 0 var(--space-4);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0 var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.name {
+  margin: 0 0 var(--space-1);
+  font-weight: 600;
+  color: var(--text-primary);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    @include hover-only {
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+}
+
+.line {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

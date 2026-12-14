@@ -77,8 +77,14 @@ test("every image has alt text and every link has a name", async ({ page }) => {
 });
 
 test.describe("the launch sequence", () => {
-  test("plays on a first visit to the front door, and Skip cuts through", async ({ page }) => {
+  test("never plays on a plain first visit to the front door", async ({ page }) => {
     await page.goto("/", { waitUntil: "load" });
+    await page.waitForTimeout(1500);
+    await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
+  });
+
+  test("plays when asked for with ?launch, and Skip cuts through", async ({ page }) => {
+    await page.goto("/?launch", { waitUntil: "load" });
     const boot = page.getByRole("dialog", { name: "Space OS launch sequence" });
     await expect(boot).toBeVisible();
     await page.getByRole("button", { name: /skip/i }).click();

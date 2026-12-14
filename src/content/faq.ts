@@ -55,7 +55,7 @@ export const faqs: Faq[] = [
   {
     q: "You are an engineer. Why move into product management?",
     a: [
-      "Because I have been doing the product half for two years under an engineering title. On every project at MapMyIndia the role has been the same four things at once: build the frontend, own the UI and UX, work across the teams, and write the PRD that says what we are actually solving: problem statement, user stories, acceptance criteria, edge cases.",
+      "Because I have been doing the product half since March 2025, first under an engineering title and, since July 2026, as Associate Project Owner. On every project at MapMyIndia the role has been the same four things at once: build the frontend, own the UI and UX, work across the teams, and write the PRD that says what we are actually solving: problem statement, user stories, acceptance criteria, edge cases.",
       "The shorter answer is that the part of the week that got dramatically faster this year was the building, and the part that did not budge was deciding what to build. That is where the work is now.",
     ],
     more: { label: "The essay on it", href: "/writing/the-bottleneck-moved" },

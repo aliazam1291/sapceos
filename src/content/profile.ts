@@ -22,7 +22,8 @@ export const profile = {
 /** The products he owns as Associate Project Owner (PROFILE.md "Current title", 2026-11-17). */
 export const ownedProducts = ["Mappls Shop", "Mappls Intouch", "Indane Yatra Mitra"];
 
-export const lookingFor = "Product Manager and Technical PM roles";
+// 2026-12-14: Ali is applying for APM and PM roles (Naukri, LinkedIn, Indeed).
+export const lookingFor = "Associate Product Manager and Product Manager roles";
 
 /** Where (PROFILE.md "The job search": "anywhere"). */
 export const openTo = "Based in New Delhi, open to roles anywhere";
@@ -165,12 +166,14 @@ export const experience = [
   },
   {
     org: "MapMyIndia [Gtropy]",
-    role: "Associate Project Owner · owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra",
+    role: "Associate Project Owner since Jul 2026 (developer from Sep 2024) · owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra",
+    // Company tenure. The title dates sit in the role line so the Sep 2024
+    // start never reads as the Associate Project Owner start (2026-12-14).
     period: "Sep 2024 — present",
     place: "New Delhi",
     href: "/missions",
     points: [
-      "Promoted in Jul 2026 from Associate Software Developer (Product & Platform) to Associate Project Owner. Owns three products as their associate product manager: Mappls Shop (subscription billing: 4× collections and 80% less manual ops work against the manual process), Mappls Intouch and Indane Yatra Mitra (both live on Google Play).",
+      "Joined in Sep 2024 as Associate Software Developer (Product & Platform) and took on product work from Mar 2025: PRDs, user flows, customer requirements, backlog and release planning, alongside the frontend. Promoted in Jul 2026 to Associate Project Owner. Owns three products as their associate product manager: Mappls Shop (subscription billing: 4× collections and 80% less manual ops work against the manual process), Mappls Intouch and Indane Yatra Mitra (both live on Google Play).",
       "Built and scaled enterprise fleet and telematics platforms: Vahan Shakti (government, 200,000+ users), OEM platforms (20,000+ users), fleet operators (10,000+ vehicles).",
       "Wrote the Driver Safety PRD for Intouch and created its DMS, ADAS and driver sections for the clients VinFast and SM Green: driver scorecard, per-driver reports, video and map evidence, customer-weighted scoring.",
       "Built a device health dashboard for Toyota Logistics that classifies every vehicle by time since its last GPRS data, so silent trackers are found before they are missed.",
@@ -273,10 +276,10 @@ export const skills = [
   {
     group: "Technical",
     items: [
-      "JavaScript", "TypeScript", "HTML", "CSS", "React", "Next.js", "Angular", "Ionic",
+      "JavaScript", "TypeScript", "HTML", "CSS", "React", "React Native", "Next.js", "Angular", "Ionic", "Flutter",
       "Node.js", "Nest.js", "Spring Boot", "Java", "Python", "C++", "RxJS", "D3.js",
       "Three.js", "Mappls SDK", "OpenCV", "TensorFlow", "MongoDB", "MySQL", "SQL",
-      "REST APIs", "Git", "Postman", "Vite", "AWS S3",
+      "REST APIs", "Git", "Postman", "Vite", "AWS S3", "AI-assisted development",
     ],
   },
   {
@@ -289,8 +292,8 @@ export const skills = [
   {
     group: "Product",
     items: [
-      "PRD writing", "User story mapping", "Roadmapping", "A/B testing", "Prioritisation",
-      "Competitive analysis", "Agile / Scrum", "Stakeholder management", "SEO & growth",
+      "PRD writing", "User story mapping", "Roadmapping", "Prioritisation", "Sprint planning",
+      "Requirements gathering", "Agile / Scrum", "Stakeholder management", "SEO & growth",
     ],
   },
 ];

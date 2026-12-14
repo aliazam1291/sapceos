@@ -25,7 +25,8 @@ import styles from "./hire.module.scss";
  * than the query landing on the galaxy.
  *
  * What it does not say, on purpose: he is not a Product Manager by title
- * (Associate Project Owner since Jul 2026, PROFILE.md), so the copy says
+ * (Associate Project Owner since Jul 2026, product work since Mar 2025,
+ * PROFILE.md), so the copy says
  * what he does — the PRDs, the product decisions, the builds — and what he is
  * looking for, never a title he does not hold. Notice period and salary are
  * still not on file and are not guessed.
