@@ -8,7 +8,7 @@ import Drone from "@/components/Drone";
 import UiSketch from "@/components/UiSketch";
 import { fieldNotes, getFieldNote } from "@/content/field-notes";
 import { DRAFT } from "@/content/types";
-import { breadcrumbJsonLd, clipDescription, jsonLd, namedTitle, noteJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, caseStudyTitle, describe, jsonLd, noteJsonLd } from "@/lib/seo";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const note = getFieldNote(slug);
   if (!note) return {};
-  const description = clipDescription(`${note.premise} An independent product case study by Ali Azam Kazmi.`);
-  const title = namedTitle(note.title);
+  const description = describe(note.premise, "An independent product case study by Ali Azam Kazmi.");
+  const title = caseStudyTitle(note.title);
   return {
     title: { absolute: title },
     description,

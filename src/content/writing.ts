@@ -17,6 +17,8 @@ export type Piece = {
   body?: string[];
   status?: "draft" | "published";
   line: string;
+  /** Hosted pieces: the search snippet, when `line` is too long for one (155 characters). */
+  description?: string;
   kind: "case study" | "essay" | "guide";
   /** Where on this site the piece connects — the venture, a case study, the deck. Only real relations. */
   related?: { label: string; href: string };
@@ -53,6 +55,7 @@ export const writing: Piece[] = [
     outlet: "Space OS",
     date: "2026-12-14",
     slug: "agentic-checkout-upi",
+    description: "AI agents may soon pay on UPI without a PIN. A product case study on designing that permission: Mandate, Meter, Mend, and what to measure.",
     href: "/writing/agentic-checkout-upi",
     cover: "/writing/agentic-checkout-upi.jpg",
     status: "published",
@@ -103,6 +106,7 @@ export const writing: Piece[] = [
     outlet: "Space OS",
     date: "2026-12-14",
     slug: "prototype-first-prd-second",
+    description: "How vibe coding changes product teams, from a 1,478-person survey and 22 interviews, with five rules for prototyping before the PRD.",
     href: "/writing/prototype-first-prd-second",
     cover: "/writing/prototype-first-prd-second.jpg",
     status: "published",
@@ -170,6 +174,7 @@ export const writing: Piece[] = [
     outlet: "Space OS",
     date: "2026-11-27",
     slug: "product-metrics-with-ai",
+    description: "Seven ways an AI assistant misreads a product metric, the prompt that catches each one, and one prompt to start every analysis with.",
     href: "/writing/product-metrics-with-ai",
     status: "published",
     kind: "guide",
@@ -842,6 +847,7 @@ export const writing: Piece[] = [
     outlet: "Space OS",
     date: "2026-09-21",
     slug: "ai-product-manager-four-jobs",
+    description: "What companies are hiring when they say “AI PM” in 2026, why junior roles have gone missing, and what to read in a posting before applying.",
     href: "/writing/ai-product-manager-four-jobs",
     cover: "/writing/ai-product-manager-four-jobs.jpg",
     status: "published",

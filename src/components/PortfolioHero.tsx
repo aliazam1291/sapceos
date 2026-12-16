@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Dossier, SkillCount } from "@/content/portfolio";
-import { lookingFor } from "@/content/profile";
+import { lookingFor, profile } from "@/content/profile";
 import HeroOrbit from "./HeroOrbit";
 import HoloFigure from "./HoloFigure";
 import HoloReadout from "./HoloReadout";
@@ -58,13 +58,13 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
       <div className={styles.copy}>
         <p className={styles.kicker}>
           <span className={styles.dot} aria-hidden="true" />
-          Product portfolio · Space OS
+          Product manager portfolio
         </p>
         <h1 id="portfolio-name" className={styles.name}>
           {data.name}
         </h1>
         <p className={styles.role}>
-          {data.role}{proof ? <> · fleet products for {proof.value} users</> : null} · {data.location}
+          {data.role}{proof ? <> · on platforms with {proof.value} users</> : null} · {data.location}
         </p>
         <p className={styles.pitch}>Give me a problem. I&rsquo;ll figure out what to do next.</p>
 
@@ -100,8 +100,10 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
         </p>
 
         <div className={styles.actions}>
-          {/* The flight below IS the selected work: plain words for the way in. */}
-          <a href="#arrival" className={styles.primary}>
+          {/* To the lead case, problem to result (2026-12-16). It used to jump
+              past it to the flight, so the strongest PM story was skipped by
+              the one button a recruiter presses. */}
+          <a href="#product-work" className={styles.primary}>
             See the work <span aria-hidden="true">↓</span>
           </a>
           <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer noopener" className={styles.action}>
@@ -110,6 +112,9 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
           <Link href="/hire" className={styles.textLink}>
             For recruiters <span aria-hidden="true">→</span>
           </Link>
+          <a href={profile.calendly} target="_blank" rel="noreferrer noopener" className={styles.textLink}>
+            Book a call <span aria-hidden="true">↗</span>
+          </a>
           {/* The second audience (2026-12-14, Ali: "I do freelance too"):
               clients get one quiet way in, after the recruiter's, so the
               first screen still reads PM first. */}

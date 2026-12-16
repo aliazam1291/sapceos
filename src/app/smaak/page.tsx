@@ -64,7 +64,7 @@ const delivered = KINDS.map((k) => ({ label: studioKindLabel[k], value: clients.
   .filter((d) => d.value > 0)
   .sort((a, b) => b.value - a.value);
 
-const description = `Smaak.ux, the studio Ali Azam Kazmi runs on the side: websites, code and software, logos, brand identity and guidelines, posters, graphic and T-shirt design. ${clients.length} clients so far, across spices, interiors and web3.`;
+const description = `Smaak.ux, the design studio Ali Azam Kazmi runs: websites, software, logos, brand identity, posters and graphic design. ${clients.length} clients so far.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Smaak.ux — Freelance Design Studio · Ali Azam Kazmi" },

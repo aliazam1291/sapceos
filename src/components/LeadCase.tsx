@@ -44,6 +44,12 @@ export default function LeadCase() {
         <Link href={`/missions/${leadCase.slug}`}>
           Read the full case <span aria-hidden="true">→</span>
         </Link>
+        <Link href="/field-notes">
+          All case studies <span aria-hidden="true">→</span>
+        </Link>
+        <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer noopener">
+          Résumé (PDF) <span aria-hidden="true">↗</span>
+        </a>
       </p>
 
       <h3 className={styles.subTitle}>Also owned and shipped</h3>

@@ -33,6 +33,11 @@
   font-size: var(--type-small);
   line-height: 1.6;
   color: var(--text-secondary);
+
+  strong {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
 }
 
 .links {
@@ -45,6 +50,7 @@
   a {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-height: 36px;
     color: var(--accent);
 

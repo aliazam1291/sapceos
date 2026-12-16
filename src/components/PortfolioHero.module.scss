@@ -355,8 +355,9 @@
     white-space: nowrap;
   }
 
+  // The quiet links flow two to a row, so a third one costs no height.
   .textLink {
-    flex-basis: 100%;
+    flex: 1 1 40%;
   }
 }
 

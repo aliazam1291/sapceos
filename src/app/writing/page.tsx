@@ -19,9 +19,9 @@ import styles from "./writing.module.scss";
  * the header object is the wireframe truss — a transmitter.
  */
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "Writing — AI Agents & Product Management · Ali Azam Kazmi" },
+  title: { absolute: "AI for Product Managers: Guides & Essays · Ali Azam Kazmi" },
   description:
-    "Essays and guides by Ali Azam Kazmi on AI product management: AI agents you can use, agent frameworks, PRDs for AI features and AI in fleet software.",
+    "AI for product managers, by Ali Azam Kazmi: writing PRDs with AI, prototyping tools, product metrics, customer feedback, AI agents and case studies.",
   keywords: keywordsFor(aiKeywords, contentKeywords, identityKeywords, roleKeywords.slice(0, 8)),
   alternates: { canonical: "/writing" },
 });
@@ -57,7 +57,7 @@ export default function WritingPage() {
         label="Writing"
         plain={plainName["/writing"]}
         title="Transmissions, in writing"
-        lede="Essays, guides and one case study — on product strategy, UX and the software underneath. Newest first."
+        lede="Guides, essays and case studies on AI for product managers: PRDs, prototypes, metrics, agents. Newest first."
         figure={<PageForm form="truss" label="A slowly turning wireframe transmitter truss." size={240} />}
       />
       <div className={ui.pageComms}>

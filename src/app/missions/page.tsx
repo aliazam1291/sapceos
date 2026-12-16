@@ -18,7 +18,7 @@ import { boardRows } from "@/lib/success";
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Missions — Product Case Studies · Ali Azam Kazmi" },
   description:
-    "Ten product case studies: Vahan Shakti (200,000+ users), Mappls Shop, Intouch. The problem, the PRD, the prioritisation calls, what shipped, what it measured.",
+    `${missions.length} product case studies by Ali Azam Kazmi: the problem, the PRD, the prioritisation calls, who owned what, what shipped and what was measured.`,
   keywords: keywordsFor(identityKeywords, roleKeywords, domainKeywords, skillKeywords),
   alternates: { canonical: "/missions" },
 });

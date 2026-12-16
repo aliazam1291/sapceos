@@ -19,7 +19,7 @@ import Comms from "@/components/Comms";
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "About Ali Azam Kazmi — Associate Project Owner, Delhi" },
   description:
-    "Writes the PRD, then builds it. Product & platform at MapMyIndia (fleet telematics, 200,000+ users), founder & CPO of DumbMoney, Smaak.ux. B.Tech CSE, SRM.",
+    "Ali Azam Kazmi writes the PRD, designs the flow and builds it. Owns three products, founder & CPO of DumbMoney, runs Smaak.ux. Open to APM and PM roles.",
   keywords: keywordsFor(identityKeywords, roleKeywords, placeKeywords, ["about Ali Azam Kazmi", "product owner bio", "Smaak.ux founder"]),
   alternates: { canonical: "/about" },
 });

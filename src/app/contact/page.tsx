@@ -13,7 +13,7 @@ import { plainName } from "@/content/pages";
 
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Contact Ali Azam Kazmi — APM and PM roles, New Delhi" },
-  description: `Contact Ali Azam Kazmi about product manager or technical PM roles, in New Delhi or anywhere, or about a design, website or software project with his studio Smaak.ux: ${profile.email}, the form, or a Calendly slot.`,
+  description: "Contact Ali Azam Kazmi about product manager or technical PM roles, or a design or website project with his studio Smaak.ux: email, a form or a booked call.",
   alternates: { canonical: "/contact" },
 });
 

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   breadcrumbJsonLd,
+  caseStudyTitle,
   clipDescription,
+  describe as describeText,
   faqJsonLd,
   jsonLd,
   namedTitle,
@@ -149,6 +151,40 @@ describe("faqJsonLd", () => {
     for (const q of ld.mainEntity) {
       expect(q.name.trim().endsWith("?")).toBe(true);
       expect(q.acceptedAnswer.text.length).toBeGreaterThan(40);
+    }
+  });
+});
+
+describe("describe", () => {
+  it("keeps the tail when it fits and drops it whole when it does not", () => {
+    expect(describeText("A short line.", "By Ali.")).toBe("A short line. By Ali.");
+    const line = "x".repeat(150) + ".";
+    expect(describeText(line, "By Ali Azam Kazmi.")).toBe(line);
+  });
+
+  it("ends on whole sentences before it clips", () => {
+    const one = "A permission screen is now the checkout, and it deserves the same design work.";
+    expect(describeText(`${one} ${"More words follow here ".repeat(6)}.`)).toBe(one);
+  });
+
+  it("gives every article and teardown a snippet of a usable length", () => {
+    for (const text of [
+      ...hostedWriting.map((p) => p.description ?? describeText(p.line, "By Ali Azam Kazmi.")),
+      ...fieldNotes.map((n) => describeText(n.premise, "An independent product case study by Ali Azam Kazmi.")),
+    ]) {
+      expect(text.length, text).toBeLessThanOrEqual(155);
+      expect(text.length, text).toBeGreaterThanOrEqual(70);
+      expect(text, text).not.toMatch(/…$/);
+    }
+  });
+});
+
+describe("caseStudyTitle", () => {
+  it("names the query, and never runs past the limit", () => {
+    expect(caseStudyTitle("Uber Driver Retention")).toBe("Uber Driver Retention: Product Case Study — Ali Azam Kazmi");
+    for (const n of fieldNotes) {
+      expect(caseStudyTitle(n.title).length).toBeLessThanOrEqual(62);
+      expect(caseStudyTitle(n.title)).not.toMatch(/…$/);
     }
   });
 });

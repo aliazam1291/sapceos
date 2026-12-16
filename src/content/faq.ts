@@ -1,6 +1,7 @@
 import { aiTools, education, lookingFor, openTo, profile } from "./profile";
 import { missions } from "./missions";
 import { venture } from "./venture";
+import { evidenceSeries, ownership } from "./analytics";
 
 /*
  * The questions a screening call opens with (2026-09-24). Ali: "we need a
@@ -34,6 +35,10 @@ export type Faq = {
 };
 
 const shipped = missions.filter((m) => m.status !== "active").length;
+// Counted, not typed (2026-12-16): these answers said "ten" long after the
+// thirteenth project went up.
+const owns = (label: string) => ownership.find((o) => o.label === label)?.value ?? 0;
+const measuredCount = evidenceSeries[0].value;
 
 export const faqs: Faq[] = [
   {
@@ -63,10 +68,10 @@ export const faqs: Faq[] = [
   {
     q: "What have you actually shipped?",
     a: [
-      `${missions.length} products, ${shipped} of them shipped and three active. Enterprise fleet and telematics platforms, mostly: Vahan Shakti (a government programme, 200,000+ users), Intouch (10,000+ active vehicles, architected for 50,000), Locate (20,000+ vehicles across Maharashtra), an IOCL route pipeline carrying 30,000+ routes, plus FASTag registration and an alert and ticketing platform.`,
+      `${missions.length} products, ${shipped} of them shipped and ${missions.length - shipped} active. Enterprise fleet and telematics platforms, mostly: Vahan Shakti (a government programme, 200,000+ users), Intouch (10,000+ active vehicles, architected for 50,000), Locate (20,000+ vehicles across Maharashtra), an IOCL route pipeline carrying 30,000+ routes, plus FASTag registration and an alert and ticketing platform.`,
       "Two of them are on the Play Store and linked from their reports. Each report carries the problem, the decisions, what shipped, and whether anything was measured.",
     ],
-    more: { label: "All ten missions", href: "/missions" },
+    more: { label: "Every project", href: "/missions" },
   },
   {
     q: "Are you technical?",
@@ -79,7 +84,7 @@ export const faqs: Faq[] = [
   {
     q: "What did you own on those projects, exactly?",
     a: [
-      "It varies by project and the site says which is which rather than blurring it. Frontend on nine of ten, UI and UX on six, cross-team delivery on six, the PRD on two. Every line is matched against that mission's own role description, and nothing is claimed that the report does not say.",
+      `It varies by project and the site says which is which rather than blurring it. Of ${missions.length} projects: frontend on ${owns("Frontend")}, UI and UX on ${owns("UI / UX")}, cross-team delivery on ${owns("Cross-team")}, the PRD on ${owns("PRD")}. Every line is matched against that mission's own role description, and nothing is claimed that the report does not say.`,
       "There is a matrix showing it project by project, including the ones where I owned less.",
     ],
     more: { label: "The ownership matrix", href: "/flight-data#ownership" },
@@ -87,7 +92,7 @@ export const faqs: Faq[] = [
   {
     q: "Do you have results to show for it?",
     a: [
-      "Some, and the site is explicit about which. Five of the ten missions carry a measured number that I can point at a source for. The other five do not, and they say so rather than borrowing one. Three are still active, so no outcome exists yet, and for those the reports name what will be measured.",
+      `Some, and the site is explicit about which. ${measuredCount} of the ${missions.length} projects carry a measured number that I can point at a source for. The other ${missions.length - measuredCount} do not, and they say so rather than borrowing one; where nothing is measured yet, the report names what will be.`,
       "The largest verified figures: 200,000+ users on Vahan Shakti, 30,000+ routes injected on the IOCL pipeline, 20,000+ vehicles monitored on Locate, and a roughly 40% performance improvement on data-heavy dashboards through caching, RxJS state management and API work.",
     ],
     more: { label: "Evidence coverage, per mission", href: "/flight-data#evidence" },

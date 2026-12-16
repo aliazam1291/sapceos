@@ -38,13 +38,13 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Space OS" },
   title: {
-    default: `${profile.name} — Product Manager Portfolio · Associate Project Owner, MapMyIndia`,
+    default: `${profile.name} — Product Manager Portfolio, New Delhi`,
     template: `%s — ${profile.name}`,
   },
   description:
     // Leads with the substance, not the job search (external SEO audit,
     // 2026-09-20): what was built, for whom, and the venture.
-    "Associate Project Owner at MapMyIndia: owns Mappls Shop (6,500+ users, 4× collections), Mappls Intouch and Indane Yatra Mitra. Open to APM and PM roles.",
+    "Product portfolio of Ali Azam Kazmi: three products owned, 4× collections and 80% less manual work on the lead case. Open to APM and PM roles anywhere.",
   applicationName: "Space OS",
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,

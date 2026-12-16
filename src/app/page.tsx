@@ -30,9 +30,11 @@ export const metadata: Metadata = {
   // 2026-12-14 ("we need more reach"): the title leads with what a
   // recruiter searches for, then the proof; the description names the role
   // he wants and Mappls Shop's measured results.
-  title: { absolute: `${profile.name} — Product Manager Portfolio · Associate Project Owner, MapMyIndia` },
+  // 2026-12-16: 83 characters was cut mid-title in results, so the job title
+  // and employer left it; they are on the page and in the Person schema.
+  title: { absolute: `${profile.name} — Product Manager Portfolio, New Delhi` },
   description:
-    "Associate Project Owner at MapMyIndia: owns Mappls Shop (6,500+ users, 4× collections), Mappls Intouch and Indane Yatra Mitra. Open to APM and PM roles.",
+    "Product portfolio of Ali Azam Kazmi: three products owned, 4× collections and 80% less manual work on the lead case. Open to APM and PM roles anywhere.",
   keywords: allKeywords,
   alternates: { canonical: "/" },
 };
@@ -84,7 +86,7 @@ export default function Home() {
       <Building />
 
       {/* 02 — Work: the galaxy pins, and scrolling flies you from world to
-          world; the opener offers all ten projects instead. */}
+          world; the opener offers all the projects instead. */}
       <MissionFlight missions={featuredMissions} />
 
       {/* 03 — Results: the measured numbers orbit the black hole. The

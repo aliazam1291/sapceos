@@ -7,7 +7,7 @@ import AuthorBio from "@/components/AuthorBio";
 import { Body, ButtonLink, DraftFlag, NextStep, PageHeader, Section, ui } from "@/components/ui";
 import { plainKind } from "@/content/pages";
 import { hostedWriting, isLive, writing } from "@/content/writing";
-import { breadcrumbJsonLd, clipDescription, jsonLd, namedTitle, pieceJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, describe, jsonLd, namedTitle, pieceJsonLd, shareCard } from "@/lib/seo";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords, aiKeywords } from "@/lib/keywords";
 import styles from "../writing.module.scss";
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const piece = hostedWriting.find((p) => p.slug === slug);
   if (!piece || !isLive(piece)) return {};
-  const description = clipDescription(`${piece.line} By Ali Azam Kazmi.`);
+  const description = piece.description ?? describe(piece.line, "By Ali Azam Kazmi.");
   return {
     title: { absolute: namedTitle(piece.title) },
     description,
@@ -51,14 +51,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `/writing/${piece.slug}`,
       publishedTime: piece.date,
       authors: ["Ali Azam Kazmi"],
-      // A drawn cover where the piece has one (2026-12-03); the site card otherwise.
+      // A drawn cover where the piece has one (2026-12-03); otherwise a card
+      // carrying its own title, so a shared link never unfurls as the home page.
       images: [
         piece.cover
           ? { url: piece.cover, width: 1200, height: 630, alt: piece.title }
-          : { url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi — Space OS" },
+          : { url: shareCard("writing", slug), width: 1200, height: 630, alt: piece.title },
       ],
     },
-    twitter: { card: "summary_large_image", title: piece.title, description, ...(piece.cover ? { images: [piece.cover] } : {}) },
+    twitter: { card: "summary_large_image", title: piece.title, description, images: [piece.cover ?? shareCard("writing", slug)] },
   };
 }
 
@@ -119,7 +120,7 @@ export default async function WritingPiece({ params }: Params) {
         <AuthorBio />
         <div className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
           <ButtonLink href="/writing">← All writing</ButtonLink>
-          <ButtonLink href="/contact">Open a channel</ButtonLink>
+          <ButtonLink href="/contact">Contact Ali</ButtonLink>
         </div>
       </Section>
 

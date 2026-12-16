@@ -34,7 +34,7 @@ import styles from "./hire.module.scss";
 
 const title = "Hiring a Technical PM in New Delhi? · Ali Azam Kazmi";
 const description =
-  "The 30-second brief on Ali Azam Kazmi: owns three products at MapMyIndia, designs and builds them, 4× collections on Mappls Shop. Open to PM roles anywhere.";
+  "The 30-second brief on Ali Azam Kazmi: a product owner who writes the PRD, designs and codes. 4× collections, 80% less manual work. Résumé and call link.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -96,7 +96,7 @@ const brief = [
     evidence: [
       "Mappls Shop replaced a manual billing process: 4× the collections, 80% less manual operations work, revenue-generating since its October 2026 launch. Mappls Intouch and Indane Yatra Mitra are live on Google Play; Vahan Shakti serves 200,000+ users.",
     ],
-    more: { label: "Ten mission reports", href: "/missions" },
+    more: { label: "Every project report", href: "/missions" },
   },
 ];
 

@@ -132,7 +132,7 @@ export function missionJsonLd(mission: Mission) {
     headline: `${mission.title} — Case Study`,
     genre: "Product case study",
     description: mission.seo?.description ?? mission.premise,
-    image: mission.cover ? `${siteUrl}${mission.cover}` : undefined,
+    image: `${siteUrl}${mission.cover ?? shareCard("missions", mission.slug)}`,
     author: { "@id": personId },
     creator: { "@id": personId },
     sourceOrganization: { "@type": "Organization", name: mission.org },
@@ -175,11 +175,12 @@ export function pieceJsonLd(p: Piece) {
     "@id": `${siteUrl}/writing/${p.slug}`,
     url: `${siteUrl}/writing/${p.slug}`,
     headline: p.title,
-    description: p.line,
-    image: p.cover ? `${siteUrl}${p.cover}` : undefined,
+    description: p.description ?? p.line,
+    image: `${siteUrl}${p.cover ?? shareCard("writing", p.slug!)}`,
     author: { "@id": personId },
     publisher: { "@id": personId },
     datePublished: p.date,
+    dateModified: p.date,
     articleSection: p.kind,
     keywords: p.keywords?.join(", "),
     inLanguage: "en",
@@ -236,6 +237,41 @@ export function namedTitle(title: string, max = 62) {
   const full = `${title} — ${profile.name}`;
   return full.length <= max ? full : clipDescription(title, max);
 }
+
+/**
+ * A description from a piece's own one-liner plus an optional tail, without
+ * stopping mid-thought (2026-12-16: fifteen article snippets ended in "…").
+ * In order: line and tail if both fit, the line alone, as many whole
+ * sentences as fit, and only then a word-boundary clip.
+ */
+export function describe(line: string, tail = "", max = 155) {
+  const t = line.replace(/\s+/g, " ").trim();
+  const full = `${t} ${tail}`.trim();
+  if (full.length <= max) return full;
+  if (t.length <= max) return t;
+  let kept = "";
+  for (const sentence of t.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? []) {
+    const next = `${kept} ${sentence.trim()}`.trim();
+    if (next.length > max) break;
+    kept = next;
+  }
+  // Under 70 characters is too thin a snippet (tests/e2e/crawl.spec.ts):
+  // the tail may bring a short sentence up to length.
+  if (kept && `${kept} ${tail}`.trim().length <= max) kept = `${kept} ${tail}`.trim();
+  return kept.length >= 70 ? kept : clipDescription(t, max);
+}
+
+/**
+ * A teardown's title with the words people search for it by. "Uber Driver
+ * Retention" is a topic; "… : Product Case Study" is the query.
+ */
+export function caseStudyTitle(title: string, max = 62) {
+  const full = `${title}: Product Case Study`;
+  return full.length <= max ? namedTitle(full, max) : namedTitle(title, max);
+}
+
+/** The share card for an entry with no cover of its own (app/og/[kind]/[slug]). */
+export const shareCard = (kind: "writing" | "missions", slug: string) => `/og/${kind}/${slug}`;
 
 /** Renders one or more JSON-LD graphs as a script tag's text. */
 

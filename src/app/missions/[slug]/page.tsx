@@ -26,7 +26,7 @@ import Blueprint from "@/components/Blueprint";
 import Hologram from "@/components/Hologram";
 import { sectionSlug } from "@/lib/slug";
 import { getMission, missions } from "@/content/missions";
-import { breadcrumbJsonLd, clipDescription, jsonLd, missionJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, describe, jsonLd, missionJsonLd, shareCard } from "@/lib/seo";
 import { domainKeywords, identityKeywords, keywordsFor } from "@/lib/keywords";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -39,8 +39,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const mission = getMission(slug);
   if (!mission) return {};
-  const facts = mission.signals.map((sig) => `${sig.value} ${sig.label.toLowerCase()}`).join(", ");
-  const description = mission.seo?.description ?? clipDescription(`${mission.premise}${facts ? ` ${facts}.` : ""} ${mission.title} at ${mission.org} — role: ${mission.role}.`);
+  // Measured results only: the signals also hold labels ("Stage", "Scope")
+  // that read as "Full stack scope." in a search snippet.
+  const facts = (mission.results ?? []).map((r) => `${r.value} ${r.label.toLowerCase()}`).join(", ");
+  const description = mission.seo?.description ?? describe(mission.premise, `${facts ? `${facts}. ` : ""}A product case study by Ali Azam Kazmi.`);
   // Absolute: the layout's "— Ali Azam Kazmi" template pushed long mission
   // titles past 75 characters; Google truncates at ~60.
   // Long product names drop the byline rather than truncate mid-name.
@@ -61,11 +63,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       authors: ["Ali Azam Kazmi"],
       // Only when there is a cover: an explicit `images: undefined` removed
       // the root opengraph-image from the four missions without one.
-      // The root opengraph-image is not inherited once a route sets its own
-      // openGraph object, so the missions without a cover name it explicitly.
+      // A mission without a cover gets a card with its own title (2026-12-16).
       images: mission.cover
         ? [{ url: mission.cover, width: 1200, height: 675, alt: `${mission.title} interface` }]
-        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi — Space OS" }],
+        : [{ url: shareCard("missions", mission.slug), width: 1200, height: 630, alt: `${mission.title} — Case Study` }],
     },
     twitter: { card: "summary_large_image", title: mission.title, description },
   };

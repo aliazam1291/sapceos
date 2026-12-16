@@ -76,7 +76,7 @@ export const comms = {
   ],
   // /flight-data — the portfolio counting itself.
   flightData: [
-    { who: "CAPCOM", line: "Telemetry on the operator's own record. Five of ten missions carry a number; the other five say so out loud." },
+    { who: "CAPCOM", line: "Telemetry on the operator's own record. Some missions carry a number; the rest say so out loud." },
   ],
   // /faq — the questions a first call opens with.
   faq: [

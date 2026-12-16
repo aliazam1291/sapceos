@@ -41,7 +41,7 @@ import styles from "./flight-data.module.scss";
  */
 
 const description =
-  "The portfolio, measured: what Ali Azam Kazmi's ten missions were built with, what he owned on each, and how much has a number on file. Counted from content.";
+  "The portfolio, measured: what Ali Azam Kazmi's projects were built with, what he owned on each, and how many have a number on file. Counted from content.";
 
 export const metadata: Metadata = {
   title: { absolute: "Flight Data — Portfolio Analytics · Ali Azam Kazmi" },
