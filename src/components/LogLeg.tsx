@@ -19,7 +19,7 @@ export default function LogLeg() {
       <div className={styles.leg}>
         <SectionHead
           label={`04 / Experience · ${experience.length} roles`}
-          title="Where the time went"
+          title="Experience"
           action={
             <Link href="/mission-history" className={styles.all}>
               The full history &rarr;

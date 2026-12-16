@@ -22,15 +22,15 @@ export default function HoloReadout({ skills }: { skills: string[] }) {
 
   const hint = (
     <span className={styles.hint}>
-      <span className={styles.hintHover}>Hover to unmask</span>
-      <span className={styles.hintTouch}>Tap him to unmask</span>
+      <span className={styles.hintHover}>Hover to see my face</span>
+      <span className={styles.hintTouch}>Tap to see my face</span>
     </span>
   );
 
   if (!state) {
     return (
       <p className={styles.tag} aria-hidden="true">
-        Subject 01
+        Portrait
         <br />
         {hint}
       </p>

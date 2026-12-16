@@ -20,7 +20,7 @@ export default function StudioLeg() {
     <Section id="studio" data-section="Design">
       <SectionHead
         label={`05 / Design · ${studio.name} · since ${studio.since}`}
-        title="The studio on the side"
+        title="Freelance design work"
         action={
           <Link href="/studio" className={styles.all}>
             The studio &rarr;

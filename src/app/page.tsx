@@ -30,9 +30,11 @@ export const metadata: Metadata = {
   // 2026-12-14 ("we need more reach"): the title leads with what a
   // recruiter searches for, then the proof; the description names the role
   // he wants and Mappls Shop's measured results.
-  title: { absolute: `${profile.name} — Product Manager Portfolio · Associate Project Owner, MapMyIndia` },
+  // 2026-12-16 (Ali: no maps, mapping companies or logistics in site copy):
+  // the title and description name the work, not the employer or product.
+  title: { absolute: `${profile.name} — Product Manager Portfolio · New Delhi` },
   description:
-    "Associate Project Owner at MapMyIndia: owns Mappls Shop (6,500+ users, 4× collections), Mappls Intouch and Indane Yatra Mitra. Open to APM and PM roles.",
+    "Associate Project Owner shipping products used by 6,500+ people, including self-serve billing with 4× collections and 80% less manual work. Founder of DumbMoney. Open to APM and PM roles.",
   keywords: allKeywords,
   alternates: { canonical: "/" },
 };
@@ -92,9 +94,9 @@ export default function Home() {
           bleed. The full ledger is on /about. */}
       <Singularity
         label="03 / Results"
-        title="Every result has mass."
-        lede="What was measured, in orbit. Everything else curves toward it."
-        more={{ href: "/about#impact", label: "The full ledger" }}
+        title="Measured results"
+        lede="Numbers measured on products I shipped. The bigger the number, the bigger its orbit."
+        more={{ href: "/about#impact", label: "All results" }}
         masses={results
           .filter((r) => r.kind === "scale")
           .slice(0, 5)
