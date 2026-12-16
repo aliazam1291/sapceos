@@ -280,7 +280,7 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
 
   return (
     <div className={styles.backdrop} onClick={(e) => e.target === e.currentTarget && close()}>
-      <div className={styles.panel} role="dialog" aria-modal="true" aria-label="Mission control">
+      <div className={styles.panel} role="dialog" aria-modal="true" aria-label="Search the site">
         <div className={styles.head}>
           <span className={styles.callsign} aria-hidden="true">
             CAPCOM

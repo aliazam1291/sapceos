@@ -109,7 +109,7 @@ test("the command palette opens from the keyboard and finds a mission", async ({
   await skipBoot(page);
   await page.goto("/missions", { waitUntil: "load" });
   await page.keyboard.press("Control+K");
-  const palette = page.getByRole("dialog", { name: "Mission control" });
+  const palette = page.getByRole("dialog", { name: "Search the site" });
   await expect(palette).toBeVisible();
   await page.getByRole("combobox", { name: "Go to" }).fill("vahan");
   await expect(page.getByRole("option").first()).toContainText(/Vahan/i);

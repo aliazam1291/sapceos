@@ -8,7 +8,6 @@ import MotionProvider from "@/components/MotionProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import Atmosphere from "@/components/Atmosphere";
 import DeepSpace from "@/components/space/DeepSpace";
-import Transition from "@/components/Transition";
 import CommandPaletteLoader from "@/components/CommandPaletteLoader";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
@@ -125,7 +124,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <DeepSpace />
         <Atmosphere />
-        <Transition />
         <Nav />
         <MobileShell />
         {/* Mission control: ⌘K, every destination from one field. */}

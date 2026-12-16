@@ -19,6 +19,9 @@ export default function ContactBand() {
         <Link href="/contact" className={styles.primary}>
           Get in touch <span aria-hidden="true">→</span>
         </Link>
+        <a href={profile.calendly} target="_blank" rel="noreferrer noopener" className={styles.link}>
+          Book a call <span aria-hidden="true">↗</span>
+        </a>
         <a href={`mailto:${profile.email}`} className={styles.link}>
           {profile.email}
         </a>

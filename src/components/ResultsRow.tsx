@@ -7,11 +7,14 @@ import styles from "./ResultsRow.module.scss";
  * hole, whose numbers orbited a 3D scene a visitor had to wait for and
  * drag to read. Four figures, each with what it measures and where.
  */
+// None of these repeats a number from the case-study cards above, so the
+// row adds proof instead of saying the same thing twice: speed, data
+// accuracy, UX research and brand work.
 const PICK: { value: string; source: string }[] = [
-  { value: "4×", source: "Mappls Shop" },
-  { value: "80%", source: "Mappls Shop" },
-  { value: "200,000+", source: "Vahan Shakti" },
-  { value: "10,000+", source: "Intouch" },
+  { value: "~40%", source: "Caching · RxJS · API optimisation" },
+  { value: "+30%", source: "Datamatics R&D" },
+  { value: "+15%", source: "Datamatics usability testing" },
+  { value: "600K+", source: "Lean Multiverse · Smaak.ux" },
 ];
 
 export default function ResultsRow() {
@@ -25,7 +28,7 @@ export default function ResultsRow() {
         <div>
           <p className={styles.label}>Results</p>
           <h2 id="results-title" className={styles.title}>
-            Measured on products I shipped
+            More results, beyond the case studies
           </h2>
         </div>
         <Link href="/about#impact" className={styles.all}>
