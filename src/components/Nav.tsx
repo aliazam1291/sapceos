@@ -9,7 +9,6 @@ import { lockScroll } from "@/lib/lenis";
 import { scrollMax } from "@/lib/scroll-signal";
 import NavOverview from "./NavOverview";
 import SoundToggle from "./SoundToggle";
-import RadioButton from "./RadioButton";
 import ProjectsMenu from "./ProjectsMenu";
 import { plainName } from "@/content/pages";
 import styles from "./Nav.module.scss";
@@ -194,17 +193,9 @@ export default function Nav() {
             <span className={styles.brandName}>Ali Azam Kazmi</span>
           </Link>
 
-          {/* Where you are. The full map lives behind the Overview control —
-              a bar cannot hold eight routes plus ten missions without
-              truncating, and truncation is what buries the work.
-
-              Carries its own "AT" label now: as a bare uppercase mono word
-              sitting between the brand and a link, it read as another nav
-              item you could click. */}
-          <span className={styles.here} aria-hidden="true">
-            <span className={styles.hereLabel}>At</span>
-            <span className={styles.hereValue}>{here}</span>
-          </span>
+          {/* 2026-12-16: the "At · Home" readout is gone. Visitors read it as
+              another link, and the page's own heading already says where
+              you are. The full site list lives behind the Menu control. */}
 
           {/* Every project by name, one click away (ProjectsMenu.tsx). */}
           <ProjectsMenu className={styles.toggle} />
@@ -219,17 +210,15 @@ export default function Nav() {
             // The name starts with the visible "⌘K" (WCAG 2.5.3, label in
             // name): a voice-control user says what they see. axe flagged
             // the old name, which left the legend out, on every page.
-            aria-label="⌘K: open mission control"
+            aria-label="⌘K Search the site"
             aria-keyshortcuts="Meta+K Control+K"
             title="Go anywhere — ⌘K"
           >
-            <kbd aria-hidden="true">⌘K</kbd>
+            <kbd aria-hidden="true">⌘K</kbd> Search
           </button>
 
           {/* The room tone: off until asked. */}
           <SoundToggle className={styles.sound} label={false} />
-          {/* The radio: Back in Black, via Spotify's player (Radio.tsx). */}
-          <RadioButton className={`${styles.sound} ${styles.radio}`} />
 
           {/* Contact is promoted out of the list into the trailing action. */}
           <Link
@@ -251,7 +240,7 @@ export default function Nav() {
               <i />
               <i />
             </span>
-            {open ? "Close" : "Overview"}
+            {open ? "Close" : "Menu"}
           </button>
 
           {/* Straight to the resume. */}

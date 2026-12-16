@@ -213,7 +213,7 @@ const SPINS: Record<ToolLogo, boolean> = { react: true, "react-native": false, n
 const FOV = 28;
 const DIST = 9;
 
-function Shelf({ logos, hover, go }: { logos: ToolLogo[]; hover: MutableRefObject<number>; go: boolean }) {
+function Shelf({ logos, hover, go, still }: { logos: ToolLogo[]; hover: MutableRefObject<number>; go: boolean; still: boolean }) {
   const { size } = useThree();
   const clock = useRef(0);
   const startAt = useRef(-1);
@@ -260,12 +260,13 @@ function Shelf({ logos, hover, go }: { logos: ToolLogo[]; hover: MutableRefObjec
   const scale = Math.min(0.52 * visH, 0.62 * slotW);
 
   useFrame((_, dt) => {
-    clock.current += Math.min(dt, 0.1);
-    const t = clock.current;
+    // Held still: one pose, turned a little so the depth reads, no warp-in.
+    if (!still) clock.current += Math.min(dt, 0.1);
+    const t = still ? 0.9 : clock.current;
     if (go && startAt.current < 0) startAt.current = t;
     slots.forEach((s, i) => {
       // Warp in: one by one, overshooting a little.
-      const k = startAt.current < 0 ? 0 : THREE.MathUtils.clamp((t - startAt.current - i * 0.16) / 0.7, 0, 1);
+      const k = still ? 1 : startAt.current < 0 ? 0 : THREE.MathUtils.clamp((t - startAt.current - i * 0.16) / 0.7, 0, 1);
       const arrive = k === 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
       const on = hover.current === i ? 1 : 0;
       s.lift += (on - s.lift) * Math.min(1, dt * 6);
@@ -292,16 +293,28 @@ function Shelf({ logos, hover, go }: { logos: ToolLogo[]; hover: MutableRefObjec
   );
 }
 
+/** In a still scene ("demand" loop), draw once the shaders are warm and again on resize. */
+function Kick({ on }: { on: boolean }) {
+  const { invalidate, size } = useThree();
+  useEffect(() => {
+    if (on) invalidate();
+  }, [on, invalidate, size.width, size.height]);
+  return null;
+}
+
 export default function ToolLogosScene({
   logos,
   hover,
   go,
+  still = false,
 }: {
   logos: ToolLogo[];
   /** Index of the logo under the pointer or its label, -1 for none. */
   hover: MutableRefObject<number>;
   /** The reader is here: warp in. */
   go: boolean;
+  /** Reduced motion or a software rasteriser: draw once, hold still. */
+  still?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const visibleLoop = useSceneFrameloop(canvasRef, "0px");
@@ -310,7 +323,7 @@ export default function ToolLogosScene({
     <Canvas
       ref={canvasRef}
       onCreated={quietGL}
-      frameloop={!warm ? "never" : visibleLoop}
+      frameloop={!warm ? "never" : still ? "demand" : visibleLoop}
       dpr={perf.level === "low" ? 1 : [1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       camera={{ position: [0, 0.15, DIST], fov: FOV, near: 0.1, far: 40 }}
@@ -320,8 +333,9 @@ export default function ToolLogosScene({
       <directionalLight position={[3, 5, 8]} intensity={2.2} />
       <directionalLight position={[-7, 1, 3]} intensity={1.1} color="#3cdd9e" />
       <directionalLight position={[7, -1, 3]} intensity={0.9} color="#ff3d2e" />
-      <Shelf logos={logos} hover={hover} go={go} />
+      <Shelf logos={logos} hover={hover} go={go} still={still} />
       <WarmShaders onWarm={() => setWarm(true)} />
+      {still ? <Kick on={warm} /> : null}
     </Canvas>
   );
 }

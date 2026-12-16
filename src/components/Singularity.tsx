@@ -79,7 +79,7 @@ export default function Singularity({ label, title, lede, masses, more }: Singul
           </Link>
         ) : null}
         <p className={styles.hint} aria-hidden="true">
-          Drag to orbit · Hold to dive
+          Drag to rotate · Hold to zoom in
         </p>
         <Comms at="debrief" className={styles.comms} />
       </div>

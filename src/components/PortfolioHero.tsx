@@ -58,13 +58,13 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
       <div className={styles.copy}>
         <p className={styles.kicker}>
           <span className={styles.dot} aria-hidden="true" />
-          Product portfolio · Space OS
+          Product manager portfolio
         </p>
         <h1 id="portfolio-name" className={styles.name}>
           {data.name}
         </h1>
         <p className={styles.role}>
-          {data.role}{proof ? <> · fleet products for {proof.value} users</> : null} · {data.location}
+          {data.role}{proof ? <> · products used by {proof.value} people</> : null} · {data.location}
         </p>
         <p className={styles.pitch}>Give me a problem. I&rsquo;ll figure out what to do next.</p>
 
@@ -101,12 +101,15 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
 
         <div className={styles.actions}>
           {/* The flight below IS the selected work: plain words for the way in. */}
-          <a href="#arrival" className={styles.primary}>
-            See the work <span aria-hidden="true">↓</span>
+          <a href="#product-work" className={styles.primary}>
+            See my product work <span aria-hidden="true">↓</span>
           </a>
           <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer noopener" className={styles.action}>
             Résumé (PDF) <span aria-hidden="true">↗</span>
           </a>
+          <Link href="/contact" className={styles.action}>
+            Contact me <span aria-hidden="true">→</span>
+          </Link>
           <Link href="/hire" className={styles.textLink}>
             For recruiters <span aria-hidden="true">→</span>
           </Link>
