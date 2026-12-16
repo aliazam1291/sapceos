@@ -83,12 +83,11 @@ test.describe("the launch sequence", () => {
     await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
   });
 
-  test("plays when asked for with ?launch, and Skip cuts through", async ({ page }) => {
+  test("is gone, even when asked for with ?launch", async ({ page }) => {
+    // Removed from the site on 2026-12-16 with the simpler home page.
     await page.goto("/?launch", { waitUntil: "load" });
-    const boot = page.getByRole("dialog", { name: "Space OS launch sequence" });
-    await expect(boot).toBeVisible();
-    await page.getByRole("button", { name: /skip/i }).click();
-    await expect(boot).toBeHidden({ timeout: 20_000 });
+    await page.waitForTimeout(1500);
+    await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
   });
 
   test("never plays for a reader sent by a search engine", async ({ page }) => {
