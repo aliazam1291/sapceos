@@ -112,6 +112,9 @@ const nextConfig: NextConfig = {
       // route entirely; only the hyphenated spelling still redirects, and
       // it now points at the new page rather than the deck.
       { source: "/smaak-ux", destination: "/smaak", permanent: true },
+      // The maps case study was taken down on 2026-12-16 (Ali: no maps or
+      // logistics writing); anyone with the shared link lands on Writing.
+      { source: "/writing/ai-maps-indian-addresses", destination: "/writing", permanent: false },
     ];
   },
 };
