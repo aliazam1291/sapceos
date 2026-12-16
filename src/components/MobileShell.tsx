@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { profile } from "@/content/profile";
-import RadioButton from "./RadioButton";
 import styles from "./MobileShell.module.scss";
 
 /*
@@ -37,21 +36,21 @@ const TABS = [
 
 // What the top bar calls the screen you are on.
 const SCREEN: [RegExp, string][] = [
-  [/^\/$/, "Space OS"],
-  [/^\/missions\/./, "Mission report"],
-  [/^\/missions/, "Missions"],
-  [/^\/field-notes\/./, "Field note"],
+  [/^\/$/, "Home"],
+  [/^\/missions\/./, "Project"],
+  [/^\/missions/, "Projects"],
+  [/^\/field-notes\/./, "Case study"],
   [/^\/field-notes/, "Case studies"],
   [/^\/writing\/./, "Essay"],
   [/^\/writing/, "Writing"],
   [/^\/lab/, "Lab"],
   [/^\/studio/, "Studio"],
   [/^\/dumbmoney/, "DumbMoney"],
-  [/^\/decisions/, "Flight rules"],
-  [/^\/about/, "The operator"],
-  [/^\/mission-history/, "Mission history"],
-  [/^\/contact/, "Open channel"],
-  [/^\/hire/, "Recruiter brief"],
+  [/^\/decisions/, "How I decide"],
+  [/^\/about/, "About"],
+  [/^\/mission-history/, "Experience"],
+  [/^\/contact/, "Contact"],
+  [/^\/hire/, "For recruiters"],
   [/^\/galaxy/, "Galaxy"],
 ];
 
@@ -90,7 +89,7 @@ export default function MobileShell() {
     return () => mo.disconnect();
   }, []);
 
-  const screen = SCREEN.find(([re]) => re.test(pathname))?.[1] ?? "Space OS";
+  const screen = SCREEN.find(([re]) => re.test(pathname))?.[1] ?? "Home";
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
@@ -103,7 +102,6 @@ export default function MobileShell() {
           <i className={styles.onAir} aria-hidden="true" />
         </Link>
         <p className={styles.screen}>
-          <span className={styles.screenLabel}>At</span>
           <span className={styles.screenName}>{screen}</span>
         </p>
         <button
@@ -117,8 +115,6 @@ export default function MobileShell() {
             <path d="M12.8 12.8 17 17" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
           </svg>
         </button>
-        {/* The radio: Back in Black, via Spotify's player (Radio.tsx). */}
-        <RadioButton className={`${styles.search} ${styles.radio}`} />
         {/* The ship's berth: the companion parks over this space. */}
         <span className={styles.berth} aria-hidden="true" />
       </div>

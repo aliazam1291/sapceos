@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Space OS" },
   title: {
-    default: `${profile.name} — Product Manager Portfolio, New Delhi`,
+    default: `${profile.name} — Product Manager Portfolio · New Delhi`,
     template: `%s — ${profile.name}`,
   },
   description:

@@ -10,9 +10,11 @@
  */
 export type PerfLevel = "high" | "medium" | "low";
 
-export const perf: { level: PerfLevel; fps: number; software: boolean; saver: boolean } = {
+export const perf: { level: PerfLevel; fps: number; software: boolean; noGL: boolean; saver: boolean } = {
   level: "high",
   fps: 60,
+  /** True when the browser gives no WebGL context at all (blocked or switched off). */
+  noGL: false,
   /** True when WebGL is running on the CPU (SwiftShader, llvmpipe, …). */
   software: false,
   /**
@@ -85,7 +87,9 @@ export function decidePerfLevel(): PerfLevel {
   } catch {}
   if (saveData || cores <= 4 || mem <= 4) perf.level = "low";
   else if (coarse || cores <= 6) perf.level = perf.level === "low" ? "low" : "medium";
-  const tier = glTier(readRenderer());
+  const renderer = readRenderer();
+  perf.noGL = renderer === null;
+  const tier = glTier(renderer);
   perf.software = tier === "software";
   if (perf.software) perf.level = "low";
   else if (tier === "integrated") perf.level = "low";

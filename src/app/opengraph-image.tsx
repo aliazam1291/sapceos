@@ -45,16 +45,16 @@ export default async function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 88, fontWeight: 600, letterSpacing: -3, lineHeight: 1, maxWidth: 720 }}>{profile.name}</div>
           <div style={{ fontSize: 36, color: "#8e9aa8", letterSpacing: -0.5 }}>{profile.title}</div>
-          <div style={{ fontSize: 30, color: "#f2f5f8", marginTop: 6, maxWidth: 680 }}>{"Open to APM and PM roles, anywhere"}</div>
+          <div style={{ fontSize: 30, color: "#f2f5f8", marginTop: 6, maxWidth: 680 }}>{`${profile.currentRole} · open to APM and PM roles`}</div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", gap: 40, fontSize: 20, letterSpacing: 3, color: "#8e9aa8" }}>
-            <span>3 PRODUCTS OWNED</span>
+            <span>6,500+ USERS</span>
             <span>4× COLLECTIONS</span>
-            <span>80% LESS MANUAL WORK</span>
             <span>NEW DELHI</span>
           </div>
+          <div style={{ width: 360, height: 2, background: "linear-gradient(90deg, transparent, #3cdd9e)" }} />
         </div>
       </div>
     ),

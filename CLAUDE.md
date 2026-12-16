@@ -2011,6 +2011,6 @@ Still open: /studio and /smaak list the same clients and compete for the same se
 - Titles ≤62 characters, snippets 70-155 with no "…" (home was 83, /contact 224). `describe()` in seo.ts keeps whole sentences; a piece whose `line` is too long takes a hand-written `description`. Teardown titles say "Product Case Study" (`caseStudyTitle`).
 - /field-notes is the one page for case studies: his own (DumbMoney included), AI case studies (any `kind: "case study"` hosted under /writing lists itself), then teardowns. `CaseStudyIndex` takes rows, not missions.
 - An entry without a cover gets its own share card, `/og/<kind>/<slug>`; never the home card.
-- "See the work" goes to the lead case, not past it. "Book a call" is on the first screen. `AuthorBio` closes every article with the role he wants, résumé and call link: search readers land on articles, not the front door.
+- The hero button goes to the lead case, not past it, and contact is on the first screen (#10). `AuthorBio` closes every article with the role he wants, résumé and call link: search readers land on articles, not the front door.
 - Never type a project count: the site said "ten" with thirteen live. The FAQ reads its counts from `analytics.ts`.
 - `CONTENT_DATE` in sitemap.ts had sat at 15 Oct through two months of edits. Bump it with any copy change, then run `node tools/indexnow.mjs` after deploy.

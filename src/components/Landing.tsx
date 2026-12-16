@@ -165,7 +165,7 @@ export default function Landing({
         <div className={styles.caption}>
           <p className={ui.labelRule}>{label}</p>
           <h2 className={styles.title}>
-            {!landed ? "Coming in to land." : exploded ? "Dismantled. Every part, and what it stands for." : (statement ?? "The airframe introduces the operator.")}
+            {!landed ? "Let’s talk." : exploded ? "Every part, and the skill it stands for." : (statement ?? "How I work, part by part.")}
           </h2>
           <p className={styles.phase} aria-live="polite">
             <span className={styles.phaseDot} data-live={landed || undefined} />

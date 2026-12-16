@@ -123,11 +123,11 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
           </p>
           {/* The page's h1 is the landing above (PortfolioHero, 2026-10-31);
               this names the flight for readers who cannot see the galaxy. */}
-          <h2 className={styles.srOnly}>Selected work: {missions.length} featured missions, one system at a time</h2>
+          <h2 className={styles.srOnly}>Selected work: {missions.length} featured projects</h2>
 
           {/* Flight plan — the beat track. Clicking a stop is a request; the
               scroll is still the throttle, so it scrolls the page there. */}
-          <ol className={styles.plan} aria-label="Flight plan">
+          <ol className={styles.plan} aria-label="Featured projects">
             <li>
               <button
                 type="button"
@@ -135,7 +135,7 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
                 data-on={beat === 0 || undefined}
                 onClick={() => scrollToBeat(sectionRef.current, 0, beats)}
               >
-                <i /> <span>Overview</span>
+                <i /> <span>All</span>
               </button>
             </li>
             {missions.map((m, i) => (
@@ -160,10 +160,10 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
             <div className={styles.opener} data-away={beat > 0 || undefined}>
               <p className={styles.openerLine}>Selected work</p>
               <p className={styles.openerPitch}>
-                <Decode delay={600}>{`${missions.length} projects, one world at a time.`}</Decode>
+                <Decode delay={600}>{`${missions.length} featured projects.`}</Decode>
               </p>
               <p className={styles.openerLine}>
-                Scroll to fly through them, or{" "}
+                Keep scrolling to see each one, or{" "}
                 <Link href="/missions" className={styles.openerVenture}>
                   see all projects <span aria-hidden="true">&rarr;</span>
                 </Link>
@@ -171,11 +171,11 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
             </div>
 
             <p className={styles.hint} aria-hidden="true">
-              {beat === 0 ? "Scroll to fly" : `System ${String(beat).padStart(2, "0")} / ${String(missions.length).padStart(2, "0")}`}
+              {beat === 0 ? "Scroll to see each project" : `Project ${beat} of ${missions.length}`}
             </p>
             {/* The 30-second path: past the flight, straight to the results. */}
             <a href="#debrief" className={styles.skip} data-away={beat > 0 || undefined} title="The ship will understand.">
-              Skip the flight &darr;
+              Skip to results &darr;
             </a>
           </div>
         </div>

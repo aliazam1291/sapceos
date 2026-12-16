@@ -106,7 +106,7 @@ export default function SectionGuide() {
       </p>
       {/* The leg counter: where on the route, out of how many. */}
       <p className={styles.leg} aria-hidden="true">
-        Leg {String(active + 1).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
+        Section {active + 1} of {entries.length}
       </p>
 
       <div className={styles.route} style={{ "--i": active } as React.CSSProperties}>
