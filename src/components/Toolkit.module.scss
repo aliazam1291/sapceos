@@ -49,10 +49,39 @@
 }
 
 .stage {
-  height: 230px;
+  --stage-h: 230px;
+  position: relative;
+  height: var(--stage-h);
 
   @media (max-width: 640px) {
-    height: 130px;
+    --stage-h: 130px;
+  }
+
+  // Hidden, not unmounted, until it has drawn: the stills have the shelf.
+  .shelf:not([data-live]) & canvas {
+    visibility: hidden;
+  }
+}
+
+// The logos as images, over the same five columns the canvas uses and at the
+// size it draws them: a still is 1.614 units wide, and the scene's unit is the
+// smaller of 0.62 of a column and 0.52 of the stage's height.
+.stills {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  place-items: center;
+  pointer-events: none;
+
+  img {
+    width: min(100%, calc(var(--stage-h) * 0.839));
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .shelf[data-live] & {
+    visibility: hidden;
   }
 }
 
@@ -96,40 +125,5 @@
   // Five columns of a phone have room for the names only.
   @media (max-width: 640px) {
     display: none;
-  }
-}
-
-// Without the canvas (reduced motion, no GPU): a flat mark per tool, in its
-// own colour, so the shelf is never just words.
-.mark {
-  display: none;
-  width: 28px;
-  height: 28px;
-  margin-bottom: 4px;
-  border-radius: 6px;
-
-  .shelf:not([data-live]) & {
-    display: block;
-  }
-
-  &[data-logo="react"],
-  &[data-logo="react-native"] {
-    border-radius: 50%;
-    border: 2px solid #3cdd9e;
-  }
-
-  &[data-logo="node"] {
-    background: #2fbf8a;
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  }
-
-  &[data-logo="figma"] {
-    background: conic-gradient(#8af0c8 0 25%, #3cdd9e 0 50%, #ff3d2e 0 75%, #1a8f68 0);
-    border-radius: 50%;
-  }
-
-  &[data-logo="illustrator"] {
-    background: #1d2224;
-    border: 2px solid #3cdd9e;
   }
 }
