@@ -24,8 +24,7 @@ import type { ToolLogo } from "@/content/toolkit";
  * is heat in the 3D. The shapes say which tool; the colours say whose. Each
  * stands over an emerald pad ring (an object stands on a floor line). Lit
  * like the landing's figure: emerald from the left, red heat from the
- * right. They warp in one by one when the reader arrives, the atoms spin,
- * the rest sway; the one under the pointer (or its label) turns to face you
+ * right. The atoms spin, the rest sway; the one under the pointer (or its label) turns to face you
  * and lifts. Slot i sits over the i-th of five equal columns, so the HTML
  * labels under the canvas line up with no measuring.
  */
@@ -212,11 +211,18 @@ const SPINS: Record<ToolLogo, boolean> = { react: true, "react-native": false, n
 
 const FOV = 28;
 const DIST = 9;
+/**
+ * The pose every scene opens on, in seconds of its own clock, and the pose
+ * public/toolkit/*.webp was rendered in (tools/toolkit-stills.mjs). The
+ * stills hold the shelf until this canvas has drawn, so the first frame has
+ * to match them: change a logo, the lights or this, and re-run the tool.
+ */
+const OPENING = 0.9;
 
-function Shelf({ logos, hover, go, still }: { logos: ToolLogo[]; hover: MutableRefObject<number>; go: boolean; still: boolean }) {
+function Shelf({ logos, hover, still, onDrawn }: { logos: ToolLogo[]; hover: MutableRefObject<number>; still: boolean; onDrawn: () => void }) {
   const { size } = useThree();
-  const clock = useRef(0);
-  const startAt = useRef(-1);
+  const clock = useRef(OPENING);
+  const drawn = useRef(false);
 
   const slots = useMemo(
     () =>
@@ -260,19 +266,20 @@ function Shelf({ logos, hover, go, still }: { logos: ToolLogo[]; hover: MutableR
   const scale = Math.min(0.52 * visH, 0.62 * slotW);
 
   useFrame((_, dt) => {
-    // Held still: one pose, turned a little so the depth reads, no warp-in.
-    if (!still) clock.current += Math.min(dt, 0.1);
-    const t = still ? 0.9 : clock.current;
-    if (go && startAt.current < 0) startAt.current = t;
+    // The first frame is the opening pose, the one the stills show; held
+    // still, it is the only one. useFrame runs before the draw, so the frame
+    // is on screen by the second animation frame after this one.
+    if (!drawn.current) {
+      drawn.current = true;
+      requestAnimationFrame(() => requestAnimationFrame(onDrawn));
+    } else if (!still) clock.current += Math.min(dt, 0.1);
+    const t = clock.current;
     slots.forEach((s, i) => {
-      // Warp in: one by one, overshooting a little.
-      const k = still ? 1 : startAt.current < 0 ? 0 : THREE.MathUtils.clamp((t - startAt.current - i * 0.16) / 0.7, 0, 1);
-      const arrive = k === 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
       const on = hover.current === i ? 1 : 0;
       s.lift += (on - s.lift) * Math.min(1, dt * 6);
-      const sc = scale * arrive * (1 + 0.14 * s.lift);
+      const sc = scale * (1 + 0.14 * s.lift);
       s.holder.position.set(((i + 0.5) / logos.length - 0.5) * visW, Math.sin(t * 1.1 + i * 1.3) * 0.05 * scale + s.lift * 0.08 * scale, 0);
-      s.holder.scale.setScalar(Math.max(sc, 0.0001));
+      s.holder.scale.setScalar(sc);
       const sway = Math.sin(t * 0.7 + i * 1.7) * 0.5;
       const yaw = SPINS[s.kind] ? t * 0.8 : sway;
       s.logo.rotation.y = THREE.MathUtils.lerp(yaw, 0, s.lift);
@@ -305,16 +312,19 @@ function Kick({ on }: { on: boolean }) {
 export default function ToolLogosScene({
   logos,
   hover,
-  go,
   still = false,
+  onDrawn,
+  onLost,
 }: {
   logos: ToolLogo[];
   /** Index of the logo under the pointer or its label, -1 for none. */
   hover: MutableRefObject<number>;
-  /** The reader is here: warp in. */
-  go: boolean;
   /** Reduced motion or a software rasteriser: draw once, hold still. */
   still?: boolean;
+  /** The first frame is on screen: the stills can go. */
+  onDrawn: () => void;
+  /** The browser took the WebGL context away: the stills come back. */
+  onLost: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const visibleLoop = useSceneFrameloop(canvasRef, "0px");
@@ -322,7 +332,10 @@ export default function ToolLogosScene({
   return (
     <Canvas
       ref={canvasRef}
-      onCreated={quietGL}
+      onCreated={(state) => {
+        quietGL(state);
+        state.gl.domElement.addEventListener("webglcontextlost", onLost);
+      }}
       frameloop={!warm ? "never" : still ? "demand" : visibleLoop}
       dpr={perf.level === "low" ? 1 : [1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
@@ -333,7 +346,7 @@ export default function ToolLogosScene({
       <directionalLight position={[3, 5, 8]} intensity={2.2} />
       <directionalLight position={[-7, 1, 3]} intensity={1.1} color="#3cdd9e" />
       <directionalLight position={[7, -1, 3]} intensity={0.9} color="#ff3d2e" />
-      <Shelf logos={logos} hover={hover} go={go} still={still} />
+      <Shelf logos={logos} hover={hover} still={still} onDrawn={onDrawn} />
       <WarmShaders onWarm={() => setWarm(true)} />
       {still ? <Kick on={warm} /> : null}
     </Canvas>
