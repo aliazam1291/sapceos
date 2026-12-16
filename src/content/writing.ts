@@ -33,12 +33,15 @@ export type Piece = {
 
 export const writing: Piece[] = [
   /*
-   * Three AI case studies (2026-12-14). Ali: "WRITE TRENDING CASE STUDIES AND
+   * AI case studies (2026-12-14). Ali: "WRITE TRENDING CASE STUDIES AND
    * POST IT ON WEBSITE AND LINKEDIN CASE STUDIES RELATED TO AI NOT GENERIC",
    * then "Publish on my website then linkedin". Each is a trend read from
    * dated reporting or research, a framework of his own, what he would
-   * measure, and one personal line from PROFILE.md only (Mappls Shop, owned
-   * since it went live on 5 Oct 2026; route data corrections; vibe coding).
+   * measure, and one personal line (in-app subscription billing; vibe coding).
+   * 2026-12-16, Ali: "no more talking abt maps or competition of mapmyindia of
+   * that space iot or maps or logistics ... no maps as i work in mapmyindia".
+   * So the maps piece is gone (its address redirects to /writing), and these
+   * name no employer, maps, tracking or logistics, covers included.
    * No revenue, no client internals, and the renewal idea is labelled a
    * thought exercise, not a roadmap. Covers: tools/covers/ai-case-studies/
    * (SVG drawn by hand, rendered with resvg). Facts checked on the day:
@@ -55,7 +58,6 @@ export const writing: Piece[] = [
     status: "published",
     kind: "case study",
     line: "India is building rails for AI agents to pay on UPI. The hard part is not the payment, it is the permission, so here is a framework for designing it: Mandate, Meter, Mend.",
-    related: { label: "The product I own: Mappls Shop", href: "/missions/mappls-shop-admin" },
     keywords: [
       "agentic payments UPI",
       "AI agents UPI payments",
@@ -88,62 +90,12 @@ export const writing: Piece[] = [
       "[Gartner predicts that over 40% of agentic AI projects will be cancelled by the end of 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), citing rising costs, unclear value and weak risk controls. It also reckons that only about 130 of the thousands of vendors calling themselves agentic are the real thing.",
       "The pattern behind those numbers is teams starting with impressive, high-consideration jobs, such as planning and booking a whole trip, instead of boring, repeatable ones. For payments, the right first jobs are low in value and recurring: groceries, refills, renewals. NPCI's own expected early use cases point the same way.",
       "## My lens: renewals are the obvious first job",
-      "I own Mappls Shop, the store inside the Mappls app where people buy vehicle-tracking devices and the subscriptions that keep them running. As a thought exercise, not a roadmap: a subscription renewal is close to a perfect first job for an agent. The item is known, the price is known, the date is known, and the cost of missing it (a tracker that stops tracking) is something users actively want to avoid.",
+      "I work on in-app subscription billing, where people pay to keep a service running. As a thought exercise, not a roadmap: a subscription renewal is close to a perfect first job for an agent. The item is known, the price is known, the date is known, and the cost of missing it (a service that stops working) is something users actively want to avoid.",
       "A first version would only ever renew what the user already has, at the price they already pay, inside a cap they set once, with a notification every time. No upsells and no new items. Earn trust on the boring job first.",
       "## What I would measure",
       "Mandate completion rate, because it tells you whether people trust the setup screen enough to finish it. The success rate of agent payments against manual ones. Disputes per 1,000 agent payments, which is the trust number that matters most. Mandates revoked in their first 30 days, where a spike means the agent surprised someone. And time to refund when something does go wrong.",
       "## Three things to keep",
       "Agentic payments do not remove consent; they move it from the payment to the mandate. The mandate screen deserves as much design work as checkout ever got. And the first jobs should be boring, recurring and small, until the product has earned the right to do more.",
-    ],
-  },
-  {
-    title: "India's addresses are a language problem",
-    outlet: "Space OS",
-    date: "2026-12-14",
-    slug: "ai-maps-indian-addresses",
-    href: "/writing/ai-maps-indian-addresses",
-    cover: "/writing/ai-maps-indian-addresses.jpg",
-    status: "published",
-    kind: "case study",
-    line: "The next leap in Indian maps is not a faster route. It is AI that understands behind the temple, second lane, blue gate, and a framework for building it: Understand, Decide, Explain.",
-    related: { label: "The route data work: IOCL GeoRTD", href: "/missions/iocl-geortd" },
-    keywords: [
-      "AI maps India",
-      "AI address understanding India",
-      "geocoding Indian addresses",
-      "Delhivery NVIDIA mapping",
-      "Google Ask Maps India",
-      "Mappls AI features",
-      "last mile delivery AI",
-      "location intelligence product",
-      "product manager case study AI",
-    ],
-    body: [
-      "For years, map products competed on routing: who could find the fastest way from A to B. In 2026 the interesting work moved to the two ends of that problem, understanding what a person meant by B, and explaining why the route goes the way it does. India is the hardest test of both, because its addresses run on landmarks, local spellings and memory rather than coordinates.",
-      "## What is happening",
-      "In February, [Delhivery and NVIDIA announced work on an India-first mapping platform](https://www.cioandleader.com/delhivery-builds-ai-powered-location-intelligence-for-bharat-with-nvidia/), built on NVIDIA's Nemotron open models and Delhivery's data from billions of shipments. The planned abilities include telling apart localities with similar pronunciations, reading free-form address descriptions, and predicting delivery sequences in dense, unplanned neighbourhoods. Delhivery describes them as still under evaluation.",
-      "In March, [Google launched Ask Maps](https://techcrunch.com/2026/03/12/google-maps-is-getting-an-ai-ask-maps-feature-and-upgraded-immersive-navigation/), a Gemini-powered way to ask real-world questions in plain language, live in the US and India. Its new immersive navigation also explains route trade-offs, such as a longer route with less traffic against a faster one with a toll.",
-      "And [Mappls added live traffic signal countdowns](https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/mappls-launches-ai-powered-smart-mobility-features/80170) with the Bengaluru Traffic Police: more than 125 smart signals, with the countdown shown up to 500 metres ahead. A small feature with a large idea behind it: tell drivers what is about to happen, not only where they are.",
-      "## From geometry to language",
-      "Think of a map product as three layers. Understand turns what a person typed or said into a place and an intent. Decide picks the route, the stop order and the arrival time. Explain tells the person why, in a way they believe.",
-      "For a decade the money went into Decide, and routing engines got very good. But in India a failed delivery often starts before routing begins, because the system never understood the address. Opposite Sharma Sweets, near the old water tank, is not bad data. It is a different language, and large language models are finally good at languages.",
-      "Explain has the same shape. A driver who does not trust a route ignores it. Google showing why it picked a route, and Mappls showing when a signal will turn green, both turn a black box into something a person can reason about.",
-      "## The decisions that matter",
-      "### Confidence beats cleverness",
-      "A model that guesses a location with false confidence is worse than one that asks. Every geocode needs a confidence score, and below a threshold the product should ask one short question (is it near the temple or the school?) rather than send a rider down the wrong lane.",
-      "### Close the loop with the field",
-      "The best label for where an address really is comes from where the rider stopped and the parcel was accepted. Feeding that back turns every delivery into training data. Without the loop, the model stays exactly as good as it was on launch day.",
-      "### Speak the user's language, literally",
-      "Address text in India mixes English, Hindi and regional languages, often typed in Roman script. Test on real input from your own users, not on a tidy benchmark.",
-      "## My lens: from dots on a map to answers",
-      "Route data corrections are part of my day job on fleet and fuel logistics products, and I work on transport apps where the person at the other end is not a dispatcher. A parent does not want coordinates; they want to know the bus is six minutes from their stop. A fleet manager does not want a trail of GPS points; they want to know this truck will miss its slot, and why.",
-      "That is the real opportunity: AI that turns location data into the answer to the question the user was already asking.",
-      "## Where it goes wrong",
-      "Confident wrong answers are the first risk, because a hallucinated pin costs a failed delivery and a customer's trust in one go. The second is a bias towards well-mapped places: a model trained mostly on metro data may fail in smaller towns, where the need is greatest. The third is privacy. More understanding means more sensitive location data, so retention and consent have to be designed in, not added later.",
-      "## What I would measure",
-      "First-attempt delivery rate, the clearest sign the address was understood. The distance between the predicted pin and the actual stop, at the median and the 90th percentile, city by city. The share of orders that needed a phone call to find the place. Arrival time error at the 90th percentile rather than the average, because users remember the worst one. And how often drivers override the suggested route.",
-      "## Three things to keep",
-      "In India the address is the product, so understand it before you optimise the route. Explanation is a feature, because people follow routes they understand. And build the feedback loop from the field on day one, or the model never gets better.",
     ],
   },
   {
@@ -176,7 +128,7 @@ export const writing: Piece[] = [
       "The pain is real too: unreliable output, deployments that break, context lost as projects grow, and code nobody asked for. The authors warn about pseudo-productivity, faster output that creates more work rather than better work. One participant put the healthy version in a sentence: I'm the navigator; AI is the intern.",
       "## What changes for a PM",
       "The PRD becomes a companion rather than the source of truth. When stakeholders can tap through a flow, the written spec stops being where alignment happens and becomes where decisions are recorded: the why, the edge cases, the metric.",
-      "Reviews get better questions. With a static mockup, people debate colours. With a working prototype they find the dead ends: what happens when the payment fails, and how does the driver see this?",
+      "Reviews get better questions. With a static mockup, people debate colours. With a working prototype they find the dead ends: what happens when the payment fails, and how does an admin see this?",
       "And a new failure mode appears. A prototype that works on a laptop looks finished, so stakeholders ask when it ships, and engineers inherit code that was never meant to survive. The study's participants saw the same thing: it works locally, but cloud deployment keeps breaking.",
       "## Five rules I work by",
       "### 1. Write the intent before the prompt",
@@ -190,7 +142,7 @@ export const writing: Piece[] = [
       "### 5. Time-box it",
       "If prompting takes longer than a whiteboard sketch would, stop and sketch.",
       "## My lens",
-      "I joined MapMyIndia as a developer and have done product work since March 2025, and I build with AI coding assistants, this site included. On a multi-role app I am prototyping now, a version that works on a phone lets stakeholders tap through every role before we commit to a spec. The conversations change: less can you add a button, more this role should not see that screen at all.",
+      "I started as a developer and have done product work since March 2025, and I build with AI coding assistants, this site included. On a multi-role app I am prototyping now, a version that works on a phone lets stakeholders tap through every role before we commit to a spec. The conversations change: less can you add a button, more this role should not see that screen at all.",
       "That is the value. Not that the prototype is fast, but that it moves the hard questions earlier, while they are still cheap to answer.",
       "## What I would measure",
       "Time from an idea to the first stakeholder feedback. How many flow changes are caught before development rather than after. And rework after handover: if it is climbing, prototypes are being mistaken for specs.",
