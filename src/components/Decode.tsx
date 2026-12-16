@@ -1,4 +1,4 @@
-import type { ElementType } from "react";
+import type { ComponentType, ElementType, ReactNode } from "react";
 
 /**
  * Plain text (2026-12-16). This used to scramble each label through random
@@ -17,5 +17,8 @@ export default function Decode({
   duration?: number;
   delay?: number;
 }) {
-  return <Tag className={className}>{children}</Tag>;
+  // ElementType covers every tag, including ones that take no children, so
+  // rendering it directly fails the type check (and with it `next build`).
+  const T = Tag as unknown as ComponentType<{ className?: string; children: ReactNode }>;
+  return <T className={className}>{children}</T>;
 }
