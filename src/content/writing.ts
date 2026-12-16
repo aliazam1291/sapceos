@@ -33,6 +33,73 @@ export type Piece = {
 
 export const writing: Piece[] = [
   /*
+   * Case study 05 (2026-12-16). Ali: "Write abt marketing trnds hiw it
+   * impacted companies like marketing strategies". Marketing, read from dated
+   * reporting and one survey, checked on the day:
+   * Food Dive / Marketing Dive (06 Nov 2025): Coca-Cola's Islam ElDessouky
+   * (global VP, creative strategy and content) on the AI holiday ad: "one of
+   * our top-tested ads in history, period" and "The masses, the audiences, do
+   * not necessarily look behind the technology". Marketing Dive (19 Nov 2026):
+   * the 2026 "Enjoy Joy" spots (WPP Open X, led by Ogilvy, directed by Paul
+   * Dektor) pivot away from generative AI; the earlier AI ads beat internal
+   * benchmarks but were divisive. Business Insider (Oct 2025): Aerie's 9 Oct
+   * Instagram pledge, 40,000+ likes, most popular post in a year per
+   * Metricool, non-Reel engagement up about 75% from 6 to 19 Oct. Marketing
+   * Brew (30 Mar 2026): the Pamela Anderson campaign, mostly paid media.
+   * EMARKETER (27 Jul 2026): Polaroid's "The best of summer is analog", Patricia
+   * Varella's quotes. DoubleVerify (29 Jul 2026): 22,000 consumers in 22
+   * markets; 42% say low-quality or uncanny AI ads would hurt their opinion of
+   * a brand, 56% cannot consistently tell AI content, 40% view polished AI ads
+   * positively. Valentino's "cheap" and "lazy" via Moneywise on Yahoo Finance
+   * (16 Aug 2026), which credits the BBC. No maps, logistics or delivery.
+   */
+  {
+    title: "The ad that tested well and still lost",
+    outlet: "Space OS",
+    date: "2026-12-16",
+    slug: "ai-ads-human-made",
+    href: "/writing/ai-ads-human-made",
+    cover: "/writing/ai-ads-human-made.jpg",
+    status: "published",
+    kind: "case study",
+    line: "Coca-Cola's AI holiday ad was one of its best-tested ever, and this year it made one with no AI. What Coca-Cola, Aerie and Polaroid show about AI in marketing, and how to score the signal an ad sends, not just the ad.",
+    keywords: [
+      "AI generated ads backlash",
+      "Coca-Cola AI Christmas ad",
+      "human made marketing trend",
+      "no AI pledge brands",
+      "AI in advertising 2026",
+      "marketing trends 2026",
+      "brand trust AI content",
+      "product manager case study AI",
+    ],
+    body: [
+      "In November 2025, Coca-Cola's head of creative strategy called its AI-made holiday ad \"one of our top-tested ads in history, period.\" A year later, its 2026 holiday ad has no generative AI in it at all. That reversal is the most useful marketing story of the year, because it shows the gap between what a marketing team measures and what customers notice.",
+      "## What happened",
+      "Coca-Cola made its 2024 and 2025 holiday ads with generative AI. The 2024 ad was widely called uncanny, and both years divided viewers. The company defended them: Islam ElDessouky, its global vice president for creative strategy and content, told [Marketing Dive](https://www.fooddive.com/news/why-coca-cola-keeps-pushing-limits-generative-ai-despite-backlash/804869/) that the 2025 ad \"scored off the charts\" in testing and that \"the masses, the audiences, do not necessarily look behind the technology.\"",
+      "In November 2026, Coca-Cola launched \"Enjoy Joy\", directed by Paul Dektor and made by WPP Open X with Ogilvy leading. [Marketing Dive](https://marketingdive.com/news/coca-cola-pivots-from-divisive-ai-generated-ads-for-holiday-campaign/875215) reports that it pivots away from generative AI, and that the earlier ads beat Coca-Cola's internal benchmarks but divided consumers. The report gives no reason from Coca-Cola, so read it as a change of course, not a confession.",
+      "Other brands went further and made \"no AI\" the message. On 9 October 2025, Aerie posted \"No AI-generated bodies or people. Real people only.\" [Business Insider](https://www.aol.com/articles/aeries-promise-not-ai-ads-203238272.html) reported over 40,000 likes, its most popular Instagram post in a year according to Metricool, and about 75% more engagement on its posts other than Reels between 6 and 19 October. In March 2026, [Aerie built a paid campaign](https://www.marketingbrew.com/stories/2026/03/30/aerie-doubles-down-on-its-no-ai-pledge-in-its-latest-campaign) with Pamela Anderson around the same promise.",
+      "Polaroid ran \"The best of summer is analog\" in June 2026, with a billboard on Coney Island beach that read \"Go jump in some water before the data centers drink it all up.\" Its creative director, Patricia Varella, told [EMARKETER](https://www.emarketer.com/content/how-polaroid-turned-digital-fatigue-brand-strategy): \"It's not a campaign against AI or against data centers.\" The campaign sells the instant photo as proof that a moment was real.",
+      "## Why a good test score was not enough",
+      "Customers are not rejecting AI everywhere. [DoubleVerify surveyed 22,000 consumers in 22 markets](https://doubleverify.com/company/newsroom/global-study-quality-matters-most-as-ai-transforms-online-content-and-advertising) in 2026. 40% view polished AI ads positively. But 42% said low-quality or \"uncanny\" AI ads would hurt their opinion of the brand, and 56% said they cannot reliably tell what is AI-made. People are unsure, and they judge the brand when they think they have spotted it.",
+      "That is why the test score and the reaction can both be right. A pre-test measures the ad: did people remember it, link it to the brand, want the product. The public reaction measures what the ad says about the brand. Holiday nostalgia, real bodies and luxury are categories where effort and care are part of what the customer is buying. When Valentino released an AI-made handbag campaign in late 2025, commenters called it \"cheap\" and \"lazy\", as [Moneywise reported](https://finance.yahoo.com/media-advertising/articles/valentino-coca-cola-faced-fierce-100000529.html), citing the BBC. Nobody said it was hard to remember.",
+      "## The framework: score the signal, not just the ad",
+      "Every piece of marketing carries two messages: what it says, and what the way it was made says about you. I would run three checks before putting AI in front of customers.",
+      "### 1. Ask what the making says",
+      "For each asset, ask whether the customer buys effort, craft or realness from you. A holiday film, a model's body and a luxury bag: yes. A size chart, a banner in twelve formats or a translated product page: no. Use AI freely where the seam is invisible and keep people on the work where the seam is the story.",
+      "### 2. Test the reaction, not just recall",
+      "Standard pre-tests ask whether the ad works. Add questions about whether it feels cheap, rushed or fake, and show it to a small public audience before a national launch. Read the replies, not just the scores.",
+      "### 3. Decide the stance on purpose",
+      "Aerie and Polaroid turned a position on AI into the campaign. That works when it matches what the brand already stood for: Aerie has refused to retouch models since 2014, and Polaroid sells physical photos. A brand that adopts \"human-made\" only as a slogan will be checked on it, so make the promise only if every asset can keep it.",
+      "## My lens",
+      "I work on in-app subscription billing, not advertising, but the lesson travels. When an AI writes something a customer will see, like a renewal reminder or an upgrade prompt, I now ask two questions: is it right, and what does it tell them about how much we cared.",
+      "## What I would measure",
+      "The share of negative replies in the first 48 hours, against the brand's usual level. How often people mention AI in replies without being asked. Brand lift split by whether viewers believed the ad was AI-made. Saves and shares against likes, because people pass on what they are proud to be seen with. And the time and money AI saved, so the trade is written down rather than assumed.",
+      "## Three things to keep",
+      "A test score measures the ad, and the audience judges the brand. Effort is part of the message in some categories, so know which ones are yours. And \"human-made\" is now a position brands can take, which means it is also a promise they can break.",
+    ],
+  },
+  /*
    * Case study 04 (2026-12-16). Ali, after the maps piece came down: "find
    * someother topic ... something like this but other field or sector".
    * Healthcare, read from two dated papers, checked on the day:
