@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   // the title and description name the work, not the employer or product.
   title: { absolute: `${profile.name} — Product Manager Portfolio · New Delhi` },
   description:
-    "Associate Project Owner shipping products used by 6,500+ people, including self-serve billing with 4× collections and 80% less manual work. Founder of DumbMoney. Open to APM and PM roles.",
+    "Product manager who designs and builds: products used by 6,500+ people, including self-serve billing with 4× collections and 80% less manual work. Founder of DumbMoney. Open to APM and PM roles.",
   keywords: allKeywords,
   alternates: { canonical: "/" },
 };

@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/site";
  * opposite of what a site waiting to be recrawled needs. Bump CONTENT_DATE
  * when page copy changes; a mission with its own `updated` overrides it.
  */
-const CONTENT_DATE = new Date("2026-12-16");
+const CONTENT_DATE = new Date("2026-12-17");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 

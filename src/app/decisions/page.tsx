@@ -7,7 +7,7 @@ import { decisions } from "@/content/decisions";
 import { breadcrumbJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "Flight Rules — Product Decisions · Ali Azam Kazmi" },
+  title: { absolute: "Product Principles — How I Decide · Ali Azam Kazmi" },
   description:
     "Seven product management principles Ali Azam Kazmi used on shipped work — states before screens, PRDs early, manual processes replaced — each with evidence.",
   alternates: { canonical: "/decisions" },

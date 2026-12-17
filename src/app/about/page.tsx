@@ -14,9 +14,9 @@ import { identityKeywords, keywordsFor, placeKeywords, roleKeywords } from "@/li
 import { jsonLd, personId, withOpenGraph } from "@/lib/seo";
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "About Ali Azam Kazmi — Associate Project Owner, Delhi" },
+  title: { absolute: "About Ali Azam Kazmi — Product Manager, New Delhi" },
   description:
-    "Writes the PRD, then builds it. Product & platform at MapMyIndia (fleet telematics, 200,000+ users), founder & CPO of DumbMoney, Smaak.ux. B.Tech CSE, SRM.",
+    "Product manager who writes the PRD, then builds it. Owns three live products, including billing with 4× collections. Founder & CPO of DumbMoney, runs Smaak.ux. B.Tech CSE, SRM.",
   keywords: keywordsFor(identityKeywords, roleKeywords, placeKeywords, ["about Ali Azam Kazmi", "product owner bio", "Smaak.ux founder"]),
   alternates: { canonical: "/about" },
 });

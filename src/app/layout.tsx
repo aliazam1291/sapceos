@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   // Installable (2026-09-22): the phone shell is an app shell, so the site
   // can go on a home screen as one — standalone, the ship as its icon.
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Space OS" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Ali Azam Kazmi" },
   title: {
     default: `${profile.name} — Product Manager Portfolio · New Delhi`,
     template: `%s — ${profile.name}`,
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   description:
     // Leads with the substance, not the job search (external SEO audit,
     // 2026-09-20): what was built, for whom, and the venture.
-    "Associate Project Owner shipping products used by 6,500+ people, including self-serve billing with 4× collections and 80% less manual work. Founder of DumbMoney. Open to APM and PM roles.",
-  applicationName: "Space OS",
+    "Product manager who designs and builds: products used by 6,500+ people, including self-serve billing with 4× collections and 80% less manual work. Founder of DumbMoney. Open to APM and PM roles.",
+  applicationName: profile.name,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   keywords: allKeywords,
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: `${profile.name} — Space OS`,
+    siteName: `${profile.name} — Product Manager`,
     locale: "en_IN",
     url: siteUrl,
   },
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     // The feed, declared so readers and aggregators discover it (2026-09-23).
-    types: { "application/rss+xml": [{ url: "/feed.xml", title: "Space OS — essays and field notes" }] },
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: `${profile.name} — essays and notes` }] },
   },
   robots: {
     index: true,

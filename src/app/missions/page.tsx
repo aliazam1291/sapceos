@@ -14,7 +14,7 @@ import SuccessBoard from "@/components/SuccessBoard";
 import { boardRows } from "@/lib/success";
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "Missions — Product Case Studies · Ali Azam Kazmi" },
+  title: { absolute: "Projects — Product Case Studies · Ali Azam Kazmi" },
   description:
     "Ten product case studies: Vahan Shakti (200,000+ users), Mappls Shop, Intouch. The problem, the PRD, the prioritisation calls, what shipped, what it measured.",
   keywords: keywordsFor(identityKeywords, roleKeywords, domainKeywords, skillKeywords),

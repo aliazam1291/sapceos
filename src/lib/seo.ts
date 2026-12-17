@@ -60,7 +60,7 @@ export function personJsonLd() {
     image: `${siteUrl}/images/ali.jpg`,
     jobTitle: profile.currentRole,
     description:
-      "Associate Project Owner at MapMyIndia since July 2026, doing product work there since March 2025: owns Mappls Shop, Mappls Intouch and Indane Yatra Mitra as their associate product manager, on enterprise fleet and telematics platforms; founder and CPO of DumbMoney. Seeking Associate Product Manager and Product Manager roles.",
+      "Product manager in New Delhi: Associate Project Owner since July 2026, doing product work since March 2025, owning three live products as their associate product manager; founder and CPO of DumbMoney. Seeking Associate Product Manager and Product Manager roles.",
     worksFor: {
       "@type": "Organization",
       name: "MapMyIndia",
@@ -98,7 +98,7 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     "@id": siteId,
     url: siteUrl,
-    name: `${profile.name} — Space OS`,
+    name: `${profile.name} — Product Manager Portfolio`,
     description: "Product management portfolio of Ali Azam Kazmi: products owned, designed, built and shipped, with case studies.",
     keywords: [...domainKeywords, ...contentKeywords].join(", "),
     inLanguage: "en",
