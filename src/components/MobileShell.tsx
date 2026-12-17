@@ -29,7 +29,7 @@ import styles from "./MobileShell.module.scss";
 
 const TABS = [
   { href: "/", label: "Home", icon: "/icons/ship-128.webp" },
-  { href: "/missions", label: "Projects", icon: "/icons/world-128.webp" },
+  { href: "/missions", label: "Work", icon: "/icons/world-128.webp" },
   { href: "/about", label: "About", icon: "/icons/ship-landed-128.webp" },
   { href: "/contact", label: "Contact", icon: "/icons/satellite-128.webp" },
 ] as const;

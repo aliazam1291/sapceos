@@ -8,8 +8,6 @@ import { orbitHasContent } from "@/content/orbit";
 import { lockScroll } from "@/lib/lenis";
 import { scrollMax } from "@/lib/scroll-signal";
 import NavOverview from "./NavOverview";
-import SoundToggle from "./SoundToggle";
-import ProjectsMenu from "./ProjectsMenu";
 import { plainName } from "@/content/pages";
 import styles from "./Nav.module.scss";
 
@@ -44,6 +42,14 @@ const routes = [
   { href: "/hire", label: "For Recruiters", plain: plainName["/hire"], group: "About me" },
   { href: "/faq", label: "Questions", plain: plainName["/faq"], group: "About me" },
   { href: "/contact", label: "Contact", plain: plainName["/contact"], group: "About me" },
+];
+
+// The dock's links (2026-12-16): the three places a recruiter goes, then
+// Contact and the résumé as the trailing actions.
+const primary = [
+  { href: "/missions", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/mission-history", label: "Experience" },
 ];
 
 export default function Nav() {
@@ -197,28 +203,20 @@ export default function Nav() {
               another link, and the page's own heading already says where
               you are. The full site list lives behind the Menu control. */}
 
-          {/* Every project by name, one click away (ProjectsMenu.tsx). */}
-          <ProjectsMenu className={styles.toggle} />
-
-          {/* Mission control: the ⌘K palette. Every destination from one
-              field; the key legend is the label, so a keyboard reader sees
-              the shortcut and everyone else sees a control. */}
-          <button
-            type="button"
-            className={styles.palette}
-            onClick={() => window.dispatchEvent(new Event("space:palette"))}
-            // The name starts with the visible "⌘K" (WCAG 2.5.3, label in
-            // name): a voice-control user says what they see. axe flagged
-            // the old name, which left the legend out, on every page.
-            aria-label="⌘K Search the site"
-            aria-keyshortcuts="Meta+K Control+K"
-            title="Go anywhere — ⌘K"
-          >
-            <kbd aria-hidden="true">⌘K</kbd> Search
-          </button>
-
-          {/* The room tone: off until asked. */}
-          <SoundToggle className={styles.sound} label={false} />
+          {/* 2026-12-16 (Ali: "the ux is too complicated"): five plain
+              links and nothing else. The projects menu, the search button,
+              the sound switch and the Menu panel left the dock; every other
+              page is in the footer, and ⌘K still opens search. */}
+          {primary.map((r) => (
+            <Link
+              key={r.href}
+              href={r.href}
+              className={styles.resume}
+              aria-current={isActive(r.href) ? "page" : undefined}
+            >
+              {r.label}
+            </Link>
+          ))}
 
           {/* Contact is promoted out of the list into the trailing action. */}
           <Link
@@ -228,20 +226,6 @@ export default function Nav() {
           >
             Contact
           </Link>
-
-          <button
-            type="button"
-            className={styles.toggle}
-            aria-expanded={open}
-            aria-controls="nav-overview"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className={styles.toggleGlyph} data-open={open || undefined} aria-hidden="true">
-              <i />
-              <i />
-            </span>
-            {open ? "Close" : "Menu"}
-          </button>
 
           {/* Straight to the resume. */}
           <a
