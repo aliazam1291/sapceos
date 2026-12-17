@@ -660,7 +660,9 @@
   display: grid;
   // Two columns on a phone (a four-row stack was a screen of numbers), four
   // across on a desktop.
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  // 10rem keeps a phone at two columns: at 8.5rem a 500px screen fit three
+  // and "200,000+" ran out of its cell (2026-12-17).
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 1px;
   margin: 0 0 var(--space-10);
   background: var(--line);

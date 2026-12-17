@@ -119,6 +119,9 @@
 .result {
   display: flex;
   flex-direction: column-reverse;
+  // In a reversed column flex-end is the top, so every number sits on the
+  // same line even when one label wraps to two lines on a phone.
+  justify-content: flex-end;
   gap: var(--space-1);
 }
 

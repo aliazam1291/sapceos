@@ -91,7 +91,7 @@ export default function ContactForm() {
           {state === "sending" ? "Transmitting…" : "Transmit"}
         </button>
         <p className={styles.status} role="status" aria-live="polite">
-          {state === "sent" ? "Received. CAPCOM will read it before the next orbit." : null}
+          {state === "sent" ? "Thanks, your message is in." : null}
           {state === "fallback" ? "The relay is offline here — your mail client has the message." : null}
           {state === "error" ? error : null}
         </p>

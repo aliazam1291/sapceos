@@ -4,7 +4,6 @@ import { Body, ButtonLink, NextStep, PageHeader, Row, Section, SectionHead, Stat
 import { plainName } from "@/content/pages";
 import ReportNav, { ReportLayout } from "@/components/ReportNav";
 import Hologram from "@/components/Hologram";
-import Comms from "@/components/Comms";
 import RelatedWriting from "@/components/RelatedWriting";
 import { sectionSlug } from "@/lib/slug";
 import { venture } from "@/content/venture";
@@ -64,9 +63,6 @@ export default function VenturePage() {
         lede={venture.premise}
         figure={<Hologram src={venture.cover} seed={venture.slug} tag="VENTURE" alt="DumbMoney — the deals catalogue on dumbmoney.in" priority />}
       />
-      <div className={ui.pageComms}>
-        <Comms at="venture" />
-      </div>
 
       <Section id="manifest" data-section="Manifest">
         <dl className={ui.manifest} data-reveal>
@@ -203,7 +199,7 @@ export default function VenturePage() {
           <ButtonLink href={venture.url} external primary>
             Visit dumbmoney.in
           </ButtonLink>
-          <ButtonLink href="/contact">Open a channel</ButtonLink>
+          <ButtonLink href="/contact">Get in touch</ButtonLink>
           <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external>
             Résumé (PDF)
           </ButtonLink>
