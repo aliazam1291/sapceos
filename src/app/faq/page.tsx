@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Comms from "@/components/Comms";
 import PageForm from "@/components/space/PageForm";
 import { ButtonLink, NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui";
 import { plainName } from "@/content/pages";
@@ -68,6 +69,9 @@ export default function FaqPage() {
         lede="What a first call usually opens with. Answered here so nobody has to ask, and so the answers are the same every time."
         figure={<PageForm form="station" label="A slowly turning wireframe relay station." size={240} />}
       />
+      <div className={ui.pageComms}>
+        <Comms at="faq" />
+      </div>
 
       <Section id="questions" data-section="Questions">
         <SectionHead

@@ -8,6 +8,7 @@ import InspectionBay, { InspectTrigger } from "@/components/InspectionBay";
 import { isInspectable, studioInspectItem } from "@/lib/inspect";
 import Bars from "@/components/Bars";
 import { gallery } from "@/content/gallery";
+import Comms from "@/components/Comms";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
 import { studio, studioAlso, studioKindLabel, studioPieces, studioServices, type StudioKind } from "@/content/studio";
 import { results } from "@/content/results";
@@ -146,6 +147,9 @@ export default function SmaakPage() {
         }
         figureWidth={360}
       />
+      <div className={ui.pageComms}>
+        <Comms at="studio" />
+      </div>
 
       <Section id="intro" data-section="The studio">
         <p className={styles.sub}>

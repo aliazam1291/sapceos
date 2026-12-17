@@ -80,9 +80,7 @@ export default function Comms({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, delay, gap]);
 
-  // Plain-language pass (2026-12-17): the mission-control chatter read as
-  // noise to visitors, so the log renders nothing. Lines stay in voice.ts.
-  if (!list.length || list.length > 0) return null;
+  if (!list.length) return null;
 
   return (
     <ol ref={ref} className={`${styles.log} ${className ?? ""}`} aria-label="Comms">

@@ -4,6 +4,8 @@ import InspectionBay, { InspectButton, InspectTrigger } from "@/components/Inspe
 import WorkFilter from "@/components/WorkFilter";
 import filterStyles from "@/components/WorkFilter.module.scss";
 import { isInspectable, studioInspectItem } from "@/lib/inspect";
+import RobotGuide from "@/components/RobotGuide";
+import Comms from "@/components/Comms";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, Status, ui } from "@/components/ui";
 import { plainName } from "@/content/pages";
 import { studio, studioAlso, studioKindLabel, studioPieces } from "@/content/studio";
@@ -74,6 +76,9 @@ export default function StudioPage() {
         lede="A product and design practice on the side of the day job. Ten clients across SaaS, creator brands, e-commerce, home décor and services — each one a brief, a decision about what to say first, and a thing that shipped."
         figure={<Hologram src={lead.cover} seed={lead.slug} tag="STUDIO" alt={`${lead.title} — ${studioKindLabel[lead.kind]}`} priority />}
       />
+      <div className={ui.pageComms}>
+        <Comms at="studio" />
+      </div>
 
       <Section id="clients" data-section="Clients">
         <Readout
@@ -98,6 +103,11 @@ export default function StudioPage() {
               </InspectButton>
             ) : null
           }
+        />
+        <RobotGuide
+          name="K-7"
+          idle={`Studio floor. ${clients.length} client bays and ${independent.length} of the founder's own. Hover one.`}
+          lines={Object.fromEntries(studioPieces.map((p, i) => [p.slug, `BAY ${String(i + 1).padStart(2, "0")} · ${p.title} · ${studioKindLabel[p.kind].toLowerCase()} · ${p.status === "client" ? "client" : "independent"}`]))}
         />
         <div className={ui.projectorGrid} data-work-scope="studio">
           {clients.map((p, i) => (

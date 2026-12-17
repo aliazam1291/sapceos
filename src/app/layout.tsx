@@ -8,7 +8,15 @@ import MotionProvider from "@/components/MotionProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import Atmosphere from "@/components/Atmosphere";
 import DeepSpace from "@/components/space/DeepSpace";
+import CometCursor from "@/components/space/CometCursor";
+import WarpOnNavigate from "@/components/space/WarpOnNavigate";
+import CompanionLoader from "@/components/space/CompanionLoader";
+import BootScreen from "@/components/BootScreen";
+import { dossier } from "@/content/portfolio";
+import Transition from "@/components/Transition";
 import CommandPaletteLoader from "@/components/CommandPaletteLoader";
+import SoundSystem from "@/components/SoundSystem";
+import Radio from "@/components/Radio";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 import { jsonLd, personJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -116,14 +124,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        {/* 2026-12-16 (Ali: "the ux is too complicated and there is no
-            proper flow"): the launch screen, the room tone, the radio, the
-            comet cursor, the warp between pages and the ship that followed
-            you are gone. What is left is the page itself. */}
+        {/* 2026-12-17 (Ali: "where did the galaxy go? ... can we keep
+            it?"): the space touches are back, kept out of a recruiter's way.
+            The launch plays only on request (?launch), sound and the radio
+            stay off until switched on, and the cursor and the ship skip
+            touch screens and reduced motion. */}
+        <BootScreen dossier={dossier()} />
         <MotionProvider />
+        {/* The room tone and the ship's engines. Opt-in; see SoundToggle. */}
+        <SoundSystem />
+        {/* Back in Black, through Spotify's own player. Mounts on request. */}
+        <Radio />
         <SmoothScroll />
         <DeepSpace />
+        <CometCursor />
+        <WarpOnNavigate />
+        {/* The ship that travels with you, every route. Loaded after first paint. */}
+        <CompanionLoader />
         <Atmosphere />
+        <Transition />
         <Nav />
         <MobileShell />
         {/* Mission control: ⌘K, every destination from one field. */}
