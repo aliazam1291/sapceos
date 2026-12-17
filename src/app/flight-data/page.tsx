@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Bars from "@/components/Bars";
+import Comms from "@/components/Comms";
 import PageForm from "@/components/space/PageForm";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
 import { plainName } from "@/content/pages";
@@ -40,10 +41,10 @@ import styles from "./flight-data.module.scss";
  */
 
 const description =
-  "The portfolio, measured: what Ali Azam Kazmi's ten missions were built with, what he owned on each, and how much has a number on file. Counted from content.";
+  "The portfolio, measured: what Ali Azam Kazmi's ten projects were built with, what he owned on each, and how much has a number on file. Counted from content.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Flight Data — Portfolio Analytics · Ali Azam Kazmi" },
+  title: { absolute: "Portfolio by the Numbers · Ali Azam Kazmi" },
   description,
   keywords: keywordsFor(
     ["portfolio analytics", "product metrics", "evidence coverage", "product manager data", "project statistics"],
@@ -86,6 +87,9 @@ export default function FlightDataPage() {
         lede="Every number on this page is counted from the site's own content at build time. Counts of work — not claims about its effect."
         figure={<PageForm form="crystal" label="A slowly turning wireframe lattice." size={240} />}
       />
+      <div className={ui.pageComms}>
+        <Comms at="flightData" />
+      </div>
 
       <Section id="counts" data-section="At a glance">
         <SectionHead label="01 / Inventory" title="What there is" />

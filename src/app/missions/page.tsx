@@ -4,17 +4,19 @@ import type { Metadata } from "next";
 import MissionFilter from "@/components/MissionFilter";
 import { plainName } from "@/content/pages";
 import RelatedWriting from "@/components/RelatedWriting";
+import RobotGuide from "@/components/RobotGuide";
 import Hologram from "@/components/Hologram";
 import Link from "next/link";
 import { NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
 import { missions } from "@/content/missions";
 import { results } from "@/content/results";
 import { domainKeywords, identityKeywords, keywordsFor, roleKeywords, skillKeywords } from "@/lib/keywords";
+import Comms from "@/components/Comms";
 import SuccessBoard from "@/components/SuccessBoard";
 import { boardRows } from "@/lib/success";
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "Missions — Product Case Studies · Ali Azam Kazmi" },
+  title: { absolute: "Projects — Product Case Studies · Ali Azam Kazmi" },
   description:
     "Ten product case studies: Vahan Shakti (200,000+ users), Mappls Shop, Intouch. The problem, the PRD, the prioritisation calls, what shipped, what it measured.",
   keywords: keywordsFor(identityKeywords, roleKeywords, domainKeywords, skillKeywords),
@@ -35,6 +37,9 @@ export default function MissionsPage() {
           <Hologram src={missions.find((m) => m.featured && m.cover)?.cover} seed="hangar" tag="" alt={`${missions.find((m) => m.featured && m.cover)?.title ?? "Mission"} — interface`} priority />
         }
       />
+      <div className={ui.pageComms}>
+        <Comms at="missions" />
+      </div>
 
       <Section id="success" data-section="Success">
         {/* Deck status: how much is on the deck, and the largest measured
@@ -66,6 +71,12 @@ export default function MissionsPage() {
               The numbers <span aria-hidden="true">&rarr;</span>
             </Link>
           }
+        />
+        {/* K-7 works the deck: hover a bay and it reads the manifest. */}
+        <RobotGuide
+          name="K-7"
+          idle={`Deck officer. ${missions.length} bays on the deck, all accounted for. Hover one.`}
+          lines={Object.fromEntries(missions.map((m, i) => [m.slug, `BAY ${String(i + 1).padStart(2, "0")} · ${m.title} · ${m.status === "active" ? "active" : "shipped"} · ${m.org}`]))}
         />
         <MissionFilter missions={missions} />
         <RelatedWriting href="/missions" />

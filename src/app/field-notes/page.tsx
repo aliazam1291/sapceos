@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import NoteFlight from "@/components/NoteFlight";
 import Drone from "@/components/Drone";
 import CaseStudyIndex from "@/components/CaseStudyIndex";
-import { NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
+import { NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui";
 import { fieldNotes } from "@/content/field-notes";
 import { missions } from "@/content/missions";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 import { jsonLd, personId, siteId } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
+import Comms from "@/components/Comms";
 import { plainName } from "@/content/pages";
 
 /*
@@ -78,6 +79,9 @@ export default function FieldNotesPage() {
         lede="Products I own and build at MapMyIndia, written up as problem, approach, ownership and results. Then six independent teardowns of products I don't work on."
         figure={<Drone src={fieldNotes[0].cover} seed={fieldNotes[0].slug} tag="FN-01" sub="case study" label={fieldNotes[0].title} priority />}
       />
+      <div className={ui.pageComms}>
+        <Comms at="fieldNotes" />
+      </div>
 
       <Section id="product-case-studies" data-section="My work">
         <SectionHead label="01 / My work" title="Product case studies" />

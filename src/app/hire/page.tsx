@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Comms from "@/components/Comms";
 import Crumbs from "@/components/Crumbs";
 import FaxTerminal from "@/components/FaxTerminal";
 import RecruiterManifest from "@/components/RecruiterManifest";
@@ -33,7 +34,7 @@ import styles from "./hire.module.scss";
 
 const title = "Hiring a Technical PM in New Delhi? · Ali Azam Kazmi";
 const description =
-  "The 30-second brief on Ali Azam Kazmi: owns three products at MapMyIndia, designs and builds them, 4× collections on Mappls Shop. Open to PM roles anywhere.";
+  "The 30-second brief on Ali Azam Kazmi, product manager: owns three live products, designs and builds them, 4× collections on a billing product. Open to PM roles anywhere.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -138,6 +139,9 @@ export default function HirePage() {
           </>
         }
       />
+      <div className={ui.pageComms}>
+        <Comms at="hire" />
+      </div>
 
       <Section id="glance" data-section="At a glance">
         <SectionHead label="01 / At a glance" title="What a first call asks" />
