@@ -110,11 +110,6 @@ export default function Footer() {
         </span>
         <span className={ui.footerRow}>
           <LocalTime />
-          {/* Every version-numbering scheme is a small lie about how finished
-              something is. This one just admits it. */}
-          <span title="Actually the third rewrite. Semver is a suggestion.">
-            Space OS · v1
-          </span>
         </span>
       </div>
     </footer>
