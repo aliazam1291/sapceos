@@ -66,6 +66,30 @@
   }
 }
 
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 0 0 var(--space-5);
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #05070a;
+}
+
+.coverImg {
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.6s var(--ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.card:hover .coverImg {
+  transform: scale(1.03);
+}
+
 .name {
   margin: 0 0 var(--space-1);
   font-size: var(--type-medium);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Comms from "@/components/Comms";
 import Crumbs from "@/components/Crumbs";
 import FaxTerminal from "@/components/FaxTerminal";
 import RecruiterManifest from "@/components/RecruiterManifest";
@@ -138,6 +139,9 @@ export default function HirePage() {
           </>
         }
       />
+      <div className={ui.pageComms}>
+        <Comms at="hire" />
+      </div>
 
       <Section id="glance" data-section="At a glance">
         <SectionHead label="01 / At a glance" title="What a first call asks" />
