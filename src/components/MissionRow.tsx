@@ -161,7 +161,7 @@ export default function MissionRow({
       <Hologram
         src={mission.cover}
         seed={mission.slug}
-        tag={`M-${String(index + 1).padStart(2, "0")}`}
+        tag=""
         alt={`${mission.title} — interface`}
         className={styles.holo}
       />

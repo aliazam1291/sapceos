@@ -83,8 +83,9 @@ export function PageHeader({
   return (
     <div className={styles.pageHeader} data-figure={figure ? "" : undefined}>
       <p className={styles.labelRule}>
-        <Decode>{label}</Decode>
-        {plain ? <span className={styles.labelPlain}>{plain}</span> : null}
+        {/* Plain-language pass (2026-12-17): the plain name alone, so every
+            page opens with what it is rather than its space-theme name. */}
+        <Decode>{plain ?? label}</Decode>
       </p>
       {/* The page title rises at FIRST PAINT, in CSS (2026-09-19). It was a
           GSAP SplitText reveal: the server-rendered title painted, then GSAP

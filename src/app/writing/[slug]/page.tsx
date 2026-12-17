@@ -119,7 +119,7 @@ export default async function WritingPiece({ params }: Params) {
         <AuthorBio />
         <div className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
           <ButtonLink href="/writing">← All writing</ButtonLink>
-          <ButtonLink href="/contact">Open a channel</ButtonLink>
+          <ButtonLink href="/contact">Get in touch</ButtonLink>
         </div>
       </Section>
 

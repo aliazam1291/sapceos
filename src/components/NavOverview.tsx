@@ -209,7 +209,7 @@ export default function NavOverview({
             <li>
               <Link href="/contact" className={styles.action} onClick={onClose}>
                 <span className={styles.actionIndex}>01</span>
-                <span>Open a channel</span>
+                <span>Get in touch</span>
                 <span className={styles.actionMeta}>Email → reply</span>
               </Link>
             </li>
