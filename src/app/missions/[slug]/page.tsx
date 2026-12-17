@@ -273,7 +273,7 @@ export default async function MissionReport({ params }: Params) {
         {/* The handoff: every report ends with the same three doors. */}
         <div className={ui.buttonRow} data-reveal>
           <ButtonLink href="/contact" primary>
-            Open a channel
+            Get in touch
           </ButtonLink>
           <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external>
             Résumé (PDF)

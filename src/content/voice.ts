@@ -103,13 +103,13 @@ export const comms = {
 export type CommsAt = keyof typeof comms;
 
 /** The footer's one line. No cookies on board — the site keeps one session in sessionStorage and a perf level in localStorage, nothing else. */
-export const footerLine = "No cookies on board. The ship remembers you for one session, politely.";
+export const footerLine = "No cookies and no tracking. The site only remembers your visit until you close the tab.";
 
 /** The boot log — one dry beat among the real readiness checks. */
 export const bootLine = "Buzzword filter armed";
 
 /** Mission control, the ⌘K palette (CommandPalette). The prompt and the empty state. */
 export const palette = {
-  prompt: "Where to, operator?",
-  nothing: "Nothing on the manifest by that name. Try a mission, a note, or a page.",
+  prompt: "Search projects, notes and pages",
+  nothing: "Nothing matches that. Try a project, a note or a page name.",
 } as const;

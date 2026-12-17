@@ -78,7 +78,7 @@ function buildEntries(): Entry[] {
     { id: "/hire", kind: "page", label: "Recruiter brief", meta: "The 30-second case, then the CV", href: "/hire", keywords: "hire recruiter hr brief product manager technical pm resume cv job" },
     { id: "/smaak", kind: "page", label: "Smaak.ux", meta: "The design studio", href: "/smaak", keywords: "smaak studio freelance design branding logo client work" },
     { id: "/about", kind: "page", label: "About", meta: "The operator", href: "/about", keywords: "bio profile who" },
-    { id: "/mission-history", kind: "page", label: "Mission history", meta: "Résumé · the flight log", href: "/mission-history", keywords: "resume cv experience career" },
+    { id: "/mission-history", kind: "page", label: "Experience", meta: "Résumé · every role, in order", href: "/mission-history", keywords: "resume cv experience career" },
     { id: "/galaxy", kind: "page", label: "Galaxy 3D", meta: "The interactive map", href: "/galaxy", keywords: "map explore" },
     { id: "/contact", kind: "page", label: "Open channel", meta: "Contact", href: "/contact", keywords: "contact email hire talk" },
     // The launch screen runs once per tab; this puts it back on.
@@ -280,10 +280,10 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
 
   return (
     <div className={styles.backdrop} onClick={(e) => e.target === e.currentTarget && close()}>
-      <div className={styles.panel} role="dialog" aria-modal="true" aria-label="Mission control">
+      <div className={styles.panel} role="dialog" aria-modal="true" aria-label="Search the site">
         <div className={styles.head}>
           <span className={styles.callsign} aria-hidden="true">
-            CAPCOM
+            Search
           </span>
           <span className={styles.prompt} aria-hidden="true">
             &gt;
@@ -313,7 +313,7 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
         <ul ref={list} id="palette-listbox" role="listbox" aria-label="Destinations" className={styles.list} data-lenis-prevent="">
           {flat.length === 0 ? (
             <li className={styles.empty} role="presentation">
-              <span className={styles.callsign}>CAPCOM</span> {voice.nothing}
+              {voice.nothing}
             </li>
           ) : (
             flat.map((entry, i) => {

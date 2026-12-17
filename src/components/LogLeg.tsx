@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Comms from "./Comms";
 import { Section, SectionHead } from "./ui";
 import { experience } from "@/content/profile";
 import styles from "./LogLeg.module.scss";
@@ -18,7 +17,7 @@ export default function LogLeg() {
     <Section id="log" data-section="Experience">
       <div className={styles.leg}>
         <SectionHead
-          label={`04 / Experience · ${experience.length} roles`}
+          label={`Experience · ${experience.length} roles`}
           title="Experience"
           action={
             <Link href="/mission-history" className={styles.all}>
@@ -26,7 +25,6 @@ export default function LogLeg() {
             </Link>
           }
         />
-        <Comms at="log" className={styles.comms} />
         <ol className={styles.route} aria-label="Roles, most recent first">
           {experience.map((job, i) => (
             <li key={`${job.org}-${job.period}`} className={`${styles.stop} flies`} data-flight={i % 2 ? "right" : "left"} style={{ "--lag": `${i * 6}%` } as React.CSSProperties}>

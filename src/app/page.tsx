@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
-import MagneticButton from "@/components/MagneticButton";
-import MissionFlight from "@/components/MissionFlight";
 import PortfolioHero from "@/components/PortfolioHero";
-import Toolkit from "@/components/Toolkit";
-import Building from "@/components/Building";
-import LeadCase from "@/components/LeadCase";
-import { dossier } from "@/content/portfolio";
+import CaseStudies from "@/components/CaseStudies";
+import ResultsRow from "@/components/ResultsRow";
 import LogLeg from "@/components/LogLeg";
-import StudioLeg from "@/components/StudioLeg";
-import DroneBay from "@/components/DroneBay";
-import Singularity from "@/components/Singularity";
-import Visitor from "@/components/Visitor";
-import Landing from "@/components/Landing";
-import { ui } from "@/components/ui";
+import Toolkit from "@/components/Toolkit";
+import ContactBand from "@/components/ContactBand";
+import { dossier } from "@/content/portfolio";
 import { profile } from "@/content/profile";
-import { featuredMissions } from "@/content/missions";
-import { fieldNotes } from "@/content/field-notes";
-import { results } from "@/content/results";
 import { allKeywords } from "@/lib/keywords";
 
 export const metadata: Metadata = {
@@ -40,97 +30,32 @@ export const metadata: Metadata = {
 };
 
 /*
- * The front door, as a flow (2026-10-31). Ali: "think about the flow of the
- * entire website, make it easy for users — it's too complex", then "think
- * like a pro for user flow".
+ * The front door, as one flow a recruiter reads in seconds (2026-12-16).
+ * Ali: "i think the ux is too complicated and there is no proper flow",
+ * then "Build it" to this order:
  *
- * Who comes, and what they came to do: a recruiter (30–90 s: who, what
- * role, the résumé, how to reach him), a hiring manager (minutes: the work,
- * whether it worked, the experience, how he thinks), a client of the
- * studio (the design). So the page answers their questions in the order
- * they ask them — one section per question, a summary here and the depth
- * one link away — and every section ends on its door:
+ *   Intro         who he is, what he wants, two ways forward   PortfolioHero
+ *   Case studies  three projects: problem, his part, results    CaseStudies
+ *   Results       four measured numbers in a row                ResultsRow
+ *   Experience    the roles, most recent first                  LogLeg
+ *   Skills        the five tools he builds with                 Toolkit
+ *   Contact       one main action, the email, the résumé        ContactBand
  *
- *   01 Intro        who, what role, the counts, the résumé   PortfolioHero
- *      Product work Mappls Shop as problem → did → result,     LeadCase
- *                   then the rest he owned, as a list
- *                   + now: the toolkit (and the ace), what he is building
- *   02 Work         five projects, one world at a time       → all projects
- *   03 Results      the measured numbers                     → the full ledger
- *   04 Experience   the roles on a route                     → the full history
- *   05 Design       the work in the dome                     → the studio
- *   06 Case studies three, carried in by drone               → essays, decisions
- *   07 Contact      the ship lands; the CTA is on the pad
- *
- * Measured before (1440×900): 24 screens, 14 sections, contact at screen
- * 22, the flight alone 7 screens. Operator, Hangar, the Impact ledger,
- * Flight rules and Dispatches left this page for the pages they summarise
- * (/about, /missions, /about#impact, /decisions, /writing) — moved, not
- * deleted. Labels in the rail and the section heads are plain words.
- * Re-plot HOME_PLAN (Companion.tsx) from tools/sections-uat.mjs when a
- * section moves.
+ * Off the home page, not deleted: the galaxy flight (/galaxy and every
+ * project on /missions), the black hole (/about#impact), the design dome
+ * (/studio), the drone case studies (/field-notes) and "what I'm building"
+ * (/dumbmoney). Each section carries `data-section`, so the right-edge
+ * rail counts six and follows the page.
  */
 export default function Home() {
   return (
     <>
-      {/* 01 — Intro: whose portfolio this is, before anything flies. */}
       <PortfolioHero data={dossier()} />
-
-      {/* Product work (2026-12-14): the lead case in problem, what I did,
-          result form, and the rest of the product work as a list, before
-          the toolkit. A recruiter reads the PM story on the first scroll. */}
-      <LeadCase />
-
-      {/* Still the intro — what he builds with, and what he is building now. */}
-      <Toolkit />
-      <Building />
-
-      {/* 02 — Work: the galaxy pins, and scrolling flies you from world to
-          world; the opener offers all the projects instead. */}
-      <MissionFlight missions={featuredMissions} />
-
-      {/* 03 — Results: the measured numbers orbit the black hole. The
-          page's one showreel moment: it arrives framed and opens to full
-          bleed. The full ledger is on /about. */}
-      <Singularity
-        label="03 / Results"
-        title="Measured results"
-        lede="Numbers measured on products I shipped. The bigger the number, the bigger its orbit."
-        more={{ href: "/about#impact", label: "All results" }}
-        masses={results
-          .filter((r) => r.kind === "scale")
-          .slice(0, 5)
-          .map((r) => ({
-            label: r.label,
-            value: r.value,
-            weight: Math.log10(r.magnitude) / Math.log10(600000),
-          }))}
-      />
-
-      {/* 04 — Experience: the résumé as a route. */}
+      <CaseStudies />
+      <ResultsRow />
       <LogLeg />
-
-      {/* 05 — Design: the work, hung in the dome. */}
-      <StudioLeg />
-
-      {/* 06 — Case studies: how he thinks, carried in; the essays and the
-          decisions one link away. */}
-      <DroneBay notes={fieldNotes.slice(0, 3)} />
-
-      {/* 07 — Contact: the ship lands, and the door out is on the pad. */}
-      <Landing label="07 / Contact" section="Contact" statement="I learn whatever I need to build the thing I think should exist.">
-        <div className={ui.buttonRow}>
-          <Visitor>
-            <MagneticButton href="/contact" primary>
-              Get in touch
-            </MagneticButton>
-          </Visitor>
-          <MagneticButton href="/Ali_Azam_Kazmi_.pdf" external>
-            Résumé (PDF)
-          </MagneticButton>
-          <MagneticButton href="/mission-history">Experience</MagneticButton>
-        </div>
-      </Landing>
+      <Toolkit />
+      <ContactBand />
     </>
   );
 }

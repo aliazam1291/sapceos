@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Beacons from "@/components/Beacons";
 import PageForm from "@/components/space/PageForm";
-import { NextStep, PageHeader, Section, ui } from "@/components/ui";
+import { NextStep, PageHeader, Section } from "@/components/ui";
 import { plainName } from "@/content/pages";
 import { decisions } from "@/content/decisions";
 import { breadcrumbJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
-import Comms from "@/components/Comms";
 
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Flight Rules — Product Decisions · Ali Azam Kazmi" },
@@ -40,9 +39,6 @@ export default function DecisionsPage() {
         lede="Seven calls, each with the fact it came from. What I did when the answer was not in the spec."
         figure={<PageForm form="probe" label="A slowly turning wireframe probe." size={240} />}
       />
-      <div className={ui.pageComms}>
-        <Comms at="decisions" />
-      </div>
       <Section>
         <Beacons items={decisions} headingLevel="h2" />
       </Section>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import NoteFlight from "@/components/NoteFlight";
 import Drone from "@/components/Drone";
 import CaseStudyIndex, { missionRow, pieceRow, ventureRow } from "@/components/CaseStudyIndex";
-import { NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui";
+import { NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
 import { fieldNotes } from "@/content/field-notes";
 import { missions } from "@/content/missions";
 import { venture } from "@/content/venture";
@@ -11,7 +11,6 @@ import { listedWriting } from "@/content/writing";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 import { jsonLd, personId, siteId } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
-import Comms from "@/components/Comms";
 import { plainName } from "@/content/pages";
 
 /*
@@ -90,9 +89,6 @@ export default function FieldNotesPage() {
         lede="Products I own, written up as problem, approach, ownership and results. Then AI case studies, and teardowns of products I don't work on."
         figure={<Drone src={fieldNotes[0].cover} seed={fieldNotes[0].slug} tag="FN-01" sub="case study" label={fieldNotes[0].title} priority />}
       />
-      <div className={ui.pageComms}>
-        <Comms at="fieldNotes" />
-      </div>
 
       <Section id="product-case-studies" data-section="My work">
         <SectionHead label="01 / My work" title="Product case studies" />

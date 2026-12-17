@@ -4,8 +4,6 @@ import InspectionBay, { InspectButton, InspectTrigger } from "@/components/Inspe
 import WorkFilter from "@/components/WorkFilter";
 import filterStyles from "@/components/WorkFilter.module.scss";
 import { isInspectable, studioInspectItem } from "@/lib/inspect";
-import RobotGuide from "@/components/RobotGuide";
-import Comms from "@/components/Comms";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, Status, ui } from "@/components/ui";
 import { plainName } from "@/content/pages";
 import { studio, studioAlso, studioKindLabel, studioPieces } from "@/content/studio";
@@ -76,9 +74,6 @@ export default function StudioPage() {
         lede="A product and design practice on the side of the day job. Ten clients across SaaS, creator brands, e-commerce, home décor and services — each one a brief, a decision about what to say first, and a thing that shipped."
         figure={<Hologram src={lead.cover} seed={lead.slug} tag="STUDIO" alt={`${lead.title} — ${studioKindLabel[lead.kind]}`} priority />}
       />
-      <div className={ui.pageComms}>
-        <Comms at="studio" />
-      </div>
 
       <Section id="clients" data-section="Clients">
         <Readout
@@ -103,11 +98,6 @@ export default function StudioPage() {
               </InspectButton>
             ) : null
           }
-        />
-        <RobotGuide
-          name="K-7"
-          idle={`Studio floor. ${clients.length} client bays and ${independent.length} of the founder's own. Hover one.`}
-          lines={Object.fromEntries(studioPieces.map((p, i) => [p.slug, `BAY ${String(i + 1).padStart(2, "0")} · ${p.title} · ${studioKindLabel[p.kind].toLowerCase()} · ${p.status === "client" ? "client" : "independent"}`]))}
         />
         <div className={ui.projectorGrid} data-work-scope="studio">
           {clients.map((p, i) => (
@@ -168,7 +158,7 @@ function Piece({ piece, index }: { piece: (typeof studioPieces)[number]; index: 
   return (
     <article className={`${ui.projectorCell} flies`} data-bay={piece.slug} data-group={piece.kind} data-flight={index % 2 ? "right" : "left"}>
       <div className={ui.cardTop}>
-        <span className={ui.entryIndex}>BAY {String(index + 1).padStart(2, "0")}</span>
+        <span className={ui.entryIndex}>{String(index + 1).padStart(2, "0")}</span>
         <Status idle={piece.status !== "client"}>{piece.status === "client" ? "Client" : "Independent"}</Status>
       </div>
 

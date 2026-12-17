@@ -93,7 +93,24 @@ export default function SectionGuide() {
     );
 
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    // The last section is often too short to reach the middle band before the
+    // page runs out, so at the very bottom the last section is the current one.
+    const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (!atBottom) return;
+      const last = els.length - 1;
+      if (activeRef.current === last) return;
+      activeRef.current = last;
+      setActive(last);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [entries]);
 
   if (entries.length < 2) return null;

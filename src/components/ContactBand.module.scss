@@ -1,0 +1,73 @@
+@use "../styles/tokens.scss" as *;
+
+.wrap {
+  @include shell;
+  padding-block: var(--space-16) var(--space-20);
+}
+
+.label {
+  @include mono-label;
+  margin: 0 0 var(--space-3);
+  color: var(--accent);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--type-massive);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.lede {
+  margin: 0 0 var(--space-8);
+  max-width: 48ch;
+  font-size: var(--type-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+.primary {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  background: rgba(60, 221, 158, 0.1);
+  transition: background var(--dur-fast) var(--ease-out);
+
+  @include hover-only {
+    &:hover {
+      background: rgba(60, 221, 158, 0.18);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.link {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+
+  @include hover-only {
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}

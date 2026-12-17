@@ -21,17 +21,24 @@ import styles from "./MobileShell.module.scss";
  * in the chrome like a status icon instead of flying across a single
  * full-width text column, which is the only air a phone has.
  *
- * Tab icons are the site's own 3D renders (public/icons, from the icon
- * lab): the ship is home, a world is a mission, the landed ship is the
- * operator (Touchdown introduces him), the relay satellite is the open
- * channel. The Menu glyph is wireframe, as instruments are.
+ * Tab icons are plain line symbols (house, briefcase, person, envelope) so
+ * each tab says what it opens at a glance. The Menu glyph is a grid.
  */
 
+// Plain line icons (2026-12-17): the 3D renders read as decoration at 28px
+// on a phone, so each tab now shows the everyday symbol for what it opens.
+const ICONS = {
+  home: "M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z",
+  work: "M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM4 12.5h16",
+  about: "M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20a7 7 0 0 1 14 0",
+  contact: "M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5zM4.5 7l7.5 6 7.5-6",
+} as const;
+
 const TABS = [
-  { href: "/", label: "Home", icon: "/icons/ship-128.webp" },
-  { href: "/missions", label: "Projects", icon: "/icons/world-128.webp" },
-  { href: "/about", label: "About", icon: "/icons/ship-landed-128.webp" },
-  { href: "/contact", label: "Contact", icon: "/icons/satellite-128.webp" },
+  { href: "/", label: "Home", icon: ICONS.home },
+  { href: "/missions", label: "Work", icon: ICONS.work },
+  { href: "/about", label: "About", icon: ICONS.about },
+  { href: "/contact", label: "Contact", icon: ICONS.contact },
 ] as const;
 
 // What the top bar calls the screen you are on.
@@ -122,8 +129,9 @@ export default function MobileShell() {
       <nav className={styles.tabBar} aria-label="Primary (mobile)">
         {TABS.map((t) => (
           <Link key={t.href} href={t.href} className={styles.tab} aria-current={isActive(t.href) ? "page" : undefined} data-active={isActive(t.href) || undefined}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={t.icon} alt="" aria-hidden="true" width={28} height={28} className={styles.tabIcon} decoding="async" />
+            <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true" className={styles.tabIcon}>
+              <path d={t.icon} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             <span className={styles.tabLabel}>{t.label}</span>
           </Link>
         ))}
