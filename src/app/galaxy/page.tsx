@@ -6,8 +6,8 @@ import GalaxyClientLoader from "./GalaxyClientLoader";
 import styles from "./galaxyPage.module.scss";
 
 export const metadata: Metadata = {
-  title: "Galaxy — Interactive 3D Map of the Work",
-  description: "An interactive WebGL galaxy where every star system is one of Ali Azam Kazmi's products. Fly between missions, open their reports.",
+  title: "Galaxy — Interactive 3D View of the Work",
+  description: "An interactive WebGL galaxy where every star system is one of Ali Azam Kazmi's products. Fly between projects and open their case studies.",
   keywords: keywordsFor(genreKeywords, identityKeywords),
   alternates: { canonical: "/galaxy" },
   // Thin by nature (2026-11-18, SEO audit: 12 words of text): an interactive

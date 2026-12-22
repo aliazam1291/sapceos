@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getMission } from "@/content/missions";
 import styles from "./CaseStudies.module.scss";
@@ -13,7 +14,7 @@ import styles from "./CaseStudies.module.scss";
  * Every line is read from content/missions.ts, so a number here can never
  * disagree with the case study it links to.
  */
-const SLUGS = ["mappls-shop-admin", "intouch", "vahan-shakti"];
+const SLUGS = ["intouch", "mappls-shop-admin", "indane-yatra-mitra"];
 
 export default function CaseStudies() {
   const cases = SLUGS.map((slug) => getMission(slug)).filter((m): m is NonNullable<typeof m> => Boolean(m));
@@ -33,6 +34,14 @@ export default function CaseStudies() {
           const results = (m.results ?? m.signals).slice(0, 3);
           return (
             <li key={m.slug} className={styles.card}>
+              {/* Every case study shows the product (2026-12-17, Ali: "why are
+                  there no images for any of the projects?"). Decorative here:
+                  the title beside it names the project. */}
+              {m.cover ? (
+                <div className={styles.cover}>
+                  <Image src={m.cover} alt="" fill sizes="(max-width: 960px) 92vw, 30vw" className={styles.coverImg} />
+                </div>
+              ) : null}
               <h3 className={styles.name}>
                 <Link href={`/missions/${m.slug}`} className={styles.cardLink}>
                   {m.title}

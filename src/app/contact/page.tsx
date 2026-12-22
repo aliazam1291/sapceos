@@ -6,6 +6,7 @@ import CopyLink from "@/components/CopyLink";
 import Satellite from "@/components/space/Satellite";
 import GravityGrid from "@/components/space/GravityGrid";
 import { links, lookingFor, profile } from "@/content/profile";
+import Comms from "@/components/Comms";
 import ContactForm from "@/components/ContactForm";
 import RecruiterManifest from "@/components/RecruiterManifest";
 import { plainName } from "@/content/pages";
@@ -53,6 +54,9 @@ export default function ContactPage() {
           </>
         }
       />
+      <div className={ui.pageComms}>
+        <Comms at="contact" />
+      </div>
 
       {/* Every way to reach the operator, as masses — click one to open it. */}
       <GravityGrid

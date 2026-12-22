@@ -8,6 +8,7 @@ import { orbitHasContent } from "@/content/orbit";
 import { lockScroll } from "@/lib/lenis";
 import { scrollMax } from "@/lib/scroll-signal";
 import NavOverview from "./NavOverview";
+import SoundToggle from "./SoundToggle";
 import { plainName } from "@/content/pages";
 import styles from "./Nav.module.scss";
 
@@ -240,6 +241,35 @@ export default function Nav() {
           >
             Résumé <span aria-hidden="true">&#8599;</span>
           </a>
+
+          {/* Back on 2026-12-17 (Ali: "a lot of cool UI things have left"):
+              search, the sound switch (off until asked) and the full map. */}
+          <button
+            type="button"
+            className={styles.palette}
+            onClick={() => window.dispatchEvent(new Event("space:palette"))}
+            aria-label="⌘K Search the site"
+            aria-keyshortcuts="Meta+K Control+K"
+            title="Go anywhere — ⌘K"
+          >
+            <kbd aria-hidden="true">⌘K</kbd> Search
+          </button>
+
+          <SoundToggle className={styles.sound} label={false} />
+
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls="nav-overview"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className={styles.toggleGlyph} data-open={open || undefined} aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
       </nav>
 

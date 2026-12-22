@@ -5,18 +5,21 @@ import { plainName } from "@/content/pages";
 import { ButtonLink, PageHeader, Row, Section, SectionHead, TagRow, ui } from "@/components/ui";
 import { education, leadership, profile, skills } from "@/content/profile";
 import MatrixPortrait from "@/components/space/MatrixPortrait";
+import CareerLoop from "@/components/CareerLoop";
 import RecruiterManifest from "@/components/RecruiterManifest";
 import Impact from "@/components/Impact";
 import LoopSequence from "@/components/LoopSequence";
+import Landing from "@/components/Landing";
 import ClientGrid from "@/components/ClientGrid";
 import Transmissions from "@/components/Transmissions";
 import { identityKeywords, keywordsFor, placeKeywords, roleKeywords } from "@/lib/keywords";
 import { jsonLd, personId, withOpenGraph } from "@/lib/seo";
+import Comms from "@/components/Comms";
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "About Ali Azam Kazmi — Associate Project Owner, Delhi" },
+  title: { absolute: "About Ali Azam Kazmi — Product Manager, New Delhi" },
   description:
-    "Ali Azam Kazmi writes the PRD, designs the flow and builds it. Owns three products, founder & CPO of DumbMoney, runs Smaak.ux. Open to APM and PM roles.",
+    "Product manager who writes the PRD, then builds it. Owns three live products, founder & CPO of DumbMoney, runs Smaak.ux. Open to APM and PM roles.",
   keywords: keywordsFor(identityKeywords, roleKeywords, placeKeywords, ["about Ali Azam Kazmi", "product owner bio", "Smaak.ux founder"]),
   alternates: { canonical: "/about" },
 });
@@ -43,6 +46,9 @@ export default function AboutPage() {
         lede={`${profile.title} · ${profile.location} · Also: co-founder of DumbMoney`}
         figure={<MatrixPortrait src="/images/ali-480.webp" alt={profile.name} size={220} cells={56} />}
       />
+      <div className={ui.pageComms}>
+        <Comms at="about" />
+      </div>
 
       <Section>
 
@@ -75,6 +81,10 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      {/* The airframe: the ship lands and its parts introduce the operator,
+          with the loadout underneath. The same walkaround as the end of the
+          home page — this is the operator's page, so it belongs here too. */}
+      <Landing label="The airframe" section="Airframe" />
 
       {/* The ledger and the ownership matrix, then the operating loop — both
           moved here when the home page was cut to the flight. */}
@@ -98,6 +108,18 @@ export default function AboutPage() {
         <ClientGrid />
       </Section>
 
+      {/* The loop is the answer to "what does he actually do", and it is the
+          one piece of PROFILE.md that states the differentiator outright.
+          Placed straight after the prose, before the credentials — it belongs
+          with the argument, not with the record. */}
+      <Section id="loop" data-section="The loop">
+        <SectionHead
+          label="How the work goes"
+          title="Problem in, problem out"
+          action={undefined}
+        />
+        <CareerLoop />
+      </Section>
 
       <Section id="education" data-section="Education">
         <SectionHead label="Education" title="Where the foundations came from" />

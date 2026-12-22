@@ -7,9 +7,11 @@ import type { Mission } from "./types";
 // sentinel used to sit in the three active Outcomes; it rendered as an
 // editorial "needs input" flag to the public, 2026-09-19.)
 
-export const missions: Mission[] = [
+const missionList: Mission[] = [
   {
     slug: "technician-app",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/technician-app.svg",
     group: "platform",
     measure: ["Time per job, installation to close", "Error rate on job state changes", "Technician adoption across regions"],
     title: "Technician App",
@@ -76,6 +78,8 @@ export const missions: Mission[] = [
   },
   {
     slug: "mappls-shop-admin",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/mappls-shop-admin.svg",
     group: "owned",
     seo: {
       description: "Mappls Shop case study: subscription billing that cut manual ops work 80% and grew collections 4×. Product owner Ali Azam Kazmi, MapMyIndia.",
@@ -180,6 +184,8 @@ export const missions: Mission[] = [
   },
   {
     slug: "iocl-geortd",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/iocl-geortd.svg",
     group: "client",
     results: [{ value: "30,000+", label: "Routes injected", source: "Amazon S3 pipeline" }],
     measure: ["Route accuracy against ground truth", "Pipeline throughput per run"],
@@ -613,7 +619,10 @@ export const missions: Mission[] = [
   },
   {
     slug: "indane-yatra-mitra",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/indane-yatra-mitra.svg",
     group: "owned",
+    featured: true,
     seo: {
       description: "Indane Yatra Mitra case study: LPG tanker tracking for Indian Oil, built at MapMyIndia. Rated 4.5 on Google Play. Product owner Ali Azam Kazmi.",
       keywords: ["LPG tanker tracking app", "Indian Oil fleet app", "Indane Yatra Mitra", "fleet safety app case study", "role-based access UX"],
@@ -862,6 +871,8 @@ export const missions: Mission[] = [
   // product's logic, never charts of real data.
   {
     slug: "driver-safety",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/driver-safety.svg",
     group: "client",
     seo: {
       description: "Driver Safety PRD case study: turning fleet telematics alerts into one decision for VinFast and SM Green managers. Written and built by Ali Azam Kazmi.",
@@ -951,6 +962,8 @@ export const missions: Mission[] = [
   },
   {
     slug: "tata-power-contracts",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/tata-power-contracts.svg",
     group: "client",
     seo: {
       description: "Contract dashboard case study for Tata Power: fixing utilization so a vehicle on pace never looks under-used mid-month. Product design by Ali Azam Kazmi.",
@@ -1049,6 +1062,8 @@ export const missions: Mission[] = [
   },
   {
     slug: "toyota-device-health",
+    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
+    cover: "/missions/toyota-device-health.svg",
     group: "client",
     seo: {
       description: "Device health dashboard case study for Toyota Logistics: finding fleet trackers that have gone quiet before the data does. Built by Ali Azam Kazmi.",
@@ -1111,11 +1126,24 @@ export const missions: Mission[] = [
 ];
 
 /*
+ * The lead three (2026-12-17, Ali: "Intouch and Mappls and Indane Yatra
+ * Mitra are a source of truth ... it should come first"). Every list of
+ * projects on the site (the Work page, the galaxy, search) reads this
+ * order, so the three lead everywhere; the rest keep their order.
+ */
+const LEAD = ["intouch", "mappls-shop-admin", "indane-yatra-mitra"];
+export const missions: Mission[] = [
+  ...LEAD.map((slug) => missionList.find((m) => m.slug === slug)).filter((m): m is Mission => Boolean(m)),
+  ...missionList.filter((m) => !LEAD.includes(m.slug)),
+];
+
+/*
  * Featured order (2026-12-14): Mappls Shop leads, because it is the product
  * Ali owns end to end and the one with measured business results; a
  * recruiter reading for PM work should meet it first.
  */
-const FEATURED_ORDER = ["mappls-shop-admin", "intouch", "iocl-geortd", "vahan-shakti", "technician-app"];
+// 2026-12-17 (Ali: Intouch, Mappls and Indane Yatra Mitra "should come first").
+const FEATURED_ORDER = ["intouch", "mappls-shop-admin", "indane-yatra-mitra", "iocl-geortd", "vahan-shakti", "technician-app"];
 export const featuredMissions = missions
   .filter((m) => m.featured)
   .sort((a, b) => {

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageForm from "@/components/space/PageForm";
-import { NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
+import Comms from "@/components/Comms";
+import { NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui";
 import { plainName } from "@/content/pages";
 import { listedWriting } from "@/content/writing";
 import { links } from "@/content/profile";
@@ -59,6 +60,9 @@ export default function WritingPage() {
         lede="Guides, essays and case studies on AI for product managers: PRDs, prototypes, metrics, agents. Newest first."
         figure={<PageForm form="truss" label="A slowly turning wireframe transmitter truss." size={240} />}
       />
+      <div className={ui.pageComms}>
+        <Comms at="writing" />
+      </div>
 
       <Section id="log" data-section="Log">
         <SectionHead label={`Log · ${sorted.length} pieces`} title="What went out" />

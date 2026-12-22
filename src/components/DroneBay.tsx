@@ -18,8 +18,8 @@ import styles from "./DroneBay.module.scss";
  */
 export default function DroneBay({ notes }: { notes: FieldNote[] }) {
   return (
-    <Section id="notes" data-section="Case studies">
-      <SectionHead label="06 / Case studies" title="How I think about products" />
+    <Section id="notes" data-section="Writing">
+      <SectionHead label="Writing · case studies" title="How I think about products" />
       <Comms at="notes" className={styles.comms} />
       <ArrivalGate />
       <ol className={styles.bay}>
