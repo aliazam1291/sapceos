@@ -75,6 +75,21 @@
   }
 }
 
+// The internships, on one line under the route.
+.earlier {
+  margin: var(--space-10) 0 0;
+  padding-left: calc(16px + var(--space-5));
+  max-width: 52rem;
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+  line-height: 1.6;
+
+  span {
+    @include mono-label;
+    margin-right: var(--space-3);
+  }
+}
+
 .body {
   display: grid;
   gap: var(--space-1);

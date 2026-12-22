@@ -154,6 +154,9 @@ export function ventureJsonLd(v: Venture) {
     url: v.url,
     description: v.premise,
     image: `${siteUrl}${v.cover}`,
+    // Its own mark, from its own site: an Organization without a logo was the
+    // one incomplete item in the Ahrefs audit (2026-12-13).
+    logo: `${v.url.replace("https://", "https://www.")}/logo.png`,
     founder: [{ "@id": personId }, { "@type": "Person", name: v.cofounder.name }],
     areaServed: { "@type": "Country", name: "India" },
     subjectOf: {
@@ -180,7 +183,7 @@ export function pieceJsonLd(p: Piece) {
     author: { "@id": personId },
     publisher: { "@id": personId },
     datePublished: p.date,
-    dateModified: p.date,
+    dateModified: p.updated ?? p.date,
     articleSection: p.kind,
     keywords: p.keywords?.join(", "),
     inLanguage: "en",

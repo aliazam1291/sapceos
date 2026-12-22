@@ -1,3 +1,4 @@
+import { Activity } from "react";
 import type { Metadata } from "next";
 import MagneticButton from "@/components/MagneticButton";
 import MissionFlight from "@/components/MissionFlight";
@@ -58,56 +59,80 @@ export const metadata: Metadata = {
  *   Contact       the ship lands; the way out is on the pad   Landing
  *
  * Each section carries `data-section`, so the right-edge rail follows it.
+ *
+ * `Activity` around each section below the first splits hydration: React
+ * wakes them one at a time instead of the whole page in one task, which on a
+ * phone froze the first screen for most of a second (2026-12-22). Not
+ * `Suspense`: that streams the sections after the footer in hidden blocks, so
+ * a reader without JavaScript got no page and the footer's scene loaded at once.
  */
 export default function Home() {
   return (
     <>
       <PortfolioHero data={dossier()} />
-      <CaseStudies />
+      <Activity>
+        <CaseStudies />
+      </Activity>
 
       {/* Work: the galaxy pins, and scrolling flies you from world to world. */}
-      <MissionFlight missions={featuredMissions} />
+      <Activity>
+        <MissionFlight missions={featuredMissions} />
+      </Activity>
 
       {/* Results: the measured numbers orbit the black hole. */}
-      <Singularity
-        label="Results"
-        title="Measured results"
-        lede="Numbers measured on products I shipped. The bigger the number, the bigger its orbit."
-        more={{ href: "/about#impact", label: "All results" }}
-        masses={results
-          .filter((r) => r.kind === "scale")
-          .slice(0, 5)
-          .map((r) => ({
-            label: r.label,
-            value: r.value,
-            weight: Math.log10(r.magnitude) / Math.log10(600000),
-          }))}
-      />
+      <Activity>
+        <Singularity
+          label="Results"
+          title="Measured results"
+          lede="Numbers measured on products I shipped. The bigger the number, the bigger its orbit."
+          more={{ href: "/about#impact", label: "All results" }}
+          masses={results
+            .filter((r) => r.kind === "scale")
+            .slice(0, 5)
+            .map((r) => ({
+              label: r.label,
+              value: r.value,
+              weight: Math.log10(r.magnitude) / Math.log10(600000),
+            }))}
+        />
+      </Activity>
 
-      <LogLeg />
-      <Toolkit />
-      <Building />
+      <Activity>
+        <LogLeg />
+      </Activity>
+      <Activity>
+        <Toolkit />
+      </Activity>
+      <Activity>
+        <Building />
+      </Activity>
 
       {/* Design: the work, hung in the dome. */}
-      <StudioLeg />
+      <Activity>
+        <StudioLeg />
+      </Activity>
 
       {/* Writing: how he thinks, carried in; the essays one link away. */}
-      <DroneBay notes={fieldNotes.slice(0, 3)} />
+      <Activity>
+        <DroneBay notes={fieldNotes.slice(0, 3)} />
+      </Activity>
 
       {/* Contact: the ship lands, and the door out is on the pad. */}
-      <Landing label="Contact" section="Contact" statement="I learn whatever I need to build the thing I think should exist.">
-        <div className={ui.buttonRow}>
-          <Visitor>
-            <MagneticButton href="/contact" primary>
-              Get in touch
+      <Activity>
+        <Landing label="Contact" section="Contact" statement="I learn whatever I need to build the thing I think should exist.">
+          <div className={ui.buttonRow}>
+            <Visitor>
+              <MagneticButton href="/contact" primary>
+                Get in touch
+              </MagneticButton>
+            </Visitor>
+            <MagneticButton href="/Ali_Azam_Kazmi_.pdf" external>
+              Résumé (PDF)
             </MagneticButton>
-          </Visitor>
-          <MagneticButton href="/Ali_Azam_Kazmi_.pdf" external>
-            Résumé (PDF)
-          </MagneticButton>
-          <MagneticButton href="/mission-history">Experience</MagneticButton>
-        </div>
-      </Landing>
+            <MagneticButton href="/mission-history">Experience</MagneticButton>
+          </div>
+        </Landing>
+      </Activity>
     </>
   );
 }

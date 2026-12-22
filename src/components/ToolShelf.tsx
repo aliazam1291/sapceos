@@ -85,7 +85,7 @@ export default function ToolShelf({ tools }: { tools: Tool[] }) {
           {tools.map((t) => (
             // Already small (10 to 25 KB) and transparent: nothing for the optimiser to do.
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={t.logo} src={`/toolkit/${t.logo}.webp`} alt="" width={360} height={360} decoding="async" />
+            <img key={t.logo} src={`/toolkit/${t.logo}.webp`} alt="" width={360} height={360} loading="lazy" decoding="async" />
           ))}
         </div>
         {mounted ? (

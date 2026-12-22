@@ -158,6 +158,10 @@
 .mono {
   position: absolute;
   inset: 0;
+  transition: opacity 400ms ease;
+
+  [data-wait] > & { opacity: 0.12; }
+
   isolation: isolate;
   background: linear-gradient(180deg, #3ca880, #1f7558);
 

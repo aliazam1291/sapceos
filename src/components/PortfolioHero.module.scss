@@ -161,17 +161,31 @@
   color: var(--text-tertiary);
 }
 
-// The products he owns, by name: what "Product" in the row above counts.
-.owns {
+// What he wants next: the line a recruiter is looking for.
+.open {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: var(--text-primary);
+}
 
-  strong {
-    font-weight: 500;
-    color: var(--text-primary);
-  }
+.openDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+// The other audiences, one quiet row under everything.
+.quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
 }
 
 // Education and where he works, one quiet line.
@@ -327,37 +341,30 @@
     gap: var(--space-4);
   }
 
-  // Visual order only: counts and the meta line follow the actions. Neither
-  // holds a focusable thing, so the tab order is unchanged.
-  .counts {
-    order: 1;
-  }
-
-  .owns {
-    order: 2;
-  }
-
-  .meta {
-    order: 3;
-  }
-
-  // The two boxed actions share one row; the recruiter link takes the next.
+  // The way into the work has its own row; the résumé and contact share the
+  // next. The counts follow in the markup, so nothing is reordered.
   .actions {
     margin-top: 0;
     gap: var(--space-2) var(--space-3);
   }
 
-  .primary,
+  .primary {
+    flex-basis: 100%;
+  }
+
   .action {
     flex: 1 1 0;
+  }
+
+  .primary,
+  .action {
     justify-content: center;
     padding: 0 var(--space-2);
     white-space: nowrap;
   }
 
-  // The quiet links flow two to a row, so a third one costs no height.
-  .textLink {
-    flex: 1 1 40%;
+  .quiet {
+    gap: 0 var(--space-5);
   }
 }
 
@@ -506,6 +513,55 @@
 
   &[data-holo="resolved"] {
     opacity: 0;
+  }
+}
+
+// The phone's download (HoloFigure, 2026-12-22): a hologram-green copy of the
+// avatar, wiped away from his chest up by a scan line that puts the true
+// colours back. A static filter under a moving clip, no canvas.
+.wipe {
+  z-index: 2;
+  filter: grayscale(1) sepia(1) hue-rotate(98deg) saturate(3.2) brightness(1.15);
+  animation: holo-wipe 3.4s linear both;
+}
+
+.scanLine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: holo-scan 3.4s linear both;
+  will-change: transform;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-bright, #8af0c8), transparent);
+    box-shadow: 0 0 18px 4px rgba(60, 221, 158, 0.35);
+  }
+}
+
+@keyframes holo-wipe {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes holo-scan {
+  to {
+    transform: translateY(-100%);
   }
 }
 

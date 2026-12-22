@@ -64,9 +64,35 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
           {data.name}
         </h1>
         <p className={styles.role}>
-          {data.role}{proof ? <> · products used by {proof.value} people</> : null} · {data.location}
+          {/* The dots hold on to the words before them, so none starts a line. */}
+          {data.role}
+          {proof ? <>{"\u00a0· "}products used by {proof.value} people</> : null}
+          {"\u00a0· "}
+          {data.location}
         </p>
         <p className={styles.pitch}>Give me a problem. I&rsquo;ll figure out what to do next.</p>
+        {/* The role he wants, said on the first screen (2026-12-14): a
+            recruiter should not have to scroll to learn what to offer him. */}
+        <p className={styles.open}>
+          <span className={styles.openDot} aria-hidden="true" />
+          Open to {lookingFor}
+        </p>
+
+        {/* Three ways forward, in the order a recruiter takes them, and one
+            quiet row for everyone else (2026-12-22: nine links of equal
+            weight stood here). The launch intro moved to the galaxy's own
+            line and the search panel. */}
+        <div className={styles.actions}>
+          <a href="#case-studies" className={styles.primary}>
+            See case studies <span aria-hidden="true">↓</span>
+          </a>
+          <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer noopener" className={styles.action}>
+            Résumé (PDF) <span aria-hidden="true">↗</span>
+          </a>
+          <Link href="/contact" className={styles.action}>
+            Contact me <span aria-hidden="true">→</span>
+          </Link>
+        </div>
 
         <dl className={styles.counts}>
           {cells.map((c) => (
@@ -90,31 +116,8 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
           </span>
           <span>{data.now}</span>
         </p>
-        <p className={styles.owns}>
-          Owns <strong>{owned.join(" · ")}</strong>
-        </p>
-        {/* The role he wants, said on the first screen (2026-12-14): a
-            recruiter should not have to scroll to learn what to offer him. */}
-        <p className={styles.meta}>
-          <span>Open to {lookingFor}</span>
-        </p>
 
-        <div className={styles.actions}>
-          {/* 2026-12-17: the case studies come straight after this screen,
-              so the way in is plain words; the galaxy is one click away for
-              anyone who wants to fly through the work. */}
-          <a href="#case-studies" className={styles.primary}>
-            See case studies <span aria-hidden="true">↓</span>
-          </a>
-          <Link href="/galaxy" className={styles.action}>
-            Explore the galaxy <span aria-hidden="true">✦</span>
-          </Link>
-          <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer noopener" className={styles.action}>
-            Résumé (PDF) <span aria-hidden="true">↗</span>
-          </a>
-          <Link href="/contact" className={styles.textLink}>
-            Contact me <span aria-hidden="true">→</span>
-          </Link>
+        <div className={styles.quiet}>
           <Link href="/hire" className={styles.textLink}>
             For recruiters <span aria-hidden="true">→</span>
           </Link>
@@ -124,11 +127,9 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
           <Link href="/smaak" className={styles.textLink}>
             Freelance work <span aria-hidden="true">→</span>
           </Link>
-          {/* The launch sequence, on request only: a full page load so the
-              boot screen reads ?launch (BootScreen.tsx). */}
-          <a href="/?launch" className={styles.textLink}>
-            Play the launch intro <span aria-hidden="true">▶</span>
-          </a>
+          <Link href="/galaxy" className={styles.textLink}>
+            Explore the galaxy <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
 
@@ -169,6 +170,8 @@ export default function PortfolioHero({ data }: { data: Dossier }) {
             width={1199}
             height={1312}
             sizes="(max-width: 768px) 260px, (max-width: 1440px) 36vw, 520px"
+            // Seen only through the peek: it must not race the figure itself.
+            fetchPriority="low"
             className={styles.reveal}
           />
           {/* The download: a hologram of the avatar materialises over it

@@ -24,8 +24,25 @@ const Companion = dynamic(() => import("./Companion"), { ssr: false });
 
 export default function CompanionLoader() {
   const [ready, setReady] = useState(false);
+  /*
+   * Phones get a still (2026-12-22). Below 768px the ship never left its
+   * berth in the top bar: a 60px picture that cost a WebGL context, the
+   * three.js chunk and its shader compile on every route (the phone home
+   * page blocked for 5.5 s, /hire for 1.5 s). MobileShell draws the same ship
+   * from `/icons/ship-docked.webp`; this mounts the live one only where it
+   * has room to fly.
+   */
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(min-width: 768px)");
+    const read = () => setWide(q.matches);
+    read();
+    q.addEventListener("change", read);
+    return () => q.removeEventListener("change", read);
+  }, []);
 
   useEffect(() => {
+    if (!wide) return;
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -81,7 +98,7 @@ export default function CompanionLoader() {
       mo?.disconnect();
       for (const t of EVENTS) window.removeEventListener(t, onGesture, true);
     };
-  }, []);
+  }, [wide]);
 
-  return ready ? <Companion /> : null;
+  return ready && wide ? <Companion /> : null;
 }

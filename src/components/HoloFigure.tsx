@@ -1,8 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { perf } from "@/lib/perf";
+import styles from "./PortfolioHero.module.scss";
 
 const HoloPortraitScene = dynamic(() => import("./space/HoloPortraitScene"), { ssr: false, loading: () => null });
 
@@ -25,14 +27,23 @@ export type HoloInstall = { installed: number; total: number; done: boolean };
  * Between times the figure answers the pointer (`--tx`/`--ty`, a small 3D
  * tilt in CSS) and floats; `data-off` pauses the float off screen.
  * Ali: "a 3D animated image, downloading skills."
+ *
+ * On a phone (2026-12-22) the same story is told in CSS: the avatar turns to
+ * hologram green and a scan line climbs him, putting his colours back as the
+ * skills install. The WebGL one cost a phone the three.js chunk and a shader
+ * compile on the first screen, for a figure 230px tall.
  */
+
+/** The phone's scan, bottom to top (matches `holo-wipe` in the stylesheet). */
+const SCAN_MS = 3400;
 export default function HoloFigure({ src, total, className }: { src: string; total: number; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [booting, setBooting] = useState(true);
-  const [phase, setPhase] = useState<"idle" | "live" | "resolved">("idle");
+  const [phase, setPhase] = useState<"idle" | "live" | "scan" | "resolved">("idle");
   const [stopped, setStopped] = useState(false);
+  const [lite, setLite] = useState(false);
   const installed = useRef(-1);
   const finished = useRef(false);
 
@@ -40,6 +51,7 @@ export default function HoloFigure({ src, total, className }: { src: string; tot
     const el = host.current;
     const figure = el?.parentElement;
     if (!el || !figure) return;
+    const small = window.matchMedia("(max-width: 767px)").matches;
     const run = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !perf.software;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -47,6 +59,10 @@ export default function HoloFigure({ src, total, className }: { src: string; tot
         if (entry.isIntersecting) figure.removeAttribute("data-off");
         else figure.setAttribute("data-off", "");
         if (!entry.isIntersecting || !run) return;
+        if (small) {
+          setLite(true);
+          return;
+        }
         if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => setMounted(true), { timeout: 1500 });
         else window.setTimeout(() => setMounted(true), 500);
       },
@@ -159,7 +175,42 @@ export default function HoloFigure({ src, total, className }: { src: string; tot
     window.setTimeout(() => setStopped(true), 1400);
   }, []);
 
+  // The phone's version: one timer steps the installs while CSS draws the scan.
+  useEffect(() => {
+    if (!lite || booting || !visible || finished.current) return;
+    const figure = host.current?.parentElement;
+    figure?.setAttribute("data-install", "");
+    setPhase("scan");
+    let i = 0;
+    onProgress(0);
+    const id = window.setInterval(() => {
+      i += 1;
+      onProgress(i / (total + 1));
+      if (i > total) {
+        window.clearInterval(id);
+        setPhase("resolved");
+      }
+    }, SCAN_MS / (total + 1));
+    return () => window.clearInterval(id);
+  }, [lite, booting, visible, total, onProgress]);
+
   return (
+    <>
+    {phase === "scan" ? (
+      <>
+        {/* The same file and sizes as the avatar under it, so it is already in the cache. */}
+        <Image
+          src={src}
+          alt=""
+          aria-hidden="true"
+          width={1199}
+          height={1312}
+          sizes="(max-width: 768px) 260px, (max-width: 1440px) 36vw, 520px"
+          className={`${styles.still} ${styles.wipe}`}
+        />
+        <span className={styles.scanLine} aria-hidden="true" />
+      </>
+    ) : null}
     <div ref={host} className={className} data-holo={phase === "idle" ? undefined : phase} aria-hidden="true">
       {/* Not while the launch screen is up (2026-11-19): mounting under it
           loaded three.js and compiled the hologram's shaders behind an opaque
@@ -177,5 +228,6 @@ export default function HoloFigure({ src, total, className }: { src: string; tot
         />
       ) : null}
     </div>
+    </>
   );
 }

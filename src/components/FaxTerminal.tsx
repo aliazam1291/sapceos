@@ -255,12 +255,12 @@ export default function FaxTerminal({ sheet }: { sheet: FaxSheet }) {
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
             onClick={onClick}
-            aria-label="Visitor pass: swipe or press to print the résumé (downloads the PDF)"
           >
             <span className={styles.sheen} aria-hidden="true" />
             <span className={styles.chip} aria-hidden="true" />
             <span className={styles.cardKind}>Visitor pass</span>
             <span className={styles.cardName}>Recruiter</span>
+            <span className="visually-hidden">: swipe or press to print the résumé (downloads the PDF)</span>
             <span className={styles.cardArrow} aria-hidden="true">
               &rarr;
             </span>

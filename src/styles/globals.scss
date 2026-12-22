@@ -353,6 +353,31 @@ html.booting {
 }
 
 /*
+ * The home page on a phone (2026-12-22). It is sixteen screens long, and the
+ * whole of it was laid out four times during load (first paint, the fonts,
+ * hydration, the split titles): most of the seconds a phone was frozen. A
+ * section off screen is now skipped until it is near: a forced layout pass
+ * went from 6.3 ms to 2.1 ms. The reserves are CONTENT heights (the padding is
+ * added on top), the shortest measured across 360-412px: the page may grow by
+ * a line as a section wakes, never shrink. Update them when one changes height.
+ */
+@media (max-width: 767px) {
+  main > :is(#case-studies, #arrival, #debrief, #log, #toolkit, #building, #studio, #notes, #landing) {
+    content-visibility: auto;
+    contain-intrinsic-size: none auto var(--reserve, 1000px);
+  }
+  #case-studies { --reserve: 2189px; }
+  #arrival { --reserve: 1185px; }
+  #debrief { --reserve: 100svh; }
+  #log { --reserve: 748px; }
+  #toolkit { --reserve: 242px; }
+  #building { --reserve: 1016px; }
+  #studio { --reserve: 2230px; }
+  #notes { --reserve: 2200px; }
+  #landing { --reserve: 1389px; }
+}
+
+/*
  * Decorative loops (the on-screen ones) are what a struggling machine
  * drops first: hologram flicker and sweep, rotor spin, robot jets, the
  * visitor's blink. The scene still reads; it just holds still.

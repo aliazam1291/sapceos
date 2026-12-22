@@ -51,6 +51,7 @@ export default function Landing({
   const [active, setActive] = useState(1);
   const [exploded, setExploded] = useState(false);
   const [gearDown, setGearDown] = useState(false);
+  const [near, setNear] = useState(false);
   const manualAt = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
 
@@ -60,6 +61,18 @@ export default function Landing({
     const el = host.current;
     if (!el) return;
     let done = false;
+    // The pad's scene loads a screen and a half before it is reached. It used
+    // to mount with the page: on the home page, fifteen screens up, it was
+    // what pulled three.js into a phone's first second (2026-12-22).
+    const approach = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        approach.disconnect();
+        setNear(true);
+      },
+      { rootMargin: "150% 0px" },
+    );
+    approach.observe(el);
     const io = new IntersectionObserver(
       (entries) => {
         const e = entries[0];
@@ -75,6 +88,7 @@ export default function Landing({
     );
     io.observe(el);
     return () => {
+      approach.disconnect();
       io.disconnect();
       shipState.landed = 0;
     };
@@ -145,15 +159,17 @@ export default function Landing({
         onClick={landed ? toggle : undefined}
         title={landed ? (exploded ? "Assemble" : "Dismantle") : undefined}
       >
-        <LandingScene
-          arrived={arrived}
-          active={active}
-          exploded={exploded}
-          markers={markers}
-          pointer={pointer}
-          onLanded={() => setLanded(true)}
-          host={host}
-        />
+        {near ? (
+          <LandingScene
+            arrived={arrived}
+            active={active}
+            exploded={exploded}
+            markers={markers}
+            pointer={pointer}
+            onLanded={() => setLanded(true)}
+            host={host}
+          />
+        ) : null}
 
         {/* Corner brackets: the stage is an instrument's field of view. */}
         <span className={styles.corner} data-at="tl" aria-hidden="true" />

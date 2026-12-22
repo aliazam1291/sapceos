@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/site";
  * opposite of what a site waiting to be recrawled needs. Bump CONTENT_DATE
  * when page copy changes; a mission with its own `updated` overrides it.
  */
-const CONTENT_DATE = new Date("2026-12-17");
+const CONTENT_DATE = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -62,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => p.status === "published")
       .map((p) => ({
         url: `${siteUrl}/writing/${p.slug}`,
-        lastModified: new Date(p.date),
+        lastModified: new Date(p.updated ?? p.date),
         priority: 0.7,
       })),
   ];

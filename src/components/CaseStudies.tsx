@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { leadCaseSlugs } from "@/content/lead-slugs";
 import { getMission } from "@/content/missions";
 import styles from "./CaseStudies.module.scss";
 
@@ -14,10 +15,8 @@ import styles from "./CaseStudies.module.scss";
  * Every line is read from content/missions.ts, so a number here can never
  * disagree with the case study it links to.
  */
-const SLUGS = ["intouch", "mappls-shop-admin", "indane-yatra-mitra"];
-
 export default function CaseStudies() {
-  const cases = SLUGS.map((slug) => getMission(slug)).filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const cases = leadCaseSlugs.map((slug) => getMission(slug)).filter((m): m is NonNullable<typeof m> => Boolean(m));
 
   return (
     <section id="case-studies" data-section="Case studies" className={styles.wrap} aria-labelledby="cases-title">

@@ -44,6 +44,9 @@ function sortRows(rows: BoardRow[], key: SortKey) {
 
 export default function SuccessBoard({ rows }: { rows: BoardRow[] }) {
   const [key, setKey] = useState<SortKey>("reach");
+  // Phones show the top five; the rest are a tap away, not four screens
+  // between the reader and the projects (2026-12-22).
+  const [all, setAll] = useState(false);
   const sorted = useMemo(() => sortRows(rows, key), [rows, key]);
   const max = Math.max(...rows.map((r) => r.reach?.n ?? 1), 10);
   const width = (n?: number) => (n && n > 1 ? Math.log10(n) / Math.log10(max) : 0);
@@ -164,7 +167,7 @@ export default function SuccessBoard({ rows }: { rows: BoardRow[] }) {
       </table>
 
       {/* Phones: the same rows as a list — a sideways-scrolling table is a spreadsheet. */}
-      <ol className={styles.stack} aria-label="Success by project">
+      <ol className={styles.stack} aria-label="Success by project" data-all={all || undefined}>
         {sorted.map((r) => (
           <li key={r.slug} className={styles.stackRow}>
             <div className={styles.stackHead}>
@@ -192,6 +195,11 @@ export default function SuccessBoard({ rows }: { rows: BoardRow[] }) {
           </li>
         ))}
       </ol>
+      {!all && rows.length > 5 ? (
+        <button type="button" className={styles.more} onClick={() => setAll(true)}>
+          Show all {rows.length} projects
+        </button>
+      ) : null}
 
       <p className={styles.foot}>
         Reach is the first measured size on each report (not a percentage, not designed headroom), on one log scale. Where a

@@ -6,9 +6,10 @@ import PageForm from "@/components/space/PageForm";
 import AuthorBio from "@/components/AuthorBio";
 import { Body, ButtonLink, DraftFlag, NextStep, PageHeader, Section, ui } from "@/components/ui";
 import { plainKind } from "@/content/pages";
-import { hostedWriting, isLive, writing } from "@/content/writing";
+import { hostedWriting, isLive } from "@/content/writing";
 import { breadcrumbJsonLd, describe, jsonLd, namedTitle, pieceJsonLd, shareCard } from "@/lib/seo";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords, aiKeywords } from "@/lib/keywords";
+import { plainBody } from "@/lib/bodyText";
 import styles from "../writing.module.scss";
 
 /*
@@ -50,6 +51,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description,
       url: `/writing/${piece.slug}`,
       publishedTime: piece.date,
+      modifiedTime: piece.updated ?? piece.date,
       authors: ["Ali Azam Kazmi"],
       // A drawn cover where the piece has one (2026-12-03); otherwise a card
       // carrying its own title, so a shared link never unfurls as the home page.
@@ -68,9 +70,12 @@ export default async function WritingPiece({ params }: Params) {
   const piece = hostedWriting.find((p) => p.slug === slug);
   if (!piece || !piece.body || !isLive(piece)) notFound();
 
-  // Next: the newest other piece anywhere (hosted or not), so a reader keeps going.
-  const others = [...writing].filter((p) => p !== piece && (p.outlet !== "Space OS" || isLive(p))).sort((a, b) => (a.date < b.date ? 1 : -1));
-  const next = others[0];
+  // Next: the piece after this one, newest to oldest and round again. Every
+  // page used to hand on to the newest piece, so the older ones were linked
+  // from the index alone, and Google had found nine of them without ever
+  // visiting one (Search Console, 2026-12-22).
+  const ring = hostedWriting.filter(isLive).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const next = ring.length > 1 ? ring[(ring.indexOf(piece) + 1) % ring.length] : undefined;
 
   return (
     <>
@@ -88,7 +93,7 @@ export default async function WritingPiece({ params }: Params) {
         }}
       />
       <PageHeader
-        label={`Writing · ${piece.kind} · ${fmt(piece.date)}`}
+        label={`Writing · ${piece.kind} · ${piece.updated ? `updated ${fmt(piece.updated)}` : fmt(piece.date)}`}
         plain={piece.kind === "guide" ? plainKind.guide : piece.kind === "case study" ? plainKind.caseStudy : plainKind.essay}
         title={piece.title}
         lede={piece.line}
@@ -109,6 +114,15 @@ export default async function WritingPiece({ params }: Params) {
             <Image src={piece.cover} alt={`Cover: ${piece.title}`} width={1200} height={630} sizes="(max-width: 900px) 100vw, 760px" />
           </figure>
         ) : null}
+        {/* Who, when, how long: the header's label shows only the kind. */}
+        <p className={styles.byline}>
+          <span>Ali Azam Kazmi</span>
+          <span>
+            {piece.updated ? "Updated " : ""}
+            <time dateTime={piece.updated ?? piece.date}>{fmt(piece.updated ?? piece.date)}</time>
+          </span>
+          <span>{Math.max(1, Math.round(plainBody(piece.body).split(/\s+/).length / 230))} min read</span>
+        </p>
         <div className={ui.prose}>
           <Body value={piece.body} subheadLevel="h2" />
         </div>
@@ -124,7 +138,7 @@ export default async function WritingPiece({ params }: Params) {
         </div>
       </Section>
 
-      {next ? <NextStep href={next.href} label={`Next · ${next.outlet}`} title={next.title} premise={next.line} /> : null}
+      {next ? <NextStep href={next.href} label={`Next · ${next.kind}`} title={next.title} premise={next.line} /> : null}
     </>
   );
 }

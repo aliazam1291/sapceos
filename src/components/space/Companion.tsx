@@ -47,52 +47,71 @@ const REST_AIM = new THREE.Vector3(0.42, -0.05, -0.9).normalize();
  * a corner, it flies a route through the page and the sections arrive
  * around it. Each waypoint is where it is at a scroll progress — screen
  * fractions, x right, y up — plus how big it is there. Between waypoints
- * it eases; its heading follows the route. The home plan is written for
- * the home page's sections; every other page gets the short plan.
+ * it eases; its heading follows the route. The home plan is written
+ * against the home page's sections; every other page gets a short plan.
  */
 type Waypoint = { p: number; x: number; y: number; s: number };
-const HOME_PLAN: Waypoint[] = [
-  // Re-plotted for the simplified front door (1440x900, 2026-10-31 flow,
-  // H 11859): intro 0 (landing, toolkit 0.076, building 0.117), work
-  // 0.177 (the flight, its pin halved), results 0.462, experience 0.538,
-  // design 0.659, case studies 0.763, contact 0.855, footer 0.971. Every
-  // waypoint that survived kept its pixel offset from the start of its
-  // section (the 2026-09-27 plot); Operator, Hangar, Impact, Rules and
-  // Dispatches left the page, and their waypoints with them.
-  // Re-plotted again 2026-11-12 (H 12481): the footer lost 336px (its
-  // navigation runs in two columns) and the dome's index gained 67 (all
-  // fourteen pieces), so every fraction moved; each waypoint kept its pixel
-  // offset from its section. Now: toolkit 0.078, building 0.120, work
-  // 0.182, results 0.473, experience 0.551, design 0.675, case studies
-  // 0.787, contact 0.882, footer 0.999.
-  // 2026-11-23 (H 13573): the Design vortex became a scroll pin, +1991px.
-  // Waypoints before it kept their pixels; after it, their offset from
-  // their section. Work 0.155, results 0.404, experience 0.470, design
-  // 0.576, case studies 0.818, contact 0.899, footer 0.999.
-  // Intro: he has the frame; the ship holds the sky above his right
-  // shoulder, small, above the rail and right of his hair.
-  { p: 0.0, x: 0.4, y: 0.39, s: 0.45 },
-  // Toolkit and building: full-width objects, so the same high pass, right.
-  // x 0.38-0.4, not 0.42-0.43: copy avoidance used to refuse any station
-  // past 0.42 and pull the ship in; now that it honours the plan, the old
-  // values (plus the spline's bulge) put a wing off the right edge.
-  { p: 0.0665, x: 0.4, y: 0.38, s: 0.4 },
-  { p: 0.1246, x: 0.38, y: 0.4, s: 0.38 },
-  { p: 0.1544, x: 0.36, y: -0.3, s: 0.7 }, // boarding (the galaxy flight has the frame; the companion yields)
-  { p: 0.3319, x: 0.34, y: 0.3, s: 1.0 }, // out of the flight: top right, large (the lead ship climbs out here)
-  { p: 0.4036, x: -0.3, y: 0.3, s: 0.6 }, // results: over the black hole's sky, top left (the hole then captures it)
-  { p: 0.4872, x: 0.34, y: 0.06, s: 0.9 }, // experience: the route holds the left; the ship rides the right
-  // Design: the dome fills the width and takes the drag, so the ship keeps
-  // well clear of it: high, small, and out at the left margin.
-  // The vortex is PINNED (2026-11-23): the stage holds the screen for
-  // 210vh while the scroll flies the tunnel, so the ship holds the same
-  // high-left station from arrival to the pin's end, then moves on.
-  { p: 0.5998, x: -0.3, y: 0.36, s: 0.45 },
-  { p: 0.739, x: -0.3, y: 0.36, s: 0.45 },
-  { p: 0.8267, x: 0.3, y: 0.42, s: 0.5 }, // case studies: high, small, distant; the drones own the frame
-  { p: 0.906, x: 0.0, y: 0.1, s: 1.1 }, // contact: descends toward the pad, then hands off to the landed ship (shipState.landed)
-  { p: 1.0, x: 0.0, y: -0.1, s: 1.1 },
+/*
+ * The home plan is written against the SECTIONS, not against fractions of
+ * the page (2026-12-22). It used to be a list of measured scroll fractions,
+ * re-plotted by hand every time a section was added, cut or resized — and
+ * whenever nobody did, the ship flew last month's route over this month's
+ * copy (it crossed the product previews for a week). `at` is a section id
+ * and `k` how far through it, 0 when its top reaches the top of the screen
+ * and 1 when its bottom does; negative is on the way in. `resolvePlan` turns
+ * them into fractions from the page as it is, and again when it changes.
+ */
+type Leg = { at: string; k: number; x: number; y: number; s: number };
+const HOME_PLAN: Leg[] = [
+  // Intro: he has the frame; the ship holds the sky above his right shoulder.
+  { at: "portfolio", k: 0, x: 0.4, y: 0.39, s: 0.45 },
+  // Case studies: three full-width cards. The right margin, small (MARGIN).
+  { at: "case-studies", k: -0.25, x: 0.42, y: 0.4, s: 0.3 },
+  { at: "case-studies", k: 0.6, x: 0.42, y: 0.4, s: 0.3 },
+  // The flight has its own lead ship; the companion yields until it leaves.
+  { at: "arrival", k: 0, x: 0.36, y: -0.3, s: 0.7 },
+  { at: "arrival", k: 0.76, x: 0.34, y: 0.3, s: 1.0 },
+  // Results: the black hole's sky, top left (then the hole captures it).
+  { at: "debrief", k: 0, x: -0.3, y: 0.3, s: 0.6 },
+  // Experience: the route holds the left, the ship rides the right.
+  { at: "log", k: 0, x: 0.34, y: 0.06, s: 0.9 },
+  { at: "log", k: 0.45, x: 0.34, y: 0.1, s: 0.8 },
+  // Skills and what he is building: full-width objects, so the margin.
+  { at: "toolkit", k: -0.6, x: 0.42, y: 0.4, s: 0.32 },
+  { at: "building", k: 0.4, x: 0.42, y: 0.4, s: 0.3 },
+  // Design: pinned while the scroll flies the tunnel; high and left, away
+  // from the readout at the top right, from the pin's start to its end.
+  { at: "studio", k: 0.12, x: -0.3, y: 0.36, s: 0.45 },
+  { at: "studio", k: 0.66, x: -0.3, y: 0.36, s: 0.45 },
+  // Writing: high, small, distant; the drones own the frame.
+  { at: "notes", k: 0, x: 0.3, y: 0.42, s: 0.5 },
+  // Contact: down toward the pad, then the landed ship takes over.
+  { at: "landing", k: 0, x: 0.0, y: 0.1, s: 1.1 },
 ];
+
+/** Until the page is measured: hold the first station. */
+const HOME_START: Waypoint[] = [
+  { p: 0, x: 0.4, y: 0.39, s: 0.45 },
+  { p: 1, x: 0.4, y: 0.39, s: 0.45 },
+];
+
+function resolvePlan(legs: Leg[]): Waypoint[] {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (max <= 0) return [];
+  const out: Waypoint[] = [];
+  for (const leg of legs) {
+    const el = document.getElementById(leg.at);
+    if (!el) continue;
+    const box = el.getBoundingClientRect();
+    const p = THREE.MathUtils.clamp((box.top + window.scrollY + leg.k * box.height) / max, 0, 1);
+    // In page order, a little apart: the spline divides by the gap.
+    const prev = out.length ? out[out.length - 1].p : -1;
+    if (p > prev + 0.002) out.push({ p, x: leg.x, y: leg.y, s: leg.s });
+  }
+  const last = out[out.length - 1];
+  if (last && last.p < 0.998) out.push({ p: 1, x: 0, y: -0.1, s: 1.1 });
+  return out;
+}
 
 /*
  * Secondary pages, by kind (2026-09-19). One plan for every page put the
@@ -137,10 +156,14 @@ function pagePlanFor(pathname: string): Waypoint[] {
   // for a fifth of the page; the deck pass sat on the scoreboard on
   // /missions and the loadout on /about; the prose plan on an answer on
   // /faq, whose two columns run the full width. All of them take the margin.
-  if (/^\/(hire|faq|missions|about)\/?$/.test(pathname)) return PAGE_PLAN_MARGIN;
+  // /mission-history and /contact joined them 2026-12-22: the prose plan
+  // settled on the current job's points and on the contact form.
+  if (/^\/(hire|faq|missions|about|mission-history|contact)\/?$/.test(pathname)) return PAGE_PLAN_MARGIN;
   // Reports (and the venture page, which has a report's shape): the rail
   // holds the left column and the rows the rest.
-  if (/^\/(missions|field-notes)\/[^/]+/.test(pathname) || pathname === "/dumbmoney") return PAGE_PLAN_MARGIN;
+  // Hosted writing too (2026-12-22): a two-line title reaches the prose
+  // plan's resting place, and a page of reading wants a small ship.
+  if (/^\/(missions|field-notes|writing)\/[^/]+/.test(pathname) || pathname === "/dumbmoney") return PAGE_PLAN_MARGIN;
   // /flight-data's bar rows run the full width like a deck's object rows,
   // and the numbers at their right end are text the ship would sit on.
   // /smaak is a deck too: a full-width dome, full-width client rows with
@@ -151,44 +174,8 @@ function pagePlanFor(pathname: string): Waypoint[] {
   if (/^\/(field-notes|lab|studio|smaak|flight-data)\/?$/.test(pathname)) return PAGE_PLAN_DECK;
   return PAGE_PLAN_PROSE;
 }
-// Phones (2026-09-18): the same low-right station is a fixed SCREEN
-// fraction regardless of device, so on a short mobile viewport it is ~80%
-// down the first screen — landing on the second section's heading and
-// body copy on every page with a compact header (/about, /contact,
-// /mission-history, /decisions all measured with the ship over live text).
-// Raising the rest position was not enough on its own: at mobile width a
-// single text column runs almost edge to edge (measured ~20%–94% of the
-// viewport on /decisions), so any waypoint inside that range crosses
-// whatever paragraph is on screen once the page scrolls. There is no safe
-// interior spot on a full-width column — so on mobile the ship flies past
-// the right margin instead, most of its body beyond where the text wraps,
-// smaller so what does cross the edge is a wingtip, not a wing.
-const PAGE_PLAN_COARSE: Waypoint[] = [
-  { p: 0.0, x: 0.44, y: 0.3, s: 0.4 },
-  { p: 0.5, x: 0.4, y: 0.36, s: 0.36 },
-  { p: 1.0, x: 0.44, y: 0.3, s: 0.4 },
-];
-/*
- * Docked (2026-09-22, the app shell). Below 768px the page has a top bar
- * (MobileShell) whose right end is left empty as the ship's berth, and the
- * ship holds there for the whole page, every page, home included — the
- * PAGE_PLAN_COARSE margin pass still crossed every heading's last word,
- * and on the home page the desktop plan flew it over the operator's copy,
- * the ownership matrix and the footer links (phone sheets, tools/
- * mobile-shots.mjs). Fractions are computed from the viewport so the
- * station is the berth's centre in pixels: 46px in from the right, 31px
- * below the safe-area inset (measured: at 52/26 the fin tips clipped the
- * top edge and the exhaust reached the search glyph).
- */
-function dockedPlan(w: number, h: number, safeTop: number): Waypoint[] {
-  const x = 0.5 - 46 / w;
-  const y = 0.5 - (safeTop + 31) / h;
-  const s = 0.26;
-  return [
-    { p: 0.0, x, y, s },
-    { p: 1.0, x, y, s },
-  ];
-}
+// Below 768px there is no plan: the ship is a still in the top bar's berth
+// (MobileShell, 2026-12-22), and CompanionLoader never mounts this file.
 /*
  * Is there readable text under this screen point? The ship must never sit
  * on copy (2026-09-19). The flight plans keep it clear at the positions
@@ -257,20 +244,12 @@ function Pilot({
   light,
   plan,
   pathname,
-  avoid,
 }: {
   pointer: React.RefObject<{ x: number; y: number }>;
   warp: React.RefObject<number>;
   light: React.RefObject<HTMLDivElement | null>;
   plan: Waypoint[];
   pathname: string;
-  /**
-   * Copy avoidance on/off. Off on narrow viewports: a single full-width
-   * column has no clear interior spot, and the search pulled the ship off
-   * the right margin (where PAGE_PLAN_COARSE parks it, half outside the
-   * frame on purpose) and onto the manifest looking for one.
-   */
-  avoid: boolean;
 }) {
   const ship = useRef<ShipHandle>(null);
   const keyDir = useMemo(() => new THREE.Vector3(-0.6, 0.8, 0.4).normalize(), []);
@@ -512,7 +491,7 @@ function Pilot({
     // a side, then further out — and the ship eases there. The current
     // offset is kept while it stays clear, so the ship does not hunt, and
     // it relaxes back onto the plan once the page has moved on.
-    if (avoid && departing.current === 0 && now - dodgeAt.current > 120) {
+    if (departing.current === 0 && now - dodgeAt.current > 120) {
       dodgeAt.current = now;
       // The hull's screen box at this scale: wingspan ≈ 0.32 of the width
       // at s=1, height about a third of that. Sampled as a 5×3 grid.
@@ -671,36 +650,44 @@ function Pilot({
 export default function Companion() {
   const [enabled, setEnabled] = useState(false);
   const [coarse, setCoarse] = useState(false);
-  // Distinct from `coarse` (touch capability): this is about viewport
-  // shape, not input type — a narrow window on a mouse-driven laptop hits
-  // the same low-right-crosses-content problem a phone does. Same 768px
-  // breakpoint the rest of the site uses for mobile layout.
-  const [narrow, setNarrow] = useState(false);
   // Nothing draws until the hull's shaders have compiled in parallel.
   const [warm, setWarm] = useState(false);
   const pointer = useRef({ x: 0, y: 0 });
   const warp = useRef(0);
   const light = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const [docked, setDocked] = useState<Waypoint[] | null>(null);
-  const plan = narrow && docked ? docked : pathname === "/" ? HOME_PLAN : narrow ? PAGE_PLAN_COARSE : pagePlanFor(pathname);
+  const [home, setHome] = useState<Waypoint[]>(HOME_START);
+  const plan = pathname === "/" ? home : pagePlanFor(pathname);
+
+  // The home route, measured from the page: on arrival, and again when the
+  // page's height settles (a pin's spacer, a late image, a resize).
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let timer = 0;
+    let height = -1;
+    const read = () => {
+      const h = document.documentElement.scrollHeight;
+      if (h === height) return;
+      height = h;
+      const next = resolvePlan(HOME_PLAN);
+      if (next.length > 1) setHome(next);
+    };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(read, 200);
+    };
+    read();
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
+    return () => {
+      window.clearTimeout(timer);
+      ro.disconnect();
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setCoarse(window.matchMedia("(pointer: coarse)").matches);
-    const narrowQuery = window.matchMedia("(max-width: 767px)");
-    const measureDock = () => {
-      const safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0;
-      setDocked(dockedPlan(window.innerWidth, window.innerHeight, safeTop));
-    };
-    setNarrow(narrowQuery.matches);
-    if (narrowQuery.matches) measureDock();
-    const onNarrowChange = (e: MediaQueryListEvent) => {
-      setNarrow(e.matches);
-      if (e.matches) measureDock();
-    };
-    narrowQuery.addEventListener("change", onNarrowChange);
-    window.addEventListener("resize", measureDock, { passive: true });
     // CompanionLoader has already waited for idle; this is only so the
     // canvas is not created in the same frame the chunk finishes parsing.
     const id = window.setTimeout(() => setEnabled(true), 250);
@@ -715,8 +702,6 @@ export default function Companion() {
     window.addEventListener("space:warp", onWarp);
     return () => {
       window.clearTimeout(id);
-      narrowQuery.removeEventListener("change", onNarrowChange);
-      window.removeEventListener("resize", measureDock);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("space:warp", onWarp);
     };
@@ -740,7 +725,7 @@ export default function Companion() {
         }}
         style={{ background: "transparent", pointerEvents: "none" }}
       >
-        <Pilot pointer={pointer} warp={warp} light={light} plan={plan} pathname={pathname} avoid={!narrow} />
+        <Pilot pointer={pointer} warp={warp} light={light} plan={plan} pathname={pathname} />
         <WarmShaders onWarm={() => setWarm(true)} />
       </Canvas>
     </div>

@@ -282,7 +282,7 @@ function Quad({ tilt, steps }: { tilt: React.RefObject<Drive>; steps: number }) 
   );
 }
 
-export default function SingularityScene({ hostRef }: { hostRef: React.RefObject<HTMLElement | null> }) {
+export default function SingularityScene({ hostRef, onWarm }: { hostRef: React.RefObject<HTMLElement | null>; onWarm?: () => void }) {
   const frameloop = useSceneFrameloop(hostRef);
   // The ship's canvas draws nothing until its shaders have compiled in
   // parallel (WarmShaders); the ray-marched hole has one quad and one shader.
@@ -378,7 +378,12 @@ export default function SingularityScene({ hostRef }: { hostRef: React.RefObject
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
     >
       <Quad tilt={tilt} steps={coarse || perf.level === "low" ? 80 : perf.level === "medium" ? 110 : 150} />
-      <WarmShaders onWarm={() => setWarmQuad(true)} />
+      <WarmShaders
+        onWarm={() => {
+          setWarmQuad(true);
+          onWarm?.();
+        }}
+      />
     </Canvas>
     {/* The ship, on its own transparent layer over the hole. */}
     <Canvas

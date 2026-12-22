@@ -13,3 +13,26 @@
   pointer-events: none;
   mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 42%, transparent 82%);
 }
+
+// The phone's figure: a picture of the same wireframe, turning slowly in the
+// plane. Hidden, it is lazy, so a desktop never fetches it.
+.phoneStill {
+  display: none;
+
+  @media (max-width: 767px) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: turn 24s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes turn {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}

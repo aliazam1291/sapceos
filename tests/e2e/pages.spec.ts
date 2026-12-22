@@ -83,11 +83,13 @@ test.describe("the launch sequence", () => {
     await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
   });
 
-  test("is gone, even when asked for with ?launch", async ({ page }) => {
-    // Removed from the site on 2026-12-16 with the simpler home page.
+  test("plays when asked for with ?launch, and lets go on its own", async ({ page }) => {
+    // Back on request only (2026-12-16, #14): the link under the galaxy and
+    // the palette's replay both open /?launch.
     await page.goto("/?launch", { waitUntil: "load" });
-    await page.waitForTimeout(1500);
-    await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
+    const launch = page.getByRole("dialog", { name: "Space OS launch sequence" });
+    await expect(launch).toBeVisible();
+    await expect(launch).toHaveCount(0, { timeout: 60_000 });
   });
 
   test("never plays for a reader sent by a search engine", async ({ page }) => {

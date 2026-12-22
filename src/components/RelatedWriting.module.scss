@@ -20,6 +20,19 @@
   display: grid;
 }
 
+.list[data-wide] {
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-8);
+
+    .link {
+      align-content: start;
+      height: 100%;
+      border-bottom: 0;
+    }
+  }
+}
+
 .link {
   display: grid;
   gap: var(--space-1);

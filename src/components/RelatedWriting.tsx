@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { writingAbout } from "@/content/writing";
+import { writingAbout, type Piece } from "@/content/writing";
 import styles from "./RelatedWriting.module.scss";
 
 /*
@@ -11,14 +11,25 @@ import styles from "./RelatedWriting.module.scss";
  * Derived from `writingAbout`, so there is no second list to keep in sync,
  * and it renders nothing when no piece points here.
  */
-export default function RelatedWriting({ href, label = "Also written about this" }: { href: string; label?: string }) {
-  const pieces = writingAbout(href);
+export default function RelatedWriting({
+  href,
+  label = "Also written about this",
+  pieces = writingAbout(href ?? ""),
+  wide,
+}: {
+  href?: string;
+  label?: string;
+  /** Name the pieces instead of deriving them (the home page's guides). */
+  pieces?: Piece[];
+  /** Three across on a desktop, for a full-width section. */
+  wide?: boolean;
+}) {
   if (pieces.length === 0) return null;
 
   return (
     <aside className={styles.related} aria-label="Related writing">
       <p className={styles.label}>{label}</p>
-      <ul className={styles.list}>
+      <ul className={styles.list} data-wide={wide || undefined}>
         {pieces.map((p) => {
           const hosted = p.outlet === "Space OS";
           const inner = (
@@ -26,7 +37,7 @@ export default function RelatedWriting({ href, label = "Also written about this"
               <span className={styles.title}>{p.title}</span>
               <span className={styles.line}>{p.line}</span>
               <span className={styles.meta}>
-                {p.outlet} · {new Date(p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}
+                {hosted ? p.kind : p.outlet} · {new Date(p.updated ?? p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}
               </span>
             </>
           );

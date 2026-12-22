@@ -593,6 +593,10 @@
 
   @media (max-width: 768px) {
     display: grid;
+
+    [data-lead] {
+      display: none;
+    }
   }
 }
 

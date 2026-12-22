@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { gallery, type GalleryItem } from "@/content/gallery";
 import type { DomeTone } from "./DomeGalleryScene";
 import InspectionBay, { inspect, type InspectItem } from "@/components/InspectionBay";
+import SceneStill from "@/components/space/SceneStill";
 import styles from "./DomeGallery.module.scss";
 
 /*
@@ -16,6 +17,9 @@ import styles from "./DomeGallery.module.scss";
  * the live site from there.
  */
 const VortexGalleryScene = dynamic(() => import("./VortexGalleryScene"), { ssr: false, loading: () => null });
+
+/** Rows a phone shows before "Show all" (matches the stylesheet). */
+const PHONE_ROWS = 6;
 
 /** Gallery slugs are prefixed so they never collide with a studio bay's. */
 const slugOf = (g: GalleryItem) => "g-" + g.texture.split("/").pop()!.replace(/\.\w+$/, "");
@@ -70,6 +74,8 @@ export default function DomeGallery({ tone = "emerald", items = gallery }: { ton
   const [ready, setReady] = useState(false);
   /** The piece the flight is about to pass — the readout's line. */
   const [passing, setPassing] = useState(0);
+  /** Phones list the first pieces and keep the rest behind one tap. */
+  const [all, setAll] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -167,11 +173,9 @@ export default function DomeGallery({ tone = "emerald", items = gallery }: { ton
           />
         ) : null}
 
-        {mounted && !ready ? (
-          <p className={styles.loading} aria-hidden="true">
-            Warming the projectors…
-          </p>
-        ) : null}
+        {/* The tunnel's picture until the tunnel is drawn: on a phone it was
+            two empty screens reading "Warming the projectors". */}
+        <SceneStill name="vortex" gone={ready} />
 
         {ready ? (
           <p className={styles.caption} data-on={item ? "" : undefined} aria-live="polite">
@@ -208,7 +212,7 @@ export default function DomeGallery({ tone = "emerald", items = gallery }: { ton
       </div>
       </div>
 
-      <ol className={styles.index} aria-label="Every piece in the gallery">
+      <ol className={styles.index} data-all={all || undefined} aria-label="Every piece in the gallery">
         {items.map((g, i) => {
           const body = (
             <>
@@ -243,6 +247,11 @@ export default function DomeGallery({ tone = "emerald", items = gallery }: { ton
           );
         })}
       </ol>
+      {!all && items.length > PHONE_ROWS ? (
+        <button type="button" className={styles.more} onClick={() => setAll(true)}>
+          Show all {items.length} pieces
+        </button>
+      ) : null}
 
       {/* Where a click in the vortex lands: the piece, full size, in its
           true colours, with its link out. */}

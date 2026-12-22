@@ -670,7 +670,8 @@ export default function DeepSpace() {
       // frame the canvas is redrawn is a full-screen upload to the compositor,
       // and on an integrated GPU that upload was most of the cost of "idle".
       const idle = Math.abs(throttle) < 0.004 && warp < 0.01 && Math.abs(shipState.vx) + Math.abs(shipState.vy) < 0.05;
-      if (idle && frameIx % (perf.level === "high" ? 4 : 6)) return;
+      // A phone has no ship leaning on the field: five frames a second is plenty.
+      if (idle && frameIx % (coarse ? 12 : perf.level === "high" ? 4 : 6)) return;
       if (perf.level === "low" && frameIx % 3) return;
       if ((heavySceneLive() || perf.level !== "high") && (frameIx & 1)) return;
 

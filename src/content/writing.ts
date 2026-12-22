@@ -11,6 +11,8 @@ export type Piece = {
   outlet: "Medium" | "DumbMoney" | "Space OS";
   /** ISO date. */
   date: string;
+  /** Hosted pieces: when the text was last revised (ISO). Shown in the header, the JSON-LD and the sitemap. */
+  updated?: string;
   href: string;
   /** Hosted pieces only: the route, the paragraphs ("## " prefixes a subhead), and whether it is live. A draft renders in development only. */
   slug?: string;
@@ -32,6 +34,13 @@ export type Piece = {
    */
   cover?: string;
 };
+
+/**
+ * The guides the home page hands on to (2026-12-22): the three that search
+ * already shows people, or that a hiring manager asks about. The front door
+ * is the page Google trusts most, and it linked to none of them.
+ */
+const HOME_GUIDES = ["ai-prototyping-tools-for-product-managers", "write-a-prd-with-ai", "ai-product-manager-four-jobs"];
 
 export const writing: Piece[] = [
   /*
@@ -319,9 +328,16 @@ export const writing: Piece[] = [
    * outcome claimed. Series name: "AI for product managers".
    */
   {
-    title: "How to write a PRD with AI: a PM's step-by-step workflow",
+    // Retitled and extended 2026-12-22 from what Search Console showed people
+    // typing when they were given this page: "writing PRDs for AI agents",
+    // "prd for ai", "ai prd". The table, the template and the coding-agent
+    // section answer those. AGENTS.md, Spec Kit and Addy Osmani's guide were
+    // read on the day.
+    title: "How to write a PRD with AI: steps, prompts and a template",
     outlet: "Space OS",
     date: "2026-11-25",
+    updated: "2026-12-22",
+    description: "Write a PRD with AI in six steps, with the prompts, a template to copy, and what to change when the reader is an AI coding agent.",
     slug: "write-a-prd-with-ai",
     href: "/writing/write-a-prd-with-ai",
     status: "published",
@@ -330,6 +346,9 @@ export const writing: Piece[] = [
     related: { label: "Part 1: AI prototyping tools for product managers, by job", href: "/writing/ai-prototyping-tools-for-product-managers" },
     keywords: [
       "how to write a PRD with AI",
+      "PRD template to copy",
+      "writing PRDs for AI agents",
+      "PRD for AI coding agents",
       "AI PRD generator",
       "PRD template AI prompt",
       "ChatGPT PRD prompt",
@@ -343,7 +362,9 @@ export const writing: Piece[] = [
     body: [
       "This is part 2 of a short series on AI for product managers. [Part 1 covered prototyping tools](/writing/ai-prototyping-tools-for-product-managers). This one is about the document that prototype travels with: the PRD.",
       "Nobody enjoys writing a product requirements document, and everybody complains when one is thin. An AI assistant will give you a tidy first draft in about a minute, which is exactly the danger. The draft reads well, it has all the headings, and it contains almost nothing you actually decided. A PRD is a record of decisions. A model can format a decision, challenge it and tighten it. It cannot make it for you.",
-      "So the workflow below is built around one rule: you bring the decisions, the assistant does the typing, the questioning and the nagging. Six steps, with the prompts I would copy.",
+      "So the workflow below is built around one rule: you bring the decisions, the assistant does the typing, the questioning and the nagging. Six steps, with the prompts I would copy, a template at the end, and a section on what changes when the reader is a coding agent.",
+      "## The six steps at a glance",
+      "| Step | You bring | The assistant does |\n| 1. Decide | Five sentences: the problem, who has it, what changes, what you are leaving out, how you will know | Nothing yet |\n| 2. Evidence | Tickets, call notes and constraints, each with its source | Reads them |\n| 3. Questions | Answers in your own words | Asks what an engineer, a designer and a tester would ask |\n| 4. Draft | One section at a time | Writes each section from your answers, and a question where it has none |\n| 5. Attack | The call on every objection | Reviews the draft as the engineer, the tester and the customer |\n| 6. Check | Every number, name and date | Nothing. This one is yours |",
       "## Where AI helps and where it quietly hurts",
       "It is good at turning rough notes into a clean structure, at asking the questions you forgot to ask yourself, at writing the fifteenth user story in the same shape as the first, and at reading a draft as a sceptical engineer would. It is bad at knowing your customers, your constraints and your politics, and it is bad at saying “I do not know”. Left alone it fills every gap with something plausible, and a plausible gap in a PRD is how a team builds the wrong thing carefully.",
       "## Step 1: Write the decision yourself, in five sentences",
@@ -367,6 +388,24 @@ export const writing: Piece[] = [
       "## Step 6: Check every number and every claim by hand",
       "Read the document aloud, slowly. Every metric, date, name and limit is yours to verify. Models invent figures with total confidence: “reduces churn by 23%” is the kind of sentence that arrives without you asking. If a target is a target, call it a target and say who set it. If you have no number, write that, and write how you will get one.",
       "Attach what the words cannot carry. A clickable prototype shows the flow, and a short list of what changed since the last version saves your readers from rereading everything.",
+      "## A PRD template you can copy",
+      "This is the shape the six steps produce. Delete what a small feature does not need, and keep the first block whatever happens, because it is the part nobody else can write for you.",
+      "@template PRD template\n# [Feature name]\nOwner: [a person]   Version: [0.1]   Last checked: [date]\n\n## The decision\nProblem: [what is wrong today, in one sentence]\nWho has it: [which customers, and how you know]\nWhat changes for them: [the new outcome, not the screen]\nNot doing: [what you are leaving out on purpose]\nWe will know it worked when: [a number, its value today, and by when]\n\n## Evidence\n- [Ticket, call, chart or contract] : [what it shows] : [source and date]\n\n## User stories\n- As a [who], I want [what], so that [why].\n\n## Acceptance criteria\n- Given [a starting state], when [an action], then [what the user sees].\n\n## Edge cases\n- [Empty, expired, duplicate, offline, no permission] : [what happens]\n\n## Must not change\n- [Screens, rules or data this work has to leave alone]\n\n## Open questions\n- [Question] : [who answers it] : [by when]\n\n## Changed since the last version\n- [What, and why]",
+      "Paste it into your assistant along with your answers from step 3 and ask it to fill only what you have told it. Anything still in square brackets afterwards is a decision you have not made yet, which is a useful thing to see before a planning meeting.",
+      "## When the reader is an AI coding agent",
+      "More and more often the first reader of a PRD is Claude Code, Codex or Cursor. An agent needs the same decisions a person does. It is worse at guessing them, though, and it will not walk over to your desk to ask. Five things change.",
+      "### Say what it must not touch",
+      "An engineer on your team knows to leave the checkout alone. An agent knows it only if you write it down, so “must not change” earns its own heading.",
+      "### Write criteria a test could check",
+      "“Handle expired accounts properly” can mean anything. “Given a subscription that ended yesterday, when the customer opens their account page, then they see Renew and not Cancel” can be built and then tested by the same agent.",
+      "### Cut the work into pieces",
+      "One long document handed over in one go tends to go wrong in the middle, where nobody is looking. Order the work so that each piece can be run and checked before the next one starts. Addy Osmani's [guide to writing specs for AI agents](https://addyosmani.com/blog/good-spec/) makes the same argument from the engineering side, and it is worth sending to whoever will review the code.",
+      "### Ask for the plan first",
+      "“Read this PRD and the code it affects. Before you change anything, list the files you would touch, the order you would work in, and every point where the PRD is unclear.”",
+      "Fix the PRD where the plan is wrong. A misreading caught there costs a sentence. The same misreading caught in review costs a day.",
+      "### Keep the how somewhere else",
+      "Build commands, test commands and house style belong in an [AGENTS.md file](https://agents.md/), a plain text file that many coding agents read before they start. The PRD stays about what and why. If your team wants a ready-made process around that split, [GitHub's Spec Kit](https://github.com/github/spec-kit) is open source and takes a specification through planning to a finished change.",
+      "None of this makes the document worse for people. A PRD that an agent cannot misread is usually one that engineering can read quickly.",
       "## Which tool should you use?",
       "Honestly, the tool matters less than the steps. Any general assistant that lets you keep your evidence and your draft in one place will do: I use Claude, Gemini and ChatGPT for different jobs. If you want something built for the task, there are dedicated PRD assistants, and [ChatPRD](https://www.chatprd.ai/) is the best known, with ready-made templates for PRDs, user stories and specs. A template saves time and does not remove the need for Step 1.",
       "Tools in this area change monthly, and most comparison pages are written by the vendors, so try your own real feature in two of them before you commit to either.",
@@ -413,6 +452,12 @@ export const writing: Piece[] = [
     title: "AI prototyping tools for product managers, by job",
     outlet: "Space OS",
     date: "2026-11-24",
+    // 2026-12-22: the short answer, the questions and the December changes
+    // (Lovable's native apps, 17 Dec), after Search Console put this page at
+    // position 9 for "ai prototyping tool for product managers". Vendor pages
+    // re-read on the day; Figma's local-code work was still in beta.
+    updated: "2026-12-22",
+    description: "Which AI prototyping tool should a product manager use? Figma Make, Lovable, Bolt, v0, Stitch and Claude, sorted by what you need to prove.",
     slug: "ai-prototyping-tools-for-product-managers",
     href: "/writing/ai-prototyping-tools-for-product-managers",
     status: "published",
@@ -434,6 +479,10 @@ export const writing: Piece[] = [
     body: [
       "Every product manager knows the meeting where a good idea dies politely. You walk the room through it, everyone nods, and two sprints later nobody can remember agreeing to anything, because each person pictured something slightly different and none of them could see yours.",
       "Not long ago the fix was a designer's week or an engineer's favour. Now it is an afternoon. AI prototyping tools take a description in plain English and give back something that clicks, runs and has a link you can share. For a PM that moves the whole conversation. The question stops being \"can we build this?\" and becomes \"should we?\", and that second question is the one a product manager is paid to answer.",
+      "## The short answer",
+      "Pick the tool by what the prototype has to prove, not by brand. The rest of this guide is the reasoning, and the mistakes that cost the most.",
+      "| You need to prove that | Start with | Because |\n| Stakeholders get the idea at a glance | Figma Make | It builds from the components your designers already use |\n| One of several directions is worth pursuing | Google Stitch | A prompt or a sketch becomes screens |\n| Users can finish the task | Lovable or Bolt | You get a working web app with a database, sign-in and a link |\n| It has to live on a phone | Lovable | Native iPhone and Android apps, in beta since December |\n| One rule, formula or date is right | Claude artifacts, or a single HTML file | The logic runs and nothing else gets in the way |\n| Engineers can build on it | v0 | It can open a pull request for review |",
+      "## How a prototype changes the meeting",
       "It is how I work as a product owner. When I wrote the PRD for a new module in one of the products I own, a clickable prototype went with it, and that prototype had been through eleven rounds of design before version 1.0 of the document went out. Engineering, design and QA could read what the module had to do and try how it felt in the same sitting. The prototype did not replace the PRD. It made the PRD hard to misread.",
       "But a prototype can mislead you as easily as it can align a room, and the cheapest way to see how is on your own phone.",
       "## The phone that says you are fine",
@@ -443,7 +492,7 @@ export const writing: Piece[] = [
       "## Every prototype answers one question",
       "This is the judgement the tools cannot supply. Making the prototype is no longer the hard part. Knowing what it is for is.",
       "So before I open any tool, I finish one sentence: after people see this, we will know whether... In product work the endings fall into four groups. Will stakeholders understand the idea at a glance, so the roadmap conversation is about the right thing? Can users actually finish the task? Is one piece of business logic right, a formula or a rule or a date? Or will engineering build the real feature on top of it? Each question suits a different kind of tool, and most prototypes that mislead were built for one question and judged on another. A beautiful flow with made-up data gets approved, and the hard part turns up in sprint three.",
-      "What follows is the shelf as it stands in late November 2026, sorted by those four questions rather than by brand. It changes most months. Prices are left out on purpose, because several of these tools have changed how they charge at least once this year.",
+      "What follows is the shelf as it stands in late December 2026, sorted by those four questions rather than by brand. It changes most months. Prices are left out on purpose, because several of these tools have changed how they charge at least once this year.",
       "## When it has to look right",
       "### Figma Make",
       "If your designers already work in Figma, start here, because the prototype can be built from what they have already made. In April Figma added Make kits and attachments, which let a prototype start from the team's real components, data and constraints rather than a generic style. In July it gained a properties panel and annotations, so you can select an element and adjust it directly, or pin a note to it describing the change you want.",
@@ -454,6 +503,7 @@ export const writing: Piece[] = [
       "This is the shelf that changed what a PM can do alone. From a conversation, these tools build a web app that actually runs: a database behind it, a way to sign in, and a real address you can send to people.",
       "### Lovable",
       "Lovable builds full apps from a chat and hosts them, and it has been adding the features that matter once real people use what you made. Its Drafts, written up on 16 November, let a team try different versions of a project in parallel while the live app stays as it is; a draft that uses Lovable's own database gets a separate copy, filled with example data, so nothing real is touched. And since 12 November, if Lovable has found a serious security problem in a project like that, it asks you to look at it before you publish. [Lovable's changelog](https://docs.lovable.dev/changelog) moves almost daily, so check it before you rely on any one feature.",
+      "The newest change matters if your product is an app. On 17 December Lovable began building native iPhone and Android apps, in beta, which you can try in a simulator or on your own phone before anything reaches a store. For a PM that settles an old argument: whether a flow feels right in the hand is something you can now find out before the sprint, not after it.",
       "### Bolt.new",
       "Bolt, from StackBlitz, keeps everything in one browser tab: where the app is built, where it runs and where it goes live. Its own guides walk through taking a prototype to a live URL with real data and sign-in, which is exactly the step where a demo becomes something you can put in front of ten users and watch.",
       "### v0",
@@ -474,6 +524,15 @@ export const writing: Piece[] = [
       "## How the dashboard story ended",
       "The fix was not clever. Compare usage to date with the allowance to date. Say plainly on the screen when a figure is to date. Compare a running month with the same days of the month before, and project where it will land by the end. I have no result to report from it yet, and I will not guess one. What changed is that the screen now answers the question people thought it was answering.",
       "None of that came from a better tool. It came from building the one thing that had to be right and running it against a real calendar. The tools on this shelf make that cheaper than it has ever been, and the question you start with still decides whether you find the bug or ship it.",
+      "## Questions PMs ask",
+      "### Do I need to know how to code?",
+      "No, for the first three jobs in the table. You do need to describe states clearly: what the screen shows when there is no data, when something fails, and when the user has no permission. Those sentences are product work anyway.",
+      "### Should the prototype come before the PRD?",
+      "Often, yes. A rough one shows you which questions the document has to answer. Write the five sentences that hold the decision first, then prototype, then write the rest. [How to write a PRD with AI](/writing/write-a-prd-with-ai) has the steps and a template to copy.",
+      "### Can we ship the prototype's code?",
+      "Sometimes, and engineering should make that call. Someone has to read it, own it and fix it at an awkward hour. Ask before you build it, because the answer changes which tool you should start with.",
+      "### How long should a prototype take?",
+      "Long enough to answer its one question. If you are still polishing after the answer is clear, you have started building the product.",
       "## What I would measure",
       "Not how many prototypes the team made. How many decisions changed because of one, and which. How long it took from an idea to the first reaction from a real user, before and after. How many rounds of review a feature needed once a working prototype came with the spec. How much of the prototype's code engineering kept, and whether keeping it saved time or cost it. And the honest one: how many questions engineering asked in planning that the prototype had already answered.",
       "This is part 1 of a short series on AI for product managers. [Part 2: how to write a PRD with AI](/writing/write-a-prd-with-ai), with the prompts I would copy, [part 3: how to analyse customer feedback with AI](/writing/customer-feedback-analysis-with-ai), and [part 4: seven ways AI misreads your product metrics](/writing/product-metrics-with-ai).",
@@ -1025,6 +1084,8 @@ export function isLive(p: Piece) {
 export function writingAbout(href: string): Piece[] {
   return writing.filter((p) => p.related?.href === href && (p.outlet !== "Space OS" || isLive(p)));
 }
+
+export const homeGuides = HOME_GUIDES.map((slug) => hostedWriting.find((p) => p.slug === slug)).filter((p): p is Piece => !!p && isLive(p));
 
 /** What the /writing log lists: everything external, plus hosted pieces that are live. */
 export const listedWriting = writing.filter((p) => p.outlet !== "Space OS" || isLive(p));

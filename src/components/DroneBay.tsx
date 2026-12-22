@@ -2,9 +2,11 @@ import Link from "next/link";
 import Drone from "./Drone";
 import Comms from "./Comms";
 import ArrivalGate from "./ArrivalGate";
+import RelatedWriting from "./RelatedWriting";
 import { Section, SectionHead } from "./ui";
 import type { FieldNote } from "@/content/types";
 import { DRAFT } from "@/content/types";
+import { homeGuides } from "@/content/writing";
 import styles from "./DroneBay.module.scss";
 
 /*
@@ -52,6 +54,7 @@ export default function DroneBay({ notes }: { notes: FieldNote[] }) {
           );
         })}
       </ol>
+      <RelatedWriting pieces={homeGuides} label="Guides for product managers" wide />
       {/* How he thinks, one link away (2026-10-31 flow): the essays and the
           flight rules left the home page for their own pages. */}
       <p className={styles.more}>

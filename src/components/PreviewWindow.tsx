@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { Build } from "@/content/building";
 import styles from "./Building.module.scss";
 
@@ -17,6 +17,22 @@ import styles from "./Building.module.scss";
  */
 export default function PreviewWindow({ build }: { build: Build }) {
   const screen = useRef<HTMLSpanElement>(null);
+
+  // Until the capture arrives the screen is off (`data-wait`): the bare
+  // emerald ground read as a broken green slab on a slow line.
+  useEffect(() => {
+    const el = screen.current;
+    const img = el?.querySelector("img");
+    if (!el || !img || img.complete) return;
+    const on = () => el.removeAttribute("data-wait");
+    el.setAttribute("data-wait", "");
+    img.addEventListener("load", on, { once: true });
+    img.addEventListener("error", on, { once: true });
+    return () => {
+      img.removeEventListener("load", on);
+      img.removeEventListener("error", on);
+    };
+  }, []);
 
   const move = (e: React.PointerEvent<HTMLAnchorElement>) => {
     if (e.pointerType !== "mouse") return;

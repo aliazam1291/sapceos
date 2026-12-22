@@ -111,10 +111,6 @@ export default function ContactPage() {
         {/* The form: a transmission, delivered by the relay (api/contact) or
             handed to the reader's mail client if the relay is offline. */}
         <div style={{ marginTop: "var(--space-6)" }}>
-          <RecruiterManifest />
-        </div>
-
-        <div style={{ marginTop: "var(--space-6)" }}>
           <ContactForm />
         </div>
 
@@ -164,6 +160,12 @@ export default function ContactPage() {
             </ul>
           </div>
         </div>
+
+        {/* The facts after the form (2026-12-22): on a phone they stood
+            between the reader and the one thing this page is for. */}
+        <div style={{ marginTop: "var(--space-6)" }}>
+          <RecruiterManifest />
+        </div>
       </Section>
 
       {/* Not a dead end (2026-09-24). Somebody arriving here from a CV, a
@@ -173,7 +175,7 @@ export default function ContactPage() {
         href="/missions"
         label="Next · Missions"
         title="The work behind the channel"
-        premise="Ten products, each with the problem, the decisions and what shipped — the reason to start a conversation."
+        premise="Every product, with the problem, the decisions and what shipped."
       />
     </>
   );

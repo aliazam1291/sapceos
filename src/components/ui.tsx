@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { DRAFT } from "@/content/types";
-import { BODY_FIGURE, BODY_LINK } from "@/lib/bodyText";
+import CopyBlock from "./CopyBlock";
+import { BODY_FIGURE, BODY_LINK, bodyTable, bodyTemplate } from "@/lib/bodyText";
 import TextReveal from "./TextReveal";
 import Decode from "./Decode";
 import Counter from "./Counter";
@@ -171,11 +172,53 @@ export function Body({
           <Sub key={i} className={styles.rowSubhead}>
             {part.slice(3)}
           </Sub>
+        ) : bodyTable(part) ? (
+          <BodyTable key={i} rows={bodyTable(part)!} />
+        ) : bodyTemplate(part) ? (
+          <CopyBlock key={i} {...bodyTemplate(part)!} />
         ) : (
           <p key={i}>{inline(part)}</p>
         ),
       )}
     </div>
+  );
+}
+
+/*
+ * A small comparison inside body copy (2026-12-22). A table on a desktop; on a
+ * phone each row stacks, with the column's name in front of its cell, because
+ * three columns of prose do not fit 335px.
+ */
+function BodyTable({ rows: [head, ...rows] }: { rows: string[][] }) {
+  return (
+    <table className={styles.bodyTable}>
+      <thead>
+        <tr>
+          {head.map((h) => (
+            <th key={h} scope="col">
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r[0]}>
+            {r.map((cell, c) =>
+              c === 0 ? (
+                <th key={c} scope="row">
+                  {inline(cell)}
+                </th>
+              ) : (
+                <td key={c} data-label={head[c]}>
+                  {inline(cell)}
+                </td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

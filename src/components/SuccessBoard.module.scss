@@ -323,6 +323,28 @@
   @media (max-width: 999px) {
     display: grid;
   }
+
+  @media (max-width: 640px) {
+    &:not([data-all]) > :nth-child(n + 6) {
+      display: none;
+    }
+  }
+}
+
+.more {
+  @include mono-label;
+  display: none;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-4);
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+
+  @media (max-width: 640px) {
+    display: block;
+  }
 }
 
 .stackRow {

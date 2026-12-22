@@ -13,13 +13,19 @@ import styles from "./LogLeg.module.scss";
  * it involved. The full log with every point is one click away. A
  * recruiter reads a résumé in this order; the home page now has one.
  */
+// What he is doing now gets a waypoint; the internships get one line
+// (2026-12-22: seven equal entries made the job hard to find).
+const isCurrent = (job: (typeof experience)[number]) => /now|present/i.test(job.period);
+const recent = experience.filter(isCurrent);
+const earlier = experience.filter((job) => !isCurrent(job));
+
 export default function LogLeg() {
   return (
     <Section id="log" data-section="Experience">
       <div className={styles.leg}>
         <SectionHead
           label={`Experience · ${experience.length} roles`}
-          title="Experience"
+          title="Where I've worked"
           action={
             <Link href="/mission-history" className={styles.all}>
               The full history &rarr;
@@ -28,7 +34,7 @@ export default function LogLeg() {
         />
         <Comms at="log" className={styles.comms} />
         <ol className={styles.route} aria-label="Roles, most recent first">
-          {experience.map((job, i) => (
+          {recent.map((job, i) => (
             <li key={`${job.org}-${job.period}`} className={`${styles.stop} flies`} data-flight={i % 2 ? "right" : "left"} style={{ "--lag": `${i * 6}%` } as React.CSSProperties}>
               <span className={styles.mark} aria-hidden="true">
                 <i />
@@ -39,11 +45,14 @@ export default function LogLeg() {
                 <p className={styles.org}>
                   {"href" in job && job.href ? <Link href={job.href}>{job.org}</Link> : job.org} &middot; {job.place}
                 </p>
-                {job.points[0] ? <p className={styles.point}>{job.points[0]}</p> : null}
+                <p className={styles.point}>{"brief" in job ? job.brief : job.points[0]}</p>
               </div>
             </li>
           ))}
         </ol>
+        <p className={styles.earlier}>
+          <span>Earlier</span> {earlier.map((job) => `${job.role}, ${job.org}`).join(" · ")}
+        </p>
       </div>
     </Section>
   );

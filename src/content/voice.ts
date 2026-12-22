@@ -9,6 +9,8 @@
  *   - Never undermines the operator. Deadpan about the journey, never
  *     "I probably can't". The 404 page set the register: "Checked under
  *     the couch cushions of the router."
+ *   - Never a count of the site's content ("ten bays"): it goes stale the
+ *     day a project is added, beside a readout that did not.
  *   - Mission control talks in callsigns. CAPCOM is the ground. SHIP is
  *     the ship. PAD is the platform crew. K-7 is the robot (his lines live
  *     with him).
@@ -19,7 +21,7 @@ export const comms = {
   // Home — beat 0, the empty right side where the idle panel used to be.
   boarding: [
     { who: "CAPCOM", line: "You are cleared to scroll." },
-    { who: "SHIP", line: "Copy. Five worlds ahead. No cards on the manifest." },
+    { who: "SHIP", line: "Copy. Worlds ahead. No cards on the manifest." },
   ],
   // Home — Debrief, under the black hole's hint.
   debrief: [
@@ -32,7 +34,7 @@ export const comms = {
   ],
   // Home — Notes, under the section head.
   notes: [
-    { who: "PAD", line: "Drones inbound with three case studies. Signature not required." },
+    { who: "PAD", line: "Drones inbound with case studies. Signature not required." },
   ],
   // Home — Touchdown, once the ship is on the pad.
   landed: [
@@ -43,13 +45,13 @@ export const comms = {
   ],
   // Secondary pages — under the lede.
   missions: [
-    { who: "CAPCOM", line: "Ten bays on the deck. Hover one and the chief will read its tag; he has been waiting." },
+    { who: "CAPCOM", line: "Every bay on the deck is taken. Hover one and the chief will read its tag; he has been waiting." },
   ],
   lab: [
     { who: "CAPCOM", line: "Nothing on this bench had a deadline. Some of it still shipped, which surprised everyone." },
   ],
   fieldNotes: [
-    { who: "CAPCOM", line: "Case studies of products the operator does not work on. Read closely enough to disagree with." },
+    { who: "CAPCOM", line: "The operator's own products first, then other people's. Read closely enough to disagree with." },
   ],
   decisions: [
     { who: "CAPCOM", line: "Each rule comes with the fact it was learned from. Rule seven is about this file." },

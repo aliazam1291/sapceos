@@ -13,7 +13,7 @@ import { aiTools, education, lookingFor, openTo, profile } from "@/content/profi
  */
 export default function RecruiterManifest() {
   return (
-    <dl className={ui.manifest} aria-label="At a glance, for recruiters" data-reveal>
+    <dl className={ui.manifest} aria-label="At a glance, for recruiters">
       <div className={ui.manifestCell}>
         <dt>Status</dt>
         <dd>

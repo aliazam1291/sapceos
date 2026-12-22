@@ -151,6 +151,32 @@ export const links = [
 ];
 
 export const experience = [
+  // The job first, then the venture (2026-12-22): a recruiter reads the
+  // first entry as the current employer.
+  {
+    org: "MapMyIndia [Gtropy]",
+    role: "Associate Project Owner, since Jul 2026",
+    // Company tenure. The title date stays in the role line so the Sep 2024
+    // start never reads as the Associate Project Owner start (2026-12-14);
+    // the products moved to the paragraph below, which already names them.
+    period: "Sep 2024 — present",
+    place: "New Delhi",
+    href: "/missions",
+    /** The home page's short version of the points below. */
+    brief:
+      "Started as a developer, took on product work from March 2025 and was promoted in July 2026. Owns Mappls Shop (4× collections, 80% less manual ops work), Mappls Intouch and Indane Yatra Mitra, both live on Google Play.",
+    points: [
+      "Joined in Sep 2024 as Associate Software Developer (Product & Platform) and took on product work from Mar 2025: PRDs, user flows, customer requirements, backlog and release planning, alongside the frontend. Promoted in Jul 2026 to Associate Project Owner. Owns three products as their associate product manager: Mappls Shop (subscription billing: 4× collections and 80% less manual ops work against the manual process), Mappls Intouch and Indane Yatra Mitra (both live on Google Play).",
+      "Built and scaled enterprise fleet and telematics platforms: Vahan Shakti (government, 200,000+ users), OEM platforms (20,000+ users), fleet operators (10,000+ vehicles).",
+      "Wrote the Driver Safety PRD for Intouch and created its DMS, ADAS and driver sections for the clients VinFast and SM Green: driver scorecard, per-driver reports, video and map evidence, customer-weighted scoring.",
+      "Built a device health dashboard for Toyota Logistics that classifies every vehicle by time since its last GPRS data, so silent trackers are found before they are missed.",
+      "Wrote the Admin Platform PRD that grows the Mappls Shop billing admin into one portal for Billing, Gadgets Catalog and Operations, with role-based access and an audit log.",
+      "5+ live production projects; owned operational and analytics dashboards covering vehicle health, trips, delays, alerts and compliance.",
+      "~40% performance improvement on data-heavy dashboards through caching, RxJS state management and API optimisation.",
+      "Defined vehicle status logic (moving, stopped, idle, delayed, offline), plus map UX for rotation, fit-to-route and route playback, and the alarm, geofence and ticketing workflows.",
+      "Authored full PRDs: problem statements, user stories, acceptance criteria, edge cases.",
+    ],
+  },
   {
     org: "DumbMoney",
     role: "Founder & CPO",
@@ -162,27 +188,6 @@ export const experience = [
     points: [
       "A coupon and deals platform for Indian online shoppers, run with co-founder Akshat Somani.",
       "Own the product: what DumbMoney is for, what ships, and the verification standard: automated expiry and duplicate checks, then a person, before a code goes live.",
-    ],
-  },
-  {
-    org: "MapMyIndia [Gtropy]",
-    role: "Associate Project Owner, since Jul 2026",
-    // Company tenure. The title date stays in the role line so the Sep 2024
-    // start never reads as the Associate Project Owner start (2026-12-14);
-    // the products moved to the paragraph below, which already names them.
-    period: "Sep 2024 — present",
-    place: "New Delhi",
-    href: "/missions",
-    points: [
-      "Joined in Sep 2024 as Associate Software Developer (Product & Platform) and took on product work from Mar 2025: PRDs, user flows, customer requirements, backlog and release planning, alongside the frontend. Promoted in Jul 2026 to Associate Project Owner. Owns three products as their associate product manager: Mappls Shop (subscription billing: 4× collections and 80% less manual ops work against the manual process), Mappls Intouch and Indane Yatra Mitra (both live on Google Play).",
-      "Built and scaled enterprise fleet and telematics platforms: Vahan Shakti (government, 200,000+ users), OEM platforms (20,000+ users), fleet operators (10,000+ vehicles).",
-      "Wrote the Driver Safety PRD for Intouch and created its DMS, ADAS and driver sections for the clients VinFast and SM Green: driver scorecard, per-driver reports, video and map evidence, customer-weighted scoring.",
-      "Built a device health dashboard for Toyota Logistics that classifies every vehicle by time since its last GPRS data, so silent trackers are found before they are missed.",
-      "Wrote the Admin Platform PRD that grows the Mappls Shop billing admin into one portal for Billing, Gadgets Catalog and Operations, with role-based access and an audit log.",
-      "5+ live production projects; owned operational and analytics dashboards covering vehicle health, trips, delays, alerts and compliance.",
-      "~40% performance improvement on data-heavy dashboards through caching, RxJS state management and API optimisation.",
-      "Defined vehicle status logic (moving, stopped, idle, delayed, offline), plus map UX for rotation, fit-to-route and route playback, and the alarm, geofence and ticketing workflows.",
-      "Authored full PRDs: problem statements, user stories, acceptance criteria, edge cases.",
     ],
   },
   {

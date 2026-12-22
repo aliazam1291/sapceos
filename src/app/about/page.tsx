@@ -68,7 +68,7 @@ export default function AboutPage() {
       <Section>
         <div className={ui.prose} data-reveal>
           <p>
-            At {profile.currentOrg} I work on enterprise fleet and telematics platforms — the
+            At {profile.currentOrg} I work on enterprise fleet and telematics platforms: the
             software that tells someone where two hundred thousand vehicles are, and, more
             usefully, which four of them need attention right now. My role there has been
             consistent across every project: build the frontend, own the UI and the UX, work

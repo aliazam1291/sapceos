@@ -5,6 +5,7 @@ import Link from "next/link";
 import Comms from "./Comms";
 import { useEffect, useRef, useState } from "react";
 import { useOnScreen } from "@/lib/use-on-screen";
+import SceneStill from "./space/SceneStill";
 import styles from "./Singularity.module.scss";
 
 const SingularityScene = dynamic(() => import("@/components/space/SingularityScene"), {
@@ -43,6 +44,7 @@ interface SingularityProps {
 export default function Singularity({ label, title, lede, masses, more }: SingularityProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [mount, setMount] = useState(false);
+  const [drawn, setDrawn] = useState(false);
   // The orbit is an offset-path animation — main thread, five bodies, every
   // frame. Paused while the section is off screen (see use-on-screen.ts).
   const onScreen = useOnScreen(ref, "30% 0px");
@@ -57,7 +59,7 @@ export default function Singularity({ label, title, lede, masses, more }: Singul
           io.disconnect();
         }
       },
-      { rootMargin: "60% 0px" },
+      { rootMargin: "120% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -66,7 +68,8 @@ export default function Singularity({ label, title, lede, masses, more }: Singul
   return (
     <section ref={ref} id="debrief" className={styles.field} aria-label={label} data-section={label.replace(/^\d+\s*\/\s*/, "")} data-off={onScreen ? undefined : ""}>
       <div className={styles.scene} aria-hidden="true">
-        {mount ? <SingularityScene hostRef={ref} /> : null}
+        {mount ? <SingularityScene hostRef={ref} onWarm={() => window.setTimeout(() => setDrawn(true), 250)} /> : null}
+        <SceneStill name="hole" gone={drawn} />
       </div>
 
       <div className={styles.copy}>

@@ -16,10 +16,11 @@ import styles from "./MobileShell.module.scss";
  * steps aside at this width; the overview panel it opens is shared — the
  * Menu tab dispatches `space:overview` and Nav toggles it.
  *
- * The top bar's right end is empty on purpose: the companion ship parks
- * there (`Companion` `DOCKED` plan), so on a phone the one ship is docked
- * in the chrome like a status icon instead of flying across a single
- * full-width text column, which is the only air a phone has.
+ * The top bar's right end is the ship's berth: on a phone the one ship is
+ * docked in the chrome like a status icon instead of flying across a single
+ * full-width text column, which is the only air a phone has. It is a still
+ * of the real model (2026-12-22): a live canvas for a 72px picture cost
+ * every phone page a second and a half of blocked main thread.
  *
  * Tab icons are plain line symbols (house, briefcase, person, envelope) so
  * each tab says what it opens at a glance. The Menu glyph is a grid.
@@ -48,7 +49,7 @@ const SCREEN: [RegExp, string][] = [
   [/^\/missions/, "Projects"],
   [/^\/field-notes\/./, "Case study"],
   [/^\/field-notes/, "Case studies"],
-  [/^\/writing\/./, "Essay"],
+  [/^\/writing\/./, "Writing"],
   [/^\/writing/, "Writing"],
   [/^\/lab/, "Lab"],
   [/^\/studio/, "Studio"],
@@ -122,8 +123,12 @@ export default function MobileShell() {
             <path d="M12.8 12.8 17 17" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
           </svg>
         </button>
-        {/* The ship's berth: the companion parks over this space. */}
-        <span className={styles.berth} aria-hidden="true" />
+        {/* The ship, docked: a still on phones (2026-12-22), the live one
+            flies from 768px up (CompanionLoader). */}
+        <span className={styles.berth} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/ship-docked.webp" width={72} height={27} alt="" decoding="async" className={styles.ship} />
+        </span>
       </div>
 
       <nav className={styles.tabBar} aria-label="Primary (mobile)">

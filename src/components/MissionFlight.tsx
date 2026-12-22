@@ -9,6 +9,7 @@ import GalaxyNavigator from "@/components/GalaxyNavigator";
 import LocalTime from "@/components/LocalTime";
 import { Status } from "@/components/ui";
 import type { Mission } from "@/content/types";
+import { leadCaseSlugs } from "@/content/lead-slugs";
 import { profile } from "@/content/profile";
 import styles from "./MissionFlight.module.scss";
 
@@ -25,6 +26,10 @@ import styles from "./MissionFlight.module.scss";
  *
  * Pins the inner stage, not the section (the section itself must stay React-owned or client navigation throws removeChild).
  */
+/** Viewports of scroll per world. The pin and the stop buttons share it: the
+ *  buttons still used the old 1.15 and landed two worlds too far. */
+const PER_BEAT = 0.55;
+
 export default function MissionFlight({ missions }: { missions: Mission[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [beat, setBeat] = useState(0);
@@ -60,7 +65,7 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
           // screens of forced scroll for five projects). The pacer below still
           // steps one world at a time on its dwell, so a quicker scroll shows
           // every world; it just asks less of the wheel.
-          end: () => `+=${window.innerHeight * (beats - 1) * 0.55}`,
+          end: () => `+=${window.innerHeight * (beats - 1) * PER_BEAT}`,
           pin: stage,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -177,6 +182,10 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
             <a href="#debrief" className={styles.skip} data-away={beat > 0 || undefined} title="The ship will understand.">
               Skip to results &darr;
             </a>
+            {/* A full page load, so the launch screen reads ?launch. */}
+            <a href="/?launch" className={styles.skip} data-away={beat > 0 || undefined}>
+              Play the launch intro &rarr;
+            </a>
           </div>
         </div>
 
@@ -240,11 +249,12 @@ export default function MissionFlight({ missions }: { missions: Mission[] }) {
           the five featured missions were unreachable on a desktop. */}
       <ul className={styles.fallback} data-nojs aria-label="Featured systems">
         <li className={styles.fallbackHead} aria-hidden="true">
-          <span className={styles.hudIndex}>Systems</span>
-          <span>{String(missions.length).padStart(2, "0")} on the route</span>
+          <span className={styles.hudIndex}>More projects</span>
+          <span>{String(missions.filter((m) => !leadCaseSlugs.includes(m.slug)).length).padStart(2, "0")}</span>
         </li>
         {missions.map((m, i) => (
-          <li key={m.slug}>
+          // The three leads are the cards straight above this on a phone.
+          <li key={m.slug} data-lead={leadCaseSlugs.includes(m.slug) || undefined}>
             <Link href={`/missions/${m.slug}`} className={styles.fallbackItem}>
               <span className={styles.hudIndex}>SYS&#8209;{String(i + 1).padStart(2, "0")}</span>
               <span className={styles.fallbackBody}>
@@ -267,6 +277,6 @@ function scrollToBeat(section: HTMLElement | null, beat: number, beats: number) 
   // The pin-spacer lives INSIDE the section (we pin the stage), so the
   // section's own top is where the flight starts.
   const top = section.getBoundingClientRect().top + window.scrollY;
-  const per = window.innerHeight * 1.15;
+  const per = window.innerHeight * PER_BEAT;
   window.scrollTo({ top: top + per * beat + 2, behavior: "smooth" });
 }

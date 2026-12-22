@@ -8,6 +8,13 @@ import styles from "./PageForm.module.scss";
 const FormScene = dynamic(() => import("./FormScene"), { ssr: false, loading: () => null });
 
 /**
+ * Forms with a picture for phones (tools/scene-stills.mjs, 2026-12-22). There
+ * the figure is 96px beside the lede, and the live one brought the whole 3D
+ * library, 235 KB, to pages that have no other use for it.
+ */
+const STILLS = new Set<FormName>(["probe", "station", "crystal", "satellite", "truss"]);
+
+/**
  * A page's signature object.
  *
  * Mounts only when it is near the viewport AND the browser has gone idle, and
@@ -35,6 +42,7 @@ export default function PageForm({
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (STILLS.has(form) && window.matchMedia("(max-width: 767px)").matches) return;
     const el = host.current;
     if (!el) return;
 
@@ -54,7 +62,7 @@ export default function PageForm({
 
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [form]);
 
   return (
     <div
@@ -68,6 +76,10 @@ export default function PageForm({
       // hologram or a drone.
       data-pageform=""
     >
+      {STILLS.has(form) ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={styles.phoneStill} src={`/stills/form-${form}.webp`} alt="" loading="lazy" decoding="async" />
+      ) : null}
       {mounted ? <FormScene form={form} seed={seed} paused={!visible} /> : null}
     </div>
   );
