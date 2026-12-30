@@ -116,7 +116,7 @@ export default function SectionGuide() {
   if (entries.length < 2) return null;
 
   return (
-    <nav className={styles.guide} aria-label="Page sections">
+    <nav className={styles.guide} data-narrow={/^\/(tools|smaak\/.)/.test(pathname ?? "") || undefined} aria-label="Page sections">
       <p className={styles.current} aria-hidden="true">
         <span className={styles.dash} />
         {entries[active]?.label}

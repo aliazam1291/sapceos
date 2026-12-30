@@ -59,7 +59,7 @@ export default function ToolsPage() {
       />
 
       {GROUPS.map((g) => (
-        <Section key={g} id={g} data-section={toolGroupLabel[g]}>
+        <Section key={g} id={g} data-section={g === "claude" ? "Claude" : "Product"}>
           <SectionHead label={`${tools.filter((t) => t.group === g).length + (g === "claude" ? 1 : 0)} tools`} title={toolGroupLabel[g]} />
           <ul className={styles.grid}>
             {tools

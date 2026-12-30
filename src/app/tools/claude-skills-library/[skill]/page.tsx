@@ -6,6 +6,7 @@ import { librarySkills, skillstackRepo } from "@/content/skills-library";
 import { skillsLibrary } from "@/content/tools";
 import { breadcrumbJsonLd, clipDescription, faqJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
+import { skillLead } from "@/lib/skillLead";
 import styles from "../../pages.module.scss";
 
 type Params = { params: Promise<{ skill: string }> };
@@ -23,9 +24,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { skill } = await params;
   const s = get(skill);
   if (!s) return {};
+  const lead = `Free Claude skill: ${skillLead(s)}`;
   return withOpenGraph({
     title: { absolute: `${s.title} — Free Claude Skill (SKILL.md) · SkillStack` },
-    description: clipDescription(`Free Claude skill: ${s.lead}`),
+    description: clipDescription(lead.length < 70 ? `${lead} Open source, under the MIT licence.` : lead),
     keywords: [`${s.slug} Claude skill`, `${s.title} SKILL.md`, "Claude Agent Skills", s.pack],
     alternates: { canonical: `${base}/${s.slug}` },
   });
@@ -92,7 +94,7 @@ export default async function SkillPage({ params }: Params) {
         label="Claude skill"
         plain={`Claude skill · ${s.pack}`}
         title={s.title}
-        lede={s.lead}
+        lede={skillLead(s)}
         actions={
           <ButtonLink href={`${skillstackRepo}/tree/main/${s.path}`} external primary>
             Open the SKILL.md ↗

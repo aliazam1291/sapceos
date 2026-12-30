@@ -53,7 +53,7 @@ export default function RiceCalculator() {
               <span className={styles.label}>Feature</span>
               <input className={styles.input} value={it.name} onChange={(e) => update(it.id, { name: e.target.value })} />
             </label>
-            <div className={styles.rowGrid}>
+            <div className={styles.rowPairs}>
               <label className={styles.field}>
                 <span className={styles.label}>Reach</span>
                 <input className={styles.input} inputMode="decimal" value={it.reach} onChange={(e) => update(it.id, { reach: e.target.value })} />

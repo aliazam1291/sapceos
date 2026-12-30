@@ -6,6 +6,7 @@ import { librarySkills, skillPacks, skillstackRepo } from "@/content/skills-libr
 import { skillsLibrary } from "@/content/tools";
 import { breadcrumbJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
+import { skillLead } from "@/lib/skillLead";
 import styles from "../pages.module.scss";
 
 /*
@@ -78,12 +79,12 @@ export default function SkillsLibraryPage() {
       </Section>
 
       {skillPacks.map((p) => {
-        const list = librarySkills.filter((s) => s.pack === p.name);
+        const list = librarySkills.filter((s) => s.pack === p.name).map((s) => ({ ...s, lead: skillLead(s) }));
         if (!list.length) return null;
         return (
           <Section key={p.name} id={p.name} data-section={packLabel(p.name)}>
             <SectionHead label={`${p.name} · ${list.length} skills`} title={p.description.split(":")[0]} />
-            <ul className={styles.grid}>
+            <ul className={`${styles.grid} ${styles.compact}`}>
               {list.map((s) => (
                 <li key={s.slug} className={styles.card}>
                   <span className={styles.cardKind}>{s.slug}</span>

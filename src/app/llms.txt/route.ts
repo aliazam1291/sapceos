@@ -6,6 +6,7 @@ import { results } from "@/content/results";
 import { building } from "@/content/building";
 import { faqs } from "@/content/faq";
 import { siteUrl } from "@/lib/site";
+import { skillLead } from "@/lib/skillLead";
 import { tools, skillsLibrary } from "@/content/tools";
 import { librarySkills } from "@/content/skills-library";
 import { smaakServices } from "@/content/smaak-services";
@@ -87,7 +88,7 @@ ${tools.map((t) => `- [${t.name}](${siteUrl}/tools/${t.slug}): ${t.description}`
 
 ## Claude skills (SkillStack, open source)
 
-${librarySkills.map((sk) => `- [${sk.title}](${siteUrl}/tools/${skillsLibrary.slug}/${sk.slug}): ${sk.lead}`).join("\n")}
+${librarySkills.map((sk) => `- [${sk.title}](${siteUrl}/tools/${skillsLibrary.slug}/${sk.slug}): ${skillLead(sk)}`).join("\n")}
 
 ## Smaak.ux services
 

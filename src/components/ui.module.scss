@@ -1486,7 +1486,8 @@
   // fifteen links were one column 720px tall, the footer 1,245px — taller
   // than the screen — and its lower half sat on the horizon's wireframe.
   @media (min-width: 1000px) {
-    &:has(> :nth-child(8)) {
+    // Names too long for half a column (the free tools) stay in one.
+    &:not([data-long]):has(> :nth-child(8)) {
       grid-template-columns: repeat(2, minmax(0, max-content));
       column-gap: var(--space-8);
     }

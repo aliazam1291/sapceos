@@ -57,7 +57,7 @@ export default function McpConfigGenerator() {
         {servers.map((s) => (
           <fieldset key={s.id} className={styles.row}>
             <legend className={styles.srOnly}>Server {s.name || "without a name"}</legend>
-            <div className={styles.rowGrid}>
+            <div className={styles.rowWide}>
               <label className={styles.field}>
                 <span className={styles.label}>Name</span>
                 <input className={styles.input} value={s.name} onChange={(e) => update(s.id, { name: e.target.value })} spellCheck={false} />
@@ -71,7 +71,7 @@ export default function McpConfigGenerator() {
               </label>
             </div>
             {s.kind === "stdio" ? (
-              <div className={styles.rowGrid}>
+              <>
                 <label className={styles.field}>
                   <span className={styles.label}>Command</span>
                   <input className={styles.input} value={s.command} onChange={(e) => update(s.id, { command: e.target.value })} spellCheck={false} />
@@ -80,7 +80,7 @@ export default function McpConfigGenerator() {
                   <span className={styles.label}>Arguments</span>
                   <input className={styles.input} value={s.args} onChange={(e) => update(s.id, { args: e.target.value })} spellCheck={false} />
                 </label>
-              </div>
+              </>
             ) : (
               <label className={styles.field}>
                 <span className={styles.label}>URL</span>

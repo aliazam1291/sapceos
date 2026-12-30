@@ -150,7 +150,17 @@ const PAGE_PLAN_PROSE: Waypoint[] = [REST, { p: 0.5, x: 0.32, y: 0.3, s: 0.62 },
 // to see.)
 const MARGIN = { x: 0.42, y: 0.4, s: 0.3 };
 const PAGE_PLAN_MARGIN: Waypoint[] = [REST, { p: 0.1, ...MARGIN }, { p: 0.9, ...MARGIN }, END];
+// The tool, skill and service pages (2026-12-30): full-width forms and cards
+// from the first screen, headers too short to rest in, and a footer that now
+// fills four columns. The ship keeps to the margin for the whole page, a
+// little further out than MARGIN: at 1366px that one touches the results
+// column, and copy avoidance then moved the ship onto the table.
+const PAGE_PLAN_TOOLS: Waypoint[] = [
+  { p: 0, ...MARGIN, x: 0.46 },
+  { p: 1, ...MARGIN, x: 0.46 },
+];
 function pagePlanFor(pathname: string): Waypoint[] {
+  if (/^\/(tools(\/|$)|smaak\/[^/]+)/.test(pathname)) return PAGE_PLAN_TOOLS;
   // Measured 2026-11-13 (a wheel scroll, the ship read 4 s after it stops):
   // the report plan's low-left sweep settled ON the sticky rail ("Discovery")
   // for a fifth of the page; the deck pass sat on the scoreboard on

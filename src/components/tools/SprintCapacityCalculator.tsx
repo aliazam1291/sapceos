@@ -58,7 +58,7 @@ ${perPerson.map((p) => `${p.name || "Unnamed"}: ${fmt(p.avail)} days, ${fmt(p.av
           </label>
         </div>
         {people.map((p) => (
-          <div key={p.id} className={styles.rowGrid}>
+          <div key={p.id} className={styles.rowPerson}>
             <label className={styles.field}>
               <span className={styles.label}>Name</span>
               <input className={styles.input} value={p.name} onChange={(e) => update(p.id, { name: e.target.value })} />
@@ -67,11 +67,9 @@ ${perPerson.map((p) => `${p.name || "Unnamed"}: ${fmt(p.avail)} days, ${fmt(p.av
               <span className={styles.label}>Days off</span>
               <input className={styles.input} inputMode="decimal" value={p.off} onChange={(e) => update(p.id, { off: e.target.value })} />
             </label>
-            <div className={styles.buttons} style={{ alignItems: "end" }}>
-              <button type="button" className={styles.button} onClick={() => setPeople((all) => all.filter((x) => x.id !== p.id))}>
-                Remove
-              </button>
-            </div>
+            <button type="button" className={styles.button} onClick={() => setPeople((all) => all.filter((x) => x.id !== p.id))}>
+              Remove
+            </button>
           </div>
         ))}
         <div className={styles.buttons}>

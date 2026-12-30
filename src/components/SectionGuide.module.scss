@@ -40,6 +40,20 @@
   white-space: nowrap;
 }
 
+/*
+ * On a laptop the gutter is narrower than the words, and on the tool, skill
+ * and service pages the content fills its column to the edge: "Section 1 of 4"
+ * printed over the results. The ticks fit; the name still shows on hover.
+ */
+.guide[data-narrow] {
+  @media (max-width: 1439px) {
+    .current,
+    .leg {
+      display: none;
+    }
+  }
+}
+
 .dash {
   width: 22px;
   height: 1px;

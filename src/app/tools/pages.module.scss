@@ -70,9 +70,60 @@
   margin-top: var(--space-2);
 }
 
+// The same label as a link beside a section title: a full tap target that
+// adds no height to the row.
+a.cardMore {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+
+// A piece's cover, whole: the covers are 808 x 632, and a wider frame cut the
+// name off the logos.
+.cardCover {
+  position: relative;
+  display: block;
+  aspect-ratio: 808 / 632;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius);
+
+  img {
+    object-fit: cover;
+    object-position: left top;
+  }
+}
+
+// The cover in a service page's header. The figure slot pulls the lede up
+// under the wireframe forms, which carry their own air; a picture does not.
+.headerCover {
+  display: block;
+  padding-bottom: var(--space-5);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+}
+
+// 72 cards in one column is a long thumb: two lines each on a phone.
+.compact .cardLine {
+  @media (max-width: 640px) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
 .example {
   display: grid;
   gap: var(--space-6);
+  align-items: start;
 
   @media (min-width: 960px) {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
@@ -98,15 +149,16 @@
   line-height: 1.6;
   color: var(--text-primary);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
+// No rule on top: the section head above already ends on one.
 .faq {
-  margin: 0;
+  margin: calc(-1 * var(--space-6)) 0 0;
   display: grid;
-  border-top: 1px solid var(--line-strong);
 }
 
 .faqRow {
@@ -213,7 +265,7 @@
   line-height: 1.6;
   color: var(--text-primary);
   white-space: pre-wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid var(--line);
   border-radius: var(--radius);

@@ -71,7 +71,7 @@ export default function Footer() {
         {groups.map((g) => (
           <div key={g.title} className={ui.footerCol}>
             <p className={ui.label}>{g.title}</p>
-            <div className={ui.footerLinks}>
+            <div className={ui.footerLinks} data-long={g.title === "Free tools" || undefined}>
               {g.links.map((n) => (
                 <Link key={n.href} href={n.href} className={ui.footerLink}>
                   {n.label}

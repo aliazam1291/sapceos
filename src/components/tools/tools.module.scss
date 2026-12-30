@@ -43,10 +43,16 @@
   padding: var(--space-3) var(--space-4);
   font: inherit;
   font-size: var(--type-small);
+  line-height: 1.5;
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
+
+  // iOS zooms the page into any field under 16px.
+  @media (max-width: 767px) {
+    font-size: max(1rem, var(--type-small));
+  }
 
   &:focus-visible {
     outline: 2px solid var(--accent);
@@ -73,6 +79,37 @@
   display: grid;
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+
+// Four short fields: two and two, never three and an orphan.
+.rowPairs {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+// Fields whose values are long: side by side only when both fit.
+.rowWide {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+// A person: name, days off and Remove on one line at every width.
+.rowPerson {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5.5rem) auto;
+
+  // The narrowest phones have no room for all three.
+  @media (max-width: 359px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 5.5rem);
+
+    > button {
+      justify-self: start;
+    }
+  }
 }
 
 .buttons {

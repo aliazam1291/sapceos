@@ -40,7 +40,9 @@ export default async function SmaakServicePage({ params }: Params) {
   if (!s) notFound();
   const path = `/smaak/${s.slug}`;
   const offer = studioServices.find((x) => x.name === s.service);
-  const pieces = studioPieces.filter((p) => s.kinds.includes(p.kind));
+  // Pieces with a cover first, so a text-only card is never a tall empty box
+  // between two pictures.
+  const pieces = studioPieces.filter((p) => s.kinds.includes(p.kind)).sort((a, b) => Number(!a.cover) - Number(!b.cover));
   const clients = pieces.filter((p) => p.status === "client" && p.client).map((p) => p.client as string);
   const siblings = smaakServices.filter((x) => x.slug !== s.slug);
 
@@ -85,7 +87,9 @@ export default async function SmaakServicePage({ params }: Params) {
         lede={s.intro}
         figure={
           offer?.cover ? (
-            <Image src={offer.cover} alt={offer.piece ?? s.service} width={520} height={390} sizes="260px" style={{ width: "100%", height: "auto" }} />
+            <span className={styles.headerCover}>
+              <Image src={offer.cover} alt={offer.piece ?? s.service} width={520} height={407} sizes="260px" />
+            </span>
           ) : undefined
         }
         actions={
@@ -109,8 +113,8 @@ export default async function SmaakServicePage({ params }: Params) {
               return (
                 <li key={p.slug} className={styles.card}>
                   {p.cover ? (
-                    <span style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", borderRadius: "var(--radius)", display: "block" }}>
-                      <Image src={p.cover} alt={`${p.title}: ${p.brief}`} fill sizes="(max-width: 700px) 92vw, 30vw" style={{ objectFit: "cover" }} />
+                    <span className={styles.cardCover}>
+                      <Image src={p.cover} alt={`${p.title}: ${p.brief}`} fill sizes="(max-width: 700px) 92vw, 30vw" />
                     </span>
                   ) : null}
                   <span className={styles.cardKind}>{p.status === "client" ? "Client" : "Own work"}{p.industry ? ` · ${p.industry}` : ""}</span>
