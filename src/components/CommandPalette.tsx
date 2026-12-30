@@ -75,6 +75,7 @@ function buildEntries(): Entry[] {
     { id: "/decisions", kind: "page", label: "Flight rules", meta: "How I decide", href: "/decisions", keywords: "decisions principles judgement" },
     { id: "/flight-data", kind: "page", label: "Flight data", meta: "The portfolio, measured", href: "/flight-data", keywords: "analytics stats statistics data metrics numbers evidence charts" },
     { id: "/faq", kind: "page", label: "Questions", meta: "Common questions, answered", href: "/faq", keywords: "faq questions answers hire availability why product" },
+    { id: "/tools", kind: "page", label: "Free tools", meta: "Claude Code and product management tools", href: "/tools", keywords: "tools free claude md skill mcp generator rice user story sprint capacity calculator skillstack" },
     { id: "/hire", kind: "page", label: "Recruiter brief", meta: "The 30-second case, then the CV", href: "/hire", keywords: "hire recruiter hr brief product manager technical pm resume cv job" },
     { id: "/smaak", kind: "page", label: "Smaak.ux", meta: "The design studio", href: "/smaak", keywords: "smaak studio freelance design branding logo client work" },
     { id: "/about", kind: "page", label: "About", meta: "The operator", href: "/about", keywords: "bio profile who" },

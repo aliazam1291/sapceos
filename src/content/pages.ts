@@ -29,6 +29,7 @@ export const plainName: Record<string, string> = {
   "/dumbmoney": "My startup",
   "/flight-data": "Portfolio analytics",
   "/faq": "Common questions",
+  "/tools": "Free tools",
   "/hire": "For recruiters",
   "/galaxy": "Interactive map",
   "/orbit": "Interests",

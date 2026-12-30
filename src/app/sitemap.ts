@@ -4,6 +4,9 @@ import { fieldNotes } from "@/content/field-notes";
 import { hostedWriting } from "@/content/writing";
 import { orbitHasContent } from "@/content/orbit";
 import { siteUrl } from "@/lib/site";
+import { tools, skillsLibrary } from "@/content/tools";
+import { librarySkills } from "@/content/skills-library";
+import { smaakServices } from "@/content/smaak-services";
 
 /*
  * lastModified is a real date, never the build time (2026-10-15). Every page
@@ -13,6 +16,8 @@ import { siteUrl } from "@/lib/site";
  * when page copy changes; a mission with its own `updated` overrides it.
  */
 const CONTENT_DATE = new Date("2026-12-22");
+/** When the tools, skills library and service pages last changed. */
+const TOOLS_DATE = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -39,6 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.8 },
     { path: "/mission-history", priority: 0.8 },
     { path: "/contact", priority: 0.6 },
+    { path: "/tools", priority: 0.7 },
+    { path: `/tools/${skillsLibrary.slug}`, priority: 0.7 },
   ].map((r) => ({
     url: `${siteUrl}${r.path}`,
     lastModified: CONTENT_DATE,
@@ -52,6 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: m.updated ? new Date(m.updated) : CONTENT_DATE,
       priority: 0.8,
     })),
+    // Free tools, the skills library and Smaak.ux services (2026-12-30):
+    // read from content, so a new tool, skill or service is listed the
+    // moment it exists.
+    ...tools.map((t) => ({ url: `${siteUrl}/tools/${t.slug}`, lastModified: TOOLS_DATE, priority: 0.7 })),
+    ...librarySkills.map((sk) => ({ url: `${siteUrl}/tools/${skillsLibrary.slug}/${sk.slug}`, lastModified: TOOLS_DATE, priority: 0.5 })),
+    ...smaakServices.map((sv) => ({ url: `${siteUrl}/smaak/${sv.slug}`, lastModified: TOOLS_DATE, priority: 0.6 })),
     ...fieldNotes.map((n) => ({
       url: `${siteUrl}/field-notes/${n.slug}`,
       lastModified: CONTENT_DATE,

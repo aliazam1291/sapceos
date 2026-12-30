@@ -10,6 +10,7 @@ import Bars from "@/components/Bars";
 import { gallery } from "@/content/gallery";
 import Comms from "@/components/Comms";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
+import { smaakServices } from "@/content/smaak-services";
 import { studio, studioAlso, studioKindLabel, studioPieces, studioServices, type StudioKind } from "@/content/studio";
 import { results } from "@/content/results";
 import { plainName } from "@/content/pages";
@@ -243,6 +244,15 @@ export default function SmaakPage() {
             );
           })}
         </ul>
+        {/* A page per service (2026-12-30): the details, the real pieces of
+            that kind and how to start, one search phrase per URL. */}
+        <nav aria-label="Service pages" className={ui.buttonRow} style={{ marginTop: "var(--space-8)" }}>
+          {smaakServices.map((sv) => (
+            <Link key={sv.slug} href={`/smaak/${sv.slug}`} className={ui.footerLink}>
+              {sv.service} <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </nav>
       </Section>
 
       {/* ── The work, spinning down a vortex (2026-11-23). ───────────────── */}

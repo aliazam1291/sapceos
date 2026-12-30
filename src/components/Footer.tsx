@@ -2,6 +2,8 @@ import Link from "next/link";
 import { links, profile } from "@/content/profile";
 import { orbitHasContent } from "@/content/orbit";
 import { footerLine } from "@/content/voice";
+import { tools, skillsLibrary } from "@/content/tools";
+import { smaakServices } from "@/content/smaak-services";
 import FooterHorizon from "./FooterHorizon";
 import LocalTime from "./LocalTime";
 import { ui } from "./ui";
@@ -33,6 +35,21 @@ const groups = [
       { href: "/flight-data", label: "Site analytics" },
       { href: "/galaxy", label: "Galaxy 3D" },
     ],
+  },
+  // Every free tool and every Smaak.ux service, linked from every page
+  // (2026-12-30), so each one is one click from anywhere and none is an
+  // orphan. Both lists come from content, so a new page links itself.
+  {
+    title: "Free tools",
+    links: [
+      { href: "/tools", label: "All free tools" },
+      ...tools.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+      { href: `/tools/${skillsLibrary.slug}`, label: skillsLibrary.name },
+    ],
+  },
+  {
+    title: "Smaak.ux services",
+    links: smaakServices.map((sv) => ({ href: `/smaak/${sv.slug}`, label: sv.service })),
   },
   {
     title: "About me",
