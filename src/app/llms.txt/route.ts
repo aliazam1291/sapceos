@@ -6,6 +6,9 @@ import { results } from "@/content/results";
 import { building } from "@/content/building";
 import { faqs } from "@/content/faq";
 import { siteUrl } from "@/lib/site";
+import { tools, skillsLibrary } from "@/content/tools";
+import { librarySkills } from "@/content/skills-library";
+import { smaakServices } from "@/content/smaak-services";
 
 /*
  * /llms.txt (2026-10-04): a plain-markdown map of the site for language
@@ -73,6 +76,22 @@ ${building.map((b) => `- [${b.name}](${b.url}): ${b.role}. ${b.line}`).join("\n"
 - [Portfolio analytics](${siteUrl}/flight-data): the portfolio counted from its own content
 - [Questions](${siteUrl}/faq): recruiter questions answered
 - [Contact](${siteUrl}/contact): ${profile.email}
+
+## Free tools
+
+Every tool runs in the browser, needs no sign-up and sends nothing anywhere.
+
+- [All free tools](${siteUrl}/tools)
+${tools.map((t) => `- [${t.name}](${siteUrl}/tools/${t.slug}): ${t.description}`).join("\n")}
+- [${skillsLibrary.name}](${siteUrl}/tools/${skillsLibrary.slug}): ${skillsLibrary.description}
+
+## Claude skills (SkillStack, open source)
+
+${librarySkills.map((sk) => `- [${sk.title}](${siteUrl}/tools/${skillsLibrary.slug}/${sk.slug}): ${sk.lead}`).join("\n")}
+
+## Smaak.ux services
+
+${smaakServices.map((sv) => `- [${sv.service}](${siteUrl}/smaak/${sv.slug}): ${sv.description}`).join("\n")}
 
 ## Questions and answers
 

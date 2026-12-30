@@ -339,3 +339,23 @@ export function withOpenGraph(meta: Metadata): Metadata {
     },
   };
 }
+
+/**
+ * A free tool on /tools (2026-12-30): a web app that runs in the browser and
+ * costs nothing. Price 0 is a fact about the page, not a claim about reach.
+ */
+export function toolJsonLd(t: { name: string; description: string; path: string; category: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: t.name,
+    description: t.description,
+    url: `${siteUrl}${t.path}`,
+    applicationCategory: t.category,
+    operatingSystem: "Any (runs in a web browser)",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    author: { "@id": personId },
+  };
+}
+

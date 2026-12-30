@@ -1,0 +1,243 @@
+@use "../../styles/tokens.scss" as *;
+
+// Free tools hub and pages (2026-12-30).
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color var(--dur-base) var(--ease-out);
+
+  @include hover-only {
+    &:hover {
+      border-color: var(--accent-line);
+    }
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.cardKind {
+  @include mono-label;
+  color: var(--accent);
+}
+
+.cardName {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.cardLine {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.cardMore {
+  @include mono-label;
+  margin-top: var(--space-2);
+}
+
+.example {
+  display: grid;
+  gap: var(--space-6);
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+}
+
+.exampleList {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--type-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--space-5);
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.faq {
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+
+.faqRow {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    column-gap: clamp(var(--space-8), 4vw, 4rem);
+  }
+
+  dt {
+    margin: 0;
+    font-size: var(--type-medium);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  dd {
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--type-small);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 64ch;
+  }
+}
+
+.siblings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    font-size: var(--type-small);
+    color: var(--text-primary);
+    text-decoration: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+
+    @include hover-only {
+      &:hover {
+        border-color: var(--accent-line);
+        color: var(--accent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.chip {
+  @include mono-label;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  &[aria-current="true"] {
+    color: var(--accent);
+    border-color: var(--accent-line);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.body {
+  max-width: var(--measure);
+  display: grid;
+  gap: var(--space-4);
+
+  p {
+    margin: 0;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--type-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}

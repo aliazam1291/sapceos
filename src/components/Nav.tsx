@@ -29,6 +29,7 @@ const routes = [
   { href: "/dumbmoney", label: "DumbMoney", plain: plainName["/dumbmoney"], group: "Work" },
   { href: "/lab", label: "Lab", plain: plainName["/lab"], group: "Work" },
   { href: "/galaxy", label: "Galaxy 3D", plain: plainName["/galaxy"], group: "Work" },
+  { href: "/tools", label: "Free Tools", plain: plainName["/tools"], group: "Work" },
   // Listed only once /orbit has real content — see src/content/orbit.ts.
   // The route always works; this is the link, not the page.
   ...(orbitHasContent

@@ -1,0 +1,218 @@
+@use "../../styles/tokens.scss" as *;
+
+// Free tools (2026-12-30): one quiet working surface per page. A form on the
+// left, the result on the right; one column on a phone.
+
+.tool {
+  display: grid;
+  gap: var(--space-8);
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  @include mono-label;
+  color: var(--text-secondary);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--type-micro);
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  font-size: var(--type-small);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent-line);
+  }
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.rowGrid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.button {
+  @include mono-label;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  @include hover-only {
+    &:hover {
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.primary {
+  color: var(--bg-primary);
+  background: var(--accent);
+  border-color: var(--accent);
+
+  @include hover-only {
+    &:hover {
+      color: var(--bg-primary);
+      filter: brightness(1.08);
+    }
+  }
+}
+
+.output {
+  position: sticky;
+  top: calc(var(--app-top) + var(--space-6));
+  display: grid;
+  gap: var(--space-3);
+}
+
+.outputHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--space-5);
+  max-height: 34rem;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.warn {
+  margin: 0;
+  font-size: var(--type-micro);
+  line-height: 1.5;
+  color: var(--signal-red);
+}
+
+.ok {
+  margin: 0;
+  font-size: var(--type-micro);
+  color: var(--accent);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-small);
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-2);
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th {
+    @include mono-label;
+  }
+
+  td:last-child,
+  th:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.stat {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  dt {
+    @include mono-label;
+  }
+
+  dd {
+    margin: var(--space-2) 0 0;
+    font-size: var(--type-medium);
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
