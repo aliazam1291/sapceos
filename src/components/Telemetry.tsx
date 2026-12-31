@@ -7,9 +7,7 @@ import { track } from "@vercel/analytics";
 /*
  * Custom events for Vercel Analytics (2026-09-20). Pageviews say who came;
  * these say what they did: downloaded the résumé, opened the palette,
- * clicked out to a channel (mail, Calendly, LinkedIn, GitHub, DumbMoney),
- * and — on the home page — which legs they actually reached. One event per
- * leg per pageview, by IntersectionObserver on every `[data-section]`.
+ * clicked out to a contact link, and which home sections they reached.
  * No cookies, no identifiers; the footer's "no cookies on board" holds.
  */
 export default function Telemetry() {
@@ -28,14 +26,8 @@ export default function Telemetry() {
       else if (/dumbmoney\.in/.test(href)) track("channel", { via: "dumbmoney", from: pathname });
     };
     document.addEventListener("click", onClick, { capture: true });
-    // The palette announces itself with a sound cue; that is the open signal.
-    const onSfx = (e: Event) => {
-      if ((e as CustomEvent<string>).detail === "open") track("palette_open", { from: pathname });
-    };
-    window.addEventListener("space:sfx", onSfx);
     return () => {
       document.removeEventListener("click", onClick, { capture: true });
-      window.removeEventListener("space:sfx", onSfx);
     };
   }, [pathname]);
 

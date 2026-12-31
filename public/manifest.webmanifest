@@ -1,13 +1,13 @@
 {
   "name": "Ali Azam Kazmi — Product Manager",
   "short_name": "Ali Kazmi",
-  "description": "Ali Azam Kazmi — product manager portfolio. Missions, case studies, the flight rules.",
+  "description": "Ali Azam Kazmi — product manager portfolio. Give me a problem. I'll figure out what to do next.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060606",
-  "theme_color": "#060606",
+  "background_color": "#ffd60a",
+  "theme_color": "#ffd60a",
   "icons": [
     {
       "src": "/icons/app-192.png",
@@ -28,24 +28,12 @@
   ],
   "shortcuts": [
     {
-      "name": "Missions",
-      "url": "/missions",
-      "icons": [
-        {
-          "src": "/icons/world-128.png",
-          "sizes": "128x128"
-        }
-      ]
+      "name": "Projects",
+      "url": "/missions"
     },
     {
-      "name": "Open channel",
-      "url": "/contact",
-      "icons": [
-        {
-          "src": "/icons/satellite-128.png",
-          "sizes": "128x128"
-        }
-      ]
+      "name": "Contact",
+      "url": "/contact"
     },
     {
       "name": "Résumé (PDF)",

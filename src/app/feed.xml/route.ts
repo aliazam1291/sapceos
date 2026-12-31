@@ -22,7 +22,7 @@ const esc = (s: string) =>
 export function GET() {
   const items = [
     ...listedWriting
-      .filter((p) => p.outlet === "Space OS")
+      .filter((p) => p.outlet === "This site")
       .map((p) => ({ title: p.title, path: p.href, date: p.date, line: p.line, kind: "Essay" })),
     ...fieldNotes.map((n) => ({
       title: n.title,
@@ -36,7 +36,7 @@ export function GET() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${esc(profile.name)} — Space OS</title>
+    <title>${esc(profile.name)}</title>
     <link>${siteUrl}/writing</link>
     <description>Essays and product teardowns by ${esc(profile.name)}: PRDs, AI features, fleet platforms and the decisions behind them.</description>
     <language>en</language>

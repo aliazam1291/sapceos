@@ -53,12 +53,12 @@ export async function POST(req: Request) {
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (tooMany(ip)) return NextResponse.json({ ok: false, error: "Channel busy — try again in a minute." }, { status: 429 });
+  if (tooMany(ip)) return NextResponse.json({ ok: false, error: "Too many messages at once. Try again in a minute." }, { status: 429 });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return NextResponse.json({ ok: false, error: "Inbox not wired" }, { status: 501 });
 
-  const text = [`From: ${name} <${email}>`, topic ? `Topic: ${topic}` : null, "", message, "", `— sent from the open channel (${req.headers.get("referer") ?? "space os"})`]
+  const text = [`From: ${name} <${email}>`, topic ? `Topic: ${topic}` : null, "", message, "", `— sent from the website contact form`]
     .filter((l) => l !== null)
     .join("\n");
 
@@ -66,15 +66,15 @@ export async function POST(req: Request) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM ?? "SPACE OS <onboarding@resend.dev>",
+      from: process.env.CONTACT_FROM ?? "Portfolio website <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO ?? profile.email],
       reply_to: email,
-      subject: `[Open channel] ${topic || "Message"} — ${name}`,
+      subject: `Website: ${topic || "Message"} — ${name}`,
       text,
     }),
   });
   if (!res.ok) {
-    return NextResponse.json({ ok: false, error: "The relay dropped it — try the email link." }, { status: 502 });
+    return NextResponse.json({ ok: false, error: "That didn’t send. Please use the email link instead." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

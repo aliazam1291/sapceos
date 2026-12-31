@@ -1,127 +1,56 @@
-@use "../../styles/tokens.scss" as *;
-
-// The venture page reuses the report's manifest / results / ownership /
-// rows from ui.module.scss. These are the lines it adds: the link cell,
-// and the phone-beside-the-writing block at the end.
-
 .dim {
   color: var(--text-tertiary);
+  font-weight: 400;
 }
 
 .siteLink {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 500;
-
-  @include hover-only {
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  margin-right: var(--space-6);
+  font-weight: 700;
 }
 
-.tagline {
-  display: block;
-  margin-top: var(--space-2);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  max-width: 48ch;
-}
-
-// The phone stands on the floor line; the posts sit beside it.
 .writing {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: end;
+  gap: var(--space-8) var(--space-12);
 
-  @media (min-width: 768px) {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: var(--space-12);
+  @media (min-width: 760px) {
+    grid-template-columns: 15rem minmax(0, 1fr);
   }
 }
 
 .phone {
-  margin: 0;
-  display: grid;
-  gap: var(--space-3);
-  justify-items: start;
-  position: relative;
-  // The floor line: the object stands on the page, no card around it.
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--line-strong);
+  max-width: 15rem;
 
   img {
-    display: block;
-    width: min(60vw, 240px);
+    width: 100%;
     height: auto;
-    border: 1px solid var(--line-strong);
-    border-radius: 22px;
-    box-shadow:
-      0 30px 60px -30px rgba(0, 0, 0, 0.9),
-      0 0 0 1px rgba(60, 221, 158, 0.08);
+    border: 1px solid var(--line);
   }
 }
 
-.phoneCaption {
-  @include mono-label;
+.phoneCaption,
+.postMeta {
   color: var(--text-tertiary);
+  font-size: var(--type-small);
 }
 
 .posts {
-  list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
+  list-style: none;
 }
 
 .post {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  grid-template-areas:
-    "index link"
-    "index meta";
-  column-gap: var(--space-3);
-  row-gap: var(--space-1);
-  padding: var(--space-5) 0;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
   border-top: 1px solid var(--line);
-
-  &:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-}
-
-.postIndex {
-  @include mono-label;
-  grid-area: index;
-  color: var(--accent);
-  padding-top: 0.2em;
 }
 
 .postLink {
-  grid-area: link;
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  max-width: 44ch;
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent);
-    }
-  }
-}
-
-.postMeta {
-  @include mono-label;
-  grid-area: meta;
-  color: var(--text-tertiary);
-}
-
-.postLineage .postLink {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
 }

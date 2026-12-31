@@ -1,12 +1,8 @@
-// SPACE OS design tokens — Sass mixins only. The CSS custom properties live
-// in vars.scss and are emitted once via globals.scss; mixins here reference
-// them as var(--x), so @use-ing this file from a module emits no CSS.
+// Sass mixins only. The custom properties live in vars.scss; using this file
+// from a module emits no CSS.
 
-@mixin mono-label {
-  font-family: var(--font-mono);
+@mixin label {
   font-size: var(--type-micro);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--text-tertiary);
 }
 
@@ -23,67 +19,8 @@
   }
 }
 
-// Instrument panel.
-//
-// The house card treatment: square corners, one hairline border, a translucent
-// fill so the starfield reads through, and corner ticks instead of a radius.
-// Rounded, shadowed, opaque cards are what make a dark site look like generic
-// SaaS — this is meant to read as a mounted panel on an instrument face.
-//
-// (Silent `//` comment on purpose: a `/* */` here is emitted into every
-// module that @uses this file.)
-@mixin panel($cut: 16px) {
+@mixin panel {
   position: relative;
-  border: 0;
-  border-radius: 0;
-
-  /*
-   * Chamfered panel — the card carries the same cut-corner geometry as the
-   * faceted forms, instead of being a plain rectangle sitting near them.
-   *
-   * `clip-path` clips borders along with everything else, so a chamfered box
-   * cannot have a real border. The shape is built from two layers instead: the
-   * element itself is filled with the edge gradient and clipped to the outer
-   * polygon, and an `::after` inset by 1px carries the actual surface, clipped
-   * to the same shape. What shows between them is a 1px gradient rim that
-   * follows the chamfer exactly.
-   */
-  --cut: #{$cut};
-  background: var(--panel-edge);
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--cut)) 0,
-    100% var(--cut),
-    100% 100%,
-    var(--cut) 100%,
-    0 calc(100% - var(--cut))
-  );
-  transition: background var(--dur-base) var(--ease-out);
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    z-index: 0;
-    background: var(--panel);
-    clip-path: inherit;
-    transition: background var(--dur-base) var(--ease-out);
-    pointer-events: none;
-  }
-
-  // Content has to clear the surface layer painted by ::after.
-  > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  @include hover-only {
-    &:hover {
-      background: var(--panel-edge-hot);
-    }
-
-    &:hover::after {
-      background: var(--panel-strong);
-    }
-  }
+  border: 1px solid var(--line);
+  background: var(--panel);
 }

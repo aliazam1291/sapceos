@@ -13,37 +13,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  // No `scroll-behavior: smooth` here: it fights the router's scroll reset and
-  // Lenis already owns smooth scrolling. Reduced-motion users get instant
-  // jumps, which is the correct fallback anyway.
-
-  // The launch screen hides the page's overflow (`html.booting`), so on a
-  // desktop the scrollbar vanished and came back when the launch ended: the
-  // page narrowed by the scrollbar's width and every fixed full-viewport
-  // layer (DeepSpace's nebula above all) moved. Lighthouse read that as CLS
-  // 0.168 on `/` (2026-11-19). The gutter is reserved whether or not the
-  // scrollbar is showing, so nothing moves.
-  scrollbar-gutter: stable;
-
-  /*
-   * The horizontal-scroll guard has to be HERE, not only on body.
-   *
-   * `body { overflow-x: hidden }` alone was not preventing anything: measured
-   * with a real gesture rather than by reading `scrollWidth`, the page still
-   * scrolled 12px at 320, 9px at 375 and 8px at 768. Overflow propagation
-   * from body to the viewport did not save it, and the symptom is easy to
-   * miss because the page never shows a scrollbar — you only find it by
-   * trying to scroll (tools/hscrolltest.mjs).
-   *
-   * `clip` rather than `hidden`: `hidden` would make the root a scroll
-   * container, which is a heavier change on a page that hands scrolling to
-   * Lenis. `clip` cuts the overflow without creating one.
-   *
-   * This is a guard, not a fix for any individual offender — 122 elements
-   * legitimately extend past the viewport here (full-bleed washes, the
-   * Fragments strip, negative-inset decorative layers) and all of them are
-   * meant to be cut off at the edge.
-   */
+  scroll-padding-top: 1.5rem;
   overflow-x: clip;
 }
 
@@ -53,54 +23,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  font-synthesis-weight: none;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /*
-   * `clip`, not `hidden`, for the same reason as on `html` above — and here
-   * there is a second reason. `overflow-x: hidden` makes body a scroll
-   * CONTAINER: even with the root guard in place and `scrollWidth` reporting
-   * no overflow, `document.body.scrollLeft = 9999` still moved it 9px,
-   * because a hidden container is programmatically scrollable even when the
-   * user cannot reach it. A stray `scrollIntoView` on clipped content is
-   * enough to shunt the whole page sideways with no way to scroll back.
-   * `clip` removes the container, so there is nothing to shunt.
-   */
   overflow-x: clip;
-}
-
-/*
- * DeepSpace is `position: fixed; z-index: 0`, which paints above ordinary
- * non-positioned content. Everything the user reads has to be lifted over it.
- */
-main,
-header,
-footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Room for the docked command bar, so the last line of a page is never
-   trapped underneath it. */
-footer {
-  padding-bottom: clamp(4.5rem, 9vh, 6rem);
-}
-
-/* The phone app shell (MobileShell): the page scrolls between a top bar
-   and a tab bar, so it starts below one and ends above the other, and an
-   anchor jump lands under the top bar, not behind it. */
-@media (max-width: 767px) {
-  html {
-    scroll-padding-top: calc(var(--app-top) + env(safe-area-inset-top, 0px) + 0.5rem);
-  }
-
-  main {
-    padding-top: calc(var(--app-top) + env(safe-area-inset-top, 0px));
-  }
-
-  footer {
-    padding-bottom: calc(var(--app-bottom) + env(safe-area-inset-bottom, 0px) + 1.5rem);
-  }
 }
 
 img,
@@ -113,7 +36,7 @@ canvas {
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
 button,
@@ -128,9 +51,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 500;
+  font-weight: 700;
   line-height: var(--leading-snug);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -139,88 +62,16 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: #060606;
-}
-
-/*
- * Reveal-on-scroll content.
- *
- * The base state is visible; the hidden state is the exception. Readability
- * without JS is handled by the <noscript> override in layout.tsx rather than by
- * anything a script has to remember to do — an earlier version gated this on a
- * flag set by an inline script, which mutated <html> before hydration and made
- * React report an attribute mismatch on every route.
- *
- * `data-reveal` belongs on content you SCROLL TO. Putting it on something that
- * is on screen at load — a page lede, an opening statement — does not animate
- * anything; it just holds that text back until hydration, which on a throttled
- * phone pushed LCP out past 7s.
- */
-[data-reveal] { opacity: 1; }
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(1.5rem);
-    transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-  }
-
-  [data-reveal].is-visible { opacity: 1; transform: none; }
-
-  /*
-   * Where the browser can drive the reveal from the scroll position itself
-   * (Chrome 115+, Safari 26), no script is involved (2026-09-19). An element
-   * already on screen at first paint is past its entry range and is simply
-   * visible, so the opener of a route never waits for hydration — measured:
-   * "element render delay" of 1.1-2.2 s on a throttled phone was the
-   * IntersectionObserver arriving. Below the fold the effect is the same
-   * fade-up, finished by the time the element is 40% into the viewport.
-   * Browsers without view() keep the IntersectionObserver path above.
-   */
-  @supports (animation-timeline: view()) {
-    [data-reveal] {
-      opacity: 1;
-      transform: none;
-      transition: none;
-      animation: revealIn linear both;
-      animation-timeline: view();
-      // In PIXELS, not percent: a percent range is relative to the element's
-      // own height, so a two-screen prose block spent 400px of scroll
-      // half-transparent (and its first lines were at 10% opacity on load).
-      // This starts 140px before the top edge crosses into view and is done
-      // 60px after — every element, whatever its height, is fully in once
-      // it is 60px inside the frame, and what is on screen at first paint
-      // is simply visible.
-      animation-range: entry -140px entry 60px;
-    }
-  }
-}
-
-@keyframes revealIn {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  background: var(--signal);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  [data-reveal] { opacity: 1; transform: none; }
-
   *,
   *::before,
   *::after {
@@ -236,13 +87,12 @@ p {
   top: var(--space-4);
   z-index: 200;
   transform: translateY(-200%);
-  background: var(--bg-raised);
-  border: 1px solid var(--accent-line);
+  background: var(--bg-primary);
+  border: 2px solid var(--ink);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius);
 
   &:focus-visible {
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -252,136 +102,7 @@ p {
   height: 1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-/*
- * The reticle cursor (CometCursor) replaces the native pointer on fine
- * pointers. The class is set by the component only when it is actually
- * running, so touch devices, reduced motion and a failed canvas all keep
- * the system cursor. Text fields keep the I-beam: a reticle over a caret
- * is a worse tool, not a cooler one.
- */
-html.has-reticle,
-html.has-reticle a,
-html.has-reticle button,
-html.has-reticle summary,
-html.has-reticle [role="button"] {
-  cursor: none;
-}
-html.has-reticle input,
-html.has-reticle textarea {
-  cursor: text;
-}
-
-/* While the launch sequence is up the page does not scroll and the reticle
-   stays native-free; the sequence has its own controls. */
-html.booting {
-  overflow: hidden;
-}
-
-/*
- * Objects fly with the scroll (2026-09-16). Anything that is a thing in
- * space — a hologram row, a drone row, a projector cell — rises into the
- * frame as it enters and lifts away as the reader scrolls past, so the
- * page moves with the ship instead of sitting still under it. Scroll-
- * driven and reversible; `data-flight="right"` banks in from the side.
- * `--lag` staggers siblings. Reduced motion: nothing moves.
- */
-@supports (animation-timeline: view()) {
-  .flies {
-    animation: flight-in linear both, flight-out linear both;
-    animation-timeline: view(), view();
-    // Fully in by a quarter of the viewport (was 42%): at reading pace an
-    // object that is still fading at mid-screen is an object the reader
-    // scrolled past (2026-09-18).
-    // Pixels for the entry (2026-09-20), like [data-reveal]: a percent range
-    // is relative to the row's own height, and the row straddling the fold
-    // at load was half-faded — a static contrast audit read it as grey
-    // text (/field-notes mobile, every run). Starts 120px before the top
-    // edge crosses in, done 200px after; siblings still stagger by --lag.
-    animation-range: entry -120px entry calc(200px + var(--lag, 0%)), exit 35% exit 100%;
-  }
-  .flies[data-flight="right"] {
-    animation-name: flight-in-right, flight-out;
-  }
-  .flies[data-flight="left"] {
-    animation-name: flight-in-left, flight-out;
-  }
-}
-@keyframes flight-in {
-  from { opacity: 0; transform: translateY(14vh) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes flight-in-right {
-  from { opacity: 0; transform: translate(6vw, 5vh) rotate(1.5deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes flight-in-left {
-  from { opacity: 0; transform: translate(-6vw, 5vh) rotate(-1.5deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes flight-out {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(-14vh) scale(0.97); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flies { animation: none; }
-}
-
-/*
- * Off-screen objects cost nothing (2026-09-17, "a lot of lag"). Measured
- * on an Intel UHD: 129 CSS animations were running at once — every
- * hologram's flicker, every drone's rotors, on and off screen — and the
- * page idled at 20fps; with animations off it idled at 50. Object rows
- * (`.flies`, the Hangar/Drone-bay slots) now use content-visibility, so
- * Chrome skips style, layout, paint AND animation ticks for whatever is
- * not near the viewport. contain-intrinsic-size keeps the scrollbar honest.
- */
-// :where() — zero specificity, so a module's own reserve (Beacons 250px,
-// NoteFlight 380px…) always wins. As plain classes this rule tied with the
-// module's and won on load order: /decisions reserved 420px per beacon,
-// rendered 233, and pulled the page up 192px under the reader (2026-09-20).
-:where(.flies, .objectRow) {
-  content-visibility: auto;
-  // Height only (2026-09-20): the one-value form reserved the WIDTH too, so
-  // every skipped row had a 380-680px minimum width — /field-notes overflowed
-  // a 320px phone by 104px and clipped its titles (tools/mobile-uat.mjs).
-  contain-intrinsic-size: none auto 420px;
-}
-
-/*
- * The home page on a phone (2026-12-22). It is sixteen screens long, and the
- * whole of it was laid out four times during load (first paint, the fonts,
- * hydration, the split titles): most of the seconds a phone was frozen. A
- * section off screen is now skipped until it is near: a forced layout pass
- * went from 6.3 ms to 2.1 ms. The reserves are CONTENT heights (the padding is
- * added on top), the shortest measured across 360-412px: the page may grow by
- * a line as a section wakes, never shrink. Update them when one changes height.
- */
-@media (max-width: 767px) {
-  main > :is(#case-studies, #arrival, #debrief, #log, #toolkit, #building, #studio, #notes, #landing) {
-    content-visibility: auto;
-    contain-intrinsic-size: none auto var(--reserve, 1000px);
-  }
-  #case-studies { --reserve: 2189px; }
-  #arrival { --reserve: 1185px; }
-  #debrief { --reserve: 100svh; }
-  #log { --reserve: 748px; }
-  #toolkit { --reserve: 242px; }
-  #building { --reserve: 1016px; }
-  #studio { --reserve: 2230px; }
-  #notes { --reserve: 2200px; }
-  #landing { --reserve: 1389px; }
-}
-
-/*
- * Decorative loops (the on-screen ones) are what a struggling machine
- * drops first: hologram flicker and sweep, rotor spin, robot jets, the
- * visitor's blink. The scene still reads; it just holds still.
- */
-html[data-perf="low"] .decor {
-  animation: none !important;
 }

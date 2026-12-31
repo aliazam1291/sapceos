@@ -66,7 +66,7 @@ export default function MetricHypotheses({ metrics, weeks }: { metrics: Metric[]
       <div className={styles.plotWrap}>
         <span className={styles.axisTop}>Better than holdout</span>
         <div className={styles.plot} onPointerMove={scrub} onPointerDown={scrub}>
-          <svg key={m.id} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className={`${styles.svg} ${styles.svgDraw}`}>
+          <svg key={m.id} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className={`${styles.svg}`}>
             <line x1="0" x2="100" y1={y(0)} y2={y(0)} className={styles.holdout} vectorEffect="non-scaling-stroke" />
             <line x1="0" x2="100" y1={y(m.stop)} y2={y(m.stop)} className={styles.stop} vectorEffect="non-scaling-stroke" />
             <path d={area} className={styles.area} />
@@ -96,7 +96,7 @@ export default function MetricHypotheses({ metrics, weeks }: { metrics: Metric[]
 
       <p className={styles.readout} aria-live="polite">
         <span className={styles.readoutHead}>
-          {m.name} · week {week}
+          {m.name}, week {week}
         </span>
         <span>{reading}</span>
         <span className={styles.readoutNote}>{m.notes[phase]}</span>

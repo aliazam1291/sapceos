@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Body, ButtonLink, NextStep, PageHeader, Row, Section, SectionHead, Status, ui } from "@/components/ui";
-import { plainName } from "@/content/pages";
 import ReportNav, { ReportLayout } from "@/components/ReportNav";
-import Hologram from "@/components/Hologram";
-import Comms from "@/components/Comms";
+import Figure from "@/components/Figure";
 import RelatedWriting from "@/components/RelatedWriting";
 import { sectionSlug } from "@/lib/slug";
 import { venture } from "@/content/venture";
@@ -58,18 +56,14 @@ export default function VenturePage() {
         }}
       />
       <PageHeader
-        label={`Venture · ${venture.role}`}
-        plain={plainName["/dumbmoney"]}
+        label="My company"
         title={venture.title}
         lede={venture.premise}
-        figure={<Hologram src={venture.cover} seed={venture.slug} tag="VENTURE" alt="DumbMoney — the deals catalogue on dumbmoney.in" priority />}
+        figure={<Figure src={venture.cover} alt="The DumbMoney home page" priority />}
       />
-      <div className={ui.pageComms}>
-        <Comms at="venture" />
-      </div>
 
-      <Section id="manifest" data-section="Manifest">
-        <dl className={ui.manifest} data-reveal>
+      <Section id="manifest" data-section="Facts">
+        <dl className={ui.manifest}>
           <div className={ui.manifestCell}>
             <dt>Status</dt>
             <dd>
@@ -91,8 +85,6 @@ export default function VenturePage() {
             <dt>Market</dt>
             <dd>{venture.market}</dd>
           </div>
-          {/* Catalogue size, the platform's own public figure — attributed
-              and dated, and deliberately not in the Results strip below. */}
           <div className={ui.manifestCell}>
             <dt>{venture.catalogue.label}</dt>
             <dd>
@@ -113,21 +105,14 @@ export default function VenturePage() {
             </dd>
           </div>
         </dl>
-
-        {/* Success data: pending, and said so. The site's public counters
-            are not transcribed here — they disagree with each other, and
-            PROFILE.md line 49 stands. */}
         <section className={ui.results} aria-label="Results" data-state="pending">
           <p className={ui.resultsLabel}>
-            <span>Results</span>
+            <span className={ui.resultsTitle}>What we plan to measure</span>
             <span className={ui.resultsState}>Not yet measured</span>
           </p>
           <ul className={ui.measureList}>
             {venture.measure.map((it) => (
-              <li key={it} className={ui.measureItem}>
-                <span className={ui.measureTick} aria-hidden="true" />
-                {it}
-              </li>
+              <li key={it}>{it}</li>
             ))}
           </ul>
         </section>
@@ -166,20 +151,16 @@ export default function VenturePage() {
           ))}
         </div>
       </ReportLayout>
-
-      {/* The product in the hand: the phone capture beside what I wrote for
-          it. Objects, not cards — the phone stands on the floor line. */}
       <Section id="writing" data-section="Writing">
-        <SectionHead label="From the blog" title="Written for the week before a sale" />
-        <div className={styles.writing} data-reveal>
+        <SectionHead title="From the blog" />
+        <div className={styles.writing}>
           <figure className={styles.phone}>
             <Image src={venture.coverPhone} alt="DumbMoney on a phone" width={390} height={844} sizes="(max-width: 767px) 60vw, 260px" />
             <figcaption className={styles.phoneCaption}>{venture.urlLabel} · phone</figcaption>
           </figure>
           <ol className={styles.posts}>
-            {venture.writing.map((w, i) => (
+            {venture.writing.map((w) => (
               <li key={w.href} className={styles.post}>
-                <span className={styles.postIndex}>{String(i + 1).padStart(2, "0")}</span>
                 <a href={w.href} target="_blank" rel="noreferrer noopener" className={styles.postLink}>
                   {w.title}
                 </a>
@@ -187,7 +168,6 @@ export default function VenturePage() {
               </li>
             ))}
             <li className={`${styles.post} ${styles.postLineage}`}>
-              <span className={styles.postIndex}>—</span>
               <a href={venture.lineage.href} target="_blank" rel="noreferrer noopener" className={styles.postLink}>
                 {venture.lineage.label}
               </a>
@@ -199,7 +179,7 @@ export default function VenturePage() {
       </Section>
 
       <Section>
-        <div className={ui.buttonRow} data-reveal>
+        <div className={ui.buttonRow}>
           <ButtonLink href={venture.url} external primary>
             Visit dumbmoney.in
           </ButtonLink>
@@ -210,7 +190,7 @@ export default function VenturePage() {
         </div>
       </Section>
 
-      <NextStep href="/missions" label="Next · Missions" title="The hangar deck" premise="The platform work: fleet and telematics products for two hundred thousand users, and what each one insisted on." />
+      <NextStep href="/missions" title="My other products" premise="What I own and have built at my day job, with results." />
     </>
   );
 }

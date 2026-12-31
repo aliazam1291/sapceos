@@ -21,11 +21,8 @@ export default function Blueprint({ blueprint }: { blueprint: BlueprintT }) {
   return (
     <section className={styles.blueprint} aria-label="How it works">
       <ul className={styles.features}>
-        {blueprint.features.map((f, i) => (
-          <li key={f.name} className={`${styles.feature} flies`} style={{ ["--lag" as string]: `${(i % 3) * 6}%` }}>
-            <span className={styles.featureIndex} aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
+        {blueprint.features.map((f) => (
+          <li key={f.name} className={styles.feature}>
             <h3 className={styles.featureName}>{f.name}</h3>
             <p className={styles.featureDoes}>{f.does}</p>
             {f.tag ? <span className={styles.featureTag}>{f.tag}</span> : null}
@@ -62,7 +59,7 @@ function Diagram({ d }: { d: BlueprintDiagram }) {
           {d.columns.map((c, ci) => (
             <li key={c.label} className={styles.flowCol}>
               <p className={styles.flowLabel}>
-                <span aria-hidden="true">{String(ci + 1).padStart(2, "0")}</span> {c.label}
+                {ci + 1}. {c.label}
               </p>
               <ul className={styles.flowNodes}>
                 {c.nodes.map((n) => (

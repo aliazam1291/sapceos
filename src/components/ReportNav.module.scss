@@ -2,103 +2,51 @@
 
 .layout {
   @include shell;
-  padding-block: var(--space-section);
   display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: clamp(var(--space-8), 5vw, var(--space-16));
-  align-items: start;
+  gap: 0 var(--space-12);
+  padding-block-start: var(--space-section);
 
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+  @media (min-width: 1000px) {
+    grid-template-columns: 12rem minmax(0, 1fr);
   }
 }
 
 .nav {
   position: sticky;
-  top: calc(64px + var(--space-8));
-  display: grid;
-  gap: var(--space-1);
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 0 var(--space-5);
+  align-self: start;
+  min-width: 0;
+  overflow-x: auto;
+  background: #fff;
 
-  // On small screens it becomes a horizontal scroller pinned under the header.
-  @media (max-width: 900px) {
-    position: sticky;
-    top: 64px;
-    z-index: 20;
-    display: flex;
-    gap: var(--space-4);
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-block: var(--space-3);
-    margin-inline: calc(var(--shell-pad) * -1);
-    padding-inline: var(--shell-pad);
-    background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-    border-bottom: 1px solid var(--line);
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  // Under the phone app bar (MobileShell), flush to it: at 64px a strip of
-  // the report showed through the gap between the two.
-  @media (max-width: 767px) {
-    top: calc(var(--app-top) + env(safe-area-inset-top, 0px));
-    background: color-mix(in srgb, var(--bg-primary) 94%, transparent);
+  @media (min-width: 1000px) {
+    flex-direction: column;
+    padding-block: var(--space-5);
   }
 }
 
 .item {
-  @include mono-label;
-  display: flex;
+  display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: var(--space-2);
-  padding-block: var(--space-1);
-  // A short label ("UX") measured 30x28 in the phone rail, under the 36px
-  // floor the mobile audit enforces (2026-09-23). The rail is a scroller,
-  // so the extra width costs nothing.
-  min-height: 36px;
-  min-width: 36px;
-  justify-content: center;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  text-align: left;
-  white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease-out);
-
-  // In the phone rail an item keeps its own width (2026-11-13). The
-  // `min-width: 36px` above replaced the flex default of `auto`, so every
-  // item shrank to 36px and the labels ran over one another into a single
-  // unreadable strip.
-  @media (max-width: 900px) {
-    flex: none;
-  }
-
-  &::before {
-    content: "";
-    width: 10px;
-    height: 1px;
-    background: currentColor;
-    flex: none;
-    transition: width var(--dur-base) var(--ease-out);
-
-    @media (max-width: 900px) {
-      display: none;
-    }
-  }
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: none;
 
   @include hover-only {
     &:hover {
-      color: var(--text-secondary);
+      text-decoration: underline;
     }
   }
-}
 
-.itemActive {
-  color: var(--accent);
-
-  &::before {
-    width: 22px;
+  &[aria-current] {
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--signal);
   }
 }

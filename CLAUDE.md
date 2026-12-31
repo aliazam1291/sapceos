@@ -1,8 +1,51 @@
-# CLAUDE.md — Portfolio Website (SPACE OS)
+# CLAUDE.md: Portfolio Website
 
-> **Visual direction: "The Journey" (set 2026-09-16) — this section is the
-> authority; `DESIGN_DIRECTION.md` ("Live Orbit") is history.** Anything
-> below that contradicts this block is older and loses.
+> **Direction: "Give me a problem" (2026-12-31). This section is the
+> authority.** Ali: "no one can understand the website concept, we need to
+> change the entire concept." The space theme below ("The Journey", "Space
+> OS", "Live Orbit") is history: keep its facts about content, SEO and
+> measurement, ignore its look, names, objects and voice.
+
+## The concept
+
+**One sentence.** You give Ali a problem; he shows you what he did about one
+like it. The home page opens on four problems in plain words. Pick one and
+the answer (what he did, the number, the story) is beside it.
+
+**Rules.**
+- *Plain words everywhere.* Projects, Design work, Experience, Writing,
+  Contact. No theme names, no callsigns, no jokes in the controls. If a
+  heading needs explaining, change the heading.
+- *Two colours.* Ink `#171612` on white, and yellow `#ffd60a` as a FILL only
+  (header band, next-step band, selected chart area). Never yellow text on
+  white. Colour in the pictures is the work's own.
+- *One typeface*, Schibsted Grotesk. No monospace labels, no small-caps
+  eyebrows above headings, no letter-spaced captions.
+- *No cards, no shadows, no rounded corners.* Rows with a hairline, or a
+  picture with words under it.
+- *Nothing animates in*, no scroll effects, no sound, no cursor, no launch
+  screen. Content is there at first paint.
+- *Show pictures of work or nothing.* A project without a real screenshot has
+  no cover; drawn placeholder covers were removed.
+- *Every number is on file.* `src/content/problems.ts` words the home page;
+  `tests/unit/problems.test.ts` checks its numbers against the case studies.
+
+**Where things are.** Tokens `src/styles/vars.scss`; mixins `tokens.scss`;
+shared pieces `components/ui.tsx` (PageHeader, SectionHead, Section, Readout,
+NextStep, Pager, ButtonLink); one picture component `Figure`; one gallery
+`WorkGallery`; home `ProblemBoard`. Addresses did not change.
+
+**The 3D map** survives at `/galaxy` only, linked from the footer. It keeps
+its old dark tokens inside `galaxyPage.module.scss`; `components/space/*` is
+used by nothing else, so three.js never loads on another page.
+
+**Tools.** `tools/seo-uat.mjs`, `console-uat.mjs`, `mobile-uat.mjs` and
+`lighthouse-uat.mjs` still apply. The ship, galaxy, launch-screen and scroll
+harnesses measure things that no longer exist.
+
+---
+
+# History: SPACE OS (superseded 2026-12-31)
 
 ## Theme direction — The Journey
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Figure from "@/components/Figure";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
@@ -80,12 +80,11 @@ export default async function SmaakServicePage({ params }: Params) {
       />
       <PageHeader
         label="Smaak.ux"
-        plain={`Smaak.ux · ${s.service}`}
         title={s.h1}
         lede={s.intro}
         figure={
           offer?.cover ? (
-            <Image src={offer.cover} alt={offer.piece ?? s.service} width={520} height={390} sizes="260px" style={{ width: "100%", height: "auto" }} />
+            <Figure src={offer.cover} alt={offer.piece ?? s.service} priority />
           ) : undefined
         }
         actions={
@@ -102,16 +101,14 @@ export default async function SmaakServicePage({ params }: Params) {
 
       {pieces.length ? (
         <Section id="work" data-section="Work">
-          <SectionHead label={`${pieces.length} pieces`} title={`${s.service} on file`} />
+          <SectionHead title={"Work of this kind"} />
           <ul className={styles.grid}>
             {pieces.map((p) => {
               const href = p.behance ?? p.site;
               return (
                 <li key={p.slug} className={styles.card}>
                   {p.cover ? (
-                    <span style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", borderRadius: "var(--radius)", display: "block" }}>
-                      <Image src={p.cover} alt={`${p.title}: ${p.brief}`} fill sizes="(max-width: 700px) 92vw, 30vw" style={{ objectFit: "cover" }} />
-                    </span>
+                    <Figure src={p.cover} alt={`${p.title}: ${p.brief}`} sizes="(max-width: 700px) 92vw, 30vw" />
                   ) : null}
                   <span className={styles.cardKind}>{p.status === "client" ? "Client" : "Own work"}{p.industry ? ` · ${p.industry}` : ""}</span>
                   <h3 className={styles.cardName}>
@@ -137,7 +134,7 @@ export default async function SmaakServicePage({ params }: Params) {
       ) : null}
 
       <Section id="questions" data-section="Questions">
-        <SectionHead label={`${faqs.length} questions`} title="Common questions" />
+        <SectionHead title="Common questions" />
         <dl className={styles.faq}>
           {faqs.map((f) => (
             <div key={f.q} className={styles.faqRow}>
@@ -154,7 +151,6 @@ export default async function SmaakServicePage({ params }: Params) {
 
       <Section id="services" data-section="Services">
         <SectionHead
-          label="Smaak.ux"
           title="Other services"
           action={
             <Link href="/smaak" className={styles.cardMore}>
@@ -171,7 +167,7 @@ export default async function SmaakServicePage({ params }: Params) {
         </ul>
       </Section>
 
-      <NextStep href="/contact" label="Next · Contact" title={`Talk about your ${s.service.toLowerCase()} project`} premise="Send the brief through the contact page, or book a call." />
+      <NextStep href="/contact" title={`Talk about your ${s.service.toLowerCase()} project`} premise="Send the brief through the contact page, or book a call." />
     </>
   );
 }

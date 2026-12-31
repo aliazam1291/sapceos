@@ -18,7 +18,6 @@
   align-content: start;
   padding: var(--space-5);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
   transition: border-color var(--dur-base) var(--ease-out);
 
   @include hover-only {
@@ -34,7 +33,7 @@
 }
 
 .cardKind {
-  @include mono-label;
+  @include label;
   color: var(--accent);
 }
 
@@ -66,7 +65,7 @@
 }
 
 .cardMore {
-  @include mono-label;
+  @include label;
   margin-top: var(--space-2);
 }
 
@@ -93,14 +92,12 @@
   margin: 0;
   padding: var(--space-5);
   overflow: auto;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--text-primary);
   white-space: pre-wrap;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--bg-secondary);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 
 .faq {
@@ -123,7 +120,7 @@
   dt {
     margin: 0;
     font-size: var(--type-medium);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.25;
     color: var(--text-primary);
   }
@@ -154,13 +151,13 @@
   a {
     display: inline-flex;
     align-items: center;
+    gap: 0.35em;
     min-height: 44px;
     padding: 0 var(--space-4);
     font-size: var(--type-small);
     color: var(--text-primary);
     text-decoration: none;
     border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
 
     @include hover-only {
       &:hover {
@@ -184,15 +181,15 @@
 }
 
 .chip {
-  @include mono-label;
+  @include label;
   display: inline-flex;
   align-items: center;
+  gap: 0.35em;
   min-height: 44px;
   padding: 0 var(--space-4);
   color: var(--text-secondary);
   text-decoration: none;
   border: 1px solid var(--line);
-  border-radius: 999px;
 
   &[aria-current="true"] {
     color: var(--accent);
@@ -208,15 +205,13 @@
 .code {
   margin: 0;
   padding: var(--space-4);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--text-primary);
   white-space: pre-wrap;
   word-break: break-all;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--bg-secondary);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 
 .body {

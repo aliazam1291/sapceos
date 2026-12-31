@@ -151,7 +151,7 @@ export type SketchLine = {
   value?: string;
   /** One line under the label: why the row exists, or what removes it. */
   note?: string;
-  /** fee: a charge (amber); good: on the user's side (emerald); dim: secondary. */
+  /** fee: a charge; good: on the user's side; dim: secondary. */
   tone?: "fee" | "good" | "dim";
   kind?: "line" | "total" | "meter" | "toggle" | "banner" | "button";
   /** meter: 0..1 */

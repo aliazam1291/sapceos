@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
  * layout — so all of that content shipped and was evaluated on every first
  * visit to every page, for a dialog most visitors never open. This stand-in
  * listens for the same three ways in (⌘K / Ctrl+K, "/" when not typing, and
- * `space:palette` from the dock's key), loads the palette on the first one
+ * `site:search` from the header's button), loads the palette on the first one
  * and hands it the open state; from then on the palette's own listeners take
  * over and this stops listening.
  */
@@ -38,10 +38,10 @@ export default function CommandPaletteLoader() {
       }
     };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("space:palette", open);
+    window.addEventListener("site:search", open);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("space:palette", open);
+      window.removeEventListener("site:search", open);
     };
   }, [load]);
 

@@ -1,103 +1,46 @@
-// SPACE OS design tokens — the CSS custom properties. Emitted ONCE, from
-// globals.scss. Do not @use this from a component module: every module that
-// pulls it in ships its own copy of :root, and Turbopack has served stale
-// copies of those duplicates on top of the live one.
+// Design tokens: the CSS custom properties. Emitted once, from globals.scss.
+// Yellow is a fill, never a text or line colour on white (it fails contrast);
+// `--accent` is therefore ink, and `--signal` is the yellow.
 
 :root {
-  // Surface — shades of black only. No blue or green cast in the ground.
-  --bg-primary: #060606;
-  --bg-secondary: #0d0d0d;
-  --bg-raised: #151515;
+  --ink: #171612;
+  --signal: #ffd60a;
+  --signal-soft: #fff4b8;
 
-  // Panels float ON the starfield rather than covering it. Translucent, not
-  // blurred: backdrop-filter on every card in a list is a real scroll cost.
-  --panel: linear-gradient(
-    168deg,
-    rgba(24, 24, 24, 0.78) 0%,
-    rgba(15, 15, 15, 0.62) 46%,
-    rgba(9, 9, 9, 0.42) 100%
-  );
-  --panel-strong: linear-gradient(
-    168deg,
-    rgba(30, 30, 30, 0.9) 0%,
-    rgba(19, 19, 19, 0.78) 46%,
-    rgba(11, 11, 11, 0.6) 100%
-  );
-  --panel-line: rgba(190, 230, 215, 0.14);
+  --bg-primary: #fff;
+  --bg-secondary: #f8f6ef;
+  --bg-raised: #f2efe5;
+  --panel: #fff;
+  --panel-strong: #f8f6ef;
+  --bar: #dcd9cd;
 
-  // Gradient hairline for panel edges — brightest at the top-left corner,
-  // dying out toward the bottom-right so a panel looks lit from one side
-  // rather than outlined. Lit by the signal: the hot corner is emerald, the
-  // rest a mint-tinted hairline, so every panel has a crisp edge at rest.
-  --panel-edge-hot: linear-gradient(
-    150deg,
-    rgba(52, 211, 153, 0.62) 0%,
-    rgba(52, 211, 153, 0.26) 30%,
-    rgba(190, 230, 215, 0.14) 66%,
-    rgba(190, 230, 215, 0.06) 100%
-  );
+  --line: #d9d6cb;
+  --line-strong: #8d897a;
 
-  --panel-edge: linear-gradient(
-    150deg,
-    rgba(52, 211, 153, 0.34) 0%,
-    rgba(190, 230, 215, 0.18) 28%,
-    rgba(190, 230, 215, 0.09) 62%,
-    rgba(190, 230, 215, 0.05) 100%
-  );
-  // Hairlines a step brighter than the old 8%: on a black ground a panel
-  // without a visible edge is a blur.
-  --line: rgba(190, 230, 215, 0.11);
-  --line-strong: rgba(190, 230, 215, 0.22);
+  --text-primary: #171612;
+  --text-secondary: #4a473e;
+  --text-tertiary: #625f54;
 
-  // Ink
-  --text-primary: #f5f5f5;
-  // Both greys clear WCAG AA on every ground in use (2026-09-19): tertiary
-  // was #5a5a5a, 2.9:1 on the page ground, and was the one thing every
-  // Lighthouse contrast failure on the site pointed at (labels, status
-  // pills, filter chips, beacon indices). #7f7f7f is 5.1:1 on #060606 and
-  // 4.6:1 on the raised panel; secondary keeps a visible step above it.
-  --text-secondary: #9a9a9a;
-  --text-tertiary: #7f7f7f;
+  --accent: #171612;
+  --accent-dim: #fff4b8;
+  --accent-line: #8d897a;
 
-  // Signal — emerald. Active states, telemetry, orbit paths, CTAs.
-  --accent: #3cdd9e;
-  --accent-dim: rgba(60, 221, 158, 0.14);
-  --accent-line: rgba(60, 221, 158, 0.38);
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
 
-  // On air — red (2026-10-24). Not a second accent: red means heat in the
-  // 3D (engine throats, pad warning lights, the black hole's redshift, one
-  // rust world) and exactly ONE thing in the chrome, the "open to roles"
-  // dot. Never on text, buttons or labels — on a black-and-green page red
-  // type reads as an error.
-  --signal-red: #ff4b3e;
+  --type-massive: clamp(2.25rem, 5.6vw, 4.25rem);
+  --type-title: clamp(2.25rem, 4.6vw, 3.5rem);
+  --type-large: clamp(1.75rem, 3.4vw, 2.75rem);
+  --type-medium: clamp(1.3125rem, 1.8vw, 1.5rem);
+  --type-body: 1.0625rem;
+  --type-small: 1rem;
+  --type-micro: 0.875rem;
 
-  // Type
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", "Cascadia Code", monospace;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
 
-  // Type is a caption for the objects (2026-09-16): the ship, the stars and
-  // the 3D are the page; a title names the place and gets out of the way.
-  --type-massive: clamp(2rem, 3.6vw, 3.4rem);
-  --type-large: clamp(1.6rem, 2.8vw, 2.6rem);
-  --type-medium: clamp(1.2rem, 1.8vw, 1.6rem);
-  --type-body: clamp(1rem, 1.05vw, 1.125rem);
-  --type-small: 0.9375rem;
-  --type-micro: 0.6875rem;
-  // The floor under every hard-coded micro size (max(0.5625rem, floor) in
-  // the modules): 0 on a desktop, 11px on a phone.
-  --micro-floor: 0rem;
-
-  --leading-tight: 1.04;
-  --leading-snug: 1.25;
-  --leading-body: 1.65;
-
-  // Space — an 8pt rhythm, fluid at the section scale.
-  //
-  // The scale is deliberately CONTIGUOUS. A gap in it (no --space-5, no
-  // --space-10) is not a harmless omission: `clamp(var(--space-6), 3vw,
-  // var(--space-10))` referencing a missing custom property makes the whole
-  // declaration invalid, so the element silently loses its padding entirely.
-  // That failure is invisible in review and has already shipped twice here.
+  // Contiguous on purpose: a missing step makes any clamp() that names it
+  // invalid, and the element silently loses its padding.
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -110,70 +53,19 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --space-section: clamp(4.5rem, 11vw, 10rem);
+  --space-section: clamp(3rem, 7vw, 6rem);
 
-  --measure: 68ch;
-  /*
-   * Content width, fluid above the old fixed 1240px.
-   *
-   * It was a flat 77.5rem, which on a 32-inch monitor left the whole site as a
-   * narrow column using 48% of the screen — 36% on an ultrawide, 32% at 4K.
-   * The `max()` keeps every viewport up to ~1590px exactly where it was, so
-   * nothing about the existing desktop layout moves; past that the shell grows
-   * with the screen until it reaches a sensible reading ceiling.
-   *
-   * Body copy is capped separately by `--measure`, so widening this changes
-   * layout room, never line length.
-   */
-  --shell-max: min(max(77.5rem, 76vw), 120rem);
-  --shell-pad: clamp(1.25rem, 5vw, 4rem);
-  // The phone app shell (MobileShell, 2026-09-22): bar heights and the
-  // ship's berth width at the top bar's right end. Read by globals (main's
-  // padding) and Companion (the docked station); zero above 767px.
-  --app-top: 52px;
-  --app-bottom: 58px;
-  --app-berth: 72px;
-  --safe-top: env(safe-area-inset-top, 0px);
+  --measure: 66ch;
+  --shell-max: 83.5rem;
+  --shell-pad: clamp(1rem, 5vw, 3rem);
+  // Full-bleed bands: the same left edge as a centred shell.
+  --band-pad: max(var(--shell-pad), calc((100% - var(--shell-max)) / 2 + var(--shell-pad)));
 
-  // Motion — Level 01 only. Levels 02/03 are driven by GSAP.
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 140ms;
-  --dur-base: 260ms;
-  --dur-slow: 620ms;
+  --dur-base: 220ms;
+  --dur-slow: 400ms;
 
-  --radius: 0.25rem;
-  --radius-lg: 0.5rem;
-}
-
-/*
- * Large displays.
- *
- * The type scale and the hero both topped out around a 1440px viewport: the
- * headline clamped at 5.5rem and the hero at 980px tall, so on a 2560 or 4K
- * screen the page rendered at laptop scale in the middle of a lot of nothing —
- * measured at 45% of viewport height for the hero at 2160.
- *
- * Raising the ceilings here rather than in the base clamps keeps every smaller
- * screen byte-identical to what it was.
- */
-// Phones: the smallest mono labels (K-7's tag, the flight-plan stops, the
-// beacons' "where") were 9-11px at arm's length. One step up, and nothing
-// on a desktop changes.
-@media (max-width: 640px) {
-  :root {
-    --type-micro: 0.75rem;
-    --micro-floor: 0.6875rem;
-  }
-}
-
-@media (min-width: 1700px) {
-  :root {
-    --type-massive: clamp(3.2rem, 3vw, 4.2rem);
-    --type-large: clamp(2.4rem, 2.4vw, 3.2rem);
-    --type-medium: clamp(1.5rem, 1.6vw, 2rem);
-    --type-body: clamp(1.125rem, 0.95vw, 1.375rem);
-    --type-small: clamp(0.9375rem, 0.78vw, 1.125rem);
-    --type-micro: clamp(0.6875rem, 0.52vw, 0.8125rem);
-  }
+  --radius: 0;
 }

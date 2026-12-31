@@ -17,7 +17,7 @@ export default function ListingRecord({ listing }: { listing: NonNullable<Missio
   });
   return (
     <div className={styles.record} aria-label={`Public listing on ${listing.where}`}>
-      <span className={styles.where}>Public record · {listing.where}</span>
+      <span className={styles.where}>{listing.where}</span>
       <dl className={styles.facts}>
         {listing.installs ? (
           <div>
@@ -45,7 +45,7 @@ export default function ListingRecord({ listing }: { listing: NonNullable<Missio
       <a className={styles.open} href={listing.href} target="_blank" rel="noreferrer noopener">
         Open the listing <span aria-hidden="true">↗</span>
       </a>
-      <span className={styles.read}>Read {read}</span>
+      <span className={styles.read}>Checked {read}</span>
     </div>
   );
 }

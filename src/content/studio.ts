@@ -42,6 +42,8 @@ export type StudioPiece = {
   cover?: string;
   /** The client's logo, where the old site carried one. */
   logo?: string;
+  /** The logo is white: show it on black. */
+  logoOnDark?: boolean;
   behance?: string;
 };
 
@@ -186,7 +188,7 @@ export const studioPieces: StudioPiece[] = [
     note: "“The Interio Mall for Curated Living”",
     industry: "Interiors · premium home furnishing",
     site: "https://www.wolfcasa.in/",
-    cover: "/studio/wolf-casa-site.png",
+    cover: "/studio/wolf-casa-site.webp",
     status: "client",
   },
   {
@@ -201,6 +203,7 @@ export const studioPieces: StudioPiece[] = [
     status: "client",
     cover: "/studio/leanmultiverse-logo-and-branding.png",
     logo: "/logos/leanmultiverse.svg",
+    logoOnDark: true,
     behance: "https://www.behance.net/gallery/241373065/Leanmultiverse-Logo-Branding",
   },
   {
@@ -222,6 +225,7 @@ export const studioPieces: StudioPiece[] = [
     site: "https://www.mintair.xyz/",
     status: "client",
     logo: "/logos/mintair.svg",
+    logoOnDark: true,
   },
   {
     slug: "ravenouxs",

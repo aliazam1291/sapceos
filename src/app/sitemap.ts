@@ -15,7 +15,7 @@ import { smaakServices } from "@/content/smaak-services";
  * opposite of what a site waiting to be recrawled needs. Bump CONTENT_DATE
  * when page copy changes; a mission with its own `updated` overrides it.
  */
-const CONTENT_DATE = new Date("2026-12-22");
+const CONTENT_DATE = new Date("2026-12-31");
 /** When the tools, skills library and service pages last changed. */
 const TOOLS_DATE = new Date("2026-12-30");
 

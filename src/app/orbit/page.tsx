@@ -1,12 +1,10 @@
 import { withOpenGraph } from "@/lib/seo";
 import type { Metadata } from "next";
-import OrbitStage from "./OrbitStage";
 import { DraftFlag, NextStep, PageHeader, Row, Section, ui } from "@/components/ui";
 import { orbitSlots } from "@/content/orbit";
-import styles from "./orbit.module.scss";
 
 export const metadata: Metadata = withOpenGraph({
-  title: "Orbit",
+  title: "Interests",
   description: "What currently holds attention — reading, tools, questions being chewed on.",
   alternates: { canonical: "/orbit" },
 });
@@ -21,14 +19,13 @@ export default function OrbitPage() {
   return (
     <>
       <PageHeader
-        label="Orbit"
-        title="Currently in orbit"
-        lede="The things circling close enough to keep pulling attention. This page changes more often than the rest of the site."
+       
+        title="Interests"
+        lede="What I am reading, using and thinking about at the moment."
       />
 
       <Section>
-        <div className={styles.layout}>
-          <OrbitStage bodies={slots} />
+        <div>
 
           <div className={ui.rows}>
             {slots.map((slot) => (
@@ -47,12 +44,7 @@ export default function OrbitPage() {
           </div>
         </div>
       </Section>
-    <NextStep
-      href="/contact"
-      label="Next · Open channel"
-      title="The channel is open"
-      premise="Product roles, platform work, or an argument about something on this site."
-    />
+    <NextStep href="/contact" title="Get in touch" />
   </>
   );
 }

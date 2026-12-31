@@ -1,80 +1,45 @@
 @use "../styles/tokens.scss" as *;
 
-/* Text content, so: hairlines and a label, not a card. */
 .related {
   margin-top: var(--space-12);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--line-strong);
 }
 
 .label {
-  @include mono-label;
-  color: var(--text-tertiary);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--type-medium);
+  font-weight: 700;
 }
 
 .list {
-  list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-}
-
-.list[data-wide] {
-  @media (min-width: 900px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--space-8);
-
-    .link {
-      align-content: start;
-      height: 100%;
-      border-bottom: 0;
-    }
-  }
+  list-style: none;
 }
 
 .link {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--line);
-  color: inherit;
+  max-width: var(--measure);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
   text-decoration: none;
 
   @include hover-only {
     &:hover .title {
-      color: var(--accent);
+      text-decoration: underline;
     }
   }
 }
 
-.list > li:last-child .link {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
 .title {
-  font-size: var(--type-small);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--text-primary);
-  transition: color var(--dur-fast) var(--ease-out);
+  font-weight: 700;
 }
 
 .line {
-  font-size: var(--type-small);
-  line-height: 1.55;
   color: var(--text-secondary);
-  max-width: 60ch;
 }
 
 .meta {
-  @include mono-label;
   color: var(--text-tertiary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .title {
-    transition: none;
-  }
+  font-size: var(--type-micro);
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageForm from "@/components/space/PageForm";
 import { ButtonLink, NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
 import { librarySkills, skillPacks, skillstackRepo } from "@/content/skills-library";
 import { skillsLibrary } from "@/content/tools";
@@ -18,7 +17,7 @@ const path = `/tools/${skillsLibrary.slug}`;
 const packLabel = (name: string) => name.replace(/-kit$/, "").replace(/^\w/, (c) => c.toUpperCase());
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: `Claude Skills Library — ${librarySkills.length} Free Agent Skills (SKILL.md) · SkillStack` },
+  title: { absolute: `Claude Skills Library: ${librarySkills.length} Free Agent Skills` },
   description: skillsLibrary.description,
   keywords: ["Claude skills library", "Claude Agent Skills", "SKILL.md examples", "Claude Code plugins", "SkillStack"],
   alternates: { canonical: path },
@@ -53,10 +52,8 @@ export default function SkillsLibraryPage() {
       />
       <PageHeader
         label="Free tool"
-        plain="Free tool · Claude skills"
         title={`${librarySkills.length} Claude skills, free and open source.`}
         lede="SkillStack is my open-source library of Agent Skills for the whole product team. Install a pack in Claude Code with one command, or copy a single skill folder. MIT licensed."
-        figure={<PageForm form="crystal" label="A slowly turning wireframe crystal." size={220} />}
         actions={
           <ButtonLink href={skillstackRepo} external primary>
             SkillStack on GitHub ↗
@@ -65,7 +62,7 @@ export default function SkillsLibraryPage() {
       />
 
       <Section id="packs" data-section="Packs">
-        <SectionHead label={`${skillPacks.length} packs`} title="Install a whole pack" />
+        <SectionHead title="Install a whole pack" />
         <pre className={styles.code}>{`/plugin marketplace add aliazam1291/skillstack
 /plugin install product-kit@skillstack`}</pre>
         <nav className={styles.filters} aria-label="Skill packs" style={{ marginTop: "var(--space-6)" }}>
@@ -82,7 +79,7 @@ export default function SkillsLibraryPage() {
         if (!list.length) return null;
         return (
           <Section key={p.name} id={p.name} data-section={packLabel(p.name)}>
-            <SectionHead label={`${p.name} · ${list.length} skills`} title={p.description.split(":")[0]} />
+            <SectionHead title={p.description.split(":")[0]} />
             <ul className={styles.grid}>
               {list.map((s) => (
                 <li key={s.slug} className={styles.card}>
@@ -102,7 +99,6 @@ export default function SkillsLibraryPage() {
 
       <NextStep
         href="/tools/claude-skill-generator"
-        label="Next · Skill generator"
         title="Write a skill of your own"
         premise="Turn a task you repeat into a SKILL.md, checked against the Agent Skills rules as you type."
       />

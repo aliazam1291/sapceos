@@ -7,26 +7,13 @@ import { fieldNotes } from "@/content/field-notes";
 import { labEntries } from "@/content/lab";
 import { studioPieces, studioKindLabel } from "@/content/studio";
 import { links, profile } from "@/content/profile";
-import { palette as voice } from "@/content/voice";
-import { lockScroll } from "@/lib/lenis";
-import { sfx } from "@/lib/spaceSound";
+import { track } from "@vercel/analytics";
 import styles from "./CommandPalette.module.scss";
 
 /**
- * Mission control — the command palette (2026-09-19).
- *
- * ⌘K / Ctrl+K anywhere, or the "⌘K" key in the dock. One field, every
- * destination on the site: pages, the ten missions, the six notes, the lab
- * bench, the résumé and the channel. Type a few letters and go. It is the
- * instrument version of a site search: a wireframe panel with a prompt, a
- * numbered manifest and the key legend along the foot — the same panel
- * language as the boot log and the Overview, not a floating card.
- *
- * Semantics: a modal dialog holding a combobox over a listbox. Arrow keys
- * move the active option, Enter follows it, Escape closes; focus returns
- * to whatever had it. The page behind is scroll-locked (Lenis and native).
- * Selecting fires `space:warp` first so the ship departs ahead of the
- * route change, the same as any link.
+ * Site search. The header's button, Ctrl+K or "/" opens it: pages, projects,
+ * case studies, design work and contact links in one list. A modal dialog
+ * holding a combobox over a listbox; focus goes back where it was on close.
  */
 
 type Kind = "page" | "mission" | "note" | "studio" | "lab" | "channel";
@@ -37,59 +24,44 @@ type Entry = {
   meta?: string;
   href: string;
   external?: boolean;
-  /** Full navigation, not a client route change (the boot screen mounts on load). */
-  reload?: boolean;
   /** Extra words the match may hit that are not shown. */
   keywords?: string;
 };
 
 const KIND_LABEL: Record<Kind, string> = {
   page: "Pages",
-  mission: "Missions",
-  note: "Field notes",
-  studio: "Studio",
-  lab: "Lab",
-  channel: "Channel",
+  mission: "Projects",
+  note: "Case studies",
+  studio: "Design work",
+  lab: "Experiments",
+  channel: "Contact and links",
 };
 const KIND_ORDER: Kind[] = ["page", "mission", "note", "studio", "lab", "channel"];
-// The 3D marks (public/icons, rendered from the site's own models by
-// tools/icons-build.mjs): a group is headed by the object it means — pages
-// by the ship, missions by a world, the channel by the relay, the studio by
-// the ringed giant. Notes are drones (SVG) and the lab has no model yet.
-const KIND_ICON: Partial<Record<Kind, string>> = {
-  page: "/icons/ship-128.webp",
-  mission: "/icons/world-128.webp",
-  studio: "/icons/giant-128.webp",
-  channel: "/icons/satellite-128.webp",
-};
-
 function buildEntries(): Entry[] {
   const pages: Entry[] = [
-    { id: "/", kind: "page", label: "Home", meta: "The flight", href: "/", keywords: "start galaxy overview" },
-    { id: "/missions", kind: "page", label: "Missions", meta: "Projects · the hangar deck", href: "/missions", keywords: "work projects portfolio" },
-    { id: "/field-notes", kind: "page", label: "Field notes", meta: "Case studies · the drone bay", href: "/field-notes", keywords: "case study teardown analysis blog" },
-    { id: "/lab", kind: "page", label: "Lab", meta: "Experiments · the bench", href: "/lab", keywords: "open source experiments side projects" },
-    { id: "/studio", kind: "page", label: "Studio", meta: "Smaak.ux · freelance work", href: "/studio", keywords: "freelance design brand smaak clients behance figma" },
-    { id: "/dumbmoney", kind: "page", label: "DumbMoney", meta: "Venture · Founder & CPO", href: "/dumbmoney", keywords: "dumb money startup coupon deals founder cpo company venture dumbmoney.in" },
-    { id: "/writing", kind: "page", label: "Writing", meta: "Essays, guides, a case study", href: "/writing", keywords: "blog medium articles essays posts published" },
-    { id: "/decisions", kind: "page", label: "Flight rules", meta: "How I decide", href: "/decisions", keywords: "decisions principles judgement" },
-    { id: "/flight-data", kind: "page", label: "Flight data", meta: "The portfolio, measured", href: "/flight-data", keywords: "analytics stats statistics data metrics numbers evidence charts" },
-    { id: "/faq", kind: "page", label: "Questions", meta: "Common questions, answered", href: "/faq", keywords: "faq questions answers hire availability why product" },
-    { id: "/tools", kind: "page", label: "Free tools", meta: "Claude Code and product management tools", href: "/tools", keywords: "tools free claude md skill mcp generator rice user story sprint capacity calculator skillstack" },
-    { id: "/hire", kind: "page", label: "Recruiter brief", meta: "The 30-second case, then the CV", href: "/hire", keywords: "hire recruiter hr brief product manager technical pm resume cv job" },
-    { id: "/smaak", kind: "page", label: "Smaak.ux", meta: "The design studio", href: "/smaak", keywords: "smaak studio freelance design branding logo client work" },
-    { id: "/about", kind: "page", label: "About", meta: "The operator", href: "/about", keywords: "bio profile who" },
-    { id: "/mission-history", kind: "page", label: "Experience", meta: "Résumé · every role, in order", href: "/mission-history", keywords: "resume cv experience career" },
-    { id: "/galaxy", kind: "page", label: "Galaxy 3D", meta: "The interactive map", href: "/galaxy", keywords: "map explore" },
-    { id: "/contact", kind: "page", label: "Open channel", meta: "Contact", href: "/contact", keywords: "contact email hire talk" },
-    // The launch screen runs once per tab; this puts it back on.
-    { id: "/?launch", kind: "page", label: "Replay the launch sequence", meta: "Pad 01 · pre-flight", href: "/?launch", reload: true, keywords: "boot loading screen launch replay intro start over" },
-  ];
+    { id: "/", label: "Home", href: "/", keywords: "start" },
+    { id: "/missions", label: "Projects", meta: "Problems, results and what I owned", href: "/missions", keywords: "work products portfolio missions" },
+    { id: "/field-notes", label: "Case studies", meta: "My products, AI products and other apps", href: "/field-notes", keywords: "field notes teardown analysis" },
+    { id: "/studio", label: "Design work", meta: "Brands, websites, product screens", href: "/studio", keywords: "studio freelance brand clients behance figma" },
+    { id: "/mission-history", label: "Experience", meta: "Every role, in order", href: "/mission-history", keywords: "resume cv career jobs" },
+    { id: "/writing", label: "Writing", meta: "Guides and essays", href: "/writing", keywords: "blog medium articles posts" },
+    { id: "/about", label: "About", href: "/about", keywords: "bio profile who" },
+    { id: "/hire", label: "For recruiters", meta: "The short version", href: "/hire", keywords: "hire hr brief product manager resume cv job" },
+    { id: "/decisions", label: "How I decide", meta: "Seven decisions and their evidence", href: "/decisions", keywords: "principles judgement flight rules" },
+    { id: "/dumbmoney", label: "DumbMoney", meta: "My company", href: "/dumbmoney", keywords: "startup coupon deals founder cpo" },
+    { id: "/smaak", label: "Smaak.ux", meta: "My design studio", href: "/smaak", keywords: "freelance branding logo website" },
+    { id: "/tools", label: "Free tools", meta: "For Claude Code and product work", href: "/tools", keywords: "claude md skill mcp generator rice user story sprint capacity calculator skillstack" },
+    { id: "/lab", label: "Experiments", meta: "Open source and side projects", href: "/lab", keywords: "lab" },
+    { id: "/faq", label: "Questions", meta: "Common questions, answered", href: "/faq", keywords: "faq hire availability" },
+    { id: "/flight-data", label: "The site in numbers", href: "/flight-data", keywords: "analytics stats data metrics" },
+    { id: "/galaxy", label: "The old galaxy, in 3D", href: "/galaxy", keywords: "space map explore" },
+    { id: "/contact", label: "Contact", href: "/contact", keywords: "email message talk" },
+  ].map((p) => ({ ...p, kind: "page" }));
   const ms: Entry[] = missions.map((m) => ({
     id: `m:${m.slug}`,
     kind: "mission",
     label: m.title,
-    meta: `${m.org} · ${m.status === "active" ? "active" : "shipped"}`,
+    meta: `${m.org} · ${m.status === "active" ? "in progress" : "shipped"}`,
     href: `/missions/${m.slug}`,
     keywords: [m.premise, ...(m.stack ?? [])].join(" "),
   }));
@@ -172,23 +144,15 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
 
   const close = useCallback(() => {
     setOpen(false);
-    sfx("close");
   }, []);
 
   const go = useCallback(
     (entry: Entry) => {
       setOpen(false);
-      sfx("click");
       if (entry.external) {
         window.open(entry.href, "_blank", "noreferrer,noopener");
         return;
       }
-      if (entry.reload) {
-        window.dispatchEvent(new Event("space:warp"));
-        window.setTimeout(() => location.assign(entry.href), 120);
-        return;
-      }
-      if (entry.href !== location.pathname) window.dispatchEvent(new Event("space:warp"));
       router.push(entry.href);
     },
     [router],
@@ -213,10 +177,10 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
     };
     const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("space:palette", onOpen);
+    window.addEventListener("site:search", onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("space:palette", onOpen);
+      window.removeEventListener("site:search", onOpen);
     };
   }, [open]);
 
@@ -226,14 +190,13 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
     restoreTo.current = document.activeElement as HTMLElement | null;
     setQ("");
     setActive(0);
+    track("palette_open");
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    lockScroll(true);
     const id = window.setTimeout(() => input.current?.focus(), 20);
     return () => {
       window.clearTimeout(id);
       document.body.style.overflow = prev;
-      lockScroll(false);
       restoreTo.current?.focus?.();
     };
   }, [open]);
@@ -246,17 +209,10 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
   }, [active, open]);
 
   useEffect(() => setActive(0), [q]);
-  // A tick as the arrows move the active option.
-  useEffect(() => {
-    if (open && flatLen.current > 0) sfx("tick");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
-  const flatLen = useRef(0);
 
   if (!open) return null;
 
   const flat = results.flat;
-  flatLen.current = flat.length;
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
       e.preventDefault();
@@ -283,12 +239,6 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
     <div className={styles.backdrop} onClick={(e) => e.target === e.currentTarget && close()}>
       <div className={styles.panel} role="dialog" aria-modal="true" aria-label="Search the site">
         <div className={styles.head}>
-          <span className={styles.callsign} aria-hidden="true">
-            Search
-          </span>
-          <span className={styles.prompt} aria-hidden="true">
-            &gt;
-          </span>
           <input
             ref={input}
             className={styles.input}
@@ -301,20 +251,20 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
             aria-label="Go to"
             autoComplete="off"
             spellCheck={false}
-            placeholder={voice.prompt}
+            placeholder="Search projects, writing and pages"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKeyDown}
           />
-          <kbd className={styles.esc} aria-hidden="true">
-            esc
-          </kbd>
+          <button type="button" className={styles.close} onClick={close}>
+            Close
+          </button>
         </div>
 
-        <ul ref={list} id="palette-listbox" role="listbox" aria-label="Destinations" className={styles.list} data-lenis-prevent="">
+        <ul ref={list} id="palette-listbox" role="listbox" aria-label="Destinations" className={styles.list}>
           {flat.length === 0 ? (
             <li className={styles.empty} role="presentation">
-              {voice.nothing}
+              Nothing found. Try a shorter word.
             </li>
           ) : (
             flat.map((entry, i) => {
@@ -324,10 +274,6 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
                 <li key={entry.id} role="presentation" className={styles.row}>
                   {heading ? (
                     <span className={styles.group} aria-hidden="true">
-                      {KIND_ICON[entry.kind] ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={KIND_ICON[entry.kind]} alt={KIND_LABEL[entry.kind]} width={28} height={28} className={styles.groupIcon} loading="lazy" decoding="async" />
-                      ) : null}
                       {heading}
                     </span>
                   ) : null}
@@ -343,7 +289,6 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
                     onClick={() => go(entry)}
                     tabIndex={-1}
                   >
-                    <span className={styles.index}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={styles.label}>{entry.label}</span>
                     {entry.meta ? <span className={styles.meta}>{entry.meta}</span> : null}
                     <span className={styles.go} aria-hidden="true">
@@ -355,22 +300,6 @@ export default function CommandPalette({ initialOpen = false }: { initialOpen?: 
             })
           )}
         </ul>
-
-        <div className={styles.foot} aria-hidden="true">
-          <span>
-            <kbd>↑</kbd>
-            <kbd>↓</kbd> move
-          </span>
-          <span>
-            <kbd>↵</kbd> go
-          </span>
-          <span>
-            <kbd>esc</kbd> close
-          </span>
-          <span className={styles.count}>
-            {flat.length} {flat.length === 1 ? "destination" : "destinations"}
-          </span>
-        </div>
       </div>
     </div>
   );

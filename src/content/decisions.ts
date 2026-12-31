@@ -67,7 +67,7 @@ export const decisions: Decision[] = [
     id: "source",
     call: "No number without a source.",
     fact: "The case studies once carried survey percentages nobody could trace. They were cut. Each note now ends with what would be measured instead.",
-    evidence: "Every result on this site is transcribed from a verified record; active missions read “Not yet measured” until they are.",
+    evidence: "Every result on this site is transcribed from a verified record; active projects read “Not yet measured” until they are.",
     where: "This site",
     site: true,
   },

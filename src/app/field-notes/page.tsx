@@ -1,7 +1,7 @@
 import Crumbs from "@/components/Crumbs";
 import type { Metadata } from "next";
-import NoteFlight from "@/components/NoteFlight";
-import Drone from "@/components/Drone";
+import Link from "next/link";
+import Figure from "@/components/Figure";
 import CaseStudyIndex, { missionRow, pieceRow, ventureRow } from "@/components/CaseStudyIndex";
 import { NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui";
 import { fieldNotes } from "@/content/field-notes";
@@ -11,8 +11,6 @@ import { listedWriting } from "@/content/writing";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 import { jsonLd, personId, siteId } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
-import Comms from "@/components/Comms";
-import { plainName } from "@/content/pages";
 
 /*
  * "Case Studies" in the nav (2026-11-19). Ali: "case studies not seen on my
@@ -32,7 +30,7 @@ const own = [
   ...missions.filter((m) => m.group === "client").map(missionRow),
 ];
 const ai = listedWriting
-  .filter((p) => p.kind === "case study" && p.outlet === "Space OS")
+  .filter((p) => p.kind === "case study" && p.outlet === "This site")
   .sort((a, b) => (a.date < b.date ? 1 : -1))
   .map(pieceRow);
 
@@ -84,35 +82,40 @@ export default function FieldNotesPage() {
       <Crumbs name="Case studies" path="/field-notes" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionJsonLd()) }} />
       <PageHeader
-        label="Field Notes"
-        plain={plainName["/field-notes"]}
-        title="Case studies: my products first, then other people's"
-        lede="Products I own, written up as problem, approach, ownership and results. Then AI case studies, and teardowns of products I don't work on."
-        figure={<Drone src={fieldNotes[0].cover} seed={fieldNotes[0].slug} tag="FN-01" sub="case study" label={fieldNotes[0].title} priority />}
+       
+        title="Case studies"
+        lede="First the products I own. Then studies of AI products, and close readings of apps I don’t work on."
+       
       />
-      <div className={ui.pageComms}>
-        <Comms at="fieldNotes" />
-      </div>
 
       <Section id="product-case-studies" data-section="My work">
-        <SectionHead label="01 / My work" title="Product case studies" />
+        <SectionHead title="Products I own" />
         <CaseStudyIndex rows={own} />
       </Section>
 
       {ai.length ? (
         <Section id="ai-case-studies" data-section="AI">
-          <SectionHead label="02 / AI" title="AI product case studies" />
+          <SectionHead title="AI product case studies" />
           <CaseStudyIndex rows={ai} />
         </Section>
       ) : null}
 
       <Section id="teardowns" data-section="Teardowns">
-        <SectionHead label="03 / Teardowns" title="Products I don't work on, read closely" />
-        <NoteFlight notes={fieldNotes} />
+        <SectionHead title="Apps I don’t work on" />
+        <div className={ui.projectorGrid}>
+          {fieldNotes.map((n) => (
+            <article key={n.slug} className={ui.projectorCell}>
+              <Figure src={n.cover} alt="" />
+              <h3 className={ui.cardTitle}>
+                <Link href={`/field-notes/${n.slug}`}>{n.title}</Link>
+              </h3>
+              <p className={ui.cardPremise}>{n.premise}</p>
+            </article>
+          ))}
+        </div>
       </Section>
       <NextStep
         href="/missions"
-        label="Next · Projects"
         title="Every project, with results"
         premise="The full list of platforms and products shipped, sorted by what was measured."
       />

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageForm from "@/components/space/PageForm";
 import ToolMount from "@/components/tools/ToolMount";
 import { NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
-import { getTool, skillsLibrary, toolGroupLabel, tools } from "@/content/tools";
+import { getTool, skillsLibrary, tools } from "@/content/tools";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd, toolJsonLd, withOpenGraph } from "@/lib/seo";
 import styles from "../pages.module.scss";
 
@@ -63,10 +62,8 @@ export default async function ToolPage({ params }: Params) {
       />
       <PageHeader
         label="Free tool"
-        plain={`Free tool · ${toolGroupLabel[tool.group]}`}
         title={tool.h1}
         lede={tool.intro}
-        figure={<PageForm form={tool.group === "claude" ? "crystal" : "truss"} label="A slowly turning wireframe form." size={220} />}
       />
 
       <Section id="tool" data-section="Tool">
@@ -74,7 +71,7 @@ export default async function ToolPage({ params }: Params) {
       </Section>
 
       <Section id="example" data-section="Example">
-        <SectionHead label="Worked example" title={tool.example.title} />
+        <SectionHead title={tool.example.title} />
         <div className={styles.example}>
           <ul className={styles.exampleList}>
             {tool.example.input.map((l) => (
@@ -86,7 +83,7 @@ export default async function ToolPage({ params }: Params) {
       </Section>
 
       <Section id="questions" data-section="Questions">
-        <SectionHead label={`${tool.faqs.length} questions`} title="Common questions" />
+        <SectionHead title="Common questions" />
         <dl className={styles.faq}>
           {tool.faqs.map((f) => (
             <div key={f.q} className={styles.faqRow}>
@@ -103,7 +100,6 @@ export default async function ToolPage({ params }: Params) {
 
       <Section id="more-tools" data-section="More tools">
         <SectionHead
-          label="More free tools"
           title="Other tools on this site"
           action={
             <Link href="/tools" className={styles.cardMore}>
@@ -126,14 +122,12 @@ export default async function ToolPage({ params }: Params) {
       {tool.group === "claude" ? (
         <NextStep
           href={`/tools/${skillsLibrary.slug}`}
-          label="Next · Skills library"
           title="72 Claude skills, free and open source"
           premise="SkillStack: design, marketing, SEO, frontend, mobile, backend, product and Blender skills you can install in one command."
         />
       ) : (
         <NextStep
           href="/hire"
-          label="Next · For recruiters"
           title="Hiring a product manager?"
           premise="The brief for recruiters covers the products I have owned and what they changed, in thirty seconds."
         />

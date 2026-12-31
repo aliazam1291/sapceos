@@ -64,8 +64,7 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
       "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
-      // The radio (Radio.tsx): Spotify's own player, the one remote frame.
-      "frame-src https://open.spotify.com",
+      "frame-src 'none'",
       "worker-src 'self' blob:",
       "manifest-src 'self'",
       "object-src 'none'",

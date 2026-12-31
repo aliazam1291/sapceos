@@ -228,8 +228,6 @@ export const genreKeywords = [
   "futuristic website design",
   "cinematic scroll website",
   "scroll-driven 3D",
-  "Space OS",
-  "Mission Control portfolio",
 ];
 
 export const placeKeywords = ["New Delhi", "Delhi", "India", "Delhi NCR", "SRM Institute of Science and Technology", "SRMIST Chennai"];

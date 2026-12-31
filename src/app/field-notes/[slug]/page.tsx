@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Body, ButtonLink, DraftFlag, NextStep, PageHeader, Pager, Section, ui } from "@/components/ui";
-import { plainKind } from "@/content/pages";
 import RelatedWriting from "@/components/RelatedWriting";
 import AuthorBio from "@/components/AuthorBio";
-import Drone from "@/components/Drone";
+import Figure from "@/components/Figure";
 import UiSketch from "@/components/UiSketch";
 import { fieldNotes, getFieldNote } from "@/content/field-notes";
 import { DRAFT } from "@/content/types";
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       authors: ["Ali Azam Kazmi"],
       images: note.cover
         ? [{ url: note.cover, width: 1200, height: 675, alt: note.title }]
-        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi — Space OS" }],
+        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi" }],
     },
     twitter: { card: "summary_large_image", title: note.title, description },
   };
@@ -66,22 +65,21 @@ export default async function FieldNote({ params }: Params) {
             noteJsonLd(note),
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "Field notes", path: "/field-notes" },
+              { name: "Case studies", path: "/field-notes" },
               { name: note.title, path: `/field-notes/${note.slug}` },
             ]),
           ),
         }}
       />
       <PageHeader
-        label="Field Note · Independent analysis"
-        plain={plainKind.note}
+        label="Independent case study"
         title={note.title}
         lede={note.premise}
-        figure={<Drone src={note.cover} seed={note.slug} tag={`FN-${String(index + 1).padStart(2, "0")}`} sub={note.kind.replace(/-/g, " ")} label={note.title} priority />}
+        figure={note.cover ? <Figure src={note.cover} alt="" priority /> : undefined}
       />
       {fieldNotes.length > 1 ? (
         <Pager
-          unit="Note"
+          unit="Case study"
           index={index}
           total={fieldNotes.length}
           prev={{ href: `/field-notes/${prev.slug}`, title: prev.title }}
@@ -91,9 +89,9 @@ export default async function FieldNote({ params }: Params) {
 
       <Section>
         {unpublished ? (
-          <div className={ui.notice} data-reveal>
+          <div className={ui.notice}>
             <DraftFlag note="analysis not yet written" />
-            <p className={ui.noticeText}>
+            <p>
               The premise is set; the argument is not written yet. This note stays unpublished
               until it says something worth disagreeing with.
             </p>
@@ -112,14 +110,13 @@ export default async function FieldNote({ params }: Params) {
         <AuthorBio />
 
         <div className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
-          <ButtonLink href="/field-notes">← All field notes</ButtonLink>
+          <ButtonLink href="/field-notes">All case studies</ButtonLink>
         </div>
       </Section>
 
       {next.slug !== note.slug ? (
         <NextStep
           href={`/field-notes/${next.slug}`}
-          label="Next field note"
           title={next.title}
           premise={next.premise}
         />

@@ -1,372 +1,133 @@
 @use "../styles/tokens.scss" as *;
 
-.shell {
-  @include shell;
-}
-
 .section {
   @include shell;
-  padding-block: var(--space-section);
-}
-
-/*
- * Consecutive sections each contributed a full --space-section, so the gap
- * between any two of them was double the intended rhythm (up to 20rem). One
- * section's bottom padding is the whole gap.
- */
-.section + .section {
-  padding-top: 0;
+  padding-block: var(--space-section) 0;
 }
 
 .sectionHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: end;
   justify-content: space-between;
-  gap: var(--space-4);
-  padding-bottom: var(--space-8);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: var(--space-12);
-}
-
-/*
- * A SectionHead's `action` slot, used as a sentence rather than a link:
- * the note that says where a section's numbers come from (2026-09-22,
- * /flight-data). Capped so it stays a caption beside the title, not a
- * second column of body copy.
- */
-.sectionNote {
-  max-width: 44ch;
-  margin: 0;
-  font-size: var(--type-small);
-  line-height: 1.55;
-  color: var(--text-secondary);
-
-  a {
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-decoration-color: var(--accent-line);
-    text-underline-offset: 3px;
-  }
-}
-
-/* A SectionHead `action` that IS a link — the door out of a section. */
-.headLink {
-  @include mono-label;
-  color: var(--accent);
-  text-decoration: none;
-  white-space: nowrap;
-  padding-block: 0.4rem;
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent-bright, var(--accent));
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-  }
+  gap: var(--space-4) var(--space-10);
+  margin-bottom: clamp(var(--space-6), 3vw, var(--space-10));
 }
 
 .sectionTitle {
-  // Display size (2026-09-16, after the dzinr reference): a section is a
-  // sentence you can read from across the room, not a heading over a card.
+  max-width: 24ch;
   font-size: var(--type-large);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  max-width: 22ch;
-  text-wrap: balance;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
-// Section label with a leading rule — reads as a system marker, not decoration.
-.labelRule {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  @include mono-label;
-  margin-bottom: var(--space-4);
+.sectionNote {
+  max-width: 48ch;
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+}
 
-  &::after {
-    content: "";
-    height: 1px;
-    width: clamp(24px, 6vw, 64px);
-    background: var(--accent-line);
-  }
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-weight: 700;
 }
 
 .label {
-  @include mono-label;
+  @include label;
 }
-
-/*
- * The plain-English name beside a page label (2026-09-24): "Missions"
- * then "Projects". Quieter than the label and separated by a hairline dot,
- * so the metaphor still reads first and the translation second.
- */
-.labelPlain {
-  color: var(--text-tertiary);
-  text-transform: none;
-  letter-spacing: 0.02em;
-
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 3px;
-    height: 3px;
-    margin: 0 0.6rem 0.18rem 0.1rem;
-    background: var(--text-tertiary);
-    border-radius: 50%;
-    vertical-align: middle;
-  }
-}
-
 
 .lede {
-  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
-  color: var(--text-secondary);
-  max-width: var(--measure);
+  max-width: 48ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
 }
 
 .prose {
   max-width: var(--measure);
-  color: var(--text-secondary);
 
   p + p {
     margin-top: var(--space-4);
   }
 }
 
-// ── Page header ──────────────────────────────────────────────────────────────
-/*
- * Editorial two-column masthead. It used to be a single block whose contents
- * were both capped at `--measure`, so on any wide screen the right ~45% of
- * every page opened with nothing in it. Now the title holds the left column
- * and the lede sits in the right, baseline-aligned to it — the width is used,
- * and the two roles read as distinct rather than as one stacked paragraph.
- */
-// The comms transcript under a page header: shell-padded, one beat of air.
-.pageComms {
-  @include shell;
-  padding-block: var(--space-6) 0;
-}
+// ── Page header ────────────────────────────────────────────────
 
 .pageHeader {
-  @include shell;
-  padding-block: clamp(var(--space-12), 8vw, 6rem) var(--space-12);
-  border-bottom: 1px solid var(--line);
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-8) clamp(var(--space-8), 5vw, var(--space-20));
+  align-items: center;
+  padding: clamp(var(--space-6), 4vw, var(--space-16)) var(--band-pad) clamp(var(--space-8), 5vw, var(--space-16));
+  background: var(--signal);
+  color: var(--ink);
 
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    column-gap: clamp(var(--space-8), 5vw, 5rem);
-    align-items: end;
-  }
-}
-
-.pageHeader > .labelRule {
-  margin-bottom: 0;
-
-  @media (min-width: 900px) {
-    grid-column: 1 / -1;
-  }
-}
-
-.pageTitle {
-  /*
-   * Sized off the viewport, like the hero, rather than off the shared type
-   * scale.
-   *
-   * It was `--type-massive` (capping at 5.5rem), which was already an
-   * improvement on being identical to `.sectionTitle` — but every inner route
-   * opens on this element, and at that size the eight text-only routes all
-   * began at a noticeably quieter register than the home page. The cap here
-   * is 7.5rem against the hero's 9rem: still clearly subordinate to the
-   * site's front door, no longer timid next to it. Tracking tightens with the
-   * size for the same reason it does in the hero — letter-spacing that reads
-   * correctly at 3rem is a gap at 7rem.
-   */
-  /*
-   * 7vw against the hero's 7.2vw — and note it is the vw term that binds at
-   * ordinary desktop widths, not the cap. Raising only the cap (5.5rem to
-   * 7.5rem) moved the title by 4px at 1440px and did nothing at all below
-   * ~1875px, which is where essentially every reader is.
-   */
-  // Caption scale now (2026-09-16): the header's figure — hologram, drone,
-  // portrait — is the subject; the title names it.
-  font-size: var(--type-massive);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  margin: 0;
-  max-width: 20ch;
-  // The mask for the first-paint rise below. Negative insets so ascenders
-  // and descenders are not shaved off once the line has landed.
-  clip-path: inset(-0.25em -0.1em -0.3em -0.1em);
-}
-
-// One block rising out of the mask from the first frame — no JS, no
-// dependency on GSAP arriving, so the title is the LCP at ~FCP.
-.pageTitleInner {
-  display: block;
-  animation: pageTitleRise 1s var(--ease-out) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes pageTitleRise {
-  from {
-    transform: translateY(112%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-.pageHeader > .lede {
-  margin: 0;
-
-  // Optically settles the lede onto the title's last baseline.
-  @media (min-width: 900px) {
-    padding-bottom: 0.4em;
-  }
-}
-
-// Right column when the route has a signature object: the form above, the
-// lede below, both bottom-aligned with the title so the header reads as one
-// composition rather than a title with an ornament floating beside it.
-.pageAside {
-  display: grid;
-  gap: var(--space-4);
-  align-content: end;
-  justify-items: start;
-
-  @media (min-width: 900px) {
-    padding-bottom: 0.4em;
-  }
-
-  .lede {
-    margin: 0;
-  }
-}
-
-.pageFigure {
-  width: min(100%, var(--figure-w, 260px));
-  // Pulls the object up into the title's vertical space so the header does
-  // not grow taller just to fit it.
-  margin-top: calc(-1 * clamp(var(--space-6), 4vw, var(--space-12)));
-  margin-bottom: calc(-1 * var(--space-4));
-
-  @media (max-width: 899px) {
-    width: min(60vw, 220px);
-    margin-top: 0;
-  }
-}
-
-// The page's doors: one row under the title and lede, the full width.
-.pageActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-
-  @media (min-width: 900px) {
-    grid-column: 1 / -1;
-  }
-}
-
-// The transcript sits between a header and its first section on every
-// secondary page, so the rule below never matched and the section opened
-// on a full --space-section (up to 10rem) of nothing (2026-11-12).
-.pageComms + .section,
-// A report's pager is followed by its manifest: the same full
-// --space-section opened 160px of nothing between them and pushed the
-// manifest's second row off the first screen (2026-11-13).
-.pager + .section {
-  padding-top: clamp(var(--space-8), 4vw, var(--space-12));
-}
-
-// A phone, and the figure is a wireframe (PageForm, `data-pageform`): it
-// stood between the title and the lede at 220px square — a third of the
-// first screen for a faint decoration, with the page's first content pushed
-// to the second. It sits beside the lede instead, small. Holograms, drones
-// and the satellite keep the full slot: they are the page's object.
-@media (max-width: 899px) {
-  .pageAside:has([data-pageform]) {
-    grid-template-columns: minmax(0, 1fr) 96px;
-    align-items: center;
-    column-gap: var(--space-4);
-
-    .pageFigure {
-      order: 2;
-      width: 96px;
-      margin: 0;
+  @media (min-width: 820px) {
+    &[data-figure] {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
   }
 }
 
-/*
- * A page header already ends on a rule and 3rem of padding; the section that
- * follows then added a full --space-section (up to 10rem) on top, opening a
- * ~13rem hole of nothing between a page's title and its first content.
- */
-.pageHeader + .section {
-  padding-top: clamp(var(--space-12), 6vw, var(--space-16));
+.pageText {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
 }
 
-// ── Buttons ──────────────────────────────────────────────────────────────────
+.pageLabel {
+  margin-bottom: calc(-1 * var(--space-2));
+  font-weight: 500;
+}
+
+.pageTitle {
+  max-width: 20ch;
+  font-size: var(--type-title);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.pageFigure {
+  min-width: 0;
+}
+
+// ── Buttons ────────────────────────────────────────────────────
+
 .button {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-6);
-  border: 1px solid var(--line-strong);
-  border-radius: 100px;
-  background: transparent;
-  font-size: var(--type-small);
+  gap: 0.35em;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
-  will-change: transform;
-  transition: border-color var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out);
-
-  // A fill that wipes up from the bottom edge rather than a colour swap.
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--accent);
-    transform: translateY(101%);
-    transition: transform var(--dur-base) var(--ease-out);
-  }
+  transition: background-color var(--dur-fast), color var(--dur-fast);
 
   @include hover-only {
     &:hover {
-      border-color: var(--accent);
-      color: #060606;
-
-      &::before {
-        transform: translateY(0);
-      }
+      background: var(--ink);
+      color: #fff;
     }
   }
 }
 
 .buttonPrimary {
-  border-color: var(--accent-line);
-  color: var(--accent);
-}
+  background: var(--ink);
+  color: #fff;
 
-.magnetic {
-  transition: border-color var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-}
-
-.buttonLabel {
-  position: relative;
-  z-index: 1;
+  @include hover-only {
+    &:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+  }
 }
 
 .buttonRow {
@@ -375,763 +136,200 @@
   gap: var(--space-3);
 }
 
-// ── Cards / lists ────────────────────────────────────────────────────────────
-/*
- * Two-up on desktop rather than three. At a 300px minimum the shell fitted
- * three columns, which left the Lab's four entries as a 3 + 1 orphan and gave
- * every card a cramped measure. A larger minimum resolves to two columns at
- * this shell width: 4 entries land as a clean 2x2, 6 as 2x3, and each card has
- * room for its trace and copy to breathe.
- */
-.grid {
+// ── Facts, numbers ─────────────────────────────────────────────
+
+.manifest,
+.readout {
   display: grid;
-  gap: var(--space-6);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 var(--space-8);
 }
 
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--panel);
-  height: 100%;
-  overflow: hidden;
-  transition: border-color var(--dur-base) var(--ease-out),
-    background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-
-  // Corner tick — a small machined detail that only shows on approach.
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 34px;
-    height: 34px;
-    border-top: 1px solid var(--accent);
-    border-right: 1px solid var(--accent);
-    opacity: 0;
-    transform: translate(-6px, 6px);
-    transition: opacity var(--dur-base) var(--ease-out),
-      transform var(--dur-base) var(--ease-out);
-  }
-
-  @include hover-only {
-    &:hover {
-      border-color: var(--line-strong);
-      background: var(--bg-raised);
-      transform: translateY(-3px);
-
-      &::after {
-        opacity: 1;
-        transform: translate(0, 0);
-      }
-    }
-  }
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.cardTitle {
-  font-size: var(--type-medium);
-}
-
-.cardPremise {
-  color: var(--text-secondary);
-  font-size: var(--type-small);
-  flex: 1;
-}
-
-// The procedural trace inside a card. `--trace-opacity` is set by the card
-// wrapper on hover — a custom property, so it crosses CSS-module boundaries
-// that a descendant selector could not.
-.cardTrace {
-  width: 100%;
-  height: 72px;
-  color: var(--text-secondary);
-  opacity: var(--trace-opacity, 0.5);
-  transition: opacity var(--dur-slow) var(--ease-out);
-}
-
-// ── Manifest (mission report) ────────────────────────────────────────────────
-// One HUD strip: hairline-divided cells, mono labels, the numbers big. The
-// grid's 1px background is the divider — the instrument-panel idiom.
-.manifest {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  margin: 0;
-  background: var(--line);
-  border: 1px solid var(--line);
+.manifestCell,
+.readoutCell {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-block: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--line);
 }
 
 .manifestCell {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
-  background: var(--bg-primary);
-  min-width: 0;
-  flex: 1 1 10rem;
-
   dt {
-    @include mono-label;
-    // Was 0.5625rem (9px) — unreadable on a phone; the label is content.
-    font-size: var(--type-micro);
-    color: var(--text-tertiary);
+    @include label;
   }
 
   dd {
-    margin: 0;
-    color: var(--text-primary);
-    font-size: var(--type-small);
-    line-height: 1.4;
+    font-weight: 500;
   }
 
   &[data-big] dd {
-    font-family: var(--font-mono);
-    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
     letter-spacing: -0.02em;
-    color: var(--accent);
-    line-height: 1;
   }
 }
 
 .manifestLink {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 500;
-  display: inline-block;
-  padding-block: 0.3rem;
-  margin-block: -0.3rem;
-
-  @include hover-only {
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 36px;
+  margin-right: var(--space-4);
 }
 
 .manifestWide {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
 }
 
-// ── Pager (report / note sequence) ──────────────────────────────────────────
-// One hairline strip under the header: previous, the bay number with a tick
-// per entry, next. A panel for text, so it may have edges.
-.pager {
-  @include shell;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: stretch;
-  gap: 1px;
-  background: var(--line);
-  border-block: 1px solid var(--line);
-  padding-inline: 0;
-
-  @media (max-width: 720px) {
-    grid-template-columns: 1fr 1fr;
-
-    .pagerPos {
-      grid-column: 1 / -1;
-      order: -1;
-      justify-content: center;
-    }
-  }
-}
-
-.pagerLink {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas:
-    "arrow kicker"
-    "arrow title";
-  column-gap: var(--space-3);
-  align-content: center;
-  padding: var(--space-4) var(--shell-pad);
-  background: var(--bg-primary);
-  text-decoration: none;
-  color: var(--text-secondary);
-  min-width: 0;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-
-  @include hover-only {
-    &:hover {
-      background: color-mix(in srgb, var(--accent) 6%, var(--bg-primary));
-      color: var(--text-primary);
-
-      .pagerArrow {
-        color: var(--accent);
-        transform: translateX(-4px);
-      }
-    }
-  }
-}
-
-.pagerNext {
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "kicker arrow"
-    "title arrow";
-  text-align: right;
-
-  @include hover-only {
-    &:hover .pagerArrow {
-      transform: translateX(4px);
-    }
-  }
-}
-
-.pagerArrow {
-  grid-area: arrow;
-  align-self: center;
-  font-family: var(--font-mono);
-  color: var(--text-tertiary);
-  transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-
-.pagerKicker {
-  grid-area: kicker;
-  @include mono-label;
-}
-
-.pagerTitle {
-  grid-area: title;
-  font-size: var(--type-small);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pagerPos {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-6);
-  background: var(--bg-primary);
-  white-space: nowrap;
-}
-
-.pagerUnit {
-  @include mono-label;
-}
-
-.pagerNum {
-  font-family: var(--font-mono);
-  font-size: var(--type-small);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.pagerOf {
-  color: var(--text-tertiary);
-}
-
-.pagerTicks {
-  display: flex;
-  gap: 3px;
-
-  i {
-    display: block;
-    width: 3px;
-    height: 10px;
-    background: var(--line-strong);
-
-    &[data-on] {
-      background: var(--accent);
-      box-shadow: 0 0 6px var(--accent-line);
-    }
-  }
-}
-
-// ── Readout (index pages) ───────────────────────────────────────────────────
-// The HUD strip of measured numbers: the grid's 1px background is the
-// divider, the numbers are big and mono in the signal colour.
 .readout {
-  display: grid;
-  // Two columns on a phone (a four-row stack was a screen of numbers), four
-  // across on a desktop.
-  // 10rem keeps a phone at two columns: at 8.5rem a 500px screen fit three
-  // and "200,000+" ran out of its cell (2026-12-17).
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 1px;
-  margin: 0 0 var(--space-10);
-  background: var(--line);
-  border: 1px solid var(--line);
+  margin-bottom: var(--space-12);
 }
 
 .readoutCell {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  background: var(--bg-primary);
-  min-width: 0;
+  border-top: 2px solid var(--ink);
 }
 
-.readoutValue {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(1.35rem, 2.6vw, 2.4rem);
-  letter-spacing: -0.02em;
+.readoutValue,
+.resultValue {
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-weight: 800;
   line-height: 1;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 .readoutLabel {
-  @include mono-label;
-  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .readoutNote {
   color: var(--text-tertiary);
-  text-transform: none;
-  letter-spacing: 0.06em;
-}
-
-.metaRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  @include mono-label;
+  font-weight: 400;
 }
 
 .tagRow {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  // It renders as a <ul>; without these the browser draws its default bullets
-  // and indent, so every tag row showed as "• D3.JS • NEXT.JS".
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.tag {
-  @include mono-label;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  padding: 2px var(--space-3);
-  color: var(--text-secondary);
-}
-
-/*
- * The interactive twin of `.tag`.
- *
- * The outbound links on /contact — GitHub, LinkedIn, Behance, Figma, Medium,
- * HackerRank, Credly — were marked up with plain `.tag`, the same static chip
- * used for tech labels like "D3.JS". So the eight ways to actually reach
- * someone looked exactly like inert metadata and did nothing when pointed at.
- * Every other page on the site had full hover coverage; this was the only
- * inert set, and it was on the page whose whole job is making contact.
- */
+.tag,
 .tagLink {
-  @include mono-label;
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg-raised);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.tagLink {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  padding: 2px var(--space-3);
-  color: var(--text-secondary);
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    background var(--dur-fast) var(--ease-out);
-
-  // Marks these as leaving the site, which `.tag` gave no hint of.
-  &::after {
-    content: "97";
-    font-size: 0.9em;
-    opacity: 0.45;
-    transition:
-      transform var(--dur-fast) var(--ease-out),
-      opacity var(--dur-fast) var(--ease-out);
-  }
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent);
-      border-color: var(--accent-line);
-      // A neutral lift rather than an accent fill — accent text on an accent
-      // ground is the one colour combination the direction rules out.
-      background: rgba(245, 245, 245, 0.04);
-
-      &::after {
-        transform: translate(2px, -2px);
-        opacity: 1;
-      }
-    }
-  }
-
-  &:focus-visible {
-    outline: none;
-    color: var(--accent);
-    border-color: var(--accent);
-    background: rgba(245, 245, 245, 0.06);
-  }
+  gap: 0.35em;
+  min-height: 44px;
+  font-weight: 500;
 }
 
-.reportObject {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 420px;
-  margin-top: var(--space-8);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--panel);
-  overflow: hidden;
-}
-
-.reportObjectLayer {
-  position: absolute;
-  inset: 0;
-}
-
-// With a cover, the 3D form becomes a seal in the frame's top-right corner
-// rather than the whole frame.
-.reportObjectSeal {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: clamp(160px, 26%, 300px);
-  aspect-ratio: 1;
-  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 78%);
-}
-
-.reportCover {
-  position: absolute;
-  inset: 0;
-}
-
-// The report opens on a projector: the interface as a hologram, on open
-// floor inside the object frame, with the mission form as its seal.
-.reportHolo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4) var(--space-6);
-
-  > * {
-    width: min(100%, 420px);
-    max-width: none;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-
-// With a hologram inside, the frame is the floor, not a card.
-.reportObject[data-cover] {
-  border-color: transparent;
-  background: transparent;
-}
-
-.reportCoverImg {
-  object-fit: cover;
-  object-position: center top;
-  filter: grayscale(0.85) contrast(1.05) brightness(0.8);
-  transition: filter var(--dur-slow) var(--ease-out);
-
-  .reportObject:hover & {
-    filter: grayscale(0) contrast(1) brightness(0.98);
-  }
-}
-
-.reportCoverTint {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(6, 6, 6, 0.05) 30%, rgba(6, 6, 6, 0.7) 100%),
-    rgba(52, 211, 153, 0.16);
-  mix-blend-mode: multiply;
-  transition: opacity var(--dur-slow) var(--ease-out);
-
-  .reportObject:hover & {
-    opacity: 0.4;
-  }
-}
-
-.reportObjectCaption {
-  position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-4);
-  @include mono-label;
-}
-
-.reportTrace {
-  width: 100%;
-  height: clamp(90px, 14vw, 150px);
-  margin-top: var(--space-8);
-  color: var(--text-secondary);
-  opacity: 0.6;
-}
-
-// ── Status ───────────────────────────────────────────────────────────────────
 .status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  @include mono-label;
-  color: var(--accent);
+  font-size: var(--type-micro);
+  font-weight: 500;
 }
 
 .dot {
-  // Composited (2026-09-17): an infinite loop on a non-composited element
-  // repainted its whole fixed layer every frame — the nav's 7px status dot
-  // alone cost 15fps on an Intel UHD.
-  will-change: transform, opacity;
-  position: relative;
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink);
   border-radius: 50%;
-  background: currentColor;
-  flex: none;
-
-  // Active signals breathe. Idle ones sit still.
-  &::after {
-    content: "";
-    position: absolute;
-    will-change: transform, opacity;
-    inset: 0;
-    border-radius: 50%;
-    background: currentColor;
-    animation: ping 2.4s var(--ease-out) infinite;
-  }
+  background: var(--signal);
 }
 
-@keyframes ping {
-  0% { transform: scale(1); opacity: 0.6; }
-  70%, 100% { transform: scale(3.2); opacity: 0; }
+.statusIdle .dot {
+  background: var(--ink);
 }
 
-.statusIdle {
-  color: var(--text-tertiary);
-
-  .dot::after {
-    animation: none;
-  }
-}
-
-// ── Draft flag — deliberately visible. Unverified content must look unverified.
 .draft {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  @include mono-label;
-  color: #e0b341;
-  border: 1px dashed rgba(224, 179, 65, 0.4);
-  border-radius: var(--radius);
   padding: var(--space-1) var(--space-3);
-  letter-spacing: 0.12em;
+  background: var(--signal-soft);
+  font-size: var(--type-micro);
 }
 
-.orbitLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(var(--space-8), 6vw, var(--space-16));
-  align-items: center;
+// ── Labelled rows ──────────────────────────────────────────────
 
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-// ── Definition rows (mission report, resume) ─────────────────────────────────
 .rows {
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--line);
+  min-width: 0;
 }
 
-/*
- * The row answers the cursor.
- *
- * Same technique as `MissionRow` — pointer position arrives as `--mx`/`--my`
- * from Row.tsx and CSS does the rest, so nothing re-renders. Deliberately
- * quieter than MissionRow's version (0.045 against its 0.07, no lift, no
- * shadow): a mission row is a link you are meant to click, whereas most of
- * these are label/value pairs you are meant to read. The response is there to
- * show the page is alive under the cursor, not to promise a destination.
- */
 .row {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(140px, 200px) 1fr;
-  gap: var(--space-6);
+  gap: var(--space-2) var(--space-8);
   padding-block: var(--space-6);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 
-  @media (max-width: 720px) {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-}
-
-.row::before {
-  content: "";
-  position: absolute;
-  // Bleeds past the text edge so the wash reads as lighting the row rather
-  // than as a rectangle drawn inside it.
-  inset: 0 calc(var(--space-6) * -1);
-  z-index: -1;
-  opacity: 0;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(52, 211, 153, 0.045),
-    transparent 64%
-  );
-  transition: opacity var(--dur-slow) var(--ease-out);
-  pointer-events: none;
-}
-
-// An accent hairline drawn down the left edge, so the row being read has a
-// registration mark and not just a glow.
-.row::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--space-6) * -1);
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  opacity: 0.55;
-  transition: transform var(--dur-base) var(--ease-out);
-  pointer-events: none;
-}
-
-// Fine pointers only. On touch there is no hover state to enter, and
-// `:hover` on a touch device latches on after a tap and stays until the next
-// one, which reads as a row that got stuck.
-@media (hover: hover) and (pointer: fine) {
-  .row:hover::before {
-    opacity: 1;
-  }
-
-  .row:hover::after {
-    transform: scaleY(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .row::before,
-  .row::after {
-    transition: none;
+  @media (min-width: 760px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   }
 }
 
 .rowLabel {
-  @include mono-label;
-  padding-top: 0.35em;
-  // A report's labels are h2s (Row `heading`): keep the label's own look.
-  margin: 0;
-  font-weight: inherit;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .rowBody {
-  color: var(--text-secondary);
+  min-width: 0;
   max-width: var(--measure);
 
   p + p {
-    margin-top: var(--space-3);
+    margin-top: var(--space-4);
   }
 }
 
-// A drawn figure placed in body copy ("@figure <id>"): air above and below,
-// the copy's measure as its width.
 .bodyFigure {
-  margin-block: var(--space-10);
-  color: var(--text-primary);
+  margin-block: var(--space-8);
 }
 
-// A link inside body copy: the copy's own colour, raised a step, with an
-// emerald underline — visible as a link without becoming the screen's accent.
-.bodyLink {
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--accent-line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    text-decoration-color var(--dur-fast) var(--ease-out);
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent);
-      text-decoration-color: var(--accent);
-    }
-  }
-}
-
-// The level under a subhead: an entry inside a section (a guide's tools).
-// Set in the body's own face, primary colour — a name, not a section marker.
-// A small comparison in body copy (ui.tsx BodyTable).
 .bodyTable {
   width: 100%;
-  margin: var(--space-6) 0;
+  margin-block: var(--space-6);
   border-collapse: collapse;
-  border-top: 1px solid var(--line-strong);
-  font-size: 0.9375rem;
-  line-height: 1.5;
   text-align: left;
+  font-size: var(--type-small);
 
   th,
   td {
     padding: var(--space-3) var(--space-4) var(--space-3) 0;
-    border-bottom: 1px solid var(--line);
-    font-weight: 400;
+    border-top: 1px solid var(--line);
     vertical-align: top;
   }
 
-  thead th {
-    @include mono-label;
-    color: var(--text-tertiary);
-  }
-
-  tbody th {
-    color: var(--text-primary);
-    font-weight: 500;
-  }
-
   @media (max-width: 640px) {
-    // The header row is spoken, not shown: each cell carries its label.
     thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+      display: none;
     }
 
-    tbody,
     tr,
-    tbody th,
+    th,
     td {
       display: block;
     }
 
     tr {
-      padding: var(--space-3) 0;
-      border-bottom: 1px solid var(--line);
+      padding-block: var(--space-3);
+      border-top: 1px solid var(--line);
     }
 
-    tbody th,
+    th,
     td {
-      padding: 0;
+      padding: var(--space-1) 0;
       border: 0;
     }
 
@@ -1142,763 +340,334 @@
   }
 }
 
+.rowSubhead {
+  margin: var(--space-10) 0 var(--space-3);
+  font-size: var(--type-medium);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  @at-root h3#{&} {
+    margin-top: var(--space-6);
+    font-size: 1.1875rem;
+  }
+}
+
 .rowSubheadMinor {
   margin: var(--space-6) 0 var(--space-2);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
+  font-size: 1.125rem;
 }
 
-// Subheads inside a long body: mono, accent-marked, with room above so the
-// argument reads in sections rather than as one wall.
-.rowSubhead {
-  @include mono-label;
-  color: var(--accent);
-  margin: var(--space-8) 0 var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
-
-  p + & {
-    margin-top: var(--space-8);
-  }
-}
-
-// ── Timeline (mission history) ───────────────────────────────────────────────
-.timeline {
-  position: relative;
-  display: grid;
-  gap: var(--space-12);
-  padding-left: clamp(var(--space-6), 4vw, var(--space-12));
-
-  // The spine.
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 6px;
-    bottom: 6px;
-    width: 1px;
-    // A route, not a rule: dashed, as a flight plan is drawn.
-    background: repeating-linear-gradient(180deg, var(--accent-line) 0 6px, transparent 6px 12px);
-    mask-image: linear-gradient(180deg, #000 70%, transparent);
-  }
-}
+// ── Experience ─────────────────────────────────────────────────
 
 .timelineItem {
-  position: relative;
+  display: grid;
+  gap: var(--space-2) var(--space-8);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
 
-  // The node.
-  &::before {
-    content: "";
-    position: absolute;
-    left: calc(clamp(var(--space-6), 4vw, var(--space-12)) * -1);
-    top: 8px;
-    width: 8px;
-    height: 8px;
-    margin-left: -4px;
-    // A waypoint: the diamond the flight plan uses.
-    transform: rotate(45deg);
-    border-radius: 1px;
-    background: var(--bg-primary);
-    border: 1px solid var(--accent-line);
-    transition: border-color var(--dur-base) var(--ease-out),
-      background var(--dur-base) var(--ease-out);
+  @media (min-width: 760px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
   }
-
-  &:first-child::before {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-}
-
-.timelineHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-4);
-  margin-bottom: var(--space-3);
-}
-
-.timelineRole {
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-  letter-spacing: -0.02em;
-  font-weight: 500;
-}
-
-.timelineOrg {
-  color: var(--accent);
-  font-size: var(--type-small);
 }
 
 .timelinePeriod {
-  @include mono-label;
-  margin-left: auto;
+  color: var(--text-secondary);
+}
 
-  @media (max-width: 640px) {
-    margin-left: 0;
-    width: 100%;
-  }
+.timelineRole {
+  font-size: var(--type-medium);
 }
 
 .timelinePoints {
   display: grid;
-  gap: var(--space-3);
-  list-style: none;
-  padding: 0;
+  gap: var(--space-2);
   max-width: var(--measure);
-  color: var(--text-secondary);
-  font-size: var(--type-small);
+  margin-top: var(--space-4);
+  padding-left: 1.1em;
 }
 
-.timelinePoints li {
-  position: relative;
-  padding-left: var(--space-6);
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.7em;
-    width: 12px;
-    height: 1px;
-    background: var(--line-strong);
-  }
-}
-
-// ── Statement type — used sparingly, once per page at most. ──────────────────
 .statement {
+  max-width: 34ch;
   font-size: var(--type-medium);
-  line-height: 1.22;
-  letter-spacing: -0.03em;
-  font-weight: 500;
-  // 22ch ran to six short lines and orphaned most of a wide screen. This is
-  // still a deliberately tight measure for large type, just not a column.
-  max-width: 30ch;
-  text-wrap: balance;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.statementDim {
-  color: var(--text-tertiary);
-}
-
-.bigLink {
-  display: inline-block;
-  font-size: clamp(1.375rem, 5vw, 3.25rem);
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  line-height: 1.1;
-  word-break: break-word;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size var(--dur-slow) var(--ease-out),
-    color var(--dur-base) var(--ease-out);
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent);
-      background-size: 100% 1px;
-    }
-  }
-}
-
-// ── Notice block (unpublished / awaiting content) ────────────────────────────
 .notice {
   display: grid;
-  gap: var(--space-4);
-  padding: clamp(var(--space-6), 4vw, var(--space-12));
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-panel);
-  background: var(--panel);
-  max-width: var(--measure);
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5);
+  background: var(--bg-raised);
 }
 
-.noticeText {
-  color: var(--text-secondary);
-  font-size: var(--type-small);
-}
+// ── Where to next ──────────────────────────────────────────────
 
-// ── Next-mission handoff ─────────────────────────────────────────────────────
 .next {
-  position: relative;
-  display: block;
-  @include shell;
-  padding-block: clamp(var(--space-12), 8vw, 6rem);
-  border-top: 1px solid var(--line);
-  overflow: hidden;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      70% 120% at 50% 130%,
-      rgba(52, 211, 153, 0.09),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity var(--dur-slow) var(--ease-out);
-  }
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-section);
+  padding: clamp(var(--space-8), 5vw, var(--space-16)) var(--band-pad);
+  background: var(--signal);
+  color: var(--ink);
+  text-decoration: none;
 
   @include hover-only {
-    &:hover::before {
-      opacity: 1;
-    }
-
     &:hover .nextTitle {
-      color: var(--accent);
-      transform: translateX(6px);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
     }
   }
-}
-
-.nextInner {
-  position: relative;
-  display: grid;
-  gap: var(--space-3);
 }
 
 .nextTitle {
-  font-size: clamp(1.75rem, 6vw, 4rem);
-  letter-spacing: -0.035em;
-  font-weight: 500;
-  line-height: 1.05;
-  transition: color var(--dur-base) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+  max-width: 24ch;
+  font-size: var(--type-large);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .nextPremise {
-  color: var(--text-secondary);
   max-width: 52ch;
-  font-size: var(--type-small);
 }
 
-// ── Numbered entry (lab, field notes) ────────────────────────────────────────
-.entryIndex {
-  @include mono-label;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  font-variant-numeric: tabular-nums;
-}
-
-// ── Footer ───────────────────────────────────────────────────────────────────
-.footer {
-  position: relative;
-  border-top: 1px solid var(--line);
-  margin-top: var(--space-section);
-  // Was `var(--panel)`, an opaque fill. The horizon renders behind the footer
-  // content, so the surface has to be transparent or it would be covered by
-  // the very panel it is meant to sit under.
-  background: transparent;
-  // Taller than it needs to be for the links alone: the horizon needs room to
-  // run out to a vanishing point, and a 200px strip of it reads as a texture
-  // rather than as ground.
-  min-height: min(88vh, 760px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  isolation: isolate;
-
-  // The 88vh floor assumes the three columns below sit side by side, which
-  // is true from ~700px up. Under 640px they stack (see .footerLinks) and
-  // the stack alone clears 900px, so the floor never actually reserves
-  // empty ground on a phone — but it did keep the horizon scene rendering
-  // at up to 760px of canvas for a decoration nobody scrolls slowly enough
-  // to see. Capped instead of removed: still enough vertical run for the
-  // grid to reach a vanishing point.
-  @media (max-width: 640px) {
-    min-height: min(56vh, 460px);
-  }
-}
-
-/*
- * The planetary surface behind the footer.
- *
- * Masked at the top so the grid emerges out of the page instead of starting on
- * a hard line, and dimmed toward the bottom so the link text keeps its contrast
- * over whatever the terrain happens to be doing underneath it.
- *
- * The dimming used to be fighting the scene rather than shaping it: the
- * pointer response peaked brightest at the BOTTOM of this band (see the
- * z-mapping fix in HorizonScene.tsx), directly under the heaviest part of
- * this gradient — the response was real and simultaneously invisible. Now
- * that the brightest response lands near the top (in the 22-40% zone this
- * gradient leaves untouched) and fades toward the bottom, the two work in
- * the same direction; the gradient only needed a modest trim, not a rewrite.
- */
-.footerHorizon {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 100%);
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      transparent 40%,
-      rgba(6, 6, 6, 0.45) 78%,
-      rgba(6, 6, 6, 0.72) 100%
-    );
-  }
-}
-
-.footerInner {
+.pager {
   @include shell;
-  position: relative;
-  padding-block: var(--space-12);
   display: grid;
-  gap: var(--space-8);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-4);
 
   @media (max-width: 640px) {
-    padding-block: var(--space-8);
-    gap: var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .pagerPos {
+      display: none;
+    }
   }
 }
 
-.footerCol {
+.pagerLink {
+  display: grid;
+  min-height: 44px;
+  align-content: center;
+  text-decoration: none;
+
+  @include hover-only {
+    &:hover .pagerTitle {
+      text-decoration: underline;
+    }
+  }
+}
+
+.pagerNext {
+  text-align: right;
+}
+
+.pagerKicker,
+.pagerPos {
+  @include label;
+}
+
+.pagerTitle {
+  font-weight: 700;
+}
+
+// ── Collections ────────────────────────────────────────────────
+
+.projectorGrid,
+.instrumentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-12) var(--space-8);
+}
+
+.projectorCell {
   display: grid;
   gap: var(--space-3);
   align-content: start;
 }
 
-// The link list under each column label. Grid (one per row) everywhere the
-// columns run side by side; below 640px the three columns stack, and
-// Navigation and Elsewhere (nine and ten items) ran one-per-row to 400-450px
-// EACH on a phone (measured 2026-09-29 at 375px — footerInner alone hit
-// 1179px). Wrapping them into a chip row instead cuts that by more than
-// half; each chip still clears the 36px tap floor (2026-09-22) because it
-// wraps as its own unit, not because it fills the row.
-.footerLinks {
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cardTitle {
+  font-size: var(--type-medium);
+}
+
+.cardPremise {
+  color: var(--text-secondary);
+}
+
+.instrumentCell {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.instrumentWide {
+  grid-column: 1 / -1;
+}
+
+// ── Results on a project page ──────────────────────────────────
+
+.results {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-10);
+}
+
+.resultsLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+.resultsTitle,
+.ownLabel {
+  font-size: var(--type-medium);
+  font-weight: 700;
+}
+
+.resultsState {
+  @include label;
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6) var(--space-8);
+}
+
+.resultCell {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--ink);
+}
+
+.resultLabel {
+  font-weight: 500;
+}
+
+.resultSource {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.measureList,
+.ownList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.measureNote {
+  font-weight: 700;
+}
+
+.ownership {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+.ownCell {
   display: grid;
   gap: var(--space-3);
+  align-content: start;
+}
 
-  // A long list runs in two columns on a desktop (2026-11-12): Navigation's
-  // fifteen links were one column 720px tall, the footer 1,245px — taller
-  // than the screen — and its lower half sat on the horizon's wireframe.
-  @media (min-width: 1000px) {
-    &:has(> :nth-child(8)) {
-      grid-template-columns: repeat(2, minmax(0, max-content));
-      column-gap: var(--space-8);
-    }
-  }
+// ── Footer ─────────────────────────────────────────────────────
+
+.footer {
+  background: var(--ink);
+  color: #fff;
+}
+
+.footerInner {
+  @include shell;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: var(--space-8);
+  padding-block: clamp(var(--space-10), 5vw, var(--space-16));
+}
+
+.footerTitle {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 
   @media (max-width: 640px) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
+    flex-flow: row wrap;
+    gap: 0 var(--space-5);
   }
 }
 
 .footerLink {
-  color: var(--text-secondary);
-  font-size: var(--type-small);
-  width: fit-content;
-  // A short label ("Lab") measured 26×25 — under the 36px floor the mobile
-  // audit enforces (2026-09-22). The padding buys the height without moving
-  // the text; the gap between rows absorbs it.
   display: inline-flex;
   align-items: center;
+  gap: 0.35em;
   min-height: 36px;
+  color: #dedacb;
+  font-size: 0.9375rem;
+  text-decoration: none;
 
   @include hover-only {
     &:hover {
-      color: var(--text-primary);
+      color: #fff;
+      text-decoration: underline;
     }
   }
 }
 
 .footerBase {
   @include shell;
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  justify-content: space-between;
-  @include mono-label;
+  padding-block: var(--space-5);
+  color: #c9c5b6;
+  font-size: var(--type-micro);
 }
 
-// Oversized wordmark that bleeds to the shell edges — the sign-off.
-.wordmark {
-  @include shell;
-  padding-top: var(--space-8);
-  overflow: hidden;
-}
-
-.wordmarkText {
-  font-size: clamp(2.5rem, 15vw, 12rem);
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-  font-weight: 500;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
-  white-space: nowrap;
-  user-select: none;
-  transition: -webkit-text-stroke-color var(--dur-slow) var(--ease-out);
-
-  @include hover-only {
-    &:hover {
-      -webkit-text-stroke-color: var(--accent-line);
-    }
-  }
-}
-
-.footerAside {
-  color: var(--text-tertiary);
-  text-transform: none;
-  letter-spacing: 0.06em;
-  flex-basis: 100%;
-}
-
-.footerRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3) var(--space-6);
-}
-
-/* ── Instrument grid ──────────────────────────────────────────────────────────
- *
- * The house grid for collections of equal-weight items (Lab experiments, field
- * notes). Cells sit flush against 1px seams that are just the container's
- * background showing through — no per-card borders, so adjacent cards never
- * double up into a 2px rule, and the whole block reads as one panel.
- */
-// Projector gallery: holograms on open floor, no panels. Used by the lab.
-.projectorGrid {
-  display: grid;
-  gap: var(--space-10) var(--space-8);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-}
-
-.projectorCell {
-  // Measured 677px rendered; the generic .flies guess is 420px.
-  contain-intrinsic-size: none auto 680px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.instrumentGrid {
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-}
-
-.instrumentCell {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: clamp(var(--space-6), 2.6vw, var(--space-10));
-  height: 100%;
-
-  @include panel(18px);
-
-  // Pointer spotlight, coordinates supplied by the component.
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(52, 211, 153, 0.09),
-      transparent 62%
-    );
-    transition: opacity var(--dur-slow) var(--ease-out);
-    pointer-events: none;
-  }
-
-  // Left-edge marker, matching the mission rows.
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--accent);
-    transform: scaleY(0);
-    transform-origin: 50% 0;
-    transition: transform var(--dur-slow) var(--ease-out);
-  }
-
-  > * {
-    position: relative;
-  }
-
-  @include hover-only {
-    &:hover {
-      background: var(--panel-strong);
-    }
-
-    &:hover::before {
-      opacity: 1;
-    }
-
-    &:hover::after {
-      transform: scaleY(1);
-    }
-  }
-}
-
-/* Framed trace inside an instrument cell — a readout, not a floating squiggle. */
-.instrumentCell .cardTrace {
-  padding: var(--space-2);
-  border: 1px solid var(--line);
-  background: rgba(6, 6, 6, 0.5);
-  height: 64px;
-}
-
-// ── Contact vcard ────────────────────────────────────────────────────────────
-/*
- * The profile summary panel at the top of /contact — name, role, status and
- * primary actions read as one instrument rather than as a title stacked over
- * a loose row of links, which is what the page was before this.
- */
-.vcard {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-8);
-  padding: clamp(var(--space-6), 3vw, var(--space-10));
-
-  @include panel(20px);
-}
-
-.vcardAvatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: clamp(64px, 6vw, 84px);
-  aspect-ratio: 1;
-  @include mono-label;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  letter-spacing: 0.02em;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-line);
-}
-
-.vcardMeta {
-  display: grid;
-  gap: var(--space-2);
-  flex: 1;
-  min-width: 220px;
-}
-
-.vcardName {
-  font-size: var(--type-medium);
-  letter-spacing: -0.02em;
-  font-weight: 500;
-}
-
-.vcardTitle {
-  color: var(--text-secondary);
-  font-size: var(--type-small);
-}
-
-.vcardLooking {
-  margin: var(--space-2) 0 0;
-  font-size: var(--type-small);
-  line-height: 1.5;
-  color: var(--text-secondary);
-  max-width: 44ch;
-
-  span {
-    @include mono-label;
-    color: var(--accent);
-    margin-right: var(--space-2);
-  }
-}
-
-.vcardActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-// The individual contact channels — email, booking, elsewhere — each mounted
-// as its own instrument cell rather than three rows of the same weight, so a
-// reader scans channels instead of parsing a label column.
-.vcardChannel {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-}
-
-.vcardChannelValue {
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-  letter-spacing: -0.01em;
-}
-
-.vcardLinksCell {
-  grid-column: 1 / -1;
-}
-
-/* A page's signature form, sized to sit beside content without dominating it. */
-.pageForm {
-  width: min(38vw, 340px);
-  margin: 0 auto var(--space-8);
-
-  @media (max-width: 900px) {
-    width: min(64vw, 260px);
-  }
-}
-
-/*
- * Results strip on a mission report (2026-09-17). Measured numbers at
- * display size on a hairline grid; a pending mission shows what will be
- * measured as a checklist with empty ticks — success data, or the honest
- * absence of it, never a guess.
- */
-.results {
-  margin-top: var(--space-6);
-  border: 1px solid var(--line);
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  display: grid;
-  gap: var(--space-4);
-
-  &[data-state="measured"] {
-    border-color: var(--accent-line);
-  }
-}
-
-.resultsLabel {
-  @include mono-label;
-  margin: 0;
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  color: var(--text-secondary);
-}
-
-.resultsState {
-  color: var(--text-tertiary);
-  [data-state="measured"] & { color: var(--accent); }
-}
-
-.resultsGrid {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 1px;
-  background: var(--line);
-}
-
-.resultCell {
-  background: var(--bg-primary);
-  padding: var(--space-3) var(--space-4) var(--space-4) 0;
-  display: grid;
-  gap: var(--space-2);
-  &:not(:first-child) { padding-left: var(--space-4); }
-}
-
-.resultValue {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--text-primary);
-}
-
-.resultLabel {
-  @include mono-label;
-  color: var(--text-secondary);
-}
-
-.resultSource {
-  color: var(--text-tertiary);
-}
-
-.measureList {
-  list-style: none;
+// A plain list: something on the left, a link on the right.
+.linkList {
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-2);
-}
-
-.measureItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-size: var(--type-small);
-  color: var(--text-secondary);
-}
-
-.measureTick {
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--line-strong);
-  flex: none;
-}
-
-.measureNote {
-  margin: 0;
-  font-size: var(--type-small);
-  color: var(--text-tertiary);
-}
-
-// Ownership: three cells with 1px seams, same instrument as the results strip.
-.ownership {
-  margin-top: var(--space-4);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-
-.ownCell {
-  background: var(--bg-primary);
-  padding: var(--space-4) var(--space-5);
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-}
-
-.ownLabel {
-  @include mono-label;
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.ownList {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-2);
-  font-size: var(--type-small);
-  color: var(--text-primary);
-  line-height: 1.5;
 
   li {
-    padding-left: var(--space-4);
-    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-8);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.6em;
-      width: 8px;
-      height: 1px;
-      background: var(--accent);
-    }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
   }
 }

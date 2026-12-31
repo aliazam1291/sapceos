@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageForm from "@/components/space/PageForm";
 import AuthorBio from "@/components/AuthorBio";
 import { Body, ButtonLink, DraftFlag, NextStep, PageHeader, Section, ui } from "@/components/ui";
-import { plainKind } from "@/content/pages";
 import { hostedWriting, isLive } from "@/content/writing";
 import { breadcrumbJsonLd, describe, jsonLd, namedTitle, pieceJsonLd, shareCard } from "@/lib/seo";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords, aiKeywords } from "@/lib/keywords";
@@ -93,18 +91,16 @@ export default async function WritingPiece({ params }: Params) {
         }}
       />
       <PageHeader
-        label={`Writing · ${piece.kind} · ${piece.updated ? `updated ${fmt(piece.updated)}` : fmt(piece.date)}`}
-        plain={piece.kind === "guide" ? plainKind.guide : piece.kind === "case study" ? plainKind.caseStudy : plainKind.essay}
+        label={piece.kind[0].toUpperCase() + piece.kind.slice(1)}
         title={piece.title}
         lede={piece.line}
-        figure={<PageForm form="truss" label="A slowly turning wireframe transmitter truss." size={240} />}
       />
 
       <Section>
         {piece.status === "draft" ? (
-          <div className={ui.notice} data-reveal>
+          <div className={ui.notice}>
             <DraftFlag note="draft — development only" />
-            <p className={ui.noticeText}>This piece is a draft. It renders here for review and is not published, indexed or in the sitemap.</p>
+            <p>This piece is a draft. It renders here for review and is not published, indexed or in the sitemap.</p>
           </div>
         ) : null}
         {piece.cover ? (
@@ -114,7 +110,6 @@ export default async function WritingPiece({ params }: Params) {
             <Image src={piece.cover} alt={`Cover: ${piece.title}`} width={1200} height={630} sizes="(max-width: 900px) 100vw, 760px" />
           </figure>
         ) : null}
-        {/* Who, when, how long: the header's label shows only the kind. */}
         <p className={styles.byline}>
           <span>Ali Azam Kazmi</span>
           <span>
@@ -133,12 +128,12 @@ export default async function WritingPiece({ params }: Params) {
         ) : null}
         <AuthorBio />
         <div className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
-          <ButtonLink href="/writing">← All writing</ButtonLink>
+          <ButtonLink href="/writing">All writing</ButtonLink>
           <ButtonLink href="/contact">Get in touch</ButtonLink>
         </div>
       </Section>
 
-      {next ? <NextStep href={next.href} label={`Next · ${next.kind}`} title={next.title} premise={next.line} /> : null}
+      {next ? <NextStep href={next.href} title={next.title} premise={next.line} /> : null}
     </>
   );
 }

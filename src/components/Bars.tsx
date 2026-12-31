@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import type { Series } from "@/content/analytics";
 import styles from "./Bars.module.scss";
 
@@ -31,31 +28,6 @@ export default function Bars({
   /** Word counts span an order of magnitude; a log scale keeps the small ones readable. */
   scale?: "linear" | "log";
 }) {
-  const ref = useRef<HTMLDListElement>(null);
-  const [on, setOn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setOn(true);
-      return;
-    }
-    let confirm = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) confirm = window.setTimeout(() => setOn(true), 350);
-        else window.clearTimeout(confirm);
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => {
-      window.clearTimeout(confirm);
-      io.disconnect();
-    };
-  }, []);
-
   const top = max ?? Math.max(...items.map((i) => i.value), 1);
   const width = (v: number) => {
     if (scale === "log") return Math.max(0.06, Math.log10(Math.max(v, 1)) / Math.log10(Math.max(top, 10)));
@@ -63,16 +35,16 @@ export default function Bars({
   };
 
   return (
-    <dl ref={ref} className={styles.bars} aria-label={label} data-on={on || undefined}>
-      {items.map((it, i) => (
-        <div key={it.label} className={styles.row} style={{ "--lag": `${i * 70}ms` } as React.CSSProperties}>
+    <dl className={styles.bars} aria-label={label}>
+      {items.map((it) => (
+        <div key={it.label} className={styles.row}>
           <dt className={styles.label}>
             {it.label}
             {it.note ? <span className={styles.note}>{it.note}</span> : null}
           </dt>
           <dd className={styles.value}>
             <span className={styles.track} aria-hidden="true">
-              <i className={styles.fill} style={{ "--w": width(it.value) } as React.CSSProperties} />
+              <i className={styles.fill} style={{ width: `${width(it.value) * 100}%` }} />
             </span>
             <span className={styles.number}>
               {it.value.toLocaleString("en-US")}

@@ -37,12 +37,12 @@ export const shipped = missions.filter((m) => m.status === "shipped");
 export const openable = missions.filter((m) => m.links?.length);
 
 export const counters = [
-  { value: missions.length, label: "Missions", note: `${active.length} active · ${shipped.length} shipped` },
+  { value: missions.length, label: "Projects", note: `${active.length} active · ${shipped.length} shipped` },
   { value: studioPieces.length + studioAlso.length, label: "Studio pieces", note: "freelance, Smaak.ux" },
   { value: fieldNotes.length, label: "Case studies", note: "products I do not work on" },
-  { value: labEntries.length, label: "Experiments", note: "the bench" },
-  { value: writing.filter((p) => p.outlet !== "Space OS" || isLive(p)).length, label: "Essays", note: `${hostedWriting.filter(isLive).length} written here` },
-  { value: experience.length, label: "Roles", note: "on the log" },
+  { value: labEntries.length, label: "Experiments", note: "my own" },
+  { value: writing.filter((p) => p.outlet !== "This site" || isLive(p)).length, label: "Essays", note: `${hostedWriting.filter(isLive).length} written here` },
+  { value: experience.length, label: "Roles", note: "including internships" },
 ];
 
 /* ── What the work is built with ───────────────────────────────────────── */
@@ -75,7 +75,7 @@ export const skillsNamed = skills.reduce((n, g) => n + g.items.length, 0);
 export const ownership: Series = ownershipColumns.map((c) => ({
   label: c.label,
   value: missions.filter((m) => c.test.test(m.role)).length,
-  note: `${pct(missions.filter((m) => c.test.test(m.role)).length, missions.length)}% of missions`,
+  note: `${pct(missions.filter((m) => c.test.test(m.role)).length, missions.length)}% of projects`,
 }));
 
 /* ── How much of it can be checked ─────────────────────────────────────── */
@@ -113,7 +113,7 @@ export const noteWords = fieldNotes.reduce((n, f) => n + plainBody(f.body).split
 export const essayWords = hostedWriting.filter(isLive).reduce((n, p) => n + plainBody(p.body ?? []).split(/\s+/).length, 0);
 
 export const written: Series = [
-  { label: "Mission reports", value: reportWords, note: `${missions.length} reports · ${sectionsPerReport} sections each` },
+  { label: "Project write-ups", value: reportWords, note: `${missions.length} reports · ${sectionsPerReport} sections each` },
   { label: "Case studies", value: noteWords, note: `${fieldNotes.length} teardowns` },
   { label: "Essays", value: essayWords, note: `${hostedWriting.filter(isLive).length} published here` },
 ];
@@ -127,9 +127,9 @@ export const largestReach = results.reduce((best, r) => (r.kind === "scale" && r
 /* ── Coverage of the record ────────────────────────────────────────────── */
 
 export const coverage: Series = [
-  { label: "Missions with a written report", value: missions.length, note: "all of them" },
-  { label: "Missions with a cover of the real thing", value: missions.filter((m) => m.cover).length },
-  { label: "Missions with ownership declared", value: missions.filter((m) => m.ownership).length },
-  { label: "Decisions with evidence attached", value: decisions.length, note: "flight rules" },
+  { label: "Projects with a written report", value: missions.length, note: "all of them" },
+  { label: "Projects with a real picture", value: missions.filter((m) => m.cover).length },
+  { label: "Projects with ownership declared", value: missions.filter((m) => m.ownership).length },
+  { label: "Decisions with evidence attached", value: decisions.length, note: "how I decide" },
   { label: "Certifications on file", value: certifications.length },
 ];

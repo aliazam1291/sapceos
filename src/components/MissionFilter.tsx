@@ -2,14 +2,14 @@
 
 import { useMemo, useState } from "react";
 import type { Mission } from "@/content/types";
-import MissionRow, { MissionList } from "./MissionRow";
+import MissionRow from "./MissionRow";
 import styles from "./MissionFilter.module.scss";
 
 type Filter = "all" | "active" | "shipped";
 
 const filters: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },
-  { key: "active", label: "Active" },
+  { key: "active", label: "In progress" },
   { key: "shipped", label: "Shipped" },
 ];
 
@@ -41,7 +41,7 @@ export default function MissionFilter({ missions }: { missions: Mission[] }) {
             <button
               key={f.key}
               type="button"
-              className={`${styles.chip} ${filter === f.key ? styles.chipActive : ""}`}
+              className={styles.chip}
               aria-pressed={filter === f.key}
               onClick={() => setFilter(f.key)}
             >
@@ -58,17 +58,17 @@ export default function MissionFilter({ missions }: { missions: Mission[] }) {
         <div className={styles.group} role="group" aria-label="Filter by stack">
           <button
             type="button"
-            className={`${styles.chip} ${stack === null ? styles.chipActive : ""}`}
+            className={styles.chip}
             aria-pressed={stack === null}
             onClick={() => setStack(null)}
           >
-            Any stack
+            Any technology
           </button>
           {stacks.map((s) => (
             <button
               key={s}
               type="button"
-              className={`${styles.chip} ${stack === s ? styles.chipActive : ""}`}
+              className={styles.chip}
               aria-pressed={stack === s}
               onClick={() => setStack(stack === s ? null : s)}
             >
@@ -79,18 +79,18 @@ export default function MissionFilter({ missions }: { missions: Mission[] }) {
       </div>
 
       <p className={styles.result} aria-live="polite">
-        {visible.length} of {missions.length} missions
+        {visible.length} of {missions.length} projects
       </p>
 
       {visible.length ? (
-        <MissionList>
-          {visible.map((m, i) => (
-            <MissionRow key={m.slug} mission={m} index={i} />
+        <div>
+          {visible.map((m) => (
+            <MissionRow key={m.slug} mission={m} />
           ))}
-        </MissionList>
+        </div>
       ) : (
-        <p className={styles.empty}>
-          Nothing matches that combination. Loosen one of the filters.
+        <p >
+          Nothing matches that combination. Try removing a filter.
         </p>
       )}
     </>

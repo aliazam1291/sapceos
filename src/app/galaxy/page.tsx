@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { genreKeywords, identityKeywords, keywordsFor } from "@/lib/keywords";
-import Link from "next/link";
+import { NextStep, PageHeader } from "@/components/ui";
 import Crumbs from "@/components/Crumbs";
 import GalaxyClientLoader from "./GalaxyClientLoader";
 import styles from "./galaxyPage.module.scss";
@@ -18,22 +18,13 @@ export const metadata: Metadata = {
 
 export default function GalaxyPage() {
   return (
-    // A <div>, not <main>: the root layout already wraps children in
-    // <main id="main">, and nesting a second one is invalid HTML that also
-    // gives assistive tech two competing main landmarks.
-    <div className={styles.mainContainer}>
-      <Crumbs name="Galaxy map" path="/galaxy" />
-      <header className={styles.topBanner}>
-        <Link href="/" className={styles.backLink}>
-          &larr; Return to Base
-        </Link>
-        <h1 className={styles.headerTitle}>GALAXY EXPLORER</h1>
-        <div className={styles.telemetryTag}>3D SYSTEM MAP</div>
-      </header>
-
-      <div className={styles.galaxyWrap}>
+    <>
+      <Crumbs name="Galaxy" path="/galaxy" />
+      <PageHeader title="The old galaxy, in 3D" lede="This site used to be a flight through space. The map still works: every star is one of my projects. Drag to turn it, and click a star to open it." />
+      <div className={styles.galaxy}>
         <GalaxyClientLoader />
       </div>
-    </div>
+      <NextStep href="/missions" title="The same projects, as a list" />
+    </>
   );
 }

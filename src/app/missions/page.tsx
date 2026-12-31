@@ -2,18 +2,12 @@ import { withOpenGraph } from "@/lib/seo";
 import Crumbs from "@/components/Crumbs";
 import type { Metadata } from "next";
 import MissionFilter from "@/components/MissionFilter";
-import { plainName } from "@/content/pages";
 import RelatedWriting from "@/components/RelatedWriting";
-import RobotGuide from "@/components/RobotGuide";
-import Hologram from "@/components/Hologram";
 import Link from "next/link";
 import { NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
 import { missions } from "@/content/missions";
 import { results } from "@/content/results";
 import { domainKeywords, identityKeywords, keywordsFor, roleKeywords, skillKeywords } from "@/lib/keywords";
-import Comms from "@/components/Comms";
-import SuccessBoard from "@/components/SuccessBoard";
-import { boardRows } from "@/lib/success";
 
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Projects — Product Case Studies · Ali Azam Kazmi" },
@@ -26,45 +20,31 @@ export const metadata: Metadata = withOpenGraph({
 export default function MissionsPage() {
   return (
     <>
-      <Crumbs name="Missions" path="/missions" />
+      <Crumbs name="Projects" path="/missions" />
       <PageHeader
-        label="Missions"
-        plain={plainName["/missions"]}
-        title="Every one started as somebody's bad afternoon"
-        lede="Enterprise platforms, mostly. The interesting part is rarely the technology. It is deciding what the system should insist on."
-        figure={
-          // The hangar's first projector: the featured interface, projected.
-          <Hologram src={missions.find((m) => m.featured && m.cover)?.cover} seed="hangar" tag="" alt={`${missions.find((m) => m.featured && m.cover)?.title ?? "Mission"} — interface`} priority />
-        }
+       
+        title="Products I’ve worked on"
+        lede="Each one is written up the same way: the problem, what I owned, what shipped, and what was measured."
+       
       />
-      <div className={ui.pageComms}>
-        <Comms at="missions" />
-      </div>
 
-      <Section id="success" data-section="Success">
-        {/* Deck status: how much is on the deck, and the largest measured
-            deployment on it. Every number is content, none is inferred. */}
+      <Section id="numbers" data-section="Numbers">
         <Readout
           label="At a glance"
           items={[
             { value: missions.length, label: "Projects" },
-            { value: missions.filter((m) => m.status === "active").length, label: "Active" },
+            { value: missions.filter((m) => m.status === "active").length, label: "In progress" },
             { value: missions.filter((m) => m.status !== "active").length, label: "Shipped" },
             ...(() => {
               const largest = results.find((r) => r.source === "Vahan Shakti");
-              return largest ? [{ value: largest.magnitude, suffix: "+", label: "Users on the largest", note: largest.source }] : [];
+              return largest ? [{ value: largest.magnitude, suffix: "+", label: "Users on the largest one", note: largest.source }] : [];
             })(),
           ]}
         />
-        {/* Success, project by project (2026-10-29): every project's lead
-            result, reach, proof level and ownership on one sortable board. */}
-        <SectionHead label="Success · by project" title="What each one proved" />
-        <SuccessBoard rows={boardRows(missions)} />
       </Section>
 
       <Section id="index" data-section="Index">
         <SectionHead
-          label={`Index · ${missions.length}`}
           title="All projects"
           action={
             <Link href="/flight-data" className={ui.headLink}>
@@ -72,21 +52,10 @@ export default function MissionsPage() {
             </Link>
           }
         />
-        {/* K-7 works the deck: hover a bay and it reads the manifest. */}
-        <RobotGuide
-          name="K-7"
-          idle={`Deck officer. ${missions.length} bays on the deck, all accounted for. Hover one.`}
-          lines={Object.fromEntries(missions.map((m, i) => [m.slug, `BAY ${String(i + 1).padStart(2, "0")} · ${m.title} · ${m.status === "active" ? "active" : "shipped"} · ${m.org}`]))}
-        />
         <MissionFilter missions={missions} />
         <RelatedWriting href="/missions" />
       </Section>
-    <NextStep
-      href="/mission-history"
-      label="Next · Experience"
-      title="Every role, in order"
-      premise="Roles, dates and what each one involved."
-    />
+    <NextStep href="/mission-history" title="Where I’ve worked" premise="Every role, with dates and what it involved." />
   </>
   );
 }

@@ -10,8 +10,6 @@ import type { Mission } from "./types";
 const missionList: Mission[] = [
   {
     slug: "technician-app",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/technician-app.svg",
     group: "platform",
     measure: ["Time per job, installation to close", "Error rate on job state changes", "Technician adoption across regions"],
     title: "Technician App",
@@ -78,8 +76,6 @@ const missionList: Mission[] = [
   },
   {
     slug: "mappls-shop-admin",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/mappls-shop-admin.svg",
     group: "owned",
     seo: {
       description: "Mappls Shop case study: subscription billing that cut manual ops work 80% and grew collections 4×. Product owner Ali Azam Kazmi, MapMyIndia.",
@@ -184,8 +180,6 @@ const missionList: Mission[] = [
   },
   {
     slug: "iocl-geortd",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/iocl-geortd.svg",
     group: "client",
     results: [{ value: "30,000+", label: "Routes injected", source: "Amazon S3 pipeline" }],
     measure: ["Route accuracy against ground truth", "Pipeline throughput per run"],
@@ -619,8 +613,6 @@ const missionList: Mission[] = [
   },
   {
     slug: "indane-yatra-mitra",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/indane-yatra-mitra.svg",
     group: "owned",
     featured: true,
     seo: {
@@ -871,8 +863,6 @@ const missionList: Mission[] = [
   // product's logic, never charts of real data.
   {
     slug: "driver-safety",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/driver-safety.svg",
     group: "client",
     seo: {
       description: "Driver Safety PRD case study: turning fleet telematics alerts into one decision for VinFast and SM Green managers. Written and built by Ali Azam Kazmi.",
@@ -962,8 +952,6 @@ const missionList: Mission[] = [
   },
   {
     slug: "tata-power-contracts",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/tata-power-contracts.svg",
     group: "client",
     seo: {
       description: "Contract dashboard case study for Tata Power: fixing utilization so a vehicle on pace never looks under-used mid-month. Product design by Ali Azam Kazmi.",
@@ -1062,8 +1050,6 @@ const missionList: Mission[] = [
   },
   {
     slug: "toyota-device-health",
-    // Designed cover (2026-12-17): a placeholder until a real screenshot is added.
-    cover: "/missions/toyota-device-health.svg",
     group: "client",
     seo: {
       description: "Device health dashboard case study for Toyota Logistics: finding fleet trackers that have gone quiet before the data does. Built by Ali Azam Kazmi.",

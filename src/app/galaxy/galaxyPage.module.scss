@@ -1,80 +1,46 @@
-@use "../../styles/tokens" as *;
+@use "../../styles/tokens.scss" as *;
 
-/*
- * The sticky nav (65px) sits above this in normal flow, so a plain 100vh
- * overflowed the viewport by exactly that much and pushed the galaxy's own
- * bottom control bar below the fold — the zoom and filter buttons were
- * simply unreachable without scrolling. Subtracting the nav height keeps the
- * whole stage, and its controls, on screen. `svh` so mobile browser chrome
- * doesn't reintroduce the same overflow.
- */
-.mainContainer {
+// The 3D map keeps its own dark palette, set here and nowhere else.
+.galaxy {
   position: relative;
-  width: 100%;
-  height: calc(100svh - 65px);
+  height: min(82svh, 60rem);
   min-height: 30rem;
-  background: #050505;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-}
-
-// A normal flex-flow item, not an absolute overlay — it used to sit at the
-// same `top: 1rem` as InteractiveGalaxy's own internal `.hudTop` telemetry
-// strip, and the two headers rendered on top of each other. Letting
-// `.mainContainer`'s flex column place this in flow means `.galaxyWrap`
-// (flex: 1 below) naturally starts beneath it instead of needing manually
-// coordinated offsets.
-.topBanner {
-  flex: none;
-  padding: 1rem 1.5rem;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.backLink {
-  padding: 0.5rem 0.85rem;
-  background: var(--panel-strong);
-  border: 1px solid var(--panel-line);
-  border-radius: var(--radius);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--type-micro);
-  text-decoration: none;
-  transition: all var(--dur-fast) var(--ease-out);
-
-  &:hover {
-    color: var(--accent);
-    border-color: var(--accent-line);
-    background: var(--accent-dim);
-  }
-}
-
-.headerTitle {
-  font-family: var(--font-mono);
-  font-size: var(--type-small);
-  letter-spacing: 0.2em;
+  background: #060606;
   color: var(--text-primary);
-  margin: 0;
-  text-align: center;
-}
 
-.telemetryTag {
-  padding: 0.35rem 0.65rem;
-  background: rgba(52, 211, 153, 0.1);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: var(--type-micro);
-  color: var(--accent);
-}
-
-.galaxyWrap {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
+  --bg-primary: #060606;
+  --bg-secondary: #0d0d0d;
+  --bg-raised: #151515;
+  --panel-line: rgba(190, 230, 215, 0.14);
+  --line: rgba(190, 230, 215, 0.11);
+  --line-strong: rgba(190, 230, 215, 0.22);
+  --text-primary: #f5f5f5;
+  --text-secondary: #9a9a9a;
+  --text-tertiary: #7f7f7f;
+  --accent: #3cdd9e;
+  --accent-dim: rgba(60, 221, 158, 0.14);
+  --accent-line: rgba(60, 221, 158, 0.38);
+  --signal-red: #ff4b3e;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --type-massive: clamp(2rem, 3.6vw, 3.4rem);
+  --type-large: clamp(1.6rem, 2.8vw, 2.6rem);
+  --type-medium: clamp(1.2rem, 1.8vw, 1.6rem);
+  --type-body: clamp(1rem, 1.05vw, 1.125rem);
+  --type-small: 0.9375rem;
+  --type-micro: 0.6875rem;
+  --micro-floor: 0rem;
+  --leading-tight: 1.04;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+  --dur-slow: 620ms;
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --panel: linear-gradient( 168deg, rgba(24, 24, 24, 0.78) 0%, rgba(15, 15, 15, 0.62) 46%, rgba(9, 9, 9, 0.42) 100% );
+  --panel-strong: linear-gradient( 168deg, rgba(30, 30, 30, 0.9) 0%, rgba(19, 19, 19, 0.78) 46%, rgba(11, 11, 11, 0.6) 100% );
 }

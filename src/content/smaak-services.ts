@@ -87,7 +87,7 @@ export const smaakServices: SmaakService[] = [
   {
     slug: "graphic-design",
     service: "Graphic design",
-    title: "Freelance Graphic Designer in India — Creatives and Templates · Smaak.ux",
+    title: "Freelance Graphic Designer in India · Smaak.ux",
     h1: "Campaign creatives, templates and social posts.",
     description:
       "Smaak.ux does graphic design for brands: campaign creatives, catalogues, pitch decks and social templates. See real client work and book a call.",
@@ -111,7 +111,7 @@ export const smaakServices: SmaakService[] = [
   {
     slug: "web-and-app-development",
     service: "Code & software",
-    title: "Freelance Web and App Developer — Next.js, React, React Native · Smaak.ux",
+    title: "Freelance Web and App Developer — Next.js, React · Smaak.ux",
     h1: "Products designed and built by the same person.",
     description:
       "Smaak.ux builds web apps and products in Next.js, React, React Native, Angular and Node.js, designed first in Figma. See product UI work and the code on GitHub.",

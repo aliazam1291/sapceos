@@ -3,7 +3,7 @@
 .block {
   margin: var(--space-6) 0;
   border: 1px solid var(--line-strong);
-  background: #0d0d0d;
+  background: var(--bg-secondary);
 }
 
 .head {
@@ -16,12 +16,12 @@
 }
 
 .title {
-  @include mono-label;
+  @include label;
   color: var(--text-secondary);
 }
 
 .copy {
-  @include mono-label;
+  @include label;
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 0;
@@ -34,7 +34,6 @@
 .text {
   margin: 0;
   padding: var(--space-4);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.65;
   color: var(--text-primary);

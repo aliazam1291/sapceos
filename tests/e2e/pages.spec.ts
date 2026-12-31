@@ -3,8 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 /*
  * The reader's side: key pages load without errors, the structure a screen
  * reader and a keyboard rely on is there, nothing scrolls sideways on a
- * phone, and the front door's launch sequence only plays for the visitor it
- * is meant for.
+ * phone, and the controls on the home page work.
  */
 
 // Vercel serves its analytics scripts under /_vercel on a deployment only;
@@ -13,13 +12,10 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/_vercel/**", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
 });
 
-const skipBoot = (page: Page) => page.addInitScript(() => sessionStorage.setItem("space-os:booted", "1"));
-
 // One of each kind of page: the indexes plus the first report, note and essay.
-const ROUTES = ["/", "/missions", "/missions/vahan-shakti", "/field-notes/uber-driver-retention", "/writing/ai-agent-frameworks", "/about", "/contact", "/faq"];
+const ROUTES = ["/", "/missions", "/missions/vahan-shakti", "/field-notes/uber-driver-retention", "/writing/ai-agent-frameworks", "/about", "/contact", "/faq", "/studio", "/smaak", "/galaxy"];
 
-// Three's deprecation notice and a Next preload hint for the deferred ship
-// are known noise (CLAUDE.md, "The audit sweep"); SwiftShader adds its own.
+// Three's deprecation notice and the software renderer's own warnings (/galaxy).
 const NOISE = /THREE\.Clock|GPU stall|SwiftShader|software WebGL|was preloaded using link preload/i;
 
 for (const route of ROUTES) {
@@ -29,7 +25,6 @@ for (const route of ROUTES) {
     page.on("console", (m) => {
       if (m.type() === "error" && !NOISE.test(m.text())) errors.push(m.text());
     });
-    await skipBoot(page);
     const res = await page.goto(route, { waitUntil: "load" });
     expect(res?.status()).toBe(200);
 
@@ -49,7 +44,6 @@ for (const route of ROUTES) {
 
 test("the first Tab lands on the skip link, and it goes to the content", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard path");
-  await skipBoot(page);
   await page.goto("/about", { waitUntil: "load" });
   await page.keyboard.press("Tab");
   const skip = page.locator("a.skip-link");
@@ -60,7 +54,6 @@ test("the first Tab lands on the skip link, and it goes to the content", async (
 });
 
 test("every image has alt text and every link has a name", async ({ page }) => {
-  await skipBoot(page);
   for (const route of ["/", "/missions", "/about"]) {
     await page.goto(route, { waitUntil: "load" });
     const bad = await page.evaluate(() => {
@@ -76,39 +69,38 @@ test("every image has alt text and every link has a name", async ({ page }) => {
   }
 });
 
-test.describe("the launch sequence", () => {
-  test("never plays on a plain first visit to the front door", async ({ page }) => {
-    await page.goto("/", { waitUntil: "load" });
-    await page.waitForTimeout(1500);
-    await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
-  });
-
-  test("plays when asked for with ?launch, and lets go on its own", async ({ page }) => {
-    // Back on request only (2026-12-16, #14): the link under the galaxy and
-    // the palette's replay both open /?launch.
-    await page.goto("/?launch", { waitUntil: "load" });
-    const launch = page.getByRole("dialog", { name: "Space OS launch sequence" });
-    await expect(launch).toBeVisible();
-    await expect(launch).toHaveCount(0, { timeout: 60_000 });
-  });
-
-  test("never plays for a reader sent by a search engine", async ({ page }) => {
-    await page.goto("/", { waitUntil: "load", referer: "https://www.google.com/" });
-    expect(await page.evaluate(() => document.referrer)).toMatch(/google/);
-    await page.waitForTimeout(1500);
-    await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
-  });
-
-  test("never plays on a deep link", async ({ page }) => {
-    await page.goto("/about", { waitUntil: "load" });
-    await page.waitForTimeout(1500);
-    await expect(page.getByRole("dialog", { name: "Space OS launch sequence" })).toHaveCount(0);
-  });
+test("picking a problem shows its answer, by click and by arrow key", async ({ page, isMobile }) => {
+  await page.goto("/", { waitUntil: "load" });
+  const tabs = page.getByRole("tab");
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toContainText("10,000+");
+  if (isMobile) return;
+  await page.keyboard.press("ArrowDown");
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("4.5 / 5");
 });
 
-test("the command palette opens from the keyboard and finds a mission", async ({ page, isMobile }) => {
+test("a design picture opens larger, and the filter narrows the list", async ({ page }) => {
+  await page.goto("/studio", { waitUntil: "load" });
+  await page.getByRole("button", { name: /View .* larger/ }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  const all = await page.locator("main h3").count();
+  await page.getByRole("button", { name: /^Brand/ }).click();
+  expect(await page.locator("main h3").count()).toBeLessThan(all);
+});
+
+test("search opens from the header", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(page.getByRole("dialog", { name: "Search the site" })).toBeVisible();
+});
+
+test("search opens from the keyboard and finds a project", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard path");
-  await skipBoot(page);
   await page.goto("/missions", { waitUntil: "load" });
   await page.keyboard.press("Control+K");
   const palette = page.getByRole("dialog", { name: "Search the site" });

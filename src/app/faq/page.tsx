@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Comms from "@/components/Comms";
-import PageForm from "@/components/space/PageForm";
-import { ButtonLink, NextStep, PageHeader, Section, SectionHead, ui } from "@/components/ui";
-import { plainName } from "@/content/pages";
+import { ButtonLink, NextStep, PageHeader, Section, ui } from "@/components/ui";
 import { faqs } from "@/content/faq";
 import { breadcrumbJsonLd, faqJsonLd, jsonLd } from "@/lib/seo";
 import { identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
@@ -43,7 +40,7 @@ export const metadata: Metadata = {
     title: "Questions & Answers — Ali Azam Kazmi",
     description,
     url: "/faq",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi — Space OS" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi" }],
   },
 };
 
@@ -63,33 +60,15 @@ export default function FaqPage() {
         }}
       />
       <PageHeader
-        label="Ground control"
-        plain={plainName["/faq"]}
-        title="The questions, answered"
-        lede="What a first call usually opens with. Answered here so nobody has to ask, and so the answers are the same every time."
-        figure={<PageForm form="station" label="A slowly turning wireframe relay station." size={240} />}
+       
+        title="Questions, answered"
+        lede="What people usually ask on a first call. Where something hasn’t been measured, the answer says so."
       />
-      <div className={ui.pageComms}>
-        <Comms at="faq" />
-      </div>
 
       <Section id="questions" data-section="Questions">
-        <SectionHead
-          label={`${faqs.length} on file`}
-          title="Straight answers"
-          action={
-            <p className={ui.sectionNote}>
-              Every answer here is a fact from the same record the rest of the site is built from. Where something has
-              not been measured, it says so.
-            </p>
-          }
-        />
-
-        {/* Rows, not cards. Each question is an h2 so the page has a real
-            outline — and so an answer engine can attribute one cleanly. */}
         <dl className={styles.list}>
           {faqs.map((f) => (
-            <div key={f.q} className={styles.row} data-reveal>
+            <div key={f.q} className={styles.row}>
               <dt className={styles.q}>
                 <h2 className={styles.qText}>{f.q}</h2>
               </dt>
@@ -113,7 +92,7 @@ export default function FaqPage() {
           ))}
         </dl>
 
-        <div className={ui.buttonRow} data-reveal>
+        <div className={ui.buttonRow}>
           <ButtonLink href="/contact" primary>
             Ask something else
           </ButtonLink>
@@ -125,9 +104,8 @@ export default function FaqPage() {
 
       <NextStep
         href="/missions"
-        label="Next · Missions"
-        title="The work the answers refer to"
-        premise="Ten products, each with the problem, the decisions, and whether anything was measured."
+        title="See the projects"
+        premise="Every product, each with the problem, the decisions, and whether anything was measured."
       />
     </>
   );

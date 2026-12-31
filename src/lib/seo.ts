@@ -330,12 +330,12 @@ export function withOpenGraph(meta: Metadata): Metadata {
     ...meta,
     openGraph: {
       type: "website",
-      siteName: `${profile.name} — Space OS`,
+      siteName: profile.name,
       locale: "en_IN",
       title,
       description: meta.description ?? undefined,
       url: path,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name} — Space OS` }],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: profile.name }],
     },
   };
 }

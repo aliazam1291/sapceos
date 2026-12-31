@@ -314,7 +314,7 @@ export const fieldNotes: FieldNote[] = [
           },
         ],
         caption:
-          "A hypothesis, not a result: no test has been run and no values are shown. Each line is the shape I would expect against a holdout if the bet is right; the amber line is where I would stop. Drag across the chart or use the slider.",
+          "A hypothesis, not a result: no test has been run and no values are shown. Each line is the shape I would expect against a holdout if the bet is right; the dotted line is where I would stop. Drag across the chart or use the slider.",
       },
       {
         id: "voices",

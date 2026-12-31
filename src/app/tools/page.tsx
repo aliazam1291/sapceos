@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageForm from "@/components/space/PageForm";
 import { NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
 import { skillsLibrary, toolGroupLabel, tools, type ToolGroup } from "@/content/tools";
 import { librarySkills } from "@/content/skills-library";
@@ -16,7 +15,7 @@ import styles from "./pages.module.scss";
  */
 
 const description =
-  "Free tools by Ali Azam Kazmi: a CLAUDE.md generator, a Claude skill generator, an MCP config builder, 72 open-source Claude skills, and RICE, user story and sprint capacity tools for product managers.";
+  "Free tools: a CLAUDE.md generator, a Claude skill generator, an MCP config builder, 72 open-source Claude skills, and RICE, user story and sprint planners.";
 
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "Free Claude Code and Product Management Tools · Ali Azam Kazmi" },
@@ -51,16 +50,13 @@ export default function ToolsPage() {
         }}
       />
       <PageHeader
-        label="Free tools"
-        plain="Free tools"
         title="Free tools for Claude Code and product work"
         lede="Small tools I wanted while building with Claude and planning sprints. Each one runs in your browser, needs no sign-up and sends nothing anywhere."
-        figure={<PageForm form="crystal" label="A slowly turning wireframe crystal." size={240} />}
       />
 
       {GROUPS.map((g) => (
         <Section key={g} id={g} data-section={toolGroupLabel[g]}>
-          <SectionHead label={`${tools.filter((t) => t.group === g).length + (g === "claude" ? 1 : 0)} tools`} title={toolGroupLabel[g]} />
+          <SectionHead title={toolGroupLabel[g]} />
           <ul className={styles.grid}>
             {tools
               .filter((t) => t.group === g)
@@ -98,7 +94,6 @@ export default function ToolsPage() {
 
       <NextStep
         href="/contact"
-        label="Next · Contact"
         title="Want a tool like these for your team?"
         premise="I design and build small internal tools as well as products. Tell me what you keep doing by hand."
       />

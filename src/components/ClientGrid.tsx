@@ -7,8 +7,8 @@ export default function ClientGrid() {
   return (
     <ul className={styles.grid}>
       {studioClients.map((c) => (
-        <li key={c.name} className={styles.cell} data-reveal>
-          <span className={styles.logo}>
+        <li key={c.name} className={styles.cell}>
+          <span className={styles.logo} data-dark={("onDark" in c && c.onDark) || undefined}>
             <Image src={c.logo} alt={`${c.name} logo`} width={120} height={48} className={styles.logoImg} />
           </span>
           <span className={styles.name}>{c.name}</span>

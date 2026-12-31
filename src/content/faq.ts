@@ -84,7 +84,7 @@ export const faqs: Faq[] = [
   {
     q: "What did you own on those projects, exactly?",
     a: [
-      `It varies by project and the site says which is which rather than blurring it. Of ${missions.length} projects: frontend on ${owns("Frontend")}, UI and UX on ${owns("UI / UX")}, cross-team delivery on ${owns("Cross-team")}, the PRD on ${owns("PRD")}. Every line is matched against that mission's own role description, and nothing is claimed that the report does not say.`,
+      `It varies by project and the site says which is which rather than blurring it. Of ${missions.length} projects: frontend on ${owns("Frontend")}, UI and UX on ${owns("UI / UX")}, cross-team delivery on ${owns("Cross-team")}, the PRD on ${owns("PRD")}. Every line is matched against that project's own role description, and nothing is claimed that the report does not say.`,
       "There is a matrix showing it project by project, including the ones where I owned less.",
     ],
     more: { label: "The ownership matrix", href: "/flight-data#ownership" },
@@ -95,7 +95,7 @@ export const faqs: Faq[] = [
       `Some, and the site is explicit about which. ${measuredCount} of the ${missions.length} projects carry a measured number that I can point at a source for. The other ${missions.length - measuredCount} do not, and they say so rather than borrowing one; where nothing is measured yet, the report names what will be.`,
       "The largest verified figures: 200,000+ users on Vahan Shakti, 30,000+ routes injected on the IOCL pipeline, 20,000+ vehicles monitored on Locate, and a roughly 40% performance improvement on data-heavy dashboards through caching, RxJS state management and API work.",
     ],
-    more: { label: "Evidence coverage, per mission", href: "/flight-data#evidence" },
+    more: { label: "What was measured, project by project", href: "/flight-data#evidence" },
   },
   {
     q: "Do you run anything of your own?",
@@ -117,7 +117,7 @@ export const faqs: Faq[] = [
       `${education.degree} at ${education.school}, ${education.period}, ${education.detail}.`,
       "Since then: Technical Product Management with Aha!, the four-course Google UX Design certificate, and two AWS Academy certificates in cloud and machine-learning foundations.",
     ],
-    more: { label: "The full log", href: "/mission-history" },
+    more: { label: "All my experience", href: "/mission-history" },
   },
   {
     q: "Can I see your résumé?",
@@ -132,13 +132,13 @@ export const faqs: Faq[] = [
       "There are seven rules I work by and each one comes with the project it was learned on: define the states before the screens, write the document early enough to be wrong cheaply, treat speed as a product decision, replace the manual process rather than decorating it.",
       "They are on the site with their evidence attached, which is the only way a claim like that means anything.",
     ],
-    more: { label: "The flight rules", href: "/decisions" },
+    more: { label: "How I decide", href: "/decisions" },
   },
   {
     q: "What is this site built with, and why does it look like this?",
     a: [
-      "Next.js, TypeScript and React Three Fiber, with the 3D done in three.js. No page builder, no template. Every scene, instrument and chart is written for this site.",
-      "The reason it is a spaceship rather than a grid of cards is that a portfolio is a product, and I would rather show judgement by building something with a point of view than assert it in a paragraph. The content underneath is conventional: problem, decision, outcome, and what was not measured.",
+      "Next.js and TypeScript. No page builder, no template; every page and chart is written for this site.",
+      "It opens on problems because that is the job. An earlier version was a 3D flight through space, and people could not tell what it was for, so I replaced it. The old map is still up at /galaxy.",
     ],
     more: { label: "The portfolio, measured", href: "/flight-data" },
   },

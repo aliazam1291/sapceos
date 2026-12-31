@@ -1,20 +1,15 @@
 import Crumbs from "@/components/Crumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { plainName } from "@/content/pages";
-import { ButtonLink, PageHeader, Row, Section, SectionHead, TagRow, ui } from "@/components/ui";
+import { ButtonLink, NextStep, PageHeader, Row, Section, SectionHead, TagRow, ui } from "@/components/ui";
 import { education, leadership, profile, skills } from "@/content/profile";
-import MatrixPortrait from "@/components/space/MatrixPortrait";
 import CareerLoop from "@/components/CareerLoop";
 import RecruiterManifest from "@/components/RecruiterManifest";
 import Impact from "@/components/Impact";
-import LoopSequence from "@/components/LoopSequence";
-import Landing from "@/components/Landing";
 import ClientGrid from "@/components/ClientGrid";
-import Transmissions from "@/components/Transmissions";
+import References from "@/components/References";
 import { identityKeywords, keywordsFor, placeKeywords, roleKeywords } from "@/lib/keywords";
 import { jsonLd, personId, withOpenGraph } from "@/lib/seo";
-import Comms from "@/components/Comms";
 
 export const metadata: Metadata = withOpenGraph({
   title: { absolute: "About Ali Azam Kazmi — Product Manager, New Delhi" },
@@ -28,7 +23,6 @@ export default function AboutPage() {
   return (
     <>
       <Crumbs name="About" path="/about" />
-      {/* This page is the person's profile; say so to the crawler. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -40,33 +34,24 @@ export default function AboutPage() {
         }}
       />
       <PageHeader
-        label="About me"
-        plain={plainName["/about"]}
-        title={profile.name}
-        lede={`${profile.title} · ${profile.location} · Also: co-founder of DumbMoney`}
-        figure={<MatrixPortrait src="/images/ali-480.webp" alt={profile.name} size={220} cells={56} />}
+       
+        title={`About ${profile.name}`}
+        lede="I’m a product owner in New Delhi. I work out what to build, design it, and see it through to launch. I also write front-end code, which keeps me honest about what a request costs."
+       
       />
-      <div className={ui.pageComms}>
-        <Comms at="about" />
-      </div>
 
       <Section>
-
-        {/* Above the fold on load — see PageHeader. */}
         <p className={ui.statement}>
-          I learn whatever I need to in order to build the thing I think should exist.{" "}
-          <span className={ui.statementDim}>
-            That has meant frontend one week and a PRD the next, usually on the same product.
-          </span>
+          I learn whatever I need to in order to build the thing I think should exist. That has meant front-end code one week and a
+          requirements document the next, usually on the same product.
         </p>
-        {/* The at-a-glance manifest: the words a recruiter scans for, in plain sight. */}
         <div style={{ marginTop: "var(--space-8)" }}>
           <RecruiterManifest />
         </div>
       </Section>
 
       <Section>
-        <div className={ui.prose} data-reveal>
+        <div className={ui.prose}>
           <p>
             At {profile.currentOrg} I work on enterprise fleet and telematics platforms: the
             software that tells someone where two hundred thousand vehicles are, and, more
@@ -80,49 +65,33 @@ export default function AboutPage() {
           </p>
         </div>
       </Section>
-
-      {/* The airframe: the ship lands and its parts introduce the operator,
-          with the loadout underneath. The same walkaround as the end of the
-          home page — this is the operator's page, so it belongs here too. */}
-      <Landing label="The airframe" section="Airframe" />
-
-      {/* The ledger and the ownership matrix, then the operating loop — both
-          moved here when the home page was cut to the flight. */}
       <Section id="impact" data-section="Impact">
-        <SectionHead label="Impact" title="What moved, and what I owned" />
+        <SectionHead title="What changed, and what I owned" />
         <Impact />
       </Section>
 
-      <LoopSequence />
 
       <Section id="studio" data-section="Studio">
         <SectionHead
-          label="Smaak.ux · since 2023 · freelance"
-          title="Ten clients, eight of them here"
+          title="My design studio, Smaak.ux"
           action={
             <ButtonLink href="/studio" primary>
-              Open the studio
+              See the design work
             </ButtonLink>
           }
         />
         <ClientGrid />
       </Section>
-
-      {/* The loop is the answer to "what does he actually do", and it is the
-          one piece of PROFILE.md that states the differentiator outright.
-          Placed straight after the prose, before the credentials — it belongs
-          with the argument, not with the record. */}
       <Section id="loop" data-section="The loop">
         <SectionHead
-          label="How the work goes"
-          title="Problem in, problem out"
-          action={undefined}
+          title="How the work goes"
+          
         />
         <CareerLoop />
       </Section>
 
       <Section id="education" data-section="Education">
-        <SectionHead label="Education" title="Where the foundations came from" />
+        <SectionHead title="Education" />
         <div className={ui.rows}>
           <Row label={education.period}>
             <div className={ui.rowBody}>
@@ -139,7 +108,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="leadership" data-section="Leadership">
-        <SectionHead label="Leadership" title="Running things that had to actually happen" />
+        <SectionHead title="Leadership" />
         <div className={ui.rows}>
           {leadership.map((item) => (
             <Row key={item.role} label={item.period}>
@@ -158,7 +127,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="capabilities" data-section="Capabilities">
-        <SectionHead label="Capabilities" title="What I reach for" />
+        <SectionHead title="Skills" />
         <div className={ui.rows}>
           {skills.map((group) => (
             <Row key={group.group} label={group.group}>
@@ -170,19 +139,9 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Transmissions />
+      <References />
 
-      <Section>
-        <div className={ui.buttonRow} data-reveal>
-          <ButtonLink href="/mission-history" primary>
-            Full experience
-          </ButtonLink>
-          <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external>
-            Résumé (PDF)
-          </ButtonLink>
-          <ButtonLink href="/contact">Get in touch</ButtonLink>
-        </div>
-      </Section>
+      <NextStep href="/mission-history" title="Every role in detail" premise="Dates, what each job involved, and certificates." />
     </>
   );
 }

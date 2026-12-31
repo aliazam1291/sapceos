@@ -7,8 +7,8 @@
  */
 export type Piece = {
   title: string;
-  /** "Space OS" = written and hosted here (/writing/<slug>); the others link out. */
-  outlet: "Medium" | "DumbMoney" | "Space OS";
+  /** "This site" = written and hosted here (/writing/<slug>); the others link out. */
+  outlet: "Medium" | "DumbMoney" | "This site";
   /** ISO date. */
   date: string;
   /** Hosted pieces: when the text was last revised (ISO). Shown in the header, the JSON-LD and the sitemap. */
@@ -61,7 +61,7 @@ export const writing: Piece[] = [
    */
   {
     title: "When the AI pays: agentic checkout on UPI",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-12-14",
     slug: "agentic-checkout-upi",
     description: "AI agents may soon pay on UPI without a PIN. A product case study on designing that permission: Mandate, Meter, Mend, and what to measure.",
@@ -112,7 +112,7 @@ export const writing: Piece[] = [
   },
   {
     title: "Prototype first, PRD second",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-12-14",
     slug: "prototype-first-prd-second",
     description: "How vibe coding changes product teams, from a 1,478-person survey and 22 interviews, with five rules for prototyping before the PRD.",
@@ -180,7 +180,7 @@ export const writing: Piece[] = [
    */
   {
     title: "Seven ways AI misreads your product metrics, and the fixes",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-11-27",
     slug: "product-metrics-with-ai",
     description: "Seven ways an AI assistant misreads a product metric, the prompt that catches each one, and one prompt to start every analysis with.",
@@ -258,7 +258,7 @@ export const writing: Piece[] = [
    */
   {
     title: "How to analyse customer feedback with AI and not be flattered",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-11-26",
     slug: "customer-feedback-analysis-with-ai",
     href: "/writing/customer-feedback-analysis-with-ai",
@@ -334,7 +334,7 @@ export const writing: Piece[] = [
     // section answer those. AGENTS.md, Spec Kit and Addy Osmani's guide were
     // read on the day.
     title: "How to write a PRD with AI: steps, prompts and a template",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-11-25",
     updated: "2026-12-22",
     description: "Write a PRD with AI in six steps, with the prompts, a template to copy, and what to change when the reader is an AI coding agent.",
@@ -450,7 +450,7 @@ export const writing: Piece[] = [
    */
   {
     title: "AI prototyping tools for product managers, by job",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-11-24",
     // 2026-12-22: the short answer, the questions and the December changes
     // (Lovable's native apps, 17 Dec), after Search Console put this page at
@@ -551,7 +551,7 @@ export const writing: Piece[] = [
   {
     // ≤44 chars: the page title adds " — Ali Azam Kazmi" and clips at 62.
     title: "Get cited by ChatGPT, Perplexity and AI Mode",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-10-11",
     slug: "get-cited-by-ai-search",
     href: "/writing/get-cited-by-ai-search",
@@ -593,7 +593,7 @@ export const writing: Piece[] = [
       "Bing Webmaster Tools is the one place you can see any of this happening. Since February it has carried an AI Performance report, still in preview, that counts how often Copilot and Bing's AI summaries cite your pages and shows sample queries that led there. It does not show clicks. Nobody else gives site owners even that much: OpenAI, Anthropic and Perplexity publish their crawlers, but no citation data.",
       "## The pattern across all five",
       "Read side by side, the documentation makes one point. You cannot be cited from a page the engine was not allowed to read, or could not read. Everything after that is ordinary search quality, which is less exciting than a GEO checklist and a good deal more useful.",
-      "Could not read deserves a moment. When [Vercel analysed AI crawler traffic across its network](https://vercel.com/blog/the-rise-of-the-ai-crawler) in December 2024, none of the major AI crawlers ran JavaScript. They downloaded the files and never executed them, so a page that builds its text in the browser was, to them, an empty page. This site is a 3D flight through a galaxy, which is about as bad a starting point as exists, so the rule here has always been that every page's words are in the HTML the server sends and the 3D arrives afterwards. If your portfolio is a single-page app, check this before anything else: open the page source, not the inspector, and look for your sentences.",
+      "Could not read deserves a moment. When [Vercel analysed AI crawler traffic across its network](https://vercel.com/blog/the-rise-of-the-ai-crawler) in December 2024, none of the major AI crawlers ran JavaScript. They downloaded the files and never executed them, so a page that builds its text in the browser was, to them, an empty page. This site used to be a 3D flight through a galaxy, which is about as bad a starting point as exists, so the rule here has always been that every page's words are in the HTML the server sends. If your portfolio is a single-page app, check this before anything else: open the page source, not the inspector, and look for your sentences.",
       "## What I did on this site",
       "When I checked at the start of October, Google had indexed three pages of this site, all from a version that no longer existed, and every old link landed on a 404. The fix had nothing to do with AI: permanent redirects from each old address to its new one, a footer that links every page so none is an orphan, and breadcrumbs.",
       "The AI-specific part took ten minutes. The robots.txt names each search crawler above and allows it, rather than leaning on the catch-all rule, so tightening the default later cannot quietly remove the site from answers. It allows the training crawlers too. That is a choice, not a requirement: a portfolio exists to be known. If you would rather be cited than trained on, disallow GPTBot, ClaudeBot and Google-Extended and leave the search crawlers alone.",
@@ -617,7 +617,7 @@ export const writing: Piece[] = [
    */
   {
     title: "AI agents you can use today, sorted by job",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-10-01",
     slug: "ai-agents-you-can-use",
     href: "/writing/ai-agents-you-can-use",
@@ -689,7 +689,7 @@ export const writing: Piece[] = [
   },
   {
     title: "AI agent frameworks to use like a library",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-10-01",
     slug: "ai-agent-frameworks",
     href: "/writing/ai-agent-frameworks",
@@ -764,7 +764,7 @@ export const writing: Piece[] = [
   },
   {
     title: "AI writes the code. The bottleneck moved.",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-23",
     slug: "the-bottleneck-moved",
     href: "/writing/the-bottleneck-moved",
@@ -801,7 +801,7 @@ export const writing: Piece[] = [
   },
   {
     title: "How to write a PRD for a feature that can be wrong",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-23",
     slug: "prd-for-an-ai-feature",
     href: "/writing/prd-for-an-ai-feature",
@@ -836,14 +836,14 @@ export const writing: Piece[] = [
   },
   {
     title: "An AI agent that acts is an alarm that fires",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-23",
     slug: "agents-and-the-alarm-problem",
     href: "/writing/agents-and-the-alarm-problem",
     status: "published",
     kind: "essay",
     line: "Plenty of enterprise agent pilots, far fewer agents in production. Fleet software solved a version of this problem years ago, and the lesson is not about the model.",
-    related: { label: "The mission the alarms were built for", href: "/missions/control-tower" },
+    related: { label: "The project the alarms were built for", href: "/missions/control-tower" },
     body: [
       "Everyone is finding out this year that an agent which can act is not the same as an agent anyone lets act. The surveys all come out the same way. Lots of pilots, far fewer things actually running, and quality is the reason people give for the gap.",
       "I have built the version of this problem that existed before anyone said the word agent. Alert systems for vehicle fleets. It fails in a way I recognise.",
@@ -869,14 +869,14 @@ export const writing: Piece[] = [
   },
   {
     title: "What AI actually changes in fleet software",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-23",
     slug: "ai-in-fleet-software",
     href: "/writing/ai-in-fleet-software",
     status: "published",
     kind: "essay",
     line: "Nobody watching two hundred thousand vehicles wants a chatbot. They want the product to notice the thing they would have found an hour later.",
-    related: { label: "Vahan Shakti, the mission report", href: "/missions/vahan-shakti" },
+    related: { label: "Vahan Shakti, the case study", href: "/missions/vahan-shakti" },
     body: [
       "Every category is being told it needs AI and most of them are being shown the same demo, which is a chat box bolted to the corner of something that already exists. In fleet and telematics software, where I have spent the last two years, that demo does almost nothing. The version that would actually help is dull enough that nobody puts it in a launch video.",
       "## A chat box is the wrong shape for this job",
@@ -903,7 +903,7 @@ export const writing: Piece[] = [
   },
   {
     title: "The AI product manager is four jobs, not one",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-21",
     slug: "ai-product-manager-four-jobs",
     description: "What companies are hiring when they say “AI PM” in 2026, why junior roles have gone missing, and what to read in a posting before applying.",
@@ -931,14 +931,14 @@ export const writing: Piece[] = [
   },
   {
     title: "UX decisions in real-time vehicle tracking",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-21",
     slug: "ux-decisions-in-vehicle-tracking",
     href: "/writing/ux-decisions-in-vehicle-tracking",
     status: "published",
     kind: "essay",
     line: "Five states, a map that turns, a route you can replay: the decisions that made a fleet product usable for the people watching ten thousand vehicles.",
-    related: { label: "Vahan Shakti, the mission report", href: "/missions/vahan-shakti" },
+    related: { label: "Vahan Shakti, the case study", href: "/missions/vahan-shakti" },
     body: [
       "A vehicle-tracking product looks like a map with dots on it. The dots are the easy part. The product is every decision about what a dot means, when it changes, and what a person watching ten thousand of them is supposed to do next. These are the decisions I made on the fleet and telematics platforms at MapMyIndia, and why.",
       "## A vehicle is in one of five states, and the product says which",
@@ -955,7 +955,7 @@ export const writing: Piece[] = [
   },
   {
     title: "Fewer codes: the product standard behind DumbMoney",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-23",
     slug: "fewer-codes-dumbmoney",
     href: "/writing/fewer-codes-dumbmoney",
@@ -979,14 +979,14 @@ export const writing: Piece[] = [
   },
   {
     title: "How I approach PRDs as an engineer",
-    outlet: "Space OS",
+    outlet: "This site",
     date: "2026-09-21",
     slug: "prds-as-an-engineer",
     href: "/writing/prds-as-an-engineer",
     status: "published",
     kind: "essay",
     line: "Writing the document and then building what it says: what changes in a PRD when the author is also the one who ships it.",
-    related: { label: "The missions the PRDs were for", href: "/missions" },
+    related: { label: "The projects the PRDs were for", href: "/missions" },
     body: [
       "Most product requirement documents are written by someone who will not build the thing, for someone who will not decide what it is. I write mine from the other side of the table: at MapMyIndia I author the PRD and then I am one of the people who implements it. That changes what goes in the document, and what stays out.",
       "## Start with the problem, and write it down before the screens",
@@ -1053,7 +1053,7 @@ export const writing: Piece[] = [
     href: "https://medium.com/@aliazamkazmi1291/frontend-development-roadmap-a-comprehensive-guide-8434644228d3",
     line: "A structured route through frontend engineering, from the fundamentals to the tooling that changes every year.",
     kind: "guide",
-    related: { label: "The stack in use: the missions", href: "/missions" },
+    related: { label: "The stack in use: my projects", href: "/missions" },
   },
   {
     title: "The Art of Balancing Aesthetics and Functionality: UI Design and Coding",
@@ -1067,7 +1067,7 @@ export const writing: Piece[] = [
 ];
 
 /** Pieces written and hosted here. */
-export const hostedWriting = writing.filter((p) => p.outlet === "Space OS" && p.slug && p.body);
+export const hostedWriting = writing.filter((p) => p.outlet === "This site" && p.slug && p.body);
 
 /** Live means published, or any draft while developing (never a draft in production). */
 export function isLive(p: Piece) {
@@ -1082,10 +1082,10 @@ export function isLive(p: Piece) {
  * from the top pages entirely.
  */
 export function writingAbout(href: string): Piece[] {
-  return writing.filter((p) => p.related?.href === href && (p.outlet !== "Space OS" || isLive(p)));
+  return writing.filter((p) => p.related?.href === href && (p.outlet !== "This site" || isLive(p)));
 }
 
 export const homeGuides = HOME_GUIDES.map((slug) => hostedWriting.find((p) => p.slug === slug)).filter((p): p is Piece => !!p && isLive(p));
 
 /** What the /writing log lists: everything external, plus hosted pieces that are live. */
-export const listedWriting = writing.filter((p) => p.outlet !== "Space OS" || isLive(p));
+export const listedWriting = writing.filter((p) => p.outlet !== "This site" || isLive(p));

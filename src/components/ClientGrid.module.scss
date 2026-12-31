@@ -1,65 +1,43 @@
-@use "../styles/tokens.scss" as *;
-
-// 1px seams drawn by the cells, not the container: eight clients in a
-// five-column row leave two empty tracks, and a container painted in the
-// seam colour lit them up as a blank panel (2026-09-19). With the seams on
-// the cells the unfilled tracks stay sky.
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: 1px;
-  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-8) var(--space-6);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .cell {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  background: var(--bg-primary);
-  outline: 1px solid var(--line);
-  transition: background var(--dur-base) var(--ease-out);
-
-  @include hover-only {
-    &:hover {
-      background: var(--bg-secondary);
-
-      .logoImg {
-        filter: none;
-        opacity: 1;
-      }
-    }
-  }
+  gap: var(--space-1);
+  align-content: start;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  height: 40px;
+  display: grid;
+  place-items: center;
+  height: 7rem;
+  margin-bottom: var(--space-2);
+  background: var(--bg-raised);
+}
+
+.logo[data-dark] {
+  background: var(--ink);
 }
 
 .logoImg {
-  max-height: 32px;
   width: auto;
+  max-width: 60%;
   height: auto;
-  max-width: 120px;
+  max-height: 3.5rem;
   object-fit: contain;
-  filter: grayscale(1) brightness(1.6);
-  opacity: 0.7;
-  transition:
-    filter var(--dur-base) var(--ease-out),
-    opacity var(--dur-base) var(--ease-out);
 }
 
 .name {
-  font-size: var(--type-small);
-  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .work {
-  @include mono-label;
-  // Never below the phone floor (--micro-floor is 11px under 640px):
-  // measured at 10px on /about by tools/mobile-uat.mjs.
-  font-size: max(0.625rem, var(--micro-floor));
+  color: var(--text-secondary);
+  font-size: var(--type-small);
 }

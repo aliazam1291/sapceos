@@ -1,0 +1,15 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.where,
+.evidence {
+  color: var(--text-secondary);
+}
+
+.call {
+  margin-bottom: var(--space-3);
+  font-size: var(--type-medium);
+}

@@ -1,18 +1,13 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DRAFT } from "@/content/types";
 import CopyBlock from "./CopyBlock";
 import { BODY_FIGURE, BODY_LINK, bodyTable, bodyTemplate } from "@/lib/bodyText";
-import TextReveal from "./TextReveal";
-import Decode from "./Decode";
-import Counter from "./Counter";
 import styles from "./ui.module.scss";
 
 export function Section({
   children,
   id,
-  // Forwarded so a section can register itself with the right-edge rail
-  // (see SectionGuide) without Section needing to know that rail exists.
   "data-section": dataSection,
 }: {
   children: ReactNode;
@@ -26,93 +21,40 @@ export function Section({
   );
 }
 
-export function SectionHead({
-  label,
-  title,
-  action,
-}: {
-  label: string;
-  title: string;
-  action?: ReactNode;
-}) {
+export function SectionHead({ title, action }: { title: string; action?: ReactNode }) {
   return (
-    <div className={styles.sectionHead} data-reveal>
-      <div>
-        <p className={styles.labelRule}>
-          <Decode>{label}</Decode>
-        </p>
-        <TextReveal as="h2" className={styles.sectionTitle}>
-          {title}
-        </TextReveal>
-      </div>
+    <div className={styles.sectionHead}>
+      <h2 className={styles.sectionTitle}>{title}</h2>
       {action}
     </div>
   );
 }
 
+/** Every inner page opens the same way: a yellow band, a plain title, one or two sentences. */
 export function PageHeader({
   label,
-  plain,
   title,
   lede,
   figure,
-  figureWidth,
   actions,
 }: {
-  /**
-   * The page's own doors, on its first screen (2026-11-12). /hire promised
-   * "the whole case in thirty seconds, then the CV" and kept the CV three
-   * screens down (five on a phone); /contact kept the email in a canvas
-   * label. A page whose job is an action shows the action here.
-   */
-  actions?: ReactNode;
-  label: string;
-  /**
-   * What this page is in plain words — "Projects", "Case studies",
-   * "Résumé" (2026-09-24). The metaphor names the place; this says what the
-   * place is, for a reader with thirty seconds and no interest in the
-   * conceit. Comes from content/pages.ts, so it matches the nav exactly.
-   */
-  plain?: string;
+  /** Only where the title alone does not say what kind of page this is. */
+  label?: string;
   title: string;
   lede?: string;
-  /** The route's signature object — sits in the right column above the lede. */
   figure?: ReactNode;
-  /** Widest the figure may be, px (default 260 — see .pageFigure). */
-  figureWidth?: number;
+  /** A page whose job is an action shows the action on its first screen. */
+  actions?: ReactNode;
 }) {
   return (
     <div className={styles.pageHeader} data-figure={figure ? "" : undefined}>
-      <p className={styles.labelRule}>
-        {/* Plain-language pass (2026-12-17): the plain name alone, so every
-            page opens with what it is rather than its space-theme name. */}
-        <Decode>{plain ?? label}</Decode>
-      </p>
-      {/* The page title rises at FIRST PAINT, in CSS (2026-09-19). It was a
-          GSAP SplitText reveal: the server-rendered title painted, then GSAP
-          arrived, hid it and raised it line by line — on a throttled phone
-          that second paint landed 1-2 s later and was the route's LCP on
-          every secondary page (Lighthouse: 5 s mobile). One masked rise from
-          frame one keeps the entrance and costs nothing. Section titles are
-          scrolled to, so TextReveal still suits them. */}
-      <h1 className={styles.pageTitle}>
-        <span className={styles.pageTitleInner}>{title}</span>
-      </h1>
-      {/* No `data-reveal` on the lede. The page header is, by definition, the
-          first thing on the route — it is never scrolled to, so a scroll reveal
-          only held the opening sentence back until hydration. It was the LCP
-          element on several routes because of it. */}
-      {figure ? (
-        <div className={styles.pageAside}>
-          <div className={styles.pageFigure} style={figureWidth ? ({ "--figure-w": `${figureWidth}px` } as CSSProperties) : undefined}>
-            {figure}
-          </div>
-          {lede ? <p className={styles.lede}>{lede}</p> : null}
-        </div>
-      ) : lede ? (
-        <p className={styles.lede}>{lede}</p>
-      ) : null}
-      {actions ? <div className={styles.pageActions}>{actions}</div> : null}
+      <div className={styles.pageText}>
+        {label ? <p className={styles.pageLabel}>{label}</p> : null}
+        <h1 className={styles.pageTitle}>{title}</h1>
+        {lede ? <p className={styles.lede}>{lede}</p> : null}
+        {actions ? <div className={styles.buttonRow}>{actions}</div> : null}
+      </div>
+      {figure ? <div className={styles.pageFigure}>{figure}</div> : null}
     </div>
   );
 }
@@ -129,7 +71,7 @@ export function Status({ children, idle }: { children: ReactNode; idle?: boolean
 export function DraftFlag({ note }: { note?: string }) {
   return (
     <span className={styles.draft}>
-      ⚠ Needs input{note ? ` — ${note}` : ""}
+      Needs input{note ? ` — ${note}` : ""}
     </span>
   );
 }
@@ -297,108 +239,51 @@ export function ButtonLink({
   );
 }
 
-/**
- * The end-of-page handoff.
- *
- * This treatment already existed — a full-bleed panel with large type and a
- * glow that lifts on hover — but it was written inline on the mission report
- * page and used on exactly that one route. Every index page (missions, field
- * notes, lab, orbit, and the resume) simply ran out of content and stopped, so
- * a reader who finished the thing they came for was handed nothing to do next.
- * On the resume in particular, which is the highest-intent page on the site,
- * the last thing on screen was a certificate grid.
- *
- * Lifting it here makes the handoff a component every page can end with,
- * instead of a one-off.
- */
-export function NextStep({
-  href,
-  label,
-  title,
-  premise,
-}: {
-  href: string;
-  label: string;
-  title: string;
-  premise?: string;
-}) {
+/** Every page ends with one place to go next. */
+export function NextStep({ href, title, premise }: { href: string; title: string; premise?: string }) {
   return (
     <Link href={href} className={styles.next}>
-      <div className={styles.nextInner}>
-        <span className={styles.labelRule}>{label}</span>
-        <span className={styles.nextTitle}>{title}</span>
-        {premise ? <span className={styles.nextPremise}>{premise}</span> : null}
-      </div>
+      <span className={styles.nextTitle}>
+        {title} <span aria-hidden="true">→</span>
+      </span>
+      {premise ? <span className={styles.nextPremise}>{premise}</span> : null}
     </Link>
   );
 }
 
-/**
- * The pager — where this entry sits in its sequence, and the two beside it.
- *
- * Reports and notes had a "next" door at the very end and nothing else: a
- * reader who opened the fourth mission could not tell there were ten, or
- * step back to the third without the index. One hairline strip under the
- * header: previous, the position as a bay number, next. Wraps at the ends
- * so the sequence is a loop, like the hangar it indexes.
- */
+/** Previous, position, next. Wraps at the ends. */
 export function Pager({
   index,
   total,
   prev,
   next,
-  unit = "Bay",
+  unit,
 }: {
   index: number;
   total: number;
   prev: { href: string; title: string };
   next: { href: string; title: string };
-  /** What one entry is called: "Bay" on the deck, "Note" in the drone bay. */
-  unit?: string;
+  /** What one entry is called: "Project" or "Case study". */
+  unit: string;
 }) {
-  const pad = (n: number) => String(n).padStart(2, "0");
   return (
-    <nav className={styles.pager} aria-label={`${unit} sequence`}>
+    <nav className={styles.pager} aria-label={`${unit} list`}>
       <Link href={prev.href} className={styles.pagerLink} rel="prev">
-        <span className={styles.pagerArrow} aria-hidden="true">
-          ←
-        </span>
-        <span className={styles.pagerKicker}>Previous</span>
+        <span className={styles.pagerKicker}>← Previous</span>
         <span className={styles.pagerTitle}>{prev.title}</span>
       </Link>
-      <span className={styles.pagerPos} aria-label={`${unit} ${index + 1} of ${total}`}>
-        <span className={styles.pagerUnit}>{unit}</span>
-        <span className={styles.pagerNum}>
-          {pad(index + 1)}
-          <span className={styles.pagerOf}> / {pad(total)}</span>
-        </span>
-        <span className={styles.pagerTicks} aria-hidden="true">
-          {Array.from({ length: total }, (_, i) => (
-            <i key={i} data-on={i === index || undefined} />
-          ))}
-        </span>
+      <span className={styles.pagerPos}>
+        {unit} {index + 1} of {total}
       </span>
       <Link href={next.href} className={`${styles.pagerLink} ${styles.pagerNext}`} rel="next">
-        <span className={styles.pagerKicker}>Next</span>
+        <span className={styles.pagerKicker}>Next →</span>
         <span className={styles.pagerTitle}>{next.title}</span>
-        <span className={styles.pagerArrow} aria-hidden="true">
-          →
-        </span>
       </Link>
     </nav>
   );
 }
 
-/**
- * A readout — a strip of measured numbers, counted up on arrival.
- *
- * The index pages opened on a title and a filter and told the reader
- * nothing about the size of what they were looking at. This is the HUD
- * version of "ten missions, three active, two hundred thousand users":
- * hairline cells, mono labels, numbers big in the signal colour. Every
- * value comes from content transcribed from PROFILE.md; a cell with a
- * `note` says where the number is from.
- */
+/** A strip of numbers. Every value comes from content; `note` says where it is from. */
 export function Readout({
   items,
   label,
@@ -411,7 +296,9 @@ export function Readout({
       {items.map((it) => (
         <div key={it.label} className={styles.readoutCell}>
           <dd className={styles.readoutValue}>
-            <Counter value={it.value} prefix={it.prefix} suffix={it.suffix} />
+            {it.prefix}
+            {it.value.toLocaleString("en-US")}
+            {it.suffix}
           </dd>
           <dt className={styles.readoutLabel}>
             {it.label}

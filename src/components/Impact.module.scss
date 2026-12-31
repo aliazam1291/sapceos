@@ -1,431 +1,53 @@
-@use "../styles/tokens.scss" as *;
-
 .impact {
   display: grid;
-  gap: var(--space-4);
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-  }
+  gap: var(--space-12) var(--space-16);
 }
 
-.ledger,
-.matrix {
-  display: grid;
-  gap: var(--space-5);
-  align-content: start;
-  padding: clamp(var(--space-5), 2.6vw, var(--space-8));
-
-  @include panel(20px);
-
+.title {
+  margin-bottom: var(--space-4);
+  font-size: var(--type-medium);
 }
 
-.panelHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--line);
-}
-
-.panelLabel {
-  @include mono-label;
-  color: var(--text-primary);
-}
-
-.panelMeta {
-  @include mono-label;
-}
-
-.footnote {
-  @include mono-label;
-  text-transform: none;
-  letter-spacing: 0.04em;
-  font-size: 0.6875rem;
-  line-height: 1.5;
-  max-width: 52ch;
-}
-
-// ── Ledger rows ──────────────────────────────────────────────────────────────
-.group {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.groupHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-bottom: var(--space-2);
-}
-
-.groupTitle {
-  @include mono-label;
-  color: var(--accent);
-}
-
-.groupNote {
-  @include mono-label;
-  font-size: max(0.5625rem, var(--micro-floor));
-}
-
-.rows {
-  list-style: none;
+.list {
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.result,
+.project {
   display: grid;
-}
-
-// Two lines per row: the number and its label on the first, the bar
-// running under both on the second — so the bar has the whole width and
-// the value can be set large without stealing room from the label.
-.row {
-  display: grid;
-  grid-template-columns: 1.75rem auto minmax(0, 1fr);
-  grid-template-areas:
-    "index value label"
-    "index bar   bar";
-  column-gap: var(--space-4);
-  row-gap: var(--space-2);
+  gap: var(--space-1) var(--space-8);
   align-items: baseline;
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--line);
-  transition: background var(--dur-fast) var(--ease-out);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
 
-  &:last-child {
-    border-bottom: 0;
-  }
-
-  @include hover-only {
-    &:hover {
-      background: rgba(52, 211, 153, 0.03);
-    }
+  @media (min-width: 700px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
   }
 }
 
-.rowIndex {
-  grid-area: index;
-  @include mono-label;
-  font-size: max(0.625rem, var(--micro-floor));
-  font-variant-numeric: tabular-nums;
-  align-self: start;
-  padding-top: 0.45em;
+.result b {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
 }
 
-.value {
-  grid-area: value;
-  font-family: var(--font-mono);
-  font-size: clamp(1.25rem, 1.5vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-
-  .row[data-kind="delta"] & {
-    color: var(--accent);
-  }
+.project a {
+  font-weight: 700;
 }
 
-.labelCol {
-  grid-area: label;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-  min-width: 0;
-}
-
-.rowLabel {
-  font-size: var(--type-small);
-  color: var(--text-primary);
-}
-
-.rowSource {
-  @include mono-label;
-  font-size: max(0.5625rem, var(--micro-floor));
-}
-
-.bar {
-  grid-area: bar;
-  display: block;
-  position: relative;
-  height: 4px;
-  background: rgba(190, 230, 215, 0.07);
-}
-
-.fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(52, 211, 153, 0.3), var(--accent));
-  transition: width 1.1s var(--ease-out);
-
-  // End cap — the reading mark.
-  i {
-    position: absolute;
-    right: -3px;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    transform: translateY(-50%) rotate(45deg);
-    background: var(--accent);
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
-  }
-
-  .row[data-kind="delta"] & {
-    background: linear-gradient(90deg, rgba(190, 230, 215, 0.25), var(--text-primary));
-
-    i {
-      background: var(--text-primary);
-      box-shadow: 0 0 8px rgba(245, 245, 245, 0.5);
-    }
-  }
-}
-
-// ── Matrix ───────────────────────────────────────────────────────────────────
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: var(--type-small);
-
-  // Phones (2026-09-20, tools/mobile-uat.mjs): five 3rem columns left the
-  // mission column ~100px, and the name links collapsed to 16–25px wide.
-  // It scrolled sideways for a day; now (2026-09-22) the table is replaced
-  // by .stack below 640px — the same data as rows.
-  @media (max-width: 640px) {
-    display: none;
-  }
-
-  th,
-  td {
-    padding: var(--space-3) var(--space-2);
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-    vertical-align: middle;
-  }
-
-  tfoot th,
-  tfoot td {
-    border-bottom: 0;
-    border-top: 1px solid var(--line-strong);
-  }
-}
-
-.thMission {
-  @include mono-label;
-}
-
-// Column heads stand upright. Letter-spaced mono labels like CROSS-TEAM
-// were wider than the 4.25rem cells and ran into each other; a matrix
-// reads its columns vertically anyway, and this keeps the cells narrow.
-.thCol {
-  @include mono-label;
-  text-align: center !important;
-  width: 4.25rem;
-  white-space: nowrap;
-  vertical-align: bottom !important;
-  height: 7rem;
-  padding-bottom: var(--space-3) !important;
-
-  > span {
-    display: inline-block;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    line-height: 1;
-  }
-
-  @media (max-width: 560px) {
-    width: 3rem;
-  }
-}
-
-.thRow {
-  font-weight: 400;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: var(--space-3);
-  min-width: 0;
-
-  @media (max-width: 640px) {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-1);
-    min-width: 11rem;
-  }
-}
-
-.missionLink {
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-  // A finger-sized hit area without moving the text.
-  display: inline-block;
-  max-width: 100%;
-  padding-block: 0.45rem;
-  margin-block: -0.45rem;
-  vertical-align: baseline;
-  transition: color var(--dur-fast) var(--ease-out);
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent);
-    }
-  }
-}
-
-.statusTag {
-  @include mono-label;
-  font-size: max(0.5625rem, var(--micro-floor));
-
-  &[data-status="active"] {
-    color: var(--accent);
-  }
-}
-
-// Heat-map cells: an owned cell carries a faint fill as well as the mark, so
-// the shape of the ownership reads from across the room before the dots do.
-.cell {
-  text-align: center !important;
-  transition: background var(--dur-fast) var(--ease-out);
-
-  &[data-on] {
-    background: rgba(52, 211, 153, 0.07);
-    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.12);
-  }
-}
-
-.dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--line-strong);
-  transform: rotate(45deg);
-  transition:
-    background var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
-
-  &[data-on] {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
-  }
-}
-
-.totalLabel {
-  @include mono-label;
-}
-
-.total {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.totalOf {
+.source {
   color: var(--text-tertiary);
-  font-size: 0.75rem;
 }
 
-.totalBar {
-  display: block;
-  height: 3px;
-  margin-top: var(--space-2);
-  background: rgba(190, 230, 215, 0.08);
-
-  i {
-    display: block;
-    height: 100%;
-    background: var(--accent);
-    box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
+.project {
+  @media (min-width: 700px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
-// ── The matrix as rows (phones) ──────────────────────────────────────────────
-.stack {
-  display: none;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-
-  @media (max-width: 640px) {
-    display: grid;
-  }
-}
-
-.stackRow {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.stackHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.stackLink {
-  min-width: 0;
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: var(--type-small);
-  line-height: 1.3;
-  padding-block: 0.4rem;
-  margin-block: -0.4rem;
-}
-
-.stackTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.stackTag {
-  @include mono-label;
-  font-size: max(0.5625rem, var(--micro-floor));
-  padding: 0.2rem 0.5rem;
-  border: 1px solid var(--line);
-  color: var(--text-tertiary);
-  text-decoration: line-through;
-  text-decoration-color: rgba(190, 230, 215, 0.25);
-
-  &[data-on] {
-    border-color: var(--accent-line);
-    color: var(--accent);
-    text-decoration: none;
-  }
-}
-
-.stackTotals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line-strong);
-}
-
-.stackTotal {
-  @include mono-label;
+.foot {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
   color: var(--text-secondary);
-  b {
-    font-weight: 500;
-    color: var(--text-primary);
-  }
 }

@@ -31,7 +31,7 @@ export function GET() {
 
   const body = `# ${profile.name}
 
-> ${profile.title} at ${profile.currentOrg} (${profile.currentRole}), based in ${profile.location}. Looking for: ${lookingFor}. This site is a portfolio built as an interactive "Space OS"; every page is also readable as plain text.
+> ${profile.title} at ${profile.currentOrg} (${profile.currentRole}), based in ${profile.location}. Looking for: ${lookingFor}. The idea of the site: give me a problem, I'll figure out what to do next.
 
 ${profile.oneLine}
 

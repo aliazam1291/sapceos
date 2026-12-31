@@ -6,24 +6,7 @@ const InteractiveGalaxy = dynamic(
   () => import("@/components/space/InteractiveGalaxy"),
   {
     ssr: false,
-    loading: () => (
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#050505",
-          color: "#2fbf8a",
-          fontFamily: "var(--font-mono, monospace)",
-          fontSize: "0.75rem",
-          letterSpacing: "0.15em",
-        }}
-      >
-        INITIALIZING GALAXY SHADER…
-      </div>
-    ),
+    loading: () => <p style={{ padding: "var(--space-6)" }}>Loading the 3D map…</p>,
   }
 );
 

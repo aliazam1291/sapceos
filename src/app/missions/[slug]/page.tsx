@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { plainKind } from "@/content/pages";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Body,
   ButtonLink,
+  NextStep,
   PageHeader,
   Pager,
   Row,
@@ -19,11 +18,8 @@ import ListingRecord from "@/components/ListingRecord";
 import ResultValue from "@/components/ResultValue";
 import { proofLabel, proofOf } from "@/lib/success";
 import RelatedWriting from "@/components/RelatedWriting";
-import ScaleRail from "@/components/charts/ScaleRail";
-import { results as ledger } from "@/content/results";
-import MissionSignature from "@/components/MissionSignature";
 import Blueprint from "@/components/Blueprint";
-import Hologram from "@/components/Hologram";
+import Figure from "@/components/Figure";
 import { sectionSlug } from "@/lib/slug";
 import { getMission, missions } from "@/content/missions";
 import { breadcrumbJsonLd, describe, jsonLd, missionJsonLd, shareCard } from "@/lib/seo";
@@ -90,34 +86,27 @@ export default async function MissionReport({ params }: Params) {
             missionJsonLd(mission),
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "Missions", path: "/missions" },
+              { name: "Projects", path: "/missions" },
               { name: mission.title, path: `/missions/${mission.slug}` },
             ]),
           ),
         }}
       />
-      {/* The report opens the way every other page does: the object beside
-          the title. Here the object is the interface, projected. */}
       <PageHeader
-        label={`Mission Report · ${mission.org}`}
-        plain={plainKind.mission}
+        label={mission.org}
         title={mission.title}
         lede={mission.premise}
-        figure={<Hologram src={mission.cover} seed={mission.slug} tag="REPORT" alt={`${mission.title} — interface`} priority />}
+        figure={mission.cover ? <Figure src={mission.cover} alt={`${mission.title}: the interface`} priority /> : undefined}
       />
-      {/* Where this bay sits on the deck, and the two beside it. */}
       <Pager
+        unit="Project"
         index={index}
         total={missions.length}
         prev={{ href: `/missions/${prev.slug}`, title: prev.title }}
         next={{ href: `/missions/${next.slug}`, title: next.title }}
       />
-
-      {/* The manifest: everything that used to be spread down the page as a
-          meta row, an object block, a signals list and a tag row, as one HUD
-          strip — status, role, the verified numbers, the stack. */}
       <Section>
-        <dl className={ui.manifest} data-reveal>
+        <dl className={ui.manifest}>
           <div className={ui.manifestCell}>
             <dt>Status</dt>
             <dd>
@@ -165,15 +154,9 @@ export default async function MissionReport({ params }: Params) {
             </dd>
           </div>
         </dl>
-        <MissionSignature seed={mission.slug} width={640} height={90} className={ui.reportTrace} />
-
-        {/* Success data. Measured numbers are big; where nothing is measured
-            yet, the strip says so and lists what will be — a DRAFT, not a
-            guess. */}
         <section className={ui.results} aria-label="Results" data-state={mission.results?.length ? "measured" : "pending"}>
           <p className={ui.resultsLabel}>
-            <span>Results</span>
-            {/* How much of this can be checked, in the scoreboard's words (lib/success.ts). */}
+            <span className={ui.resultsTitle}>Results</span>
             <span className={ui.resultsState} data-proof={proofOf(mission)}>
               {proofLabel(mission)}
             </span>
@@ -193,7 +176,6 @@ export default async function MissionReport({ params }: Params) {
               ))}
             </dl>
           ) : null}
-          {/* The listing's own public numbers, sourced and dated. */}
           {mission.listing ? <ListingRecord listing={mission.listing} /> : null}
           {mission.measure?.length && mission.results?.length ? (
             <p className={ui.measureNote}>Next to measure</p>
@@ -201,27 +183,14 @@ export default async function MissionReport({ params }: Params) {
           {mission.measure?.length ? (
             <ul className={ui.measureList}>
               {mission.measure.map((it) => (
-                <li key={it} className={ui.measureItem}>
-                  <span className={ui.measureTick} aria-hidden="true" />
-                  {it}
-                </li>
+                <li key={it}>{it}</li>
               ))}
             </ul>
           ) : null}
           {!mission.results?.length && !mission.measure?.length ? (
-            <p className={ui.measureNote}>Shipped. No public number attached — and none invented.</p>
+            <p className={ui.measureNote}>Shipped. No public number was recorded for it.</p>
           ) : null}
-          {/* The same figures on a log axis, with the rest of the site's
-              measured numbers faint behind them: what the value means in
-              company. Renders nothing when nothing here is a quantity. */}
-          <ScaleRail
-            figures={mission.results}
-            context={ledger.filter((r) => r.kind === "scale").map((r) => r.magnitude)}
-          />
         </section>
-
-        {/* Ownership. Three columns so the split is visible: what I
-            decided, what I built, what was carried with the team. */}
         {mission.ownership ? (
           <section className={ui.ownership} aria-label="Ownership">
             {(
@@ -245,12 +214,9 @@ export default async function MissionReport({ params }: Params) {
           </section>
         ) : null}
       </Section>
-
-      {/* How it works: the modules and the product's logic, drawn. For the
-          client builds that can't be screenshotted (Blueprint.tsx). */}
       {mission.blueprint ? (
         <Section id="how-it-works" data-section="How it works">
-          <SectionHead label="How it works" title="What it does, feature by feature" />
+          <SectionHead title="How it works" />
           <Blueprint blueprint={mission.blueprint} />
         </Section>
       ) : null}
@@ -270,25 +236,18 @@ export default async function MissionReport({ params }: Params) {
       </ReportLayout>
 
       <Section>
-        {/* The handoff: every report ends with the same three doors. */}
-        <div className={ui.buttonRow} data-reveal>
+        <div className={ui.buttonRow}>
           <ButtonLink href="/contact" primary>
             Get in touch
           </ButtonLink>
           <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external>
             Résumé (PDF)
           </ButtonLink>
-          <ButtonLink href="/missions">← All missions</ButtonLink>
+          <ButtonLink href="/missions">All projects</ButtonLink>
         </div>
       </Section>
 
-      <Link href={`/missions/${next.slug}`} className={ui.next}>
-        <div className={ui.nextInner}>
-          <span className={ui.labelRule}>Next mission</span>
-          <span className={ui.nextTitle}>{next.title}</span>
-          <span className={ui.nextPremise}>{next.premise}</span>
-        </div>
-      </Link>
+      <NextStep href={`/missions/${next.slug}`} title={next.title} premise={next.premise} />
     </>
   );
 }

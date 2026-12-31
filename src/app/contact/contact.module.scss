@@ -1,0 +1,32 @@
+.layout {
+  display: grid;
+  gap: var(--space-10) var(--space-16);
+
+  @media (min-width: 860px) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.details {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+
+  dt {
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+  }
+}

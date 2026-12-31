@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Comms from "@/components/Comms";
 import Crumbs from "@/components/Crumbs";
-import FaxTerminal from "@/components/FaxTerminal";
 import RecruiterManifest from "@/components/RecruiterManifest";
-import PageForm from "@/components/space/PageForm";
 import { ButtonLink, NextStep, PageHeader, Readout, Section, SectionHead, ui } from "@/components/ui";
-import { plainName } from "@/content/pages";
 import { aiTools, lookingFor, openTo, ownedProducts, profile } from "@/content/profile";
 import { identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 import { siteUrl } from "@/lib/site";
@@ -56,7 +52,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/hire" },
   openGraph: {
     type: "profile",
-    title: "Hiring a Technical PM? The 30-second brief — Ali Azam Kazmi",
+    title: "Hiring a Technical PM? The 30-second brief · Ali Azam Kazmi",
     description,
     url: "/hire",
     // The image is this route's own card (./opengraph-image.tsx): the link a
@@ -70,29 +66,29 @@ export const metadata: Metadata = {
 // measures it. Every line a PROFILE.md fact.
 const brief = [
   {
-    claim: "Owns the product",
+    claim: "I own the product",
     evidence: [
-      `As ${profile.currentRole} at MapMyIndia he owns three products: ${ownedProducts.join(", ")}. He writes the PRDs (Mappls Shop, the Admin Platform, Driver Safety for VinFast and SM Green): problem, user stories, acceptance criteria, the edge cases nobody wants to think about.`,
-      "Outside work, Founder & CPO of DumbMoney: what it is for, what ships, and the quality bar every code passes.",
+      `As ${profile.currentRole} at MapMyIndia I own three products: ${ownedProducts.join(", ")}. I write the PRDs (Mappls Shop, the Admin Platform, Driver Safety for VinFast and SM Green): problem, user stories, acceptance criteria, the edge cases nobody wants to think about.`,
+      "Outside work I am Founder & CPO of DumbMoney: what it is for, what ships, and the quality bar every code passes.",
     ],
-    more: { label: "How he decides", href: "/decisions" },
+    more: { label: "How I decide", href: "/decisions" },
   },
   {
-    claim: "Designs the experience",
+    claim: "I design the experience",
     evidence: [
-      "User flows and wireframes come first, before a line of code: vehicle states, map behaviour, the alarm, geofence and ticket workflow were designed before they were built. Founder of Smaak.ux, a product and design studio with 10+ clients since 2023; Google UX Design certified.",
+      "User flows and wireframes come first, before a line of code: vehicle states, map behaviour, the alarm, geofence and ticket workflow were designed before they were built. I founded Smaak.ux, a product and design studio with 10+ clients since 2023, and I am Google UX Design certified.",
     ],
     more: { label: "The design work", href: "/studio" },
   },
   {
-    claim: "Builds it himself",
+    claim: "I build it",
     evidence: [
-      `Leads the React and Angular frontend on enterprise fleet platforms, and builds the Technician App in React Native. AI-native: prototypes with AI coding assistants and uses ${aiTools.join(", ")} for research. This site is the exhibit, specified and designed by him, built with Claude as the coding pair.`,
+      `I lead the React and Angular frontend on enterprise fleet platforms, and build the Technician App in React Native. I prototype with AI coding assistants and use ${aiTools.join(", ")} for research. I specified and designed this site and built it with Claude as the coding pair.`,
     ],
-    more: { label: "The lab", href: "/lab" },
+    more: { label: "My experiments", href: "/lab" },
   },
   {
-    claim: "Ships, and measures it",
+    claim: "I ship it and measure it",
     evidence: [
       "Mappls Shop replaced a manual billing process: 4× the collections, 80% less manual operations work, revenue-generating since its October 2026 launch. Mappls Intouch and Indane Yatra Mitra are live on Google Play; Vahan Shakti serves 200,000+ users.",
     ],
@@ -100,8 +96,6 @@ const brief = [
   },
 ];
 
-// The measured results, once: the readout counts them, the fax prints the
-// first three on its sheet.
 const measured = [
   { value: 200000, suffix: "+", label: "Users", note: "Vahan Shakti" },
   { value: 4, suffix: "×", label: "Collections", note: "Mappls Shop" },
@@ -118,13 +112,11 @@ const forward = `mailto:?subject=${encodeURIComponent(`Candidate: ${profile.name
 export default function HirePage() {
   return (
     <>
-      <Crumbs name="Recruiter brief" path="/hire" />
+      <Crumbs name="For recruiters" path="/hire" />
       <PageHeader
-        label="Recruiter brief"
-        plain={plainName["/hire"]}
-        title="The PM who builds the product"
-        lede={`${lookingFor}. ${openTo}. The CV is one click away; the whole case takes thirty seconds.`}
-        figure={<PageForm form="probe" label="A slowly turning wireframe probe." size={240} />}
+       
+        title="The short version, for recruiters"
+        lede={`${lookingFor}. ${openTo}. The whole case takes thirty seconds.`}
         actions={
           <>
             <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external primary>
@@ -139,29 +131,25 @@ export default function HirePage() {
           </>
         }
       />
-      <div className={ui.pageComms}>
-        <Comms at="hire" />
-      </div>
 
       <Section id="glance" data-section="At a glance">
-        <SectionHead label="01 / At a glance" title="What a first call asks" />
+        <SectionHead title="The basics" />
         <RecruiterManifest />
       </Section>
 
       <Section id="proof" data-section="Proof">
         <SectionHead
-          label="02 / Proof"
-          title="Measured, not estimated"
+          title="Measured results"
           action={<p className={ui.sectionNote}>Every number links back to a report that names its source. What was not measured says so.</p>}
         />
         <Readout label="Measured results" items={measured} />
       </Section>
 
       <Section id="case" data-section="The case">
-        <SectionHead label="03 / The case" title="Product, design, engineering, shipped" />
+        <SectionHead title="What I do" />
         <dl className={styles.list}>
           {brief.map((b) => (
-            <div key={b.claim} className={styles.row} data-reveal>
+            <div key={b.claim} className={styles.row}>
               <dt>
                 <h3 className={styles.claim}>{b.claim}</h3>
               </dt>
@@ -179,8 +167,8 @@ export default function HirePage() {
       </Section>
 
       <Section id="next" data-section="Next step">
-        <SectionHead label="04 / Next step" title="The CV, or a call" />
-        <div className={ui.buttonRow} data-reveal>
+        <SectionHead title="Next step" />
+        <div className={ui.buttonRow}>
           <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external primary>
             Résumé (PDF)
           </ButtonLink>
@@ -190,23 +178,16 @@ export default function HirePage() {
           <ButtonLink href={`mailto:${profile.email}`} external>
             {profile.email}
           </ButtonLink>
-          {/* A recruiter rarely decides alone: one click drafts the email
-              that passes this page to the hiring manager. */}
           <ButtonLink href={forward} external>
             Forward this brief
           </ButtonLink>
         </div>
-        {/* The same PDF, the fun way: swipe a pass, the relay prints it. The
-            plain button above stays first (2026-10-28 review: no résumé
-            behind a game). */}
-        <FaxTerminal sheet={{ name: profile.name, role: profile.title, place: profile.location, numbers: measured.slice(0, 3) }} />
       </Section>
 
       <NextStep
         href="/faq"
-        label="Next · Questions"
-        title="The rest of a screening call"
-        premise="Why an engineer is moving into product, what he owned, and what was measured."
+        title="Common screening questions"
+        premise="Why an engineer is moving into product, what I owned, and what was measured."
       />
     </>
   );

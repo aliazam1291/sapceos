@@ -33,7 +33,7 @@ export type CaseRow = {
 export const missionRow = (m: Mission): CaseRow => ({
   href: `/missions/${m.slug}`,
   title: m.title,
-  kind: m.group === "owned" ? "Product I own" : "Client build",
+  kind: m.group === "owned" ? "Product I own" : "Built for a client",
   meta: ["MapMyIndia", m.org.replace(/^MapMyIndia \[Gtropy\]\s*·?\s*/, "")].filter(Boolean).join(" · "),
   premise: m.premise,
   lead: headlineOf(m),
@@ -62,13 +62,10 @@ export const pieceRow = (p: Piece): CaseRow => ({
 export default function CaseStudyIndex({ rows }: { rows: CaseRow[] }) {
   return (
     <ol className={styles.list}>
-      {rows.map((r, i) => {
+      {rows.map((r) => {
         const { lead } = r;
         return (
-          <li key={r.href} className={`${styles.row} flies`} style={{ ["--lag" as string]: `${(i % 3) * 5}%` }}>
-            <span className={styles.index} aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
+          <li key={r.href} className={styles.row}>
             <div className={styles.body}>
               <p className={styles.meta}>
                 <span className={styles.kind}>{r.kind}</span>

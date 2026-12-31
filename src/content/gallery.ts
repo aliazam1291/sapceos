@@ -44,7 +44,7 @@ export const gallery: GalleryItem[] = [
   },
   {
     texture: "/studio/dome/wolf-casa-site.webp",
-    full: "/studio/wolf-casa-site.png",
+    full: "/studio/wolf-casa-site.webp",
     title: "Wolf Casa",
     kind: "Website, content & branding",
     client: "Wolf Casa",

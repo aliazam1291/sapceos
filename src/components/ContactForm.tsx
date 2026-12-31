@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { track } from "@vercel/analytics";
-import { sfx } from "@/lib/spaceSound";
 import { profile } from "@/content/profile";
+import { ui } from "./ui";
 import styles from "./ContactForm.module.scss";
 
 /*
@@ -14,7 +14,7 @@ import styles from "./ContactForm.module.scss";
  * with everything they typed already in the message, so nothing is lost.
  */
 
-const TOPICS = ["A product role", "Platform / fleet work", "DumbMoney", "Something on this site", "Other"];
+const TOPICS = ["A product role", "A design or website project", "DumbMoney", "Something on this site", "Other"];
 
 type State = "idle" | "sending" | "sent" | "fallback" | "error";
 
@@ -28,9 +28,8 @@ export default function ContactForm() {
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     setState("sending");
     setError(null);
-    sfx("click");
     const mailto = () => {
-      const subject = encodeURIComponent(`[Open channel] ${data.topic || "Message"} — ${data.name}`);
+      const subject = encodeURIComponent(`Website: ${data.topic || "Message"} — ${data.name}`);
       const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       setState("fallback");
@@ -45,7 +44,6 @@ export default function ContactForm() {
         return;
       }
       track("contact_sent", { topic: data.topic || "none" });
-      sfx("ping");
       setState("sent");
       form.reset();
     } catch {
@@ -54,19 +52,14 @@ export default function ContactForm() {
   };
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} aria-label="Send a transmission" data-reveal>
-      <div className={styles.head}>
-        <span className={styles.label}>Transmit</span>
-        <span className={styles.meta}>Replies arrive in Earth time</span>
-      </div>
-
+    <form className={styles.form} onSubmit={onSubmit} aria-label="Send a message">
       <div className={styles.grid}>
         <label className={styles.field}>
-          <span className={styles.fieldLabel}>Callsign · your name</span>
+          <span className={styles.fieldLabel}>Your name</span>
           <input name="name" type="text" required maxLength={120} autoComplete="name" className={styles.input} />
         </label>
         <label className={styles.field}>
-          <span className={styles.fieldLabel}>Return address · email</span>
+          <span className={styles.fieldLabel}>Your email</span>
           <input name="email" type="email" required maxLength={200} autoComplete="email" className={styles.input} />
         </label>
         <label className={`${styles.field} ${styles.wide}`}>
@@ -79,20 +72,19 @@ export default function ContactForm() {
         </label>
         <label className={`${styles.field} ${styles.wide}`}>
           <span className={styles.fieldLabel}>Message</span>
-          <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${styles.input} ${styles.textarea}`} placeholder="What are you hiring for, or what are you arguing about?" />
+          <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${styles.input} ${styles.textarea}`} placeholder="What are you working on?" />
         </label>
         {/* Honeypot: off screen, unlabelled to readers, filled only by bots. */}
         <input name="station" type="text" tabIndex={-1} autoComplete="off" className={styles.station} aria-hidden="true" />
       </div>
 
       <div className={styles.foot}>
-        <button type="submit" className={styles.button} disabled={state === "sending"}>
-          <span className={styles.dot} data-live={state === "sending" || undefined} aria-hidden="true" />
-          {state === "sending" ? "Transmitting…" : "Transmit"}
+        <button type="submit" className={`${ui.button} ${ui.buttonPrimary}`} disabled={state === "sending"}>
+          {state === "sending" ? "Sending…" : "Send message"}
         </button>
         <p className={styles.status} role="status" aria-live="polite">
           {state === "sent" ? "Thanks, your message is in." : null}
-          {state === "fallback" ? "The relay is offline here — your mail client has the message." : null}
+          {state === "fallback" ? "Your email app should have opened with the message ready to send." : null}
           {state === "error" ? error : null}
         </p>
       </div>

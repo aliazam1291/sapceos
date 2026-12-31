@@ -123,9 +123,9 @@ export const operatingLoop = [
 /** Smaak.ux clients, with the logos carried over from the previous site. */
 export const studioClients = [
   { name: "Atmos", work: "Brand identity", logo: "/logos/atmos.png" },
-  { name: "Mintair", work: "Investor pitch deck", logo: "/logos/mintair.svg" },
+  { name: "Mintair", work: "Investor pitch deck", logo: "/logos/mintair.svg", onDark: true },
   { name: "Ravenouxs", work: "Responsive website", logo: "/logos/ravenouxs.webp" },
-  { name: "Lean Multiverse", work: "Brand identity + web UI · 600K+ followers", logo: "/logos/leanmultiverse.svg" },
+  { name: "Lean Multiverse", work: "Brand identity + web UI · 600K+ followers", logo: "/logos/leanmultiverse.svg", onDark: true },
   { name: "Ekal", work: "Brand identity, pitch decks", logo: "/logos/ekal.png" },
   { name: "Urban Livin", work: "Product catalogues", logo: "/logos/urbanlivin.png" },
   { name: "Sorted Blinds", work: "Website · Australia", logo: "/logos/sortedblinds.png" },

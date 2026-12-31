@@ -31,7 +31,7 @@ export default function RelatedWriting({
       <p className={styles.label}>{label}</p>
       <ul className={styles.list} data-wide={wide || undefined}>
         {pieces.map((p) => {
-          const hosted = p.outlet === "Space OS";
+          const hosted = p.outlet === "This site";
           const inner = (
             <>
               <span className={styles.title}>{p.title}</span>

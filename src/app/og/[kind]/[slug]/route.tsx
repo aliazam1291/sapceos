@@ -26,10 +26,10 @@ export function generateStaticParams(): Params[] {
 function entry({ kind, slug }: Params) {
   if (kind === "missions") {
     const m = getMission(slug);
-    return m ? { label: "PRODUCT CASE STUDY", title: m.title } : null;
+    return m ? { label: "Product case study", title: m.title } : null;
   }
   const p = hostedWriting.find((w) => w.slug === slug);
-  return p ? { label: p.kind.toUpperCase(), title: p.title } : null;
+  return p ? { label: p.kind[0].toUpperCase() + p.kind.slice(1), title: p.title } : null;
 }
 
 export async function GET(_: Request, { params }: { params: Promise<Params> }) {
@@ -37,30 +37,10 @@ export async function GET(_: Request, { params }: { params: Promise<Params> }) {
   if (!card) notFound();
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "radial-gradient(ellipse at 20% 0%, #0f2a20 0%, #060606 55%)",
-          color: "#f2f5f8",
-          fontFamily: "ui-sans-serif, system-ui, sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, letterSpacing: 4, color: "#3cdd9e" }}>
-          <div style={{ width: 10, height: 10, borderRadius: 999, background: "#3cdd9e" }} />
-          {card.label}
-        </div>
-        <div style={{ display: "flex", fontSize: card.title.length > 44 ? 72 : 88, fontWeight: 600, letterSpacing: -2, lineHeight: 1.08 }}>
-          {card.title}
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid rgba(190,230,215,0.22)", paddingTop: 26, fontSize: 28 }}>
-          <span>{profile.name}</span>
-          <span style={{ color: "#8e9aa8" }}>Product manager portfolio</span>
-        </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#ffd60a", color: "#171612" }}>
+        <div style={{ fontSize: 30 }}>{card.label}</div>
+        <div style={{ fontSize: card.title.length > 44 ? 72 : 88, letterSpacing: -3, lineHeight: 1.06 }}>{card.title}</div>
+        <div style={{ fontSize: 30 }}>{profile.name}</div>
       </div>
     ),
     { width: 1200, height: 630 },

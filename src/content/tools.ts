@@ -159,7 +159,7 @@ description: "Writes release notes from merged pull requests. Use when the user 
     slug: "claude-mcp-config-generator",
     group: "claude",
     name: "MCP config generator",
-    title: "Claude MCP Config Generator — Free .mcp.json Builder for Claude Code",
+    title: "Claude MCP Config Generator — Free .mcp.json Builder",
     h1: "Build a valid .mcp.json without hand-editing JSON.",
     description:
       "Free MCP config generator for Claude Code: add local or remote MCP servers, their arguments and environment variable names, and copy a valid .mcp.json.",
@@ -261,7 +261,7 @@ description: "Writes release notes from merged pull requests. Use when the user 
     slug: "user-story-generator",
     group: "product",
     name: "User story generator",
-    title: "User Story Generator — Free User Story and Acceptance Criteria Template",
+    title: "User Story Generator — Free, with Acceptance Criteria",
     h1: "Write a user story with acceptance criteria a tester can check.",
     description:
       "Free user story generator: fill in the user, the goal and the reason, add Given/When/Then criteria, and copy a story ready for Jira or Linear.",

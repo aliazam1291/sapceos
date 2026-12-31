@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { sectionSlug as slug } from "@/lib/slug";
-import { scrollToId } from "@/lib/lenis";
 import styles from "./ReportNav.module.scss";
 
 export function ReportLayout({ children }: { children: React.ReactNode }) {
@@ -35,15 +34,9 @@ export default function ReportNav({ labels }: { labels: string[] }) {
   return (
     <nav className={styles.nav} aria-label="Report sections">
       {labels.map((label) => (
-        <button
-          key={label}
-          type="button"
-          className={`${styles.item} ${active === label ? styles.itemActive : ""}`}
-          aria-current={active === label ? "true" : undefined}
-          onClick={() => scrollToId(slug(label))}
-        >
+        <a key={label} href={`#${slug(label)}`} className={styles.item} aria-current={active === label ? "true" : undefined}>
           {label}
-        </button>
+        </a>
       ))}
     </nav>
   );

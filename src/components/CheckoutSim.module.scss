@@ -3,7 +3,6 @@
 /* The working cart: controls (a panel of text), the phone (an instrument),
    the chart (an instrument). Amber is a charge, emerald the user's side. */
 
-$amber: #e8a34a;
 
 .sim {
   display: grid;
@@ -36,10 +35,7 @@ $amber: #e8a34a;
   background: transparent;
   border: 0;
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: max(0.6875rem, var(--micro-floor));
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--type-micro);
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 
@@ -67,7 +63,7 @@ $amber: #e8a34a;
 }
 
 .shelfName { color: var(--text-primary); }
-.shelfPrice { font-family: var(--font-mono); color: var(--text-secondary); }
+.shelfPrice { color: var(--text-secondary); }
 
 .stepper {
   display: inline-grid;
@@ -90,7 +86,7 @@ $amber: #e8a34a;
     &:focus-visible { outline: 1px solid var(--accent); outline-offset: -3px; }
   }
 
-  output { font-family: var(--font-mono); color: var(--text-primary); }
+  output { color: var(--text-primary); }
 }
 
 .toggle {
@@ -123,8 +119,8 @@ $amber: #e8a34a;
     transition: transform 0.2s, background-color 0.2s;
   }
 
-  input:checked + & { border-color: rgba(232, 163, 74, 0.6); }
-  input:checked + &::after { transform: translateX(1.1rem); background: $amber; }
+  input:checked + & { border-color: var(--line-strong); }
+  input:checked + &::after { transform: translateX(1.1rem); background: var(--ink); }
   input:focus-visible + & { outline: 1px solid var(--accent); outline-offset: 2px; }
 }
 
@@ -134,7 +130,6 @@ $amber: #e8a34a;
   align-self: start;
   padding: var(--space-6) var(--space-4) var(--space-4);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
   background: var(--bg-primary);
   transition: border-color 0.3s;
 
@@ -146,7 +141,6 @@ $amber: #e8a34a;
     width: 2.4rem;
     height: 3px;
     transform: translateX(-50%);
-    border-radius: 2px;
     background: var(--line-strong);
   }
 
@@ -155,10 +149,7 @@ $amber: #e8a34a;
 
 .screenName {
   margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: max(0.6875rem, var(--micro-floor));
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: var(--type-micro);
   color: var(--text-secondary);
 }
 
@@ -174,49 +165,35 @@ $amber: #e8a34a;
   font-size: var(--type-small);
   line-height: 1.4;
 
-  &[data-tone="fee"] .rowValue { color: $amber; }
+  &[data-tone="fee"] .rowValue { color: var(--ink); }
 
   &[data-kind="total"] {
     margin-top: var(--space-1);
     padding-top: var(--space-3);
     border-top-color: var(--line-strong);
-    .rowLabel, .rowValue { color: var(--text-primary); font-weight: 500; }
+    .rowLabel, .rowValue { color: var(--text-primary); font-weight: 700; }
     .rowValue { font-size: var(--type-body); }
   }
 
   &[data-kind="banner"] {
     margin-bottom: var(--space-3);
     padding: var(--space-2) var(--space-3);
-    border: 1px dashed rgba(232, 163, 74, 0.5);
+    border: 1px dashed var(--line-strong);
   }
 
-  /* Today's fees arrive on the bill: they land one after another. */
-  &[data-reveal-fee] {
-    animation: fee-in 0.45s both;
-    @for $i from 1 through 5 {
-      &:nth-child(#{$i + 2}) { animation-delay: #{$i * 0.12}s; }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &[data-reveal-fee] { animation: none; }
-  }
 }
 
-@keyframes fee-in {
-  from { opacity: 0; transform: translateY(-6px); }
-}
 
 .rowLabel { display: grid; gap: 0.15rem; color: var(--text-secondary); min-width: 0; }
-.rowNote { font-size: max(0.75rem, var(--micro-floor)); color: var(--text-tertiary); }
-.rowValue { font-family: var(--font-mono); color: var(--text-secondary); white-space: nowrap; }
+.rowNote { font-size: var(--type-micro); color: var(--text-tertiary); }
+.rowValue { color: var(--text-secondary); white-space: nowrap; }
 
 .meter {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-2) 0 var(--space-3);
   border-top: 1px solid var(--line);
-  font-size: max(0.8125rem, var(--micro-floor));
+  font-size: var(--type-micro);
   color: var(--accent);
 }
 
@@ -228,7 +205,7 @@ $amber: #e8a34a;
   span {
     display: block;
     height: 100%;
-    background: var(--accent);
+    background: var(--signal);
     transform-origin: left;
     transition: transform 0.4s ease;
   }
@@ -244,10 +221,7 @@ $amber: #e8a34a;
   background: transparent;
   border: 1px solid var(--line-strong);
   color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: max(0.6875rem, var(--micro-floor));
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--type-micro);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 
@@ -260,12 +234,10 @@ $amber: #e8a34a;
 .surprise {
   margin: var(--space-3) 0 0;
   padding: var(--space-2) var(--space-3);
-  border-left: 2px solid $amber;
+  border-left: 2px solid var(--ink);
   font-size: var(--type-small);
-  color: $amber;
-  animation: fee-in 0.45s 0.6s both;
+  color: var(--ink);
 
-  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
 .back {
@@ -304,8 +276,7 @@ $amber: #e8a34a;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: max(0.6875rem, var(--micro-floor));
+  font-size: var(--type-micro);
   color: var(--text-tertiary);
 
   > span { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
@@ -314,8 +285,8 @@ $amber: #e8a34a;
     display: inline-block;
     width: 0.7rem;
     height: 0.7rem;
-    &[data-k="today"] { background: rgba(232, 163, 74, 0.55); }
-    &[data-k="redesign"] { background: var(--accent); }
+    &[data-k="today"] { background: var(--line-strong); }
+    &[data-k="redesign"] { background: var(--signal); }
     &[data-k="pay"] { height: 0; border-top: 1px dashed var(--text-secondary); }
   }
 }
@@ -364,8 +335,8 @@ $amber: #e8a34a;
   transform: scaleY(var(--h));
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  [data-k="today"] > & { background: rgba(232, 163, 74, 0.55); }
-  [data-k="redesign"] > & { background: var(--accent); }
+  [data-k="today"] > & { background: var(--line-strong); }
+  [data-k="redesign"] > & { background: var(--signal); }
 }
 
 .barValue {
@@ -375,20 +346,16 @@ $amber: #e8a34a;
   transform: translateX(-50%);
   display: grid;
   justify-items: center;
-  font-family: var(--font-mono);
-  font-size: max(0.6875rem, var(--micro-floor));
+  font-size: var(--type-micro);
   color: var(--text-secondary);
   white-space: nowrap;
   transition: bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.barGap { color: $amber; }
+.barGap { color: var(--ink); }
 
 .barLabel {
-  font-family: var(--font-mono);
-  font-size: max(0.6875rem, var(--micro-floor));
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--type-micro);
   color: var(--text-tertiary);
   text-align: center;
 }

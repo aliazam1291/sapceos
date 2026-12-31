@@ -1,436 +1,53 @@
-@use "../../styles/tokens.scss" as *;
-
-/*
- * Smaak.ux (2026-09-28). Ali: "for the smaak section we need better UI with
- * our space theme."
- *
- * This route used to define its own blue palette and its own hero. Both are
- * gone: the masthead is the site's `PageHeader` like every other page, and
- * every colour here is an ordinary token, so the studio reads as a room of
- * Space OS rather than a different website wearing its nav. What is left in
- * this file is layout — the status readout, the client bays and roster, the
- * loose ends — plus the one place the accent is allowed to do work.
- *
- * Panels and hairlines, no cards: the client list is text content, and text
- * content gets rows (CLAUDE.md, "panels are for text-only content").
- */
-.smaak {
-  position: relative;
-}
-
-.sub {
-  margin: 0 0 var(--space-8);
-  font-size: var(--type-small);
-  line-height: 1.65;
-  color: var(--text-secondary);
-  max-width: 58ch;
-}
-
-// The studio's vital signs under the intro — the same readout /studio opens
-// its client section with, so the band under the buttons is an instrument
-// rather than a screen of air.
-.status {
-  margin-top: var(--space-10);
-
-  > dl {
-    margin-bottom: 0;
-  }
-}
-
-/* ── Clients ──────────────────────────────────────────────────────────── */
-
-// The clients with work on file, as projector bays: the hangar's floor
-// (hologram on top, the brief beneath, a hairline under it), never a card.
-.featured {
-  list-style: none;
-  margin: 0 0 var(--space-12);
-  padding: 0;
+.services {
   display: grid;
-  gap: var(--space-10) var(--space-8);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-}
-
-.bay {
-  // The .flies placeholder is a minimum: measured after the build so a bay
-  // can only grow when it renders (tools/reserve-uat.mjs).
-  contain-intrinsic-size: none auto 520px;
-  display: grid;
-  align-content: start;
-  gap: var(--space-5);
-  min-width: 0;
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.bayBody {
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-}
-
-.bayHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  width: 100%;
-}
-
-.bayName {
-  margin: 0;
-  font-size: var(--type-medium);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-}
-
-// The rest of the list: two columns of hairline rows on a desktop, so seven
-// clients with a mark and a line each take four rows, not seven.
-.rosterLabel {
-  @include mono-label;
-  margin: 0 0 var(--space-3);
-  color: var(--text-tertiary);
-}
-
-.roster {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  column-gap: var(--space-8);
-  border-top: 1px solid var(--line-strong);
-}
-
-.client {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
-  align-items: start;
-  padding: var(--space-5) 0;
-  border-bottom: 1px solid var(--line);
-
-  @include hover-only {
-    &:hover .clientLogo img {
-      filter: none;
-      opacity: 1;
-    }
-  }
-}
-
-.clientIndex {
-  @include mono-label;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.35rem;
-}
-
-.clientBody {
-  display: grid;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-.clientHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-// Marks at rest in the page's own light, the way ClientGrid shows them on
-// /about; a client's colours come up only on the row being read. In full
-// colour they were the loudest things on the page — a purple M, an orange
-// knot — louder than the one accent a screen is allowed (2026-09-30).
-.clientLogo {
-  display: inline-flex;
-  align-items: center;
-
-  img {
-    height: 22px;
-    width: auto;
-    filter: grayscale(1) brightness(1.6);
-    opacity: 0.7;
-    transition:
-      filter var(--dur-base) var(--ease-out),
-      opacity var(--dur-base) var(--ease-out);
-  }
-}
-
-.clientName {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.clientLink {
-  color: inherit;
-  text-decoration: none;
-
-  @include hover-only {
-    &:hover {
-      color: var(--accent);
-    }
-  }
-}
-
-.clientBrief {
-  margin: 0;
-  font-size: var(--type-small);
-  line-height: 1.6;
-  color: var(--text-secondary);
-  max-width: 56ch;
-}
-
-.clientNote {
-  margin: 0;
-  font-size: var(--type-small);
-  color: var(--text-tertiary);
-}
-
-.clientMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
-}
-
-.kind,
-.industry {
-  @include mono-label;
-  font-size: max(0.5625rem, var(--micro-floor));
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--line);
-  white-space: nowrap;
-  color: var(--text-tertiary);
-
-  // 'Interiors · premium home furnishing' does not fit a 320px phone on one
-  // line, and nowrap pushed it 56px past the edge (tools/mobile-uat.mjs).
-  @media (max-width: 560px) {
-    white-space: normal;
-    max-width: 100%;
-    line-height: 1.4;
-  }
-}
-
-// The sector is the one lit thing in a client row — it is what a visitor
-// scanning for "has he worked in my industry" is actually looking for.
-.industry {
-  border-color: var(--accent-line);
-  color: var(--accent);
-}
-
-/* ── Services ─────────────────────────────────────────────────────────── */
-// The counts are the Bars instrument (components/Bars) now; only the line
-// under it lives here.
-
-.sectors {
-  margin: var(--space-6) 0 0;
-  font-size: var(--type-small);
-  line-height: 1.6;
-  color: var(--text-tertiary);
-  max-width: 62ch;
-}
-
-/* ── Loose ends ───────────────────────────────────────────────────────── */
-
-.also {
-  list-style: none;
-  margin: 0 0 var(--space-8);
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.alsoLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--line);
-  font-size: var(--type-small);
-  color: var(--text-secondary);
-  text-decoration: none;
-
-  @include hover-only {
-    &:hover {
-      border-color: var(--accent-line);
-      color: var(--accent);
-    }
-  }
-}
-
-/* ── Services (2026-12-14) ────────────────────────────────────────────── */
-// Ali: "in nice graphics". A grid of real work, one tile per service. The
-// picture is the proof, so it gets most of the tile; the words sit under it.
-.serviceGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4, 1rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-10) var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 
-  @media (max-width: 1100px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  h3 {
+    margin-top: var(--space-3);
+    font-size: 1.1875rem;
   }
 
-  @media (max-width: 560px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.service {
-  @include panel(18px);
-  min-width: 0;
-}
-
-.serviceLink {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
-}
-
-.serviceArt {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(120% 90% at 30% 0%, var(--accent-dim), transparent 60%),
-    rgba(255, 255, 255, 0.015);
-
-  img {
-    object-fit: cover;
-    filter: saturate(0.85) brightness(0.9);
-    transform: scale(1.02);
-    transition:
-      transform 600ms var(--ease-out),
-      filter 600ms var(--ease-out);
-  }
-
-  // A scan line over the picture, the site's hologram language, kept faint
-  // so the real colours of the work still read.
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0 3px,
-      rgba(0, 0, 0, 0.12) 3px 4px
-    );
-    mix-blend-mode: multiply;
-    transition: opacity 400ms var(--ease-out);
-  }
-}
-
-@include hover-only {
-  .serviceLink:hover .serviceArt img {
-    transform: scale(1.07);
-    filter: saturate(1.05) brightness(1);
-  }
-
-  .serviceLink:hover .serviceArt::after {
-    opacity: 0;
-  }
-
-  .serviceLink:hover .serviceCta {
-    color: var(--accent);
-    gap: 0.6em;
-  }
-}
-
-.serviceIndex {
-  @include mono-label;
-  position: absolute;
-  top: 0.6rem;
-  left: 0.7rem;
-  z-index: 1;
-  font-size: max(0.5625rem, var(--micro-floor, 0.5625rem));
-  padding: 0.2rem 0.45rem;
-  color: var(--accent);
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid var(--accent-line);
-}
-
-.serviceBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: var(--space-4, 1rem) var(--space-4, 1rem) var(--space-5, 1.25rem);
-  flex: 1;
-}
-
-.serviceName {
-  font-size: var(--type-medium);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.serviceLine {
-  font-size: var(--type-small);
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.serviceCta {
-  @include mono-label;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  margin-top: auto;
-  padding-top: 0.6rem;
-  color: var(--text-tertiary);
-  transition:
-    color 200ms var(--ease-out),
-    gap 200ms var(--ease-out);
-}
-
-.codeGlyph {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  font-family: var(--font-mono);
-  max-width: 100%;
-  padding: 0 var(--space-4);
-  font-size: clamp(0.75rem, 1vw, 0.95rem);
-  white-space: pre;
-  color: var(--accent);
-  text-shadow: 0 0 18px var(--accent-line);
-
-  span:nth-child(2),
-  span:nth-child(3) {
+  p {
     color: var(--text-secondary);
   }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    font-weight: 700;
+  }
 }
 
-.teeGlyph {
-  width: 52%;
-  height: auto;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 10px var(--accent-line));
+// Code and T-shirts have no picture on file; a borrowed one would mislead.
+.plain {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 16 / 10;
+  padding: var(--space-4);
+  background: var(--signal);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-8);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    font-weight: 700;
+  }
 }
