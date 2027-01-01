@@ -18,12 +18,13 @@
   max-width: 42rem;
   max-height: 100%;
   overflow: hidden;
-  background: #fff;
+  background: var(--bg-secondary);
 }
 
 .head {
   display: flex;
   background: var(--signal);
+    color: var(--on-signal);
 }
 
 .input {

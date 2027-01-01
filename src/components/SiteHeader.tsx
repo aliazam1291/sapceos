@@ -7,7 +7,8 @@ import styles from "./SiteHeader.module.scss";
 const items = [
   { href: "/missions", label: "Work" },
   { href: "/studio", label: "Design", wide: true },
-  { href: "/mission-history", label: "Experience" },
+  { href: "/tools", label: "Free tools" },
+  { href: "/mission-history", label: "Experience", wide: true },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About", wide: true },
   { href: "/contact", label: "Contact" },

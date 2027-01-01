@@ -13,7 +13,7 @@
  * Facts in the answers are about the file formats and formulas themselves,
  * never about results Ali has had with them.
  */
-export type ToolGroup = "claude" | "product";
+export type ToolGroup = "product" | "design" | "claude";
 
 export type ToolFaq = { q: string; a: string[] };
 
@@ -38,6 +38,7 @@ export type Tool = {
 export const toolGroupLabel: Record<ToolGroup, string> = {
   claude: "Claude and Claude Code",
   product: "Product management",
+  design: "Design",
 };
 
 export const tools: Tool[] = [
@@ -350,6 +351,121 @@ Points estimate  36`,
       },
     ],
     keywords: ["sprint capacity calculator", "scrum capacity planning", "team capacity planner", "focus factor"],
+  },
+  {
+    slug: "impact-effort-matrix",
+    group: "product",
+    name: "Impact effort matrix",
+    title: "Impact Effort Matrix — Free Drag-and-Drop Priority Tool",
+    h1: "Turn a messy list into an order you can defend.",
+    description:
+      "Free impact effort matrix: paste a messy list, drag each idea onto the board, and get a ranked list of what to do first, plan, fill in or drop.",
+    intro:
+      "Paste every idea you have, then drag each one to where it belongs: how much it would change, against how much work it is. The list beside the board keeps itself in order, and you can copy it out.",
+    example: {
+      title: "Five ideas from one meeting",
+      input: [
+        "Fix the sign-up error: high impact, little effort",
+        "One-tap checkout: high impact, more effort",
+        "Weekly email: some impact, little effort",
+        "New logo: little impact, more effort",
+      ],
+      output: `1. Fix the sign-up error   Do first
+2. One-tap checkout        Plan it
+3. Weekly email            Fill-in
+4. New logo                Drop it`,
+    },
+    faqs: [
+      { q: "What is an impact effort matrix?", a: ["A two-by-two board. Ideas go higher the more they would change and further right the more work they take, which splits them into four groups: do first, plan, fill in and drop."] },
+      { q: "How is the order worked out?", a: ["The four groups come first, in that order. Inside a group, ideas with the biggest gap between impact and effort go to the top."] },
+      { q: "When should I use RICE instead?", a: ["When you have real numbers for how many people each idea reaches. This board is faster and better for a first pass with a team; RICE is better for a close call."] },
+      { q: "Is my list saved or sent anywhere?", a: ["No. It stays in your browser and is gone when you close the page, so copy the result first."] },
+    ],
+    keywords: ["impact effort matrix", "priority matrix tool", "prioritization matrix template", "2x2 matrix generator"],
+  },
+  {
+    slug: "prd-generator",
+    group: "product",
+    name: "PRD generator",
+    title: "PRD Generator — Free Product Requirements Template",
+    h1: "Write a one-page PRD that people will finish reading.",
+    description:
+      "Free PRD generator: answer nine short questions and copy a one-page product requirements document in Markdown, with edge cases and open questions.",
+    intro:
+      "A good requirements document is short and says what is not being built. Answer the questions on the left and copy the page on the right into your own tool.",
+    example: {
+      title: "Saved searches, on one page",
+      input: [
+        "Problem: people rebuild the same filters every morning",
+        "Measure: share of daily users who open a saved search in a week",
+        "Must have: save, open in one tap, rename and delete",
+        "Not this time: sharing and email alerts",
+      ],
+      output: `## Success
+- Measure: share of daily users who open a saved search
+- Today: not measured yet
+
+## Out of scope
+- Sharing a search with a teammate
+- Email alerts`,
+    },
+    faqs: [
+      { q: "What should a PRD include?", a: ["The problem, who has it, how you will know it worked, what must be built, what could go wrong, what is out of scope, and what is still undecided."] },
+      { q: "How long should a PRD be?", a: ["One page for most features. If it runs longer, the scope is probably two features."] },
+      { q: "Does this use AI to write the document?", a: ["No. It arranges your answers into a clear structure. The thinking stays yours, and nothing you type leaves the page."] },
+      { q: "Should I write the PRD before the prototype?", a: ["Often a quick prototype first makes the document shorter, because the questions it answers no longer need describing."] },
+    ],
+    keywords: ["PRD generator", "PRD template", "product requirements document template", "one page PRD"],
+  },
+  {
+    slug: "color-contrast-checker",
+    group: "design",
+    name: "Colour contrast checker",
+    title: "Color Contrast Checker — Free WCAG AA and AAA Test",
+    h1: "Check if people can read your colours, and fix them if not.",
+    description:
+      "Free color contrast checker: enter two hex colours to see the WCAG ratio, what passes AA and AAA, and the closest text shade that does pass.",
+    intro:
+      "Enter a text colour and a background. You get the contrast ratio, which accessibility levels it meets, and, when it fails, the closest shade that passes.",
+    example: {
+      title: "Mid grey on white",
+      input: ["Text: #8a8a8a", "Background: #ffffff"],
+      output: `3.45:1
+Body text (AA): fail, needs 4.5:1
+Large text (AA): pass, needs 3:1`,
+    },
+    faqs: [
+      { q: "What contrast ratio do I need?", a: ["For WCAG AA, 4.5:1 for body text and 3:1 for large text, icons and the borders of controls. AAA asks for 7:1 for body text."] },
+      { q: "What counts as large text?", a: ["About 24 pixels and up, or about 19 pixels and up when it is bold."] },
+      { q: "How is the ratio calculated?", a: ["From the relative luminance of each colour, using the WCAG 2 formula. It runs from 1:1, the same colour, to 21:1, black on white."] },
+      { q: "Why is 4.49 a fail?", a: ["The standard does not allow rounding up, so this tool rounds down."] },
+    ],
+    keywords: ["color contrast checker", "WCAG contrast checker", "accessible colours", "contrast ratio calculator"],
+  },
+  {
+    slug: "meeting-cost-calculator",
+    group: "product",
+    name: "Meeting cost calculator",
+    title: "Meeting Cost Calculator — Free, with a Live Meter",
+    h1: "See what that meeting really costs.",
+    description:
+      "Free meeting cost calculator: enter people, pay and minutes to see the cost of one meeting and a year of them, or run a live meter while it happens.",
+    intro:
+      "Enter how many people are in the room, what they earn on average and how long it takes. Start the live meter if you want to watch it add up.",
+    example: {
+      title: "A weekly hour for eight people",
+      input: ["8 people at $80,000 a year on average", "60 minutes, 50 times a year"],
+      output: `One meeting:     $320
+A year of them:  $16,000
+Time:            400 working hours`,
+    },
+    faqs: [
+      { q: "How is the cost of a meeting calculated?", a: ["People × average yearly pay ÷ 2,000 working hours × the length in hours. It counts pay only."] },
+      { q: "Why 2,000 hours?", a: ["It is 50 weeks of 40 hours, a common round number for a full-time year."] },
+      { q: "Does an expensive meeting mean a bad one?", a: ["No. A meeting that settles a decision can be worth far more than it costs. The number is for the recurring ones nobody remembers starting."] },
+      { q: "Is the pay I enter stored?", a: ["No. The sum is done in your browser and nothing is sent or saved."] },
+    ],
+    keywords: ["meeting cost calculator", "cost of meetings", "meeting timer cost", "meeting cost clock"],
   },
 ];
 

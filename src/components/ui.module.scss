@@ -17,9 +17,9 @@
 .sectionTitle {
   max-width: 24ch;
   font-size: var(--type-large);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
 .sectionNote {
@@ -60,7 +60,7 @@
   gap: var(--space-8) clamp(var(--space-8), 5vw, var(--space-20));
   align-items: center;
   padding: clamp(var(--space-6), 4vw, var(--space-16)) var(--band-pad) clamp(var(--space-8), 5vw, var(--space-16));
-  background: var(--signal);
+  background: var(--bg-primary);
   color: var(--ink);
 
   @media (min-width: 820px) {
@@ -84,9 +84,9 @@
 .pageTitle {
   max-width: 20ch;
   font-size: var(--type-title);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   overflow-wrap: break-word;
 }
 
@@ -113,18 +113,18 @@
   @include hover-only {
     &:hover {
       background: var(--ink);
-      color: #fff;
+      color: var(--bg-primary);
     }
   }
 }
 
 .buttonPrimary {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg-primary);
 
   @include hover-only {
     &:hover {
-      background: #fff;
+      background: var(--bg-secondary);
       color: var(--ink);
     }
   }
@@ -249,6 +249,7 @@
   border: 2px solid var(--ink);
   border-radius: 50%;
   background: var(--signal);
+    color: var(--on-signal);
 }
 
 .statusIdle .dot {
@@ -411,7 +412,7 @@
   margin-top: var(--space-section);
   padding: clamp(var(--space-8), 5vw, var(--space-16)) var(--band-pad);
   background: var(--signal);
-  color: var(--ink);
+  color: var(--on-signal);
   text-decoration: none;
 
   @include hover-only {
@@ -425,9 +426,9 @@
 .nextTitle {
   max-width: 24ch;
   font-size: var(--type-large);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -596,8 +597,9 @@
 // ── Footer ─────────────────────────────────────────────────────
 
 .footer {
-  background: var(--ink);
-  color: #fff;
+  border-top: 1px solid var(--line);
+  background: var(--bg-primary);
+  color: var(--ink);
 }
 
 .footerInner {
@@ -629,13 +631,13 @@
   align-items: center;
   gap: 0.35em;
   min-height: 36px;
-  color: #dedacb;
+  color: var(--text-secondary);
   font-size: 0.9375rem;
   text-decoration: none;
 
   @include hover-only {
     &:hover {
-      color: #fff;
+      color: var(--accent);
       text-decoration: underline;
     }
   }

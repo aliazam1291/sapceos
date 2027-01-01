@@ -24,7 +24,7 @@ export default function Output({ label, text, children }: { label: string; text:
         </button>
       </div>
       {children}
-      <pre className={styles.pre} aria-live="polite">
+      <pre className={styles.pre} aria-live="polite" tabIndex={0}>
         {text}
       </pre>
     </div>

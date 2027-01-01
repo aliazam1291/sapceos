@@ -1,13 +1,13 @@
 {
   "name": "Ali Azam Kazmi — Product Manager",
   "short_name": "Ali Kazmi",
-  "description": "Ali Azam Kazmi — product manager portfolio. Give me a problem. I'll figure out what to do next.",
+  "description": "Ali Azam Kazmi — product manager portfolio. Bring me the mess. I'll sort it out.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffd60a",
-  "theme_color": "#ffd60a",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "/icons/app-192.png",

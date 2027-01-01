@@ -5,14 +5,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import * as THREE from "three";
 import { quietGL } from "@/lib/gl";
 import { decidePerfLevel } from "@/lib/perf";
-import { Box, Cut, roundedShape, Studio, Warm } from "./parts";
+import { Box, Cut, roundedShape, Pace, Studio, Warm } from "./parts";
 
 /** How lively an object is: 0 left alone, 1 pointed at. */
-type Act = RefObject<number>;
-const gloss = (color: string, roughness = 0.2, metalness = 0) => <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} />;
+export type Act = RefObject<number>;
+export const gloss = (color: string, roughness = 0.2, metalness = 0) => <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} />;
 
 /** A shop where you pay for yourself: the card taps the counter. */
-function Shop({ act }: { act: Act }) {
+export function Shop({ act }: { act: Act }) {
   const card = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     const a = act.current;
@@ -44,7 +44,7 @@ function Shop({ act }: { act: Act }) {
 }
 
 /** Filter and replay on one screen: the bars play back. */
-function Answers({ act }: { act: Act }) {
+export function Answers({ act }: { act: Act }) {
   const bars = useRef<(THREE.Mesh | null)[]>([]);
   useFrame(({ clock }) => {
     bars.current.forEach((b, i) => {
@@ -92,7 +92,7 @@ function Answers({ act }: { act: Act }) {
 }
 
 /** Each role sees its own part: the lock opens for you. */
-function Roles({ act }: { act: Act }) {
+export function Roles({ act }: { act: Act }) {
   const shackle = useRef<THREE.Group>(null);
   useFrame(() => {
     shackle.current!.position.y = 0.2 + act.current * 0.34;
@@ -297,6 +297,7 @@ export default function CardObjects({ host, live, onReady, onLost }: { host: Ref
         <Slot key={i} index={i} host={host} />
       ))}
       <Started onReady={onReady} />
+      <Pace />
       <Warm onWarm={onWarm} />
     </Canvas>
   );

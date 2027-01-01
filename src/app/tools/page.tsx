@@ -15,15 +15,15 @@ import styles from "./pages.module.scss";
  */
 
 const description =
-  "Free tools: a CLAUDE.md generator, a Claude skill generator, an MCP config builder, 72 open-source Claude skills, and RICE, user story and sprint planners.";
+  "Free tools: an impact effort matrix, PRD generator, colour contrast checker, meeting cost and RICE calculators, and Claude Code generators. No sign-up.";
 
 export const metadata: Metadata = withOpenGraph({
-  title: { absolute: "Free Claude Code and Product Management Tools · Ali Azam Kazmi" },
+  title: { absolute: "Free Product Management, Design and Claude Code Tools" },
   description,
   alternates: { canonical: "/tools" },
 });
 
-const GROUPS: ToolGroup[] = ["claude", "product"];
+const GROUPS: ToolGroup[] = ["product", "design", "claude"];
 
 export default function ToolsPage() {
   return (
@@ -50,8 +50,8 @@ export default function ToolsPage() {
         }}
       />
       <PageHeader
-        title="Free tools for Claude Code and product work"
-        lede="Small tools I wanted while building with Claude and planning sprints. Each one runs in your browser, needs no sign-up and sends nothing anywhere."
+        title="Free tools for sorting out a mess"
+        lede="Small tools for planning, design and building with Claude. Each one runs in your browser, needs no sign-up and sends nothing anywhere."
       />
 
       {GROUPS.map((g) => (

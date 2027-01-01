@@ -206,6 +206,7 @@
     display: block;
     height: 100%;
     background: var(--signal);
+    color: var(--on-signal);
     transform-origin: left;
     transition: transform 0.4s ease;
   }
@@ -286,7 +287,8 @@
     width: 0.7rem;
     height: 0.7rem;
     &[data-k="today"] { background: var(--line-strong); }
-    &[data-k="redesign"] { background: var(--signal); }
+    &[data-k="redesign"] { background: var(--signal);
+    color: var(--on-signal); }
     &[data-k="pay"] { height: 0; border-top: 1px dashed var(--text-secondary); }
   }
 }
@@ -336,7 +338,8 @@
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   [data-k="today"] > & { background: var(--line-strong); }
-  [data-k="redesign"] > & { background: var(--signal); }
+  [data-k="redesign"] > & { background: var(--signal);
+    color: var(--on-signal); }
 }
 
 .barValue {

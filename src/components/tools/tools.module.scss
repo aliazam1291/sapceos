@@ -108,7 +108,7 @@
 
   @include hover-only {
     &:hover {
-      color: var(--ink);
+      color: var(--on-signal);
       background: var(--signal);
     }
   }

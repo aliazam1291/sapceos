@@ -68,7 +68,7 @@ p {
 
 ::selection {
   background: var(--signal);
-  color: var(--ink);
+  color: var(--on-signal);
 }
 
 @media (prefers-reduced-motion: reduce) {

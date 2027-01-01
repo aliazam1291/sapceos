@@ -1,0 +1,49 @@
+@use "../../styles/tokens.scss" as *;
+
+// The restored pieces were drawn for the first version of the site; these
+// are the few names they still read.
+.play {
+  --font-mono: var(--font-code);
+  --micro-floor: 0.8125rem;
+  --dur-base: 260ms;
+}
+
+.hole {
+  position: relative;
+}
+
+.holeText {
+  position: absolute;
+  inset: auto auto var(--space-8) var(--shell-pad);
+  max-width: 34ch;
+  pointer-events: none;
+}
+
+.title {
+  font-size: var(--type-title);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.text {
+  max-width: 44ch;
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+}
+
+.pair {
+  @include shell;
+  display: grid;
+  gap: var(--space-10) var(--space-20);
+  align-items: center;
+  padding-block: var(--space-section);
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.row {
+  @include shell;
+  padding-block: var(--space-section);
+}

@@ -15,19 +15,20 @@
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 2px solid var(--ink);
-  background: #fff;
+  background: var(--bg-secondary);
   font-weight: 500;
   cursor: pointer;
 
   @include hover-only {
     &:hover:not([aria-pressed="true"]) {
       background: var(--signal);
+    color: var(--on-signal);
     }
   }
 
   &[aria-pressed="true"] {
     background: var(--ink);
-    color: #fff;
+    color: var(--bg-primary);
   }
 }
 

@@ -5,7 +5,8 @@
   align-items: center;
   gap: 0 clamp(var(--space-4), 2.2vw, var(--space-8));
   padding: var(--space-3) var(--band-pad);
-  background: var(--signal);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--line);
 }
 
 .name {
@@ -48,7 +49,7 @@
 
 .search {
   padding: 0 var(--space-4);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line-strong);
   background: none;
   font-weight: 500;
   cursor: pointer;

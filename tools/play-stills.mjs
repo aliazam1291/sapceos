@@ -23,7 +23,7 @@ await Promise.all(
   [["hero", 1440, 900, 1600], ["hero-phone", 375, 812, 640]].map(async ([name, w, h, out]) => {
     const page = await open(w, h);
     await page.waitForTimeout(4500);
-    const box = await page.locator("section[data-play]").boundingBox();
+    const box = await page.locator("[data-stage]").boundingBox();
     await page.addStyleTag({ content: hide });
     await save(await page.screenshot({ omitBackground: true, clip: { ...box, height: Math.min(box.height, h - box.y) } }), name, out);
     if (name === "hero") {

@@ -20,7 +20,7 @@
   align-self: start;
   min-width: 0;
   overflow-x: auto;
-  background: #fff;
+  background: var(--bg-secondary);
 
   @media (min-width: 1000px) {
     flex-direction: column;

@@ -1,36 +1,38 @@
 // Design tokens: the CSS custom properties. Emitted once, from globals.scss.
-// Yellow is a fill, never a text or line colour on white (it fails contrast);
-// `--accent` is therefore ink, and `--signal` is the yellow.
+// One dark ground, warm white type and one accent, hot orange. `--signal` is
+// the accent as a fill (text on it is `--on-signal`), `--accent` as text.
 
 :root {
-  --ink: #171612;
-  --signal: #ffd60a;
-  --signal-soft: #fff4b8;
+  color-scheme: dark;
+  --ink: #f6f2ea;
+  --signal: #ff6a3d;
+  --on-signal: #140803;
+  --signal-soft: #35180c;
 
-  --bg-primary: #fff;
-  --bg-secondary: #f8f6ef;
-  --bg-raised: #f2efe5;
-  --panel: #fff;
-  --panel-strong: #f8f6ef;
-  --bar: #dcd9cd;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121211;
+  --bg-raised: #1b1a18;
+  --panel: #0e0e0d;
+  --panel-strong: #161514;
+  --bar: #34312d;
 
-  --line: #d9d6cb;
-  --line-strong: #8d897a;
+  --line: #2b2926;
+  --line-strong: #77716a;
 
-  --text-primary: #171612;
-  --text-secondary: #4a473e;
-  --text-tertiary: #625f54;
+  --text-primary: #f6f2ea;
+  --text-secondary: #c4beb4;
+  --text-tertiary: #a39c91;
 
-  --accent: #171612;
-  --accent-dim: #fff4b8;
-  --accent-line: #8d897a;
+  --accent: #ff8a63;
+  --accent-dim: #35180c;
+  --accent-line: #ff6a3d;
 
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
 
   --type-massive: clamp(2.25rem, 5.6vw, 4.25rem);
-  --type-title: clamp(2.25rem, 4.6vw, 3.5rem);
-  --type-large: clamp(1.75rem, 3.4vw, 2.75rem);
+  --type-title: clamp(2.5rem, 6vw, 5.5rem);
+  --type-large: clamp(1.875rem, 3.8vw, 3.25rem);
   --type-medium: clamp(1.3125rem, 1.8vw, 1.5rem);
   --type-body: 1.0625rem;
   --type-small: 1rem;

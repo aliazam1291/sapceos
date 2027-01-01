@@ -1,8 +1,8 @@
 "use client";
 
 import { Environment, Lightformer } from "@react-three/drei";
-import { useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -73,6 +73,25 @@ export function Studio() {
       <Lightformer form="rect" intensity={1.2} position={[0, 0, 9]} rotation-y={Math.PI} scale={[3, 5, 1]} />
     </Environment>
   );
+}
+
+/** Draws at a lower resolution when this computer cannot keep up. */
+export function Pace() {
+  const { gl, setDpr } = useThree();
+  const t = useRef({ n: 0, at: 0 });
+  useFrame(() => {
+    const now = performance.now();
+    const s = t.current;
+    // A gap is a pause (off screen, another tab), not a slow frame.
+    if (!s.at || now - s.at > 1500) t.current = { n: 0, at: now };
+    else if (++s.n === 45) {
+      const fps = (45 * 1000) / (now - s.at);
+      const dpr = gl.getPixelRatio();
+      if (fps < 50 && dpr > 0.75) setDpr(Math.max(0.75, dpr * 0.85));
+      t.current = { n: 0, at: now };
+    }
+  });
+  return null;
 }
 
 /** Prepares the scene's shaders off the main thread before the first frame. */

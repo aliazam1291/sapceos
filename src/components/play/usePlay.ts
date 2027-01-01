@@ -18,7 +18,7 @@ export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px") {
     if (perf.noGL || perf.software || perf.saver) return;
     const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 200));
     const soon = new IntersectionObserver(([e]) => e.isIntersecting && idle(() => setMount(true)), { rootMargin: margin });
-    const now = new IntersectionObserver(([e]) => setNear(e.isIntersecting));
+    const now = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "-12% 0px" });
     soon.observe(host.current!);
     now.observe(host.current!);
     return () => {
@@ -28,7 +28,8 @@ export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px") {
   }, [host, margin]);
   return {
     mount,
-    near,
+    // It draws until its first picture is ready, even before it is on screen.
+    near: near || !ready,
     ready,
     onReady: () => setReady(true),
     onLost: () => {

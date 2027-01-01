@@ -15,9 +15,9 @@ import { smaakServices } from "@/content/smaak-services";
  * opposite of what a site waiting to be recrawled needs. Bump CONTENT_DATE
  * when page copy changes; a mission with its own `updated` overrides it.
  */
-const CONTENT_DATE = new Date("2026-12-31");
+const CONTENT_DATE = new Date("2027-01-01");
 /** When the tools, skills library and service pages last changed. */
-const TOOLS_DATE = new Date("2026-12-30");
+const TOOLS_DATE = new Date("2027-01-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -44,7 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.8 },
     { path: "/mission-history", priority: 0.8 },
     { path: "/contact", priority: 0.6 },
-    { path: "/tools", priority: 0.7 },
+    { path: "/tools", priority: 0.9 },
+    { path: "/play", priority: 0.5 },
     { path: `/tools/${skillsLibrary.slug}`, priority: 0.7 },
   ].map((r) => ({
     url: `${siteUrl}${r.path}`,

@@ -1,5 +1,26 @@
 # CLAUDE.md: Portfolio Website
 
+> **Direction: "Bring me the mess" (2027-01-01, in review on
+> `claude/aceternity-home`). This section is the authority; everything below it
+> that disagrees is older.** Ali: "the website should have a concept, everything
+> we had interactive, Awwwards work, and free tools for users to come."
+
+- **One idea:** everything starts in a mess and gets sorted. The hero's objects
+  float loose, then scrolling (or "Sort this mess") puts them in three rows:
+  Products, Design, Free tools. Every object is a real project, design or tool
+  (`PIECES` in `components/play/HeroScene.tsx`) and the row names are links.
+- **Look, whole site:** near-black `#0a0a0a`, warm white, one hot orange
+  (`--signal` fill, `--accent` text, `hot` in Tailwind). Dark text on orange.
+- **Home order:** mess, results, how I work, the live matrix and all tools,
+  DumbMoney, the design tunnel (`TunnelScene`), work history, playground, writing, contact.
+- **3D contract:** `usePlay` mounts a scene when idle and near, never for
+  reduced motion, data saver or software rendering. The page then keeps a
+  still and its normal height. Re-run `tools/play-stills.mjs` after changing an object.
+- **Free tools** live in `content/tools.ts` with a component in
+  `components/tools/` registered in `ToolMount`. They run in the browser, no sign-up.
+- **`/play`** keeps the older interactive pieces (black hole, fax, ace card, 3D
+  logos) in `components/playground/`; `/galaxy` is linked from it.
+
 > **Direction: "Give me a problem" (2026-12-31). This section is the
 > authority.** Ali: "no one can understand the website concept, we need to
 > change the entire concept." The space theme below ("The Journey", "Space

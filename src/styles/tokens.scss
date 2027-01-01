@@ -24,3 +24,10 @@
   border: 1px solid var(--line);
   background: var(--panel);
 }
+
+// Only for the restored pieces in components/playground.
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  color: var(--text-tertiary);
+}

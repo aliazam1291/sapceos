@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { CardBody, CardContainer, CardItem } from "@/components/ui-ace/3d-card";
 import { ThreeDMarquee } from "@/components/ui-ace/3d-marquee";
+import SortIt from "@/components/play/SortIt";
+import Tunnel from "@/components/play/Tunnel";
+import { skillsLibrary, tools } from "@/content/tools";
 import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation";
 import { LampContainer } from "@/components/ui-ace/lamp";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
-import { Spotlight } from "@/components/ui-ace/spotlight-new";
 import { Timeline } from "@/components/ui-ace/timeline";
 import CardsPlay from "@/components/play/CardsPlay";
 import HeroPlay from "@/components/play/HeroPlay";
@@ -44,24 +46,23 @@ const wall = [
 
 const glow = ["from-sky-500/35", "from-violet-500/35", "from-emerald-500/30", "from-amber-500/30"];
 const shell = "mx-auto w-full max-w-7xl px-5 md:px-10";
-const h2 = "text-balance text-4xl leading-[1.05] font-semibold tracking-tight text-white md:text-6xl";
-const more = "inline-flex min-h-11 items-center gap-2 font-medium text-sky-300 no-underline hover:underline";
-const solid = "inline-flex min-h-12 items-center rounded-lg bg-white px-6 font-semibold text-black no-underline transition-colors hover:bg-sky-200";
+const h2 = "text-balance text-[clamp(2.5rem,6vw,6rem)] leading-[0.98] font-semibold tracking-tighter text-white";
+const more = "inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline";
+const solid = "inline-flex min-h-12 items-center rounded-lg bg-white px-6 font-semibold text-black no-underline transition-colors hover:bg-hot";
 const ghost = "inline-flex min-h-12 items-center rounded-lg border border-solid border-neutral-600 bg-black/60 px-6 font-semibold text-white no-underline transition-colors hover:border-white";
 
 export default function Home() {
   return (
     <MotionRoot>
-      <div data-night className="overflow-x-clip bg-black text-neutral-300">
+      <div data-night className="overflow-x-clip bg-ground text-neutral-300">
         <HeroPlay>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_42%,transparent_66%)] md:bg-none" />
-          <Spotlight />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#0a0a0a_42%,transparent_66%)] md:bg-none" />
           <div className={`${shell} pointer-events-none relative z-10 py-10 select-text [&_a]:pointer-events-auto`}>
-            <h1 className="max-w-[13ch] text-[2.75rem] leading-[1] font-semibold tracking-tight text-balance text-white md:text-[clamp(3.5rem,6vw,6rem)]">
-              I design, build and ship products.
+            <h1 className="max-w-[8ch] text-[3.25rem] leading-[0.92] font-semibold tracking-tighter text-white md:text-[clamp(4rem,8.4vw,9rem)]">
+              Bring me the mess.
             </h1>
-            <p className="mt-6 mb-8 max-w-[46ch] text-lg text-neutral-300">
-              I’m Ali, a product owner in New Delhi. I work out what to build, design it, and see it through to launch. I’m looking for {lookingFor}.
+            <p className="mt-6 mb-7 max-w-[40ch] text-lg text-neutral-300">
+              I’m Ali, a product owner in New Delhi. I find the real problem in it, design the answer and ship it. I’m looking for {lookingFor}.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer" className={solid}>
@@ -75,7 +76,7 @@ export default function Home() {
         </HeroPlay>
 
         <section id="work" data-section="Work" className={`${shell} pt-24 md:pt-36`}>
-          <h2 className={h2}>Four problems, and what changed</h2>
+          <h2 className={h2}>Four messes, sorted</h2>
           <CardsPlay>
           <ul className="mt-12 grid list-none gap-6 p-0 md:grid-cols-2">
             {problems.map((p, i) => (
@@ -122,6 +123,42 @@ export default function Home() {
           </Link>
         </section>
 
+        <section id="method" data-section="Method" className={`${shell} pt-28 md:pt-40`}>
+          <h2 className={h2}>How I sort one out</h2>
+          <ol className="mt-12 grid list-none gap-x-12 gap-y-10 p-0 md:grid-cols-2">
+            {method.map((m) => (
+              <li key={m.step} className="border-0 border-t border-solid border-white/20 pt-6">
+                <h3 className="text-2xl font-semibold text-white">{m.step}</h3>
+                <p className="mt-3 max-w-[48ch]">{m.how}</p>
+                <p className="mt-3 text-hot">{m.example}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/decisions" className={`${more} mt-8`}>
+            Seven decisions, and what each one was based on <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+
+        <section id="tools" data-section="Free tools" className={`${shell} pt-28 md:pt-40`}>
+          <h2 className={h2}>Now sort yours</h2>
+          <p className="mt-5 mb-10 max-w-[52ch] text-lg">Drag each idea to where it belongs. The list puts itself in order. This is one of {tools.length + 1} free tools here, with no sign-up.</p>
+          <SortIt />
+          <Link href="/tools/impact-effort-matrix" className={`${more} mt-6`}>
+            Use it with your own list <span aria-hidden="true">→</span>
+          </Link>
+          <ul className="mt-16 list-none p-0">
+            {[...tools.filter((t) => t.group !== "claude"), ...tools.filter((t) => t.group === "claude"), skillsLibrary].map((t) => (
+              <li key={t.slug} className="border-0 border-t border-solid border-white/20">
+                <Link href={`/tools/${t.slug}`} className="group grid items-baseline gap-x-8 gap-y-1 py-5 text-white no-underline transition-[padding] duration-300 hover:pl-4 hover:text-hot md:grid-cols-[5fr_6fr_auto] md:py-6">
+                  <strong className="text-2xl leading-tight font-semibold tracking-tight md:text-4xl">{t.name}</strong>
+                  <span className="text-neutral-300">{t.description.replace(/^Free [^:]+: /, "").replace(/^./, (c) => c.toUpperCase())}</span>
+                  <span aria-hidden="true" className="text-2xl max-md:hidden">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section data-section="DumbMoney">
           <ContainerScroll
             titleComponent={
@@ -129,7 +166,7 @@ export default function Home() {
                 <h2 className={h2}>I run my own product too</h2>
                 <p className="mx-auto mt-5 max-w-[52ch] text-lg text-neutral-300">
                   DumbMoney finds coupon codes and checks each one before it goes live. I’m the founder and Chief Product Officer.{" "}
-                  <Link href="/dumbmoney" className="text-sky-300">
+                  <Link href="/dumbmoney" className="text-hot">
                     Read the story
                   </Link>
                 </p>
@@ -140,28 +177,14 @@ export default function Home() {
           </ContainerScroll>
         </section>
 
-        <section id="method" data-section="Method" className={shell}>
-          <h2 className={h2}>How I work through a problem</h2>
-          <ol className="mt-12 grid list-none gap-x-12 gap-y-10 p-0 md:grid-cols-2">
-            {method.map((m) => (
-              <li key={m.step} className="border-0 border-t border-solid border-white/20 pt-6">
-                <h3 className="text-2xl font-semibold text-white">{m.step}</h3>
-                <p className="mt-3 max-w-[48ch]">{m.how}</p>
-                <p className="mt-3 text-sky-300">{m.example}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href="/decisions" className={`${more} mt-8`}>
-            Seven decisions, and what each one was based on <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-
-        <section id="design" data-section="Design" className={`${shell} pt-28 md:pt-40`}>
-          <h2 className={h2}>Design work</h2>
-          <div aria-hidden="true" className="relative mt-10">
-            <ThreeDMarquee images={wall} className="h-[26rem] w-full md:h-[36rem]" />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000,transparent_30%,transparent_80%,#000)]" />
-          </div>
+        <section id="design" data-section="Design" className="pt-28 md:pt-40">
+          <Tunnel title="Design work">
+            <div aria-hidden="true" className="relative mt-10">
+              <ThreeDMarquee images={wall} className="h-[26rem] w-full md:h-[36rem]" />
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#0a0a0a,transparent_30%,transparent_80%,#0a0a0a)]" />
+            </div>
+          </Tunnel>
+          <div className={shell}>
           <ul className="mt-12 grid list-none gap-6 p-0 md:grid-cols-2">
             {design.map((p) => (
               <li key={p.slug}>
@@ -180,6 +203,7 @@ export default function Home() {
           <Link href="/studio" className={`${more} mt-6`}>
             All design work <span aria-hidden="true">→</span>
           </Link>
+          </div>
         </section>
 
         <section id="experience" data-section="Experience" className={`${shell} pt-28 md:pt-40`}>
@@ -200,12 +224,20 @@ export default function Home() {
           </Link>
         </section>
 
+        <section data-section="Playground" className={`${shell} pt-28 md:pt-40`}>
+          <Link href="/play" className="group block rounded-2xl bg-hot p-7 text-black no-underline transition-colors hover:bg-white md:p-14">
+            <h2 className="text-[clamp(2.5rem,7vw,7rem)] leading-[0.95] font-semibold tracking-tighter">Things I made just to play with</h2>
+            <p className="mt-6 max-w-[50ch] text-lg font-medium">A black hole you can dive into, a fax machine that prints my résumé, a playing card, 3D logos and a galaxy of my projects.</p>
+            <span className="mt-8 inline-block text-xl font-semibold underline-offset-4 group-hover:underline">Open the playground →</span>
+          </Link>
+        </section>
+
         <section id="writing" data-section="Writing" className={`${shell} py-28 md:py-40`}>
           <h2 className={h2}>Things I’ve written</h2>
           <ul className="mt-10 list-none p-0">
             {writingPicks.map((w) => (
               <li key={w.href} className="border-0 border-t border-solid border-white/20">
-                <Link href={w.href} className="block py-6 text-xl font-medium text-white no-underline hover:text-sky-300 md:text-3xl">
+                <Link href={w.href} className="block py-6 text-xl font-medium text-white no-underline hover:text-hot md:text-4xl">
                   {w.title}
                 </Link>
               </li>
@@ -216,9 +248,9 @@ export default function Home() {
           </Link>
         </section>
 
-        <section id="contact" data-section="Contact" className="-mb-44 pb-0">
+        <section id="contact" data-section="Contact" className="-mb-80 md:-mb-44">
           <LampContainer>
-            <h2 className={`${h2} text-center`}>Got a problem that needs an owner?</h2>
+            <h2 className={`${h2} text-center`}>Got a mess? Bring it.</h2>
             <p className="mt-5 mb-8 text-lg">{profile.email}</p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={`mailto:${profile.email}`} className={solid}>
