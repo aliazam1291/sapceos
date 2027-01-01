@@ -17,11 +17,21 @@ export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px") {
     decidePerfLevel();
     if (perf.noGL || perf.software || perf.saver) return;
     const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 200));
-    const soon = new IntersectionObserver(([e]) => e.isIntersecting && idle(() => setMount(true)), { rootMargin: margin });
+    // The first screen grows when its scene is ready and pushes the rest down,
+    // so a lower scene waits to see that it is still near.
+    let timer = 0;
+    const soon = new IntersectionObserver(
+      ([e]) => {
+        clearTimeout(timer);
+        if (e.isIntersecting) timer = window.setTimeout(() => idle(() => setMount(true)), scrollY < 50 && host.current!.getBoundingClientRect().top > 100 ? 6000 : 0);
+      },
+      { rootMargin: margin },
+    );
     const now = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "-12% 0px" });
     soon.observe(host.current!);
     now.observe(host.current!);
     return () => {
+      clearTimeout(timer);
       soon.disconnect();
       now.disconnect();
     };

@@ -1,6 +1,5 @@
 "use client";
 
-import { Environment, Lightformer } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -62,17 +61,42 @@ export function Screen({ w, h, r, map, top = false, ...mesh }: { w: number; h: n
   );
 }
 
-/** Studio lights to reflect, drawn here so nothing is fetched. */
+/** The studio lights, blurred in advance (tools/studio-env.mjs). */
+async function studioMap() {
+  const img = await new THREE.ImageLoader().loadAsync("/play/studio.webp");
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const g = c.getContext("2d", { willReadFrequently: true })!;
+  g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data;
+  const half = Uint16Array.from({ length: 256 }, (_, v) => THREE.DataUtils.toHalfFloat((v / 255) ** 2 * 8));
+  const data = new Uint16Array(px.length);
+  for (let i = 0; i < px.length; i++) data[i] = i % 4 === 3 ? 15360 : half[px[i]];
+  const t = new THREE.DataTexture(data, c.width, c.height, THREE.RGBAFormat, THREE.HalfFloatType);
+  t.mapping = THREE.CubeUVReflectionMapping;
+  t.minFilter = t.magFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** Studio lights to reflect. `Warm` waits for them. */
 export function Studio() {
-  return (
-    <Environment frames={1} resolution={128}>
-      <color attach="background" args={["#07080c"]} />
-      <Lightformer form="rect" intensity={5} position={[0, 6, 4]} rotation-x={-Math.PI / 2.6} scale={[9, 3, 1]} />
-      <Lightformer form="rect" intensity={4} color="#4cc9ff" position={[-7, 1, 1]} rotation-y={Math.PI / 2} scale={[6, 5, 1]} />
-      <Lightformer form="rect" intensity={4} color="#9a6bff" position={[7, 0, 1]} rotation-y={-Math.PI / 2} scale={[6, 5, 1]} />
-      <Lightformer form="rect" intensity={1.2} position={[0, 0, 9]} rotation-y={Math.PI} scale={[3, 5, 1]} />
-    </Environment>
-  );
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    let map: THREE.Texture | null = null;
+    let live = true;
+    scene.userData.env = studioMap().then((t) => {
+      if (!live) return t.dispose();
+      scene.environment = map = t;
+    }, () => null);
+    return () => {
+      live = false;
+      scene.environment = null;
+      map?.dispose();
+    };
+  }, [scene]);
+  return null;
 }
 
 /** Draws at a lower resolution when this computer cannot keep up. */
@@ -100,17 +124,10 @@ export function Warm({ onWarm }: { onWarm: () => void }) {
   useEffect(() => {
     let live = true;
     const limit = new Promise((r) => setTimeout(r, 4000));
-    Promise.race([gl.compileAsync(scene, camera).catch(() => null), limit]).then(() => live && onWarm());
+    Promise.race([Promise.resolve(scene.userData.env).then(() => gl.compileAsync(scene, camera)).catch(() => null), limit]).then(() => live && onWarm());
     return () => {
       live = false;
     };
   }, [gl, scene, camera, onWarm]);
   return null;
 }
-
-export const arrow = (() => {
-  const s = new THREE.Shape();
-  ([[-0.42, 0.62], [-0.42, -0.5], [-0.14, -0.26], [0.06, -0.7], [0.28, -0.6], [0.09, -0.17], [0.46, -0.14]] as const).forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
-  s.closePath();
-  return s;
-})();

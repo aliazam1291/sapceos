@@ -3,6 +3,7 @@ import { NextStep, PageHeader } from "@/components/ui";
 import AceCard from "@/components/playground/AceCard";
 import BlackHole from "@/components/playground/BlackHole";
 import FaxTerminal from "@/components/playground/FaxTerminal";
+import Tunnel from "@/components/play/Tunnel";
 import ToolShelf from "@/components/playground/ToolShelf";
 import { profile } from "@/content/profile";
 import { toolkit } from "@/content/toolkit";
@@ -28,6 +29,12 @@ export default function PlayPage() {
           <h2 className={styles.title}>A black hole</h2>
           <p className={styles.text}>Drag to go round it. Press and hold to fall in.</p>
         </div>
+      </section>
+
+      <section data-section="Design tunnel">
+        <Tunnel title="A tunnel of design work">
+          <p className={styles.row}>Scroll through my design work in 3D, when your device can draw it.</p>
+        </Tunnel>
       </section>
 
       <section className={styles.pair} data-section="Fax">

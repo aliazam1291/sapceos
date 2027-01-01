@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#0a0a0a", color: "#f6f2ea" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#060810", color: "#ffffff" }}>
         <div style={{ fontSize: 92, letterSpacing: -4, lineHeight: 1.02, maxWidth: 1000 }}>Bring me the mess. I’ll sort it out.</div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 34 }}>
           <span>{profile.name}</span>

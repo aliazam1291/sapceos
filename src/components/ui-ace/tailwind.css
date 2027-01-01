@@ -8,6 +8,15 @@
 @source "../../app/page.tsx";
 @custom-variant dark (&);
 @theme {
-  --color-hot: #ff8a63;
-  --color-ground: #0a0a0a;
+  --color-hot: #94a6ff;
+  --color-ground: #060810;
+  --color-signal: #2f4dff;
+  --font-serif: var(--font-instrument), Georgia, serif;
+}
+
+@keyframes rings-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rings-rise { animation: rings-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 }

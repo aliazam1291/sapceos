@@ -26,14 +26,14 @@ const short: Record<string, string> = {
 export default function HireCard() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 72px", background: "#0a0a0a", color: "#f6f2ea" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 72px", background: "#060810", color: "#f6f2ea" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ fontSize: 88, letterSpacing: -4, lineHeight: 1 }}>{profile.name}</div>
           <div style={{ fontSize: 36 }}>{profile.title}</div>
           {/* One string: the renderer refuses several text children in a div. */}
           <div style={{ fontSize: 28 }}>{`Looking for ${lookingFor}. ${openTo}.`}</div>
         </div>
-        <div style={{ display: "flex", gap: 28, borderTop: "3px solid #ff6a3d", paddingTop: 26 }}>
+        <div style={{ display: "flex", gap: 28, borderTop: "3px solid #2f4dff", paddingTop: 26 }}>
           {numbers.map((n) => (
             <div key={n.label} style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
               <div style={{ fontSize: 52, letterSpacing: -2 }}>{n.value}</div>

@@ -7,6 +7,15 @@
   padding: var(--space-3) var(--band-pad);
   background: var(--bg-primary);
   border-bottom: 1px solid var(--line);
+
+  // On the home page it floats over the rings.
+  :global(body:has([data-rings])) & {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 30;
+    border: 0;
+    background: none;
+  }
 }
 
 .name {

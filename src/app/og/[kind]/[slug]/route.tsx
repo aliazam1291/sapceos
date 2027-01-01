@@ -37,7 +37,7 @@ export async function GET(_: Request, { params }: { params: Promise<Params> }) {
   if (!card) notFound();
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#0a0a0a", color: "#f6f2ea" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#060810", color: "#f6f2ea" }}>
         <div style={{ fontSize: 30 }}>{card.label}</div>
         <div style={{ fontSize: card.title.length > 44 ? 72 : 88, letterSpacing: -3, lineHeight: 1.06 }}>{card.title}</div>
         <div style={{ fontSize: 30 }}>{profile.name}</div>

@@ -60,7 +60,7 @@ function Flight({ host, onPiece, onReady }: { host: RefObject<HTMLElement | null
       <group ref={rings}>
         {gallery.map((g, i) => (
           <mesh key={g.title} geometry={ring} position-z={-i * GAP + 1.2}>
-            <meshBasicMaterial color={i % 3 ? "#4a4039" : "#ff6a3d"} />
+            <meshBasicMaterial color={i % 3 ? "#2a3152" : "#2f4dff"} />
           </mesh>
         ))}
       </group>
@@ -106,12 +106,12 @@ export default function TunnelScene({ host, live, onPiece, onReady, onLost }: { 
       frameloop={warm && live ? "always" : "never"}
       onCreated={(s) => {
         quietGL(s);
-        s.gl.setClearColor("#0a0a0a");
+        s.gl.setClearColor("#060810");
         s.gl.domElement.addEventListener("webglcontextlost", onLost);
       }}
       style={{ touchAction: "pan-y" }}
     >
-      <fog attach="fog" args={["#0a0a0a", 8, 24]} />
+      <fog attach="fog" args={["#060810", 8, 24]} />
       <Suspense fallback={null}>
         <Flight host={host} onPiece={onPiece} onReady={onReady} />
         <Pace />

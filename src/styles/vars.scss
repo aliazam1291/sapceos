@@ -1,33 +1,33 @@
 // Design tokens: the CSS custom properties. Emitted once, from globals.scss.
-// One dark ground, warm white type and one accent, hot orange. `--signal` is
+// One blue-black ground, white type and one accent, electric blue. `--signal` is
 // the accent as a fill (text on it is `--on-signal`), `--accent` as text.
 
 :root {
   color-scheme: dark;
-  --ink: #f6f2ea;
-  --signal: #ff6a3d;
-  --on-signal: #140803;
-  --signal-soft: #35180c;
+  --ink: #ffffff;
+  --signal: #2f4dff;
+  --on-signal: #ffffff;
+  --signal-soft: #121c52;
 
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #121211;
-  --bg-raised: #1b1a18;
-  --panel: #0e0e0d;
-  --panel-strong: #161514;
-  --bar: #34312d;
+  --bg-primary: #060810;
+  --bg-secondary: #0c0f1b;
+  --bg-raised: #141828;
+  --panel: #090c16;
+  --panel-strong: #10131f;
+  --bar: #282e47;
 
-  --line: #2b2926;
-  --line-strong: #77716a;
+  --line: #1f2438;
+  --line-strong: #6a7396;
 
-  --text-primary: #f6f2ea;
-  --text-secondary: #c4beb4;
-  --text-tertiary: #a39c91;
+  --text-primary: #ffffff;
+  --text-secondary: #bcc3da;
+  --text-tertiary: #98a1bf;
 
-  --accent: #ff8a63;
-  --accent-dim: #35180c;
-  --accent-line: #ff6a3d;
+  --accent: #94a6ff;
+  --accent-dim: #121c52;
+  --accent-line: #4f6aff;
 
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
 
   --type-massive: clamp(2.25rem, 5.6vw, 4.25rem);

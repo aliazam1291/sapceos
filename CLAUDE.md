@@ -1,31 +1,31 @@
 # CLAUDE.md: Portfolio Website
 
-> **Direction: "Bring me the mess" (2027-01-01, in review on
-> `claude/aceternity-home`). This section is the authority; everything below it
-> that disagrees is older.** Ali: "the website should have a concept, everything
-> we had interactive, Awwwards work, and free tools for users to come."
+> **Direction: the rings (2027-01-01, in review on `claude/aceternity-home`).
+> This section is the authority; everything below it that disagrees is older.**
+> Ali sent uberdesigner.ai's "marlen portfolio" and said "I want my website
+> like the first website". It is a paid template: the idea is followed, none of
+> its code, files or copy is used.
 
-- **One idea:** everything starts in a mess and gets sorted. The hero's objects
-  float loose, then scrolling (or "Sort this mess") puts them in three rows:
-  Products, Design, Free tools. Every object is a real project, design or tool
-  (`PIECES` in `components/play/HeroScene.tsx`) and the row names are links.
-- **Look, whole site:** near-black `#0a0a0a`, warm white, one hot orange
-  (`--signal` fill, `--accent` text, `hot` in Tailwind). Dark text on orange.
-- **Home order:** mess, results, how I work, the live matrix and all tools,
-  DumbMoney, the design tunnel (`TunnelScene`), work history, playground, writing, contact.
+- **Home opens from above:** four curved rings of work round "I'm Ali. Bring me
+  the mess." Scrolling brings the camera down in a curve until it stands inside
+  them with his own character, then lifts it ring by ring: Products, Case
+  studies, Free tools, Design. `components/play/RingsScene.tsx` (camera, panels,
+  ground), `RingsPlay.tsx` (words, ring buttons, the open piece, "All work").
+- **What hangs there** is `content/rings.ts`, nine real pieces a ring, all from
+  existing content. A piece with no picture gets its name or number drawn
+  large. New pictures: `node tools/ring-textures.mjs`. No maps or logistics.
+- **Interaction:** drag a ring to spin it, hover lights a piece and dims the
+  rest, click opens it (arrow keys, Esc), the pointer opens the helmet.
+- **Look, whole site:** blue-black `#060810`, white, one electric blue
+  (`--signal` fill, `--accent` text). Geist, with Instrument Serif italic for a
+  word or two in the headline only.
 - **3D contract:** `usePlay` mounts a scene when idle and near, never for
   reduced motion, data saver or software rendering. The page then keeps a
-  still and its normal height. Re-run `tools/play-stills.mjs` after changing an object.
+  still and its normal height. `tools/play-stills.mjs` retakes the stills.
 - **Free tools** live in `content/tools.ts` with a component in
   `components/tools/` registered in `ToolMount`. They run in the browser, no sign-up.
-- **`/play`** keeps the older interactive pieces (black hole, fax, ace card, 3D
-  logos) in `components/playground/`; `/galaxy` is linked from it.
-
-> **Direction: "Give me a problem" (2026-12-31). This section is the
-> authority.** Ali: "no one can understand the website concept, we need to
-> change the entire concept." The space theme below ("The Journey", "Space
-> OS", "Live Orbit") is history: keep its facts about content, SEO and
-> measurement, ignore its look, names, objects and voice.
+- **`/play`** keeps the other interactive pieces (black hole, design tunnel,
+  fax, ace card, 3D logos); `/galaxy` is linked from it.
 
 ## Home page: Aceternity (2027-01-01, in review)
 
