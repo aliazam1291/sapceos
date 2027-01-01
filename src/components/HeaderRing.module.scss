@@ -40,47 +40,18 @@
   text-decoration: none;
   cursor: inherit;
 
-  img,
-  span {
+  img {
     display: flex;
     width: 100%;
     height: 100%;
     border-radius: calc(var(--u) * 0.12);
     object-fit: cover;
-    filter: brightness(0.82);
+    filter: brightness(0.92);
     transition: filter var(--dur-base);
   }
 
-  span {
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: calc(var(--u) * 0.2);
-    background: var(--signal);
-    color: var(--on-signal);
-    font-size: calc(var(--u) * 0.5);
-    font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-
-    small {
-      margin-bottom: auto;
-      font-size: calc(var(--u) * 0.17);
-      font-weight: 500;
-      letter-spacing: 0;
-    }
-
-    &[data-tone="1"] {
-      background: #eef0fb;
-      color: #0a1030;
-    }
-
-    &[data-tone="2"] {
-      background: #10162e;
-    }
-  }
-
   @include hover-only {
-    &:hover :is(img, span) {
+    &:hover img {
       filter: none;
     }
   }

@@ -93,7 +93,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
 
         {play.ready ? (
           <>
-            <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ground to-transparent transition-opacity duration-500 ${ring < 0 ? "opacity-0" : ""}`} />
+            <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ground from-15% to-transparent transition-opacity duration-500 ${ring < 0 ? "opacity-0" : ""}`} />
             <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-white transition-opacity group-data-left/hero:opacity-0 max-md:hidden">
               Scroll to step inside
             </p>
@@ -160,13 +160,9 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
             </div>
             {piece ? (
               <article key={piece.id} className="rings-rise">
-                {piece.img ? (
-                  <div className="relative aspect-[16/10] max-h-[58svh] w-full overflow-hidden rounded-xl bg-[#060810]">
-                    <Image src={piece.full ?? piece.img} alt="" fill sizes="(max-width: 1200px) 94vw, 1150px" className="object-contain" />
-                  </div>
-                ) : (
-                  <p aria-hidden="true" className="flex aspect-[16/7] items-end rounded-xl bg-signal p-6 text-[clamp(2.5rem,9vw,8rem)] leading-[0.9] font-semibold tracking-tighter text-white md:p-10">{piece.big}</p>
-                )}
+                <div className="relative aspect-[1200/796] max-h-[58svh] w-full overflow-hidden rounded-xl bg-[#060810]">
+                  <Image src={piece.full} alt="" fill sizes="(max-width: 1200px) 94vw, 1150px" className="object-contain" />
+                </div>
                 <div className="mt-6 grid gap-x-12 gap-y-4 md:grid-cols-2">
                   <div>
                     <h2 className="text-4xl leading-none font-medium tracking-tight text-white md:text-5xl">{piece.title}</h2>
@@ -188,11 +184,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
                     {r.panels.map((p, pi) => (
                       <li key={p.id}>
                         <button type="button" onClick={() => setOpen(ri * r.panels.length + pi)} className="group/p block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-white">
-                          {p.img ? (
-                            <Image src={p.img} alt="" width={640} height={424} sizes="(max-width: 768px) 45vw, 360px" className="block h-auto w-full rounded-lg" />
-                          ) : (
-                            <span aria-hidden="true" className={`flex aspect-[640/424] items-end overflow-hidden rounded-lg bg-signal p-3 leading-none font-semibold tracking-tight md:p-5 ${p.big!.length < 9 ? "text-5xl md:text-7xl" : "text-2xl md:text-4xl"}`}>{p.big}</span>
-                          )}
+                          <Image src={p.img} alt="" width={800} height={530} sizes="(max-width: 768px) 45vw, 360px" className="block h-auto w-full rounded-lg" />
                           <span className="mt-2 block font-medium group-hover/p:underline">{p.title}</span>
                         </button>
                       </li>

@@ -166,11 +166,14 @@ export default function Home() {
 
         <section id="writing" data-section="Writing" className={`${shell} py-28 md:py-40`}>
           <h2 className={h2}>Things I’ve written</h2>
-          <ul className="mt-10 list-none p-0">
+          <ul className="mt-12 grid list-none gap-x-6 gap-y-10 p-0 md:mt-16 md:grid-cols-3">
             {writingPicks.map((w) => (
-              <li key={w.href} className="border-0 border-t border-solid border-white/20">
-                <Link href={w.href} className="block py-6 text-xl font-medium text-white no-underline hover:text-hot md:text-4xl">
-                  {w.title}
+              <li key={w.href}>
+                <Link href={w.href} className="group/w block text-white no-underline">
+                  <span className="block overflow-hidden rounded-xl">
+                    <Image src={`/posters/${w.href.split("/").pop()}.webp`} alt="" width={1200} height={796} sizes="(max-width: 768px) 92vw, 400px" className="block h-auto w-full transition-transform duration-500 ease-out group-hover/w:scale-[1.04]" />
+                  </span>
+                  <span className="mt-4 block text-xl leading-snug font-medium underline-offset-4 group-hover/w:underline md:text-2xl">{w.title}</span>
                 </Link>
               </li>
             ))}

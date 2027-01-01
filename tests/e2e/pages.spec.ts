@@ -105,3 +105,22 @@ test("search opens from the keyboard and finds a project", async ({ page, isMobi
   await page.keyboard.press("Escape");
   await expect(palette).toBeHidden();
 });
+
+test("the header comes back on the way up, and the phone menu opens and leads on", async ({ page, isMobile }) => {
+  await page.goto("/missions");
+  const header = page.locator("header").first();
+  // Until the page is listening, a scroll goes unheard: so scroll till it is.
+  await expect(async () => {
+    await page.evaluate(() => scrollBy({ top: 300, behavior: "instant" }));
+    await expect(header).toHaveAttribute("data-at", "down", { timeout: 300 });
+  }).toPass();
+  await page.evaluate(() => scrollBy({ top: -200, behavior: "instant" }));
+  await expect(header).toHaveAttribute("data-at", "up");
+  if (!isMobile) return;
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  await menu.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(menu).toBeHidden();
+});

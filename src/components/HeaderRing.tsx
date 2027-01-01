@@ -9,10 +9,10 @@ const TURN = 110_000;
 
 /**
  * One of the home page's rings, seen from inside, at the top of a page. It
- * turns slowly and can be dragged. Everything in it is linked elsewhere on the
+ * turns slowly and can be dragged. `first` is the piece that faces the reader. Everything in it is linked elsewhere on the
  * page, so it is kept out of the reading order.
  */
-export default function HeaderRing({ panels }: { panels: Panel[] }) {
+export default function HeaderRing({ panels, first = 0 }: { panels: Panel[]; first?: number }) {
   const stage = useRef<HTMLDivElement>(null);
   const drum = useRef<HTMLDivElement>(null);
 
@@ -20,7 +20,7 @@ export default function HeaderRing({ panels }: { panels: Panel[] }) {
     const el = stage.current!;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const spin = drum.current!.animate([{ transform: "translateZ(var(--z)) rotateY(0deg)" }, { transform: "translateZ(var(--z)) rotateY(360deg)" }], { duration: TURN, iterations: Infinity });
-    spin.currentTime = TURN * 20;
+    spin.currentTime = TURN * (20 + first / panels.length);
     if (still) spin.pause();
     let held = false, moved = 0, lx = 0, v = 0, raf = 0;
     const shift = (px: number) => void (spin.currentTime = Number(spin.currentTime) - px * 34);
@@ -65,18 +65,13 @@ export default function HeaderRing({ panels }: { panels: Panel[] }) {
       removeEventListener("pointerup", up);
       removeEventListener("pointercancel", up);
     };
-  }, []);
+  }, [first, panels.length]);
 
   return (
     <div ref={stage} className={styles.stage} aria-hidden="true">
       <div ref={drum} className={styles.drum}>
         {panels.map((p, i) => {
-          const face = p.img ? <img src={p.img} alt="" width={640} height={424} draggable={false} fetchPriority="low" /> : (
-            <span data-tone={i % 3}>
-              {p.big === p.title ? null : <small>{p.title}</small>}
-              {p.big}
-            </span>
-          );
+          const face = <img src={p.img} alt="" width={800} height={530} draggable={false} fetchPriority="low" />;
           const on = { className: styles.panel, style: { "--i": i, "--n": panels.length } as React.CSSProperties, tabIndex: -1, draggable: false, "aria-label": p.title };
           return p.href.startsWith("http") ? (
             <a key={p.id} href={p.href} target="_blank" rel="noreferrer" {...on}>

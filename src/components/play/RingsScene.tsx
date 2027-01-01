@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import type { Panel, Ring } from "@/content/rings";
+import type { Ring } from "@/content/rings";
 import { quietGL } from "@/lib/gl";
 import { decidePerfLevel } from "@/lib/perf";
 import { FIGURE_HEIGHT } from "./figure";
@@ -66,7 +66,7 @@ const panelFrag = `
 
 const groundVert = `varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const groundFrag = `
-  uniform float uTime, uDown; varying vec3 vP;
+  uniform float uTime, uDown, uOpen; varying vec3 vP;
   float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
   vec3 sky(vec3 d){
@@ -84,6 +84,10 @@ const groundFrag = `
       // From above, light travels out from under the rings.
       vec3 up = mix(vec3(0.012, 0.018, 0.05), vec3(0.16, 0.27, 0.95), (0.18 + 0.6 * wave) * exp(-pow((r - 9.0) / 7.0, 2.0)));
       up *= smoothstep(2.0, 7.5, r) * 0.9 + 0.1;
+      // The headline gone, the floor it stood on lights up: circles round his
+      // pad, and light running out from it.
+      float w = fwidth(r), ring = abs(fract(r * 0.8 - uTime * 0.12) - 0.5) / 0.8;
+      up += uOpen * (vec3(0.1, 0.17, 0.72) * exp(-r * 0.34) + vec3(0.3, 0.42, 1.0) * smoothstep(0.03 + w, 0.0, ring) * exp(-r * 0.2) * 0.75);
       // From inside, it is ground lit from behind.
       float n = uDown > 0.0 ? noise(vP.xz * 1.6) * 0.5 + noise(vP.xz * 5.0) * 0.3 + noise(vP.xz * 14.0) * 0.2 : 0.0;
       vec3 low = vec3(0.0);
@@ -95,35 +99,6 @@ const groundFrag = `
     gl_FragColor = vec4(pow(max(c, 0.0), vec3(2.2)), 1.0);
     #include <colorspace_fragment>
   }`;
-
-/** A panel for work with no picture: its name or its number, set large. */
-function draw(p: Panel, i: number, sans: string) {
-  const c = document.createElement("canvas");
-  c.width = 640;
-  c.height = 424;
-  const g = c.getContext("2d")!;
-  const [bg, fg] = [["#2f4dff", "#ffffff"], ["#eef0fb", "#0a1030"], ["#10162e", "#ffffff"]][i % 3];
-  g.fillStyle = bg;
-  g.fillRect(0, 0, 640, 424);
-  g.fillStyle = fg;
-  g.font = `500 25px ${sans}`;
-  g.fillText(p.big === p.title ? p.kind : p.title, 38, 62);
-  const words = p.big!.split(" ");
-  let size = p.big === p.title ? 84 : 176;
-  g.font = `600 ${size}px ${sans}`;
-  const wide = Math.max(...words.map((w) => g.measureText(w).width));
-  if (wide > 560) size *= 560 / wide;
-  g.font = `600 ${size}px ${sans}`;
-  g.letterSpacing = `${-size * 0.045}px`;
-  const lines: string[] = [];
-  for (const w of words) {
-    const last = lines[lines.length - 1];
-    if (last && g.measureText(`${last} ${w}`).width < 570) lines[lines.length - 1] = `${last} ${w}`;
-    else lines.push(w);
-  }
-  lines.forEach((l, n) => g.fillText(l, 34, 384 - (lines.length - 1 - n) * size * 0.94));
-  return c;
-}
 
 function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onReady: () => void }) {
   const gl = useThree((s) => s.gl);
@@ -142,7 +117,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     () => rings.flatMap((r) => r.panels.map(() => new THREE.ShaderMaterial({ vertexShader: panelVert, fragmentShader: panelFrag, transparent: true, side: THREE.DoubleSide, uniforms: { map: { value: null }, uShow: { value: 0 }, uLight: { value: 0.8 }, uOver: { value: 0 } } }))),
     [rings],
   );
-  const groundMat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: groundVert, fragmentShader: groundFrag, side: THREE.DoubleSide, depthWrite: false, uniforms: { uTime: { value: 0 }, uDown: { value: 0 } } }), []);
+  const groundMat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: groundVert, fragmentShader: groundFrag, side: THREE.DoubleSide, depthWrite: false, uniforms: { uTime: { value: 0 }, uDown: { value: 0 }, uOpen: { value: 0 } } }), []);
   const { body, pad, geometry } = useFigure();
   const specks = useMemo(() => {
     const g = new THREE.BufferGeometry();
@@ -171,21 +146,19 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
       return t;
     };
     const panels = rings.flatMap((r) => r.panels);
-    const sans = getComputedStyle(document.body).fontFamily;
     let next = 0;
     const work = async () => {
       while (live && next < panels.length) {
-        const i = next++, p = panels[i];
+        const i = next++;
         try {
-          const t = p.img ? await picture(p.img) : new THREE.CanvasTexture(draw(p, i, sans));
-          if (!p.img) put(t);
+          const t = await picture(panels[i].img);
           if (live) mats[i].uniforms.map.value = t;
         } catch {
           // A picture that fails to load leaves its place empty.
         }
       }
     };
-    document.fonts.ready.then(() => Promise.all([work(), work(), work(), work()])).catch(() => null);
+    for (let i = 0; i < 4; i++) void work();
     return () => {
       live = false;
       made.forEach((t) => t.dispose());
@@ -279,7 +252,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
       const on = u.map.value && s.t > 0.15 + (i % PER) * 0.07 + (3 - ring) * 0.12 ? 1 : 0;
       u.uShow.value += (on - u.uShow.value) * k(3);
       const over = s.hover === i;
-      const light = over ? 1 : s.hover >= 0 ? 0.34 : ringNow >= 0 && ringNow !== ring ? (ring < ringNow ? 0.16 : 0.42) : 0.92;
+      const light = over ? 1 : s.hover >= 0 ? 0.34 : ringNow >= 0 && ringNow !== ring ? (ring < ringNow ? 0.05 : 0.34) : 0.92;
       u.uLight.value += (light - u.uLight.value) * k(6);
       u.uOver.value += ((over ? 1 : 0) - u.uOver.value) * k(9);
       const mesh = meshes.current[i]!;
@@ -290,12 +263,13 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     // From above the ground fills the view; the sky behind it is not drawn.
     dome.current!.visible = a > 0.15;
     groundMat.uniforms.uTime.value = s.t;
+    groundMat.uniforms.uOpen.value = ease(a, 0.005, 0.1);
     groundMat.uniforms.uDown.value = ease(a, 0.35, 0.95);
 
     // He builds up from the floor as the camera lands, says hello with the
     // visor up, and rides his pad from ring to ring.
     const m = man.current!, u = body.uniforms;
-    const show = geometry ? ease(a, 0.45, 0.85) : 0;
+    const show = geometry ? ease(a, 0.16, 0.55) : 0;
     m.visible = show > 0;
     s.here = a > 0.97 && geometry ? s.here + dt : 0;
     const hello = s.here > 0.3 && s.here < 4;

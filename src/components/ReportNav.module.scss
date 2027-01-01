@@ -13,8 +13,9 @@
 
 .nav {
   position: sticky;
-  top: 0;
+  top: var(--header, 0px);
   z-index: 1;
+  transition: top 0.35s var(--ease-out);
   display: flex;
   gap: 0 var(--space-5);
   align-self: start;

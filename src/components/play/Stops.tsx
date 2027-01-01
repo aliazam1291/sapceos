@@ -11,7 +11,7 @@ const late = (i: number) => ({ "--late": `${i * 0.12}s` }) as React.CSSPropertie
 /** Blue signs on a gantry: a number, what it counts, and the story below. */
 export function Gantry({ items, active }: { items: { key: string; value: string; label: string; children: ReactNode }[]; active?: number }) {
   return (
-    <ul className={s.gantry}>
+    <ul className={s.gantry} tabIndex={0} aria-label="Results">
       {items.map((p, i) => (
         <li key={p.key}>
           <div data-sign data-active={active === i || undefined} style={late(i)} className={s.sign}>
@@ -28,7 +28,7 @@ export function Gantry({ items, active }: { items: { key: string; value: string;
 /** The same gantry with white local signs, for the smaller results. */
 export function SmallGantry({ items }: { items: { value: string; text: string }[] }) {
   return (
-    <ul className={s.gantry}>
+    <ul className={s.gantry} tabIndex={0} aria-label="More results">
       {items.map((p, i) => (
         <li key={p.value}>
           <strong data-sign style={late(i)} className={s.white}>
@@ -101,7 +101,7 @@ export function DirectionBoard({ items }: { items: { href: string; name: string;
 
 export function Billboards({ items }: { items: { slug: string; cover: string; title: string; text: string; alt: string }[] }) {
   return (
-    <ul className={s.billboards}>
+    <ul className={s.billboards} tabIndex={0} aria-label="Design work">
       {items.map((p) => (
         <li key={p.slug}>
           <div data-sign className={s.billboard}>

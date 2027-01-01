@@ -40,6 +40,25 @@ $steel: linear-gradient(90deg, #1b2138, #7e8bb8 38%, #39426a 60%, #141930);
   }
 }
 
+// On a phone a row of signs is one swipe wide instead of a screen each.
+@mixin swipe($gap) {
+  @media (max-width: 767px) {
+    display: flex;
+    gap: $gap;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1.25rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    > li {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+}
+
 // ── Gantry ──
 .gantry {
   position: relative;
@@ -88,6 +107,8 @@ $steel: linear-gradient(90deg, #1b2138, #7e8bb8 38%, #39426a 60%, #141930);
   @media (min-width: 1024px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  @include swipe(1.6rem);
 }
 
 .sign {
@@ -228,6 +249,10 @@ $steel: linear-gradient(90deg, #1b2138, #7e8bb8 38%, #39426a 60%, #141930);
     margin-top: 0.35rem;
     font-size: 1rem;
     line-height: 1.4;
+
+    @media (max-width: 767px) {
+      display: none;
+    }
   }
 
   svg {
@@ -276,6 +301,14 @@ $steel: linear-gradient(90deg, #1b2138, #7e8bb8 38%, #39426a 60%, #141930);
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include swipe(1.25rem);
+
+  // Room for the lamps, which a scrolling row would cut off.
+  @media (max-width: 767px) {
+    margin-top: 2rem;
+    padding-top: 1.6rem;
   }
 }
 

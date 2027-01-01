@@ -35,10 +35,10 @@ export function SectionHead({ title, action }: { title: string; action?: ReactNo
 
 /** Every inner page opens the same way: a yellow band, a plain title, one or two sentences. */
 /** A ring of work, with or without Ali standing in it. */
-export function Scene({ ring, ali, centre }: { ring: Ring["id"]; ali?: "stand" | "wave"; centre?: boolean }) {
+export function Scene({ ring, ali, centre, first }: { ring: Ring["id"]; first?: number; ali?: "stand" | "wave"; centre?: boolean }) {
   return (
     <div className={styles.pageScene} data-ali={ali} data-centre={centre || undefined}>
-      <HeaderRing panels={rings.find((r) => r.id === ring)!.panels} />
+      <HeaderRing panels={rings.find((r) => r.id === ring)!.panels} first={first} />
       {ali ? (
         <div className={styles.pageAli}>
           <Ali wave={ali === "wave"} priority={!centre} />
@@ -83,7 +83,7 @@ export function PageHeader({
         {actions ? <div className={styles.buttonRow}>{actions}</div> : null}
       </div>
       {figure ? <div className={styles.pageFigure}>{figure}</div> : null}
-      {scene ? <Scene ring={scene} ali={ali} /> : null}
+      {scene ? <Scene ring={scene} ali={ali} first={[...title].reduce((n, c) => n + c.charCodeAt(0), 0) % 9} /> : null}
     </div>
   );
 }

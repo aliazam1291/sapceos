@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { NextStep, PageHeader, Section, SectionHead } from "@/components/ui";
 import { skillsLibrary, toolGroupLabel, tools, type ToolGroup } from "@/content/tools";
-import { librarySkills } from "@/content/skills-library";
 import { breadcrumbJsonLd, jsonLd, withOpenGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import styles from "./pages.module.scss";
@@ -62,7 +62,7 @@ export default function ToolsPage() {
               .filter((t) => t.group === g)
               .map((t) => (
                 <li key={t.slug} className={styles.card}>
-                  <span className={styles.cardKind}>Free tool</span>
+                  <Image src={`/posters/${t.slug}.webp`} alt="" width={1200} height={796} sizes="(max-width: 700px) 92vw, 400px" />
                   <h3 className={styles.cardName}>
                     <Link href={`/tools/${t.slug}`} className={styles.cardLink}>
                       {t.name}
@@ -76,7 +76,7 @@ export default function ToolsPage() {
               ))}
             {g === "claude" ? (
               <li className={styles.card}>
-                <span className={styles.cardKind}>{librarySkills.length} skills</span>
+                <Image src={`/posters/${skillsLibrary.slug}.webp`} alt="" width={1200} height={796} sizes="(max-width: 700px) 92vw, 400px" />
                 <h3 className={styles.cardName}>
                   <Link href={`/tools/${skillsLibrary.slug}`} className={styles.cardLink}>
                     {skillsLibrary.name}

@@ -1,21 +1,37 @@
 @use "../styles/tokens.scss" as *;
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   gap: 0 clamp(var(--space-4), 2.2vw, var(--space-8));
   padding: var(--space-3) var(--band-pad);
   background: var(--bg-primary);
   border-bottom: 1px solid var(--line);
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.35s;
+
+  &[data-at="down"]:not(:focus-within) {
+    transform: translateY(-101%);
+  }
 
   // It floats over the scene a page opens with.
   :global(body:has([data-rings])) &,
   :global(body:has([data-scene])) & {
-    position: absolute;
+    position: fixed;
     inset: 0 0 auto;
-    z-index: 30;
     border: 0;
-    background: none;
+
+    &[data-at="top"] {
+      background: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
@@ -66,27 +82,81 @@
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
-  .header {
-    flex-wrap: wrap;
-    padding-bottom: 0;
-  }
+.open,
+.menu {
+  display: none;
+}
 
-  .search {
-    min-height: 40px;
-    padding-inline: var(--space-3);
+@media (max-width: 860px) {
+  .header {
+    gap: var(--space-2);
   }
 
   .nav {
-    order: 3;
-    flex: 1 0 100%;
-    flex-wrap: wrap;
-    gap: 0 var(--space-5);
-  }
-}
-
-@media (max-width: 480px) {
-  .link[data-wide] {
     display: none;
+  }
+
+  .open {
+    display: inline-flex;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg-primary);
+  }
+
+  .menu[open] {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-3) var(--band-pad) var(--space-8);
+    overflow-y: auto;
+    align-content: space-between;
+    border: 0;
+    background: radial-gradient(90% 50% at 50% 100%, rgb(47 77 255 / 0.55), transparent), var(--bg-primary);
+
+    nav {
+      display: grid;
+      padding-block: var(--space-6);
+    }
+
+    .link {
+      min-height: 0;
+      padding-block: 0.16em;
+      font-size: clamp(2.25rem, min(11vw, 7.6dvh), 3.5rem);
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin: 0;
+    }
+
+    p a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: var(--space-5);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg-primary);
+      font-weight: 600;
+      text-decoration: none;
+
+      + a {
+        background: var(--signal);
+        color: var(--on-signal);
+      }
+    }
+  }
+
+  .close {
+    justify-self: end;
   }
 }

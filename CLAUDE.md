@@ -12,8 +12,16 @@
   studies, Free tools, Design. `components/play/RingsScene.tsx` (camera, panels,
   ground), `RingsPlay.tsx` (words, ring buttons, the open piece, "All work").
 - **What hangs there** is `content/rings.ts`, nine real pieces a ring, all from
-  existing content. A piece with no picture gets its name or number drawn
-  large. New pictures: `node tools/ring-textures.mjs`. No maps or logistics.
+  existing content. Work with no picture of its own gets a poster (2027-01-02:
+  a title and one bold drawing of the idea, in blue, white, navy or orange),
+  drawn by `tools/posters.mjs` into `public/posters/`, then baked for the rings
+  by `tools/ring-textures.mjs`. No stock photos, no cropped screenshots, and
+  neighbours on a ring never share a colour. The same posters head the inner
+  pages, the tool cards and the home page's writing. No maps or logistics.
+- **Header:** goes on the way down, comes back on the way up; on a phone
+  the links are a full-screen menu. What else sticks to the top uses
+  `var(--header)`. On a phone rows of signs and billboards swipe (`swipe()`
+  in `stops.module.scss`) instead of stacking a screen each.
 - **Interaction:** drag a ring to spin it, hover lights a piece and dims the
   rest, click opens it (arrow keys, Esc), pointing at Ali lifts his visor.
 - **Look, whole site:** blue-black `#060810`, white, one electric blue
