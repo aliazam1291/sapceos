@@ -12,6 +12,7 @@ import ResumeTracker from "@/components/ResumeTracker";
 import Telemetry from "@/components/Telemetry";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.scss";
+import "@/components/ui-ace/tailwind.css";
 
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
 
@@ -76,6 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           before React hydrates; that is not a mismatch we can fix. */}
       <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd(), websiteJsonLd()) }} />
+        {/* Remembers a click on Search made before the page's scripts are ready. */}
+        <script dangerouslySetInnerHTML={{ __html: 'addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-search]"))window.__search=1})' }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

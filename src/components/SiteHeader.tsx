@@ -34,7 +34,7 @@ export default function SiteHeader() {
           </Link>
         ))}
       </nav>
-      <button type="button" className={styles.search} aria-keyshortcuts="Control+K Meta+K" onClick={() => window.dispatchEvent(new Event("site:search"))}>
+      <button type="button" data-search className={styles.search} aria-keyshortcuts="Control+K Meta+K" onClick={() => window.dispatchEvent(new Event("site:search"))}>
         Search
       </button>
     </header>

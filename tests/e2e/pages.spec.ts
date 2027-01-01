@@ -69,17 +69,12 @@ test("every image has alt text and every link has a name", async ({ page }) => {
   }
 });
 
-test("picking a problem shows its answer, by click and by arrow key", async ({ page, isMobile }) => {
+test("every problem and its result is on the home page without scripts", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/", { waitUntil: "load" });
-  const tabs = page.getByRole("tab");
-  await expect(page.getByRole("tabpanel")).toHaveCount(1);
-  await tabs.nth(1).click();
-  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel")).toContainText("10,000+");
-  if (isMobile) return;
-  await page.keyboard.press("ArrowDown");
-  await expect(tabs.nth(2)).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("4.5 / 5");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  for (const text of ["4×", "10,000+", "4.5 / 5", "Live"]) await expect(page.locator("#work").getByText(text, { exact: true })).toBeVisible();
+  await page.close();
 });
 
 test("a design picture opens larger, and the filter narrows the list", async ({ page }) => {

@@ -6,6 +6,17 @@
 > OS", "Live Orbit") is history: keep its facts about content, SEO and
 > measurement, ignore its look, names, objects and voice.
 
+## Home page: Aceternity (2027-01-01, in review)
+
+Ali turned down the flat yellow home page and a rope version of it ("I don't
+like the design at all, use prompt-to-3D tools, Aceternity"). On this branch
+`/` is black and built from Aceternity UI's free components, copied into
+`components/ui-ace/` and edited there: 3D Marquee (his design work, behind the
+headline), Spotlight, 3D Card, Container Scroll, Timeline, Lamp. Tailwind
+exists for those files and `app/page.tsx` only (`ui-ace/tailwind.css`, no
+preflight). The rest of the site still follows the section below until he
+approves this look. Models made from prompts are to follow.
+
 ## The concept
 
 **One sentence.** You give Ali a problem; he shows you what he did about one

@@ -1,0 +1,34 @@
+/* Tailwind for the Aceternity components and the home page only. No preflight,
+   so the rest of the site's CSS is untouched; the theme sits in a layer so the
+   site's own tokens win. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "./";
+@source "../../app/page.tsx";
+@custom-variant dark (&);
+
+/* The header and footer take the home page's black. */
+body:has([data-night]) {
+  background: #000;
+  color: #fff;
+}
+body:has([data-night]) > header {
+  --signal: #000;
+  --ink: #e5e5e5;
+  border-bottom: 1px solid #1c1c1f;
+}
+body:has([data-night]) > header button {
+  border-width: 1px;
+  border-color: #3f3f46;
+  border-radius: 8px;
+}
+body:has([data-night]) > footer {
+  --ink: #000;
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  border-top: 1px solid #1c1c1f;
+}
+body:has([data-night]) :focus-visible {
+  outline-color: #7dd3fc;
+}

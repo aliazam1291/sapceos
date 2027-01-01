@@ -23,6 +23,8 @@ export default function CommandPaletteLoader() {
   useEffect(() => {
     if (load) return;
     const open = () => setLoad(true);
+    // Clicked before this was listening (layout.tsx).
+    if ((window as Window & { __search?: number }).__search) open();
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       if ((e.metaKey || e.ctrlKey) && k === "k") {
