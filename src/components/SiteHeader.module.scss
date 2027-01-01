@@ -8,8 +8,9 @@
   background: var(--bg-primary);
   border-bottom: 1px solid var(--line);
 
-  // On the home page it floats over the rings.
-  :global(body:has([data-rings])) & {
+  // It floats over the scene a page opens with.
+  :global(body:has([data-rings])) &,
+  :global(body:has([data-scene])) & {
     position: absolute;
     inset: 0 0 auto;
     z-index: 30;
@@ -57,6 +58,7 @@
 }
 
 .search {
+  border-radius: 999px;
   padding: 0 var(--space-4);
   border: 1px solid var(--line-strong);
   background: none;

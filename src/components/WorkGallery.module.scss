@@ -10,7 +10,8 @@
 .chip {
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   background: var(--bg-secondary);
   color: var(--ink);
   font-weight: 500;

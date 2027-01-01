@@ -50,7 +50,7 @@ export default function WritingPage() {
           ),
         }}
       />
-      <PageHeader
+      <PageHeader scene="cases"
        
         title="Writing"
         lede="Guides, essays and case studies, mostly about using AI in product work. Newest first."

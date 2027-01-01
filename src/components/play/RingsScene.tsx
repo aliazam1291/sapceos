@@ -6,6 +6,8 @@ import * as THREE from "three";
 import type { Panel, Ring } from "@/content/rings";
 import { quietGL } from "@/lib/gl";
 import { decidePerfLevel } from "@/lib/perf";
+import { FIGURE_HEIGHT } from "./figure";
+import { useFigure } from "./FigureScene";
 import { Pace, Warm } from "./parts";
 
 /*
@@ -19,6 +21,8 @@ const STEP = 2.84;
 const PER = 9;
 const ARC = (Math.PI * 2) / PER;
 const TOP = 23;
+/** His size in the rings. */
+const MAN = 0.66;
 /** How much of the scroll is the way down; the rest visits the rings. */
 export const DOWN = 0.4;
 
@@ -92,21 +96,6 @@ const groundFrag = `
     #include <colorspace_fragment>
   }`;
 
-// His character, helmet on. The pointer opens a window in the helmet.
-const manFrag = `
-  uniform sampler2D uMask, uFace; uniform vec2 uAt; uniform float uShow, uPeek; varying vec2 vUv;
-  void main(){
-    vec4 m = texture2D(uMask, vUv), f = texture2D(uFace, vUv);
-    float w = 1.0 - smoothstep(0.24, 0.31, length((vUv - uAt) * vec2(0.914, 1.0)));
-    vec4 c = mix(m, f, w * uPeek);
-    float teal = clamp((min(c.g, c.b) - c.r) * 2.2, 0.0, 1.0);
-    c.rgb = mix(c.rgb, vec3(c.r * 0.5 + 0.12, c.g * 0.5, c.b * 1.25), teal);
-    float a = c.a * uShow * smoothstep(0.0, 0.2, vUv.y);
-    if (a < 0.01) discard;
-    gl_FragColor = vec4(c.rgb * 1.08, a);
-    #include <colorspace_fragment>
-  }`;
-
 /** A panel for work with no picture: its name or its number, set large. */
 function draw(p: Panel, i: number, sans: string) {
   const c = document.createElement("canvas");
@@ -140,13 +129,13 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
   const gl = useThree((s) => s.gl);
   const groups = useRef<(THREE.Group | null)[]>([]);
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
-  const man = useRef<THREE.Mesh>(null);
+  const man = useRef<THREE.Group>(null);
   const dome = useRef<THREE.Mesh>(null);
   const dust = useRef<THREE.Points>(null);
   const st = useRef({
     p: 0, t: 0, frames: 0, ring: -1, hover: -1, held: -1, heldPanel: -1, moved: 0, last: 0, lx: 0, ly: 0,
     spin: rings.map((_, i) => ({ a: i * 0.35, v: (i % 2 ? -1 : 1) * 1.6 })),
-    x: 0, y: 0, peek: 0,
+    x: 0, y: 0, over: false, here: 0,
   });
 
   const mats = useMemo(
@@ -154,7 +143,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     [rings],
   );
   const groundMat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: groundVert, fragmentShader: groundFrag, side: THREE.DoubleSide, depthWrite: false, uniforms: { uTime: { value: 0 }, uDown: { value: 0 } } }), []);
-  const manMat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: panelVert, fragmentShader: manFrag, transparent: true, depthWrite: false, uniforms: { uMask: { value: null }, uFace: { value: null }, uAt: { value: new THREE.Vector2(0.5, 0.65) }, uShow: { value: 0 }, uPeek: { value: 0 } } }), []);
+  const { body, pad, geometry } = useFigure();
   const specks = useMemo(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from({ length: 540 }, (_, i) => (i % 3 === 1 ? Math.random() * 12 : (Math.random() - 0.5) * 11)), 3));
@@ -196,18 +185,13 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
         }
       }
     };
-    document.fonts.ready.then(() => Promise.all([work(), work(), work(), work()])).then(async () => {
-      if (!live) return;
-      const [a, b] = await Promise.all([picture("/rings/ali-masked.webp"), picture("/rings/ali-astronaut.webp")]);
-      manMat.uniforms.uMask.value = a;
-      manMat.uniforms.uFace.value = b;
-    }).catch(() => null);
+    document.fonts.ready.then(() => Promise.all([work(), work(), work(), work()])).catch(() => null);
     return () => {
       live = false;
       made.forEach((t) => t.dispose());
     };
-  }, [gl, rings, mats, manMat]);
-  useEffect(() => () => void [...mats, groundMat, manMat, specks].forEach((d) => d.dispose()), [mats, groundMat, manMat, specks]);
+  }, [gl, rings, mats]);
+  useEffect(() => () => void [...mats, groundMat, specks].forEach((d) => d.dispose()), [mats, groundMat, specks]);
 
   // Dragging a ring spins that ring; letting go leaves it spinning.
   useEffect(() => {
@@ -308,15 +292,21 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     groundMat.uniforms.uTime.value = s.t;
     groundMat.uniforms.uDown.value = ease(a, 0.35, 0.95);
 
-    const m = man.current!;
-    const u = manMat.uniforms;
-    m.visible = a > 0.4 && !!u.uFace.value;
-    u.uShow.value = ease(a, 0.55, 0.9);
-    u.uPeek.value += (s.peek - u.uPeek.value) * k(7);
-    const size = Math.min(1, wide / 1.05);
-    m.scale.setScalar(size * 2.05);
-    m.position.set(-s.x * 0.12, -1.12 + size * 1.0 + (1 - size) * 1.5 + Math.sin(s.t * 1.3) * 0.015, 1.1);
-    m.rotation.y = s.x * 0.16;
+    // He builds up from the floor as the camera lands, says hello with the
+    // visor up, and rides his pad from ring to ring.
+    const m = man.current!, u = body.uniforms;
+    const show = geometry ? ease(a, 0.45, 0.85) : 0;
+    m.visible = show > 0;
+    s.here = a > 0.97 && geometry ? s.here + dt : 0;
+    const hello = s.here > 0.3 && s.here < 4;
+    u.uTime.value = pad.uniforms.uTime.value = s.t;
+    u.uShow.value = show;
+    pad.uniforms.uShow.value = show;
+    u.uWave.value += ((hello ? 1 : 0) - u.uWave.value) * k(5);
+    u.uLift.value += ((hello || s.over ? 1 : 0) - u.uLift.value) * k(4);
+    (u.uLook.value as THREE.Vector2).set(s.x * 0.5, -s.y * 0.22);
+    m.position.set(0, -0.33 + level * STEP, 1.1);
+    m.rotation.y = -0.18 + s.x * 0.4;
     dust.current!.rotation.y = s.t * 0.02;
     dust.current!.position.y = (s.t * 0.05) % 1;
     if (++s.frames === 3) onReady();
@@ -364,23 +354,33 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
           })}
         </group>
       ))}
-      <mesh
-        ref={man}
-        material={manMat}
-        visible={false}
-        renderOrder={5}
-        onPointerMove={(e) => {
-          // Only his outline counts, not the corners of his picture.
-          if (!e.uv || Math.abs(e.uv.x - 0.5) > (e.uv.y > 0.5 ? 0.27 : 0.44)) return void (st.current.peek = 0);
-          e.stopPropagation();
-          point(-1);
-          st.current.peek = 1;
-          (manMat.uniforms.uAt.value as THREE.Vector2).copy(e.uv);
-        }}
-        onPointerOut={() => void (st.current.peek = 0)}
-      >
-        <planeGeometry args={[0.914, 1]} />
-      </mesh>
+      <group ref={man} visible={false}>
+        <group scale={MAN} position-y={FIGURE_HEIGHT * MAN}>
+          {geometry ? <mesh geometry={geometry} material={body} /> : null}
+        </group>
+        <mesh material={pad} rotation-x={-Math.PI / 2}>
+          <circleGeometry args={[0.95, 64]} />
+        </mesh>
+        {/* A plain box takes the pointer for him. */}
+        <mesh
+          position-y={1.4}
+          onPointerMove={(e) => {
+            if (!man.current!.visible) return;
+            e.stopPropagation();
+            point(-1);
+            st.current.over = true;
+          }}
+          onPointerOut={() => void (st.current.over = false)}
+        >
+          <boxGeometry args={[0.8, 2.7, 0.5]} />
+          <meshBasicMaterial colorWrite={false} depthWrite={false} />
+        </mesh>
+      </group>
+      {geometry ? null : (
+        <mesh material={body} scale={0.0001}>
+          <planeGeometry />
+        </mesh>
+      )}
       <points ref={dust} geometry={specks}>
         <pointsMaterial size={0.022} color="#9db0ff" transparent opacity={0.7} depthWrite={false} />
       </points>

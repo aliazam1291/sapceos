@@ -49,7 +49,7 @@ export default function ToolsPage() {
           ),
         }}
       />
-      <PageHeader
+      <PageHeader scene="tools"
         title="Free tools for sorting out a mess"
         lede="Small tools for planning, design and building with Claude. Each one runs in your browser, needs no sign-up and sends nothing anywhere."
       />

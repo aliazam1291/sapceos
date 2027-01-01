@@ -113,7 +113,7 @@ export default function HirePage() {
   return (
     <>
       <Crumbs name="For recruiters" path="/hire" />
-      <PageHeader
+      <PageHeader scene="products" ali="wave"
        
         title="The short version, for recruiters"
         lede={`${lookingFor}. ${openTo}. The whole case takes thirty seconds.`}

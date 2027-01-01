@@ -21,7 +21,7 @@ export default function PlayPage() {
   return (
     <div className={styles.play}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Playground", path: "/play" }])) }} />
-      <PageHeader title="Things I made just to play with" lede="Experiments in 3D and motion. None of them has a job." />
+      <PageHeader scene="design" title="Things I made just to play with" lede="Experiments in 3D and motion. None of them has a job." />
 
       <section className={styles.hole} data-section="Black hole">
         <BlackHole />

@@ -59,7 +59,7 @@ export default function FaqPage() {
           ),
         }}
       />
-      <PageHeader
+      <PageHeader scene="products"
        
         title="Questions, answered"
         lede="What people usually ask on a first call. Where something hasn’t been measured, the answer says so."

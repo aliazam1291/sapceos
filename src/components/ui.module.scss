@@ -60,8 +60,23 @@
   gap: var(--space-8) clamp(var(--space-8), 5vw, var(--space-20));
   align-items: center;
   padding: clamp(var(--space-6), 4vw, var(--space-16)) var(--band-pad) clamp(var(--space-8), 5vw, var(--space-16));
-  background: var(--bg-primary);
+  // The home page's light, on every page.
+  background: radial-gradient(70% 34rem at 78% 100%, rgb(47 77 255 / 0.34), transparent 75%), var(--bg-primary);
   color: var(--ink);
+
+  &[data-scene] {
+    position: relative;
+    padding-top: clamp(8rem, 10vw, 10rem);
+    padding-bottom: 0;
+    background: radial-gradient(60% 46% at 50% 100%, rgb(47 77 255 / 0.62), transparent 78%), var(--bg-primary);
+  }
+
+  // Room beside him.
+  @media (min-width: 1000px) {
+    &[data-ali] .pageTitle {
+      max-width: 12ch;
+    }
+  }
 
   @media (min-width: 820px) {
     &[data-figure] {
@@ -90,8 +105,56 @@
   overflow-wrap: break-word;
 }
 
+.pageTitle em {
+  font-family: var(--font-instrument), serif;
+  font-size: 1.08em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
 .pageFigure {
   min-width: 0;
+
+  img {
+    border-radius: 14px;
+    box-shadow: 0 2rem 6rem rgb(47 77 255 / 0.35);
+  }
+}
+
+// The ring, full width under the title. He stands in front of it, and on a
+// wide screen his head reaches up beside the title.
+.pageScene {
+  position: relative;
+  height: clamp(15rem, 29vw, 27rem);
+
+  .pageHeader > & {
+    grid-column: 1 / -1;
+    // Out of the padding, edge to edge.
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(-1 * var(--band-pad));
+  }
+
+  &[data-ali] {
+    height: clamp(25rem, 29vw, 27rem);
+  }
+}
+
+.pageAli {
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  height: 27rem;
+  translate: -50%;
+
+  @media (min-width: 1000px) {
+    .pageScene:not([data-centre]) > & {
+    left: auto;
+    right: 9%;
+    height: clamp(34rem, 48vw, 46rem);
+    translate: none;
+    }
+  }
 }
 
 // ── Buttons ────────────────────────────────────────────────────
@@ -102,10 +165,11 @@
   gap: 0.35em;
   min-height: 48px;
   padding: var(--space-2) var(--space-5);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   background: none;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--dur-fast), color var(--dur-fast);
@@ -119,6 +183,7 @@
 }
 
 .buttonPrimary {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--bg-primary);
 

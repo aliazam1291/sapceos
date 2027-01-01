@@ -23,4 +23,4 @@ await Promise.all(
       .toFile(`public/rings/${path.parse(f).name}.webp`),
   ),
 );
-for (const n of ["ali-masked", "ali-astronaut"]) await sharp(`public/images/${n}.webp`).resize({ width: 560 }).webp({ quality: 82, alphaQuality: 90 }).toFile(`public/rings/${n}.webp`);
+for (const n of ["ali-astronaut"]) await sharp(`public/images/${n}.webp`).resize({ width: 560 }).webp({ quality: 82, alphaQuality: 90 }).toFile(`public/rings/${n}.webp`);

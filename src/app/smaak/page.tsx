@@ -89,7 +89,7 @@ export default function SmaakPage() {
         }}
       />
 
-      <PageHeader
+      <PageHeader scene="design"
         label={`${studio.name}, my design studio`}
         title="Brands that look like they know what they’re doing"
         lede="Usually because, by the end, they do. Logos, websites, product screens and the deck you raise money with."

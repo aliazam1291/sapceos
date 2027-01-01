@@ -17,8 +17,8 @@
   width: 100%;
   min-height: 48px;
   padding: var(--space-3);
-  border: 2px solid var(--line-strong);
-  border-radius: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
   background: var(--bg-secondary);
 
   &::placeholder {

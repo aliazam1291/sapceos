@@ -1,3 +1,6 @@
+import Ali from "@/components/Ali";
+import HeaderRing from "@/components/HeaderRing";
+import { rings, type Ring } from "@/content/rings";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DRAFT } from "@/content/types";
@@ -31,12 +34,28 @@ export function SectionHead({ title, action }: { title: string; action?: ReactNo
 }
 
 /** Every inner page opens the same way: a yellow band, a plain title, one or two sentences. */
+/** A ring of work, with or without Ali standing in it. */
+export function Scene({ ring, ali, centre }: { ring: Ring["id"]; ali?: "stand" | "wave"; centre?: boolean }) {
+  return (
+    <div className={styles.pageScene} data-ali={ali} data-centre={centre || undefined}>
+      <HeaderRing panels={rings.find((r) => r.id === ring)!.panels} />
+      {ali ? (
+        <div className={styles.pageAli}>
+          <Ali wave={ali === "wave"} priority={!centre} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function PageHeader({
   label,
   title,
   lede,
   figure,
   actions,
+  scene,
+  ali,
 }: {
   /** Only where the title alone does not say what kind of page this is. */
   label?: string;
@@ -45,16 +64,26 @@ export function PageHeader({
   figure?: ReactNode;
   /** A page whose job is an action shows the action on its first screen. */
   actions?: ReactNode;
+  /** Which of the home page's rings turns behind this page's title. */
+  scene?: Ring["id"];
+  /** Ali stands in the ring; "wave" says hello. */
+  ali?: "stand" | "wave";
 }) {
+  const words = title.split(" ");
+  const last = scene && words.length > 1 ? words.splice(words[words.length - 1].length < 4 && words.length > 3 ? -2 : -1).join(" ") : null;
   return (
-    <div className={styles.pageHeader} data-figure={figure ? "" : undefined}>
+    <div className={styles.pageHeader} data-figure={figure ? "" : undefined} data-scene={scene} data-ali={ali}>
       <div className={styles.pageText}>
         {label ? <p className={styles.pageLabel}>{label}</p> : null}
-        <h1 className={styles.pageTitle}>{title}</h1>
+        <h1 className={styles.pageTitle}>
+          {words.join(" ")}
+          {last ? <em> {last}</em> : null}
+        </h1>
         {lede ? <p className={styles.lede}>{lede}</p> : null}
         {actions ? <div className={styles.buttonRow}>{actions}</div> : null}
       </div>
       {figure ? <div className={styles.pageFigure}>{figure}</div> : null}
+      {scene ? <Scene ring={scene} ali={ali} /> : null}
     </div>
   );
 }

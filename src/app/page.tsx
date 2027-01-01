@@ -5,7 +5,7 @@ import { CardBody, CardContainer, CardItem } from "@/components/ui-ace/3d-card";
 import SortIt from "@/components/play/SortIt";
 import { skillsLibrary, tools } from "@/content/tools";
 import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation";
-import { LampContainer } from "@/components/ui-ace/lamp";
+import { Scene } from "@/components/ui";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
 import { Timeline } from "@/components/ui-ace/timeline";
 import CardsPlay from "@/components/play/CardsPlay";
@@ -39,8 +39,8 @@ const glow = ["from-sky-500/35", "from-violet-500/35", "from-emerald-500/30", "f
 const shell = "mx-auto w-full max-w-7xl px-5 md:px-10";
 const h2 = "text-balance text-[clamp(2.5rem,6vw,6rem)] leading-[0.98] font-medium tracking-[-0.045em] text-white";
 const more = "inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline";
-const solid = "inline-flex min-h-12 items-center rounded-lg bg-white px-6 font-semibold text-black no-underline transition-colors hover:bg-hot";
-const ghost = "inline-flex min-h-12 items-center rounded-lg border border-solid border-neutral-600 bg-black/60 px-6 font-semibold text-white no-underline transition-colors hover:border-white";
+const solid = "inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-black no-underline transition-colors hover:bg-hot";
+const ghost = "inline-flex min-h-12 items-center rounded-full border border-solid border-neutral-600 bg-black/60 px-6 font-semibold text-white no-underline transition-colors hover:border-white";
 
 export default function Home() {
   return (
@@ -242,9 +242,12 @@ export default function Home() {
           </Link>
         </section>
 
-        <section id="contact" data-section="Contact" className="-mb-80 md:-mb-44">
-          <LampContainer>
-            <h2 className={`${h2} text-center`}>Got a mess? Bring it.</h2>
+        <section id="contact" data-section="Contact" className="relative overflow-hidden pt-24 text-center md:pt-36">
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,rgb(47_77_255/0.62),transparent_78%)]" />
+          <div className="relative px-5">
+            <h2 className={h2}>
+              Got a mess? <em className="font-serif font-normal">Bring it.</em>
+            </h2>
             <p className="mt-5 mb-8 text-lg">{profile.email}</p>
             <div className="flex flex-wrap justify-center gap-3">
               <a href={`mailto:${profile.email}`} className={solid}>
@@ -257,7 +260,8 @@ export default function Home() {
                 LinkedIn
               </a>
             </div>
-          </LampContainer>
+          </div>
+          <Scene ring="design" ali="wave" centre />
         </section>
       </div>
     </MotionRoot>

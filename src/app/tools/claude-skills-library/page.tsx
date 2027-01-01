@@ -50,7 +50,7 @@ export default function SkillsLibraryPage() {
           ),
         }}
       />
-      <PageHeader
+      <PageHeader scene="tools"
         label="Free tool"
         title={`${librarySkills.length} Claude skills, free and open source.`}
         lede="SkillStack is my open-source library of Agent Skills for the whole product team. Install a pack in Claude Code with one command, or copy a single skill folder. MIT licensed."

@@ -33,7 +33,7 @@ export default function AboutPage() {
           }),
         }}
       />
-      <PageHeader
+      <PageHeader scene="products" ali="stand"
        
         title={`About ${profile.name}`}
         lede="I’m a product owner in New Delhi. I work out what to build, design it, and see it through to launch. I also write front-end code, which keeps me honest about what a request costs."

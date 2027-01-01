@@ -1,0 +1,87 @@
+@use "../styles/tokens.scss" as *;
+
+// The same proportions as the home page: 6 units to the ring, the eye 4.5
+// units back from its middle. One unit is --u.
+.stage {
+  --u: clamp(5rem, 10vw, 11rem);
+  --eye: calc(var(--u) * 6.2);
+  --z: calc(var(--eye) - var(--u) * 4.5);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: var(--eye);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.drum {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateZ(var(--z));
+  transform-style: preserve-3d;
+}
+
+.panel {
+  --w: calc(var(--u) * 3.95);
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--u) * 2.6);
+  margin: calc(var(--u) * -1.3) 0 0 calc(var(--w) / -2);
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--u) * -6));
+  backface-visibility: hidden;
+  color: inherit;
+  text-decoration: none;
+  cursor: inherit;
+
+  img,
+  span {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--u) * 0.12);
+    object-fit: cover;
+    filter: brightness(0.82);
+    transition: filter var(--dur-base);
+  }
+
+  span {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--u) * 0.2);
+    background: var(--signal);
+    color: var(--on-signal);
+    font-size: calc(var(--u) * 0.5);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+
+    small {
+      margin-bottom: auto;
+      font-size: calc(var(--u) * 0.17);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    &[data-tone="1"] {
+      background: #eef0fb;
+      color: #0a1030;
+    }
+
+    &[data-tone="2"] {
+      background: #10162e;
+    }
+  }
+
+  @include hover-only {
+    &:hover :is(img, span) {
+      filter: none;
+    }
+  }
+}

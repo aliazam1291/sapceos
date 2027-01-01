@@ -8,17 +8,30 @@
 
 - **Home opens from above:** four curved rings of work round "I'm Ali. Bring me
   the mess." Scrolling brings the camera down in a curve until it stands inside
-  them with his own character, then lifts it ring by ring: Products, Case
+  them with Ali standing there, then lifts it ring by ring: Products, Case
   studies, Free tools, Design. `components/play/RingsScene.tsx` (camera, panels,
   ground), `RingsPlay.tsx` (words, ring buttons, the open piece, "All work").
 - **What hangs there** is `content/rings.ts`, nine real pieces a ring, all from
   existing content. A piece with no picture gets its name or number drawn
   large. New pictures: `node tools/ring-textures.mjs`. No maps or logistics.
 - **Interaction:** drag a ring to spin it, hover lights a piece and dims the
-  rest, click opens it (arrow keys, Esc), the pointer opens the helmet.
+  rest, click opens it (arrow keys, Esc), pointing at Ali lifts his visor.
 - **Look, whole site:** blue-black `#060810`, white, one electric blue
   (`--signal` fill, `--accent` text). Geist, with Instrument Serif italic for a
   word or two in the headline only.
+- **Ali in 3D** ("create my 3d standing model", 2027-01-01): a real full-body
+  mesh, not a picture. `tools/figure/sculpt.py` sculpts it from distance fields,
+  `pack.mjs` packs it (`public/figure/ali.bin.gz`, 412 KB), `still.mjs` takes
+  the fallback picture. `components/play/figure.ts` lights and moves it: the
+  head follows the pointer, the visor lifts, the right arm waves. The face is
+  his own character picture (`public/images/ali-astronaut.webp`) projected onto
+  the head, so the head's features sit at that picture's pixel positions.
+  `<Ali>` puts him on a page; in the rings he rides a lit pad up the levels.
+- **One world on every page:** `PageHeader scene="products|cases|tools|design"`
+  opens the page with that ring seen from inside (`HeaderRing`, CSS 3D, drag to
+  spin), blue floor light and the last word in Instrument Serif. `ali="stand"`
+  or `"wave"` stands him in it: about, hire, contact, 404 and the end of home.
+  Single articles, projects and tools keep their own picture. Buttons are pills.
 - **3D contract:** `usePlay` mounts a scene when idle and near, never for
   reduced motion, data saver or software rendering. The page then keeps a
   still and its normal height. `tools/play-stills.mjs` retakes the stills.

@@ -77,7 +77,7 @@ export default function FlightDataPage() {
           ),
         }}
       />
-      <PageHeader
+      <PageHeader scene="products"
        
         title="The site in numbers"
         lede="Counted from the site’s own content each time it is built. These count the work. They are not claims about its effect."

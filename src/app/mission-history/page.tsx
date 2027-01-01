@@ -18,7 +18,7 @@ export default function ExperiencePage() {
   return (
     <>
       <Crumbs name="Experience" path="/mission-history" />
-      <PageHeader
+      <PageHeader scene="products"
         title="Experience"
         lede="Every role in order, with dates and what each one involved."
         actions={
