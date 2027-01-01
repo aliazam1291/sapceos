@@ -23,6 +23,8 @@ const figureVert = `
       p = turn(p, o, vec3(1.0, 0.0, 0.0), -1.45 * uLift); n = spin(n, vec3(1.0, 0.0, 0.0), -1.45 * uLift);
       p.y += 0.1 * uLift; p.xz *= 1.0 + 0.1 * uLift;
     }
+    // His head is drawn at the size of his picture; the body wants it smaller.
+    if (extra.x > 3.5 && extra.x < 7.5) p = mix(vec3(0.015, -0.74, -0.02), p, 0.87);
     // The head looks at the pointer.
     float head = extra.x > 3.5 && extra.x < 7.5 ? smoothstep(-0.84, -0.6, position.y) : 0.0;
     vec3 neck = vec3(0.02, -0.68, -0.03);
@@ -31,6 +33,7 @@ const figureVert = `
     // His right arm comes up and waves from the elbow.
     float side = -(position.x - 0.01);
     float edge = mix(0.325, 0.37, clamp((-1.1 - position.y) * 2.5, 0.0, 1.0)) + 0.08 * smoothstep(-2.05, -2.2, position.y);
+    edge -= 0.055 * smoothstep(-1.56, -1.64, position.y) * smoothstep(-1.86, -1.8, position.y);
     float arm = smoothstep(edge, edge + 0.015, side) * smoothstep(-0.86, -0.98, position.y) * step(-2.5, position.y) * step(extra.x, 3.5);
     if (arm > 0.0 && uWave > 0.0) {
       vec3 z = vec3(0.0, 0.0, 1.0);
@@ -125,8 +128,16 @@ const figureFrag = `
     vec3 n = normalize(vN), v = normalize(vV), r = reflect(-v, n);
     float part = floor(vPart + 0.5), ao = vOpen * vOpen * 0.85 + 0.15;
     vec3 base = vec3(0.009, 0.01, 0.015); float gloss = 0.03, soft = 0.45;
-    if (part == 1.0) { base = vec3(0.02, 0.022, 0.032); gloss = 0.1; soft = 0.14; }
-    if (part == 2.0) { base = vec3(0.07, 0.075, 0.095); gloss = 0.3; soft = 0.12; }
+    if (part == 1.0) { base = vec3(0.016, 0.018, 0.026); gloss = 0.075; soft = 0.16; }
+    #ifndef THING
+    // One orange band on his upper arm, the colour of his car.
+    if (part == 1.0 && vP.x < -0.36 && abs(vP.y + 1.33) < 0.034) base = vec3(0.75, 0.13, 0.02);
+    #endif
+    if (part == 2.0) { base = vec3(0.045, 0.049, 0.065); gloss = 0.24; soft = 0.14; }
+    #ifndef THING
+    // The scarf: a coarse twill.
+    if (part == 9.0) { base = vec3(0.03, 0.034, 0.05) * (0.6 + 0.8 * step(0.5, fract((vP.y + vP.x) * 46.0))) * (0.75 + 0.5 * noise(vP * 60.0)); gloss = 0.006; soft = 0.6; }
+    #endif
     if (part == 6.0) { base = vec3(0.004, 0.005, 0.01); gloss = 0.3; soft = 0.03; }
     if (part == 4.0) { base = vec3(0.56, 0.3, 0.19); gloss = 0.03; }
     float edge = smoothstep(0.1, 0.55, vMore.x) * smoothstep(0.25, 0.6, noise(vP * 34.0) + 0.2);
@@ -134,7 +145,7 @@ const figureFrag = `
     if (part < 3.0) { base *= 0.8 + 0.4 * grain2; gloss *= 0.75 + 0.5 * noise(vP * 13.0); }
     // Cloth has a weave, plates wear at their edges.
     if (part == 0.0) base *= 0.75 + 0.5 * step(0.5, fract(vP.y * 60.0)) * step(0.5, fract((vP.x + vP.z) * 60.0));
-    if (part == 1.0) { base = mix(base, vec3(0.16, 0.17, 0.2), edge); gloss = mix(gloss, 0.45, edge); }
+    if (part == 1.0) { base = mix(base, vec3(0.11, 0.12, 0.15), edge); gloss = mix(gloss, 0.5, edge); }
     float strand = 0.0;
     if (part == 5.0) {
       strand = noise(vec3(vMore.x * 7.0, vP.y * 3.0, vP.x * 3.0)) * 0.7 + noise(vec3(vMore.x * 17.0, vP.y * 5.0, vP.z * 5.0)) * 0.3;

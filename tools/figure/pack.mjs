@@ -14,7 +14,7 @@ await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);
 const dir = process.argv[2];
 const name = process.argv[3];
 const keep = {
-  ali: { suit: 11000, plate: 36000, trim: 12000, light: 5000, skin: 6500, hair: 1500, locks: 1e6, visor: 4500, seam: 1400, screen: 300 },
+  ali: { suit: 11000, plate: 44000, trim: 13000, light: 5000, skin: 6500, hair: 1500, locks: 1e6, visor: 4500, seam: 1400, screen: 300, cloth: 9000 },
   car: { under: 11000, paint: 34000, trim: 7000, light: 2000, tail: 1600, glass: 9000 },
   wheel: { under: 2600, trim: 3000, light: 500 },
 }[name];

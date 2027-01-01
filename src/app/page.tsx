@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CardBody, CardContainer, CardItem } from "@/components/ui-ace/3d-card";
 import SortIt from "@/components/play/SortIt";
 import { skillsLibrary, tools } from "@/content/tools";
 import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation";
 import { Scene } from "@/components/ui";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
-import { Timeline } from "@/components/ui-ace/timeline";
+import { Billboards, Detour, DirectionBoard, Milestones, SmallGantry, Turns } from "@/components/play/Stops";
 import RoadLine from "@/components/play/RoadLine";
 import RoadPlay from "@/components/play/RoadPlay";
 import RingsPlay from "@/components/play/RingsPlay";
@@ -31,7 +30,7 @@ const work = [
   { when: "Now", org: "DumbMoney", what: "Founder and Chief Product Officer, with co-founder Akshat Somani." },
   { when: "2023 to now", org: "Smaak.ux", what: "Founder and product designer. My freelance studio, 10+ clients." },
   { when: "2023", org: "Wise Work and Datamatics", what: "Full-stack intern, then research and development intern." },
-  { when: "2020 to 2024", org: education.school, what: `${education.degree}, ${education.detail}.` },
+  { when: "2020 to 2024", org: education.school, what: `${education.degree}, ${education.detail.replace(" / ", "\u00a0/\u00a0")}.` },
 ];
 
 const design = designPicks.map((slug) => studioPieces.find((p) => p.slug === slug)!);
@@ -87,16 +86,9 @@ export default function Home() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(workListJsonLd(problems)) }} />
         </section>
 
-        <section data-section="Results" className={`${shell} pt-28 md:pt-40`}>
+        <section data-section="Results" data-stop="More results" className={`${shell} pt-28 md:pt-40`}>
           <div>
-          <ul className="grid list-none gap-x-8 gap-y-8 p-0 md:grid-cols-2 lg:grid-cols-4">
-            {moreProblems.map((p) => (
-              <li key={p.problem} className="border-0 border-t border-solid border-white/20 pt-5">
-                <strong className="text-xl text-white">{p.change}</strong>
-                <p className="mt-2 text-neutral-300">{p.problem}. {p.did}</p>
-              </li>
-            ))}
-          </ul>
+          <SmallGantry items={moreProblems.map((p) => ({ value: p.change, text: `${p.problem}. ${p.did}` }))} />
           <Link href="/missions" className={`${more} mt-6`}>
             All projects <span aria-hidden="true">→</span>
           </Link>
@@ -105,15 +97,7 @@ export default function Home() {
 
         <section id="method" data-section="Method" className={`${shell} pt-28 md:pt-40`}>
           <h2 className={h2}>How I sort one out</h2>
-          <ol className="mt-12 grid list-none gap-x-12 gap-y-10 p-0 md:grid-cols-2">
-            {method.map((m) => (
-              <li key={m.step} className="border-0 border-t border-solid border-white/20 pt-6">
-                <h3 className="text-2xl font-semibold text-white">{m.step}</h3>
-                <p className="mt-3 max-w-[48ch]">{m.how}</p>
-                <p className="mt-3 text-hot">{m.example}</p>
-              </li>
-            ))}
-          </ol>
+          <Turns items={method} />
           <Link href="/decisions" className={`${more} mt-8`}>
             Seven decisions, and what each one was based on <span aria-hidden="true">→</span>
           </Link>
@@ -126,17 +110,18 @@ export default function Home() {
           <Link href="/tools/impact-effort-matrix" className={`${more} mt-6`}>
             Use it with your own list <span aria-hidden="true">→</span>
           </Link>
-          <ul className="mt-16 list-none p-0">
-            {[...tools.filter((t) => t.group !== "claude"), ...tools.filter((t) => t.group === "claude"), skillsLibrary].map((t) => (
-              <li key={t.slug} className="border-0 border-t border-solid border-white/20">
-                <Link href={`/tools/${t.slug}`} className="group grid items-baseline gap-x-8 gap-y-1 py-5 text-white no-underline transition-[padding] duration-300 hover:pl-4 hover:text-hot md:grid-cols-[5fr_6fr_auto] md:py-6">
-                  <strong className="text-2xl leading-tight font-semibold tracking-tight md:text-4xl">{t.name}</strong>
-                  <span className="text-neutral-300">{t.description.replace(/^Free [^:]+: /, "").replace(/^./, (c) => c.toUpperCase())}</span>
-                  <span aria-hidden="true" className="text-2xl max-md:hidden">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-16 md:mt-24">
+            <DirectionBoard
+              items={[
+                ...[...tools.filter((t) => t.group !== "claude"), ...tools.filter((t) => t.group === "claude"), skillsLibrary].map((t) => ({
+                  href: `/tools/${t.slug}`,
+                  name: t.name,
+                  text: t.description.replace(/^Free [^:]+: /, "").replace(/^./, (c) => c.toUpperCase()),
+                })),
+                { href: "/tools", name: "All free tools", text: "Every one of them on a single page." },
+              ]}
+            />
+          </div>
         </section>
 
         <section data-section="DumbMoney">
@@ -160,21 +145,7 @@ export default function Home() {
         <section id="design" data-section="Design" className="pt-28 md:pt-40">
           <div className={shell}>
           <h2 className={h2}>Design, up close</h2>
-          <ul className="mt-12 grid list-none gap-6 p-0 md:grid-cols-2">
-            {design.map((p) => (
-              <li key={p.slug}>
-                <CardContainer containerClassName="block py-0" className="block">
-                  <div className="overflow-hidden rounded-2xl border border-solid border-white/15">
-                    <Image src={p.cover!} alt={`${p.title}: ${p.brief}`} width={1200} height={800} sizes="(max-width: 768px) 92vw, 600px" className="block aspect-[3/2] h-auto w-full object-cover" />
-                  </div>
-                </CardContainer>
-                <h3 className="mt-4 text-xl font-semibold text-white">{p.title}</h3>
-                <p className="mt-1 max-w-[60ch]">
-                  {p.brief} {p.status === "client" ? "Client work." : "Independent project."}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <Billboards items={design.map((p) => ({ slug: p.slug, cover: p.cover!, title: p.title, alt: `${p.title}: ${p.brief}`, text: `${p.brief} ${p.status === "client" ? "Client work." : "Independent project."}` }))} />
           <Link href="/studio" className={`${more} mt-6`}>
             All design work <span aria-hidden="true">→</span>
           </Link>
@@ -183,28 +154,14 @@ export default function Home() {
 
         <section id="experience" data-section="Experience" className={`${shell} pt-28 md:pt-40`}>
           <h2 className={h2}>Where I’ve worked</h2>
-          <Timeline
-            data={work.map((w) => ({
-              title: w.when,
-              content: (
-                <>
-                  <h3 className="text-2xl font-semibold text-white">{w.org}</h3>
-                  <p className="mt-2 max-w-[56ch] text-lg">{w.what}</p>
-                </>
-              ),
-            }))}
-          />
+          <Milestones items={work} />
           <Link href="/mission-history" className={more}>
             Every role in detail <span aria-hidden="true">→</span>
           </Link>
         </section>
 
         <section data-section="Playground" className={`${shell} pt-28 md:pt-40`}>
-          <Link href="/play" className="group block text-white no-underline transition-colors hover:text-hot">
-            <h2 className="text-[clamp(2.5rem,7vw,7rem)] leading-[0.95] font-semibold tracking-tighter">Things I made just to play with</h2>
-            <p className="mt-6 max-w-[50ch] text-lg font-medium">A black hole you can dive into, a fax machine that prints my résumé, a playing card, a tunnel of design work and a galaxy of my projects.</p>
-            <span className="mt-8 inline-block text-xl font-semibold underline-offset-4 group-hover:underline">Open the playground →</span>
-          </Link>
+          <Detour href="/play" title="Things I made just to play with" text="A black hole you can dive into, a fax machine that prints my résumé, a playing card, a tunnel of design work and a galaxy of my projects." action="Open the playground" />
         </section>
 
         <section id="writing" data-section="Writing" className={`${shell} py-28 md:py-40`}>

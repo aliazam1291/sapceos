@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { Gantry } from "./Stops";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
@@ -277,19 +278,25 @@ export default function RoadPlay() {
         ) : null}
       </div>
 
-      <ul data-stop className="mx-auto grid w-full max-w-7xl list-none gap-x-8 gap-y-12 px-5 pt-28 md:pt-40 md:grid-cols-2 md:px-10 lg:grid-cols-4">
-        {problems.map((p, i) => (
-          <li key={p.id} className={`flex flex-col border-0 border-t-2 border-solid pt-5 transition-colors duration-500 ${play.ready && stop === i ? "border-signal" : "border-white/20"}`}>
-            <strong className="text-5xl leading-none font-semibold tracking-tighter text-white">{p.value}</strong>
-            <span className="mt-2 text-neutral-200">{p.label}</span>
-            <h3 className="mt-6 text-2xl leading-tight font-semibold text-white">{p.problem}</h3>
-            <p className="mt-3 mb-4 text-neutral-300">{p.did}</p>
-            <Link href={p.href} className="mt-auto inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline">
-              {p.name} <span aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div data-stop="Results" className="mx-auto w-full max-w-7xl px-5 pt-28 md:px-10 md:pt-44">
+        <Gantry
+          active={play.ready ? stop : undefined}
+          items={problems.map((p) => ({
+            key: p.id,
+            value: p.value,
+            label: p.label,
+            children: (
+              <>
+                <h3 className="mt-6 text-2xl leading-tight font-semibold text-white">{p.problem}</h3>
+                <p className="mt-3 mb-4 text-neutral-300">{p.did}</p>
+                <Link href={p.href} className="mt-auto inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline">
+                  {p.name} <span aria-hidden="true">→</span>
+                </Link>
+              </>
+            ),
+          }))}
+        />
+      </div>
     </div>
   );
 }

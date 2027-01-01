@@ -21,14 +21,17 @@
   word or two in the headline only.
 - **Ali in 3D** ("create my 3d standing model", 2027-01-01): a real full-body
   mesh, not a picture. `tools/figure/sculpt.py` sculpts it from distance fields,
-  `pack.mjs` packs it (`public/figure/ali.bin.gz`, 655 KB), `still.mjs` takes
+  `pack.mjs` packs it (`public/figure/ali.bin.gz`, 850 KB), `still.mjs` takes
   the fallback picture. `components/play/figure.ts` lights and moves it: the
   head follows the pointer, the visor lifts, the right arm waves. The face is
   his own character picture (`public/images/ali-astronaut.webp`) projected onto
   the head, so the head's features sit at that picture's pixel positions.
   `<Ali>` puts him on a page; in the rings he rides a lit pad up the levels.
   Each point also carries baked openness, edge wear and sunlight (`sdf.py`
-  `look`). Hair is 330 ribbons, not blobs. Sculpt parts inside `P.window` or a
+  `look`). He follows his masked picture (`ali-masked.webp`): twill scarf,
+  bevelled plates in two layers (`armour`), and one orange band for the car.
+  Anything on the torso past |x| .32 tears when he waves (`edge` in
+  `figureVert`), so look at the wave after changing it. Hair is ribbons, not blobs. Sculpt parts inside `P.window` or a
   full-detail run takes minutes. He holds a tablet in his left hand.
 - **Four messes, sorted** (Ali, from a before/after brand board: "our messes,
   sorted this part too, add 3d vehicle and maybe road"): `RoadScene.tsx`, one
@@ -59,7 +62,12 @@
   out of the scene as `RoadLine`, seen from above, and runs down the whole home
   page to Ali at the end. It plots itself from each section's top padding, so a
   section inside `<RoadLine>` needs that gap (or a `data-stop` child) for the
-  road to cross in. No boxed sections there. `NextStop` (layout) ends every
+  road to cross in. No boxed sections there.
+  Each stop is something that stands by a road (`Stops.tsx`): results on gantry
+  signs, steps as turn signs, tools on a direction board, design on billboards,
+  jobs as milestones, the playground as a detour. The place's name is painted
+  where the road crosses. Lamps and signs (`data-sign`) light as the car comes;
+  their words are readable without it. `NextStop` (layout) ends every
   other page with the same road and car, pointing at the next page on one route.
 - **Render** (Ali: "better render"): the street is wet and mirrors the scene
   (`RoadScene`, a second view from under the ground at 45% size, drawn as if to

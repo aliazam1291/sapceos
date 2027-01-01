@@ -35,12 +35,13 @@
 .road {
   position: relative;
   display: block;
-  height: 5.25rem;
+  height: 5.75rem;
   margin: clamp(3rem, 6vw, 5rem) 0;
   border-block: 3px solid #5d7bff;
   background:
     repeating-linear-gradient(90deg, rgb(223 230 255 / 0.75) 0 26px, transparent 26px 58px) 0 50% / 100% 3px no-repeat,
-    linear-gradient(#0b1026, #172049 50%, #0b1026);
+    linear-gradient(transparent 6%, #c9d3ff 6% 9%, transparent 9% 91%, #c9d3ff 91% 94%, transparent 94%),
+    linear-gradient(#0c1129 18%, #1b2450 30%, #0e1430 42% 58%, #1b2450 70%, #0c1129 82%);
   box-shadow: 0 0 90px 20px rgb(47 77 255 / 0.28);
 }
 
