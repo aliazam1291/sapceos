@@ -303,7 +303,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     u.uShow.value = show;
     pad.uniforms.uShow.value = show;
     u.uWave.value += ((hello ? 1 : 0) - u.uWave.value) * k(5);
-    u.uLift.value += ((hello || s.over ? 1 : 0) - u.uLift.value) * k(4);
+    u.uLift.value += ((show > 0.97 ? 1 : 0) - u.uLift.value) * k(4);
     (u.uLook.value as THREE.Vector2).set(s.x * 0.5, -s.y * 0.22);
     m.position.set(0, -0.33 + level * STEP, 1.1);
     m.rotation.y = -0.18 + s.x * 0.4;

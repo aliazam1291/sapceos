@@ -23,15 +23,18 @@
   mesh, not a picture. `tools/figure/sculpt.py` sculpts it from distance fields,
   `pack.mjs` packs it (`public/figure/ali.bin.gz`, 850 KB), `still.mjs` takes
   the fallback picture. `components/play/figure.ts` lights and moves it: the
-  head follows the pointer, the visor lifts, the right arm waves. The face is
-  his own character picture (`public/images/ali-astronaut.webp`) projected onto
-  the head, so the head's features sit at that picture's pixel positions.
+  head follows the pointer, the visor lifts, the right arm waves. "This
+  isn't me" (2027-01-01) was said of a generic head with ribbon hair: his head
+  is now built from his own character picture (`public/images/ali-astronaut.webp`)
+  by `tools/figure/head.py`, which cuts it out, gives each pixel depth and closes
+  the back with more of his hair (`public/figure/ali-head.webp`). Never replace
+  it with modelled features or hair. His face shows whenever he is standing.
   `<Ali>` puts him on a page; in the rings he rides a lit pad up the levels.
   Each point also carries baked openness, edge wear and sunlight (`sdf.py`
   `look`). He follows his masked picture (`ali-masked.webp`): twill scarf,
   bevelled plates in two layers (`armour`), and one orange band for the car.
   Anything on the torso past |x| .32 tears when he waves (`edge` in
-  `figureVert`), so look at the wave after changing it. Hair is ribbons, not blobs. Sculpt parts inside `P.window` or a
+  `figureVert`), so look at the wave after changing it. Sculpt parts inside `P.window` or a
   full-detail run takes minutes. He holds a tablet in his left hand.
 - **Four messes, sorted** (Ali, from a before/after brand board: "our messes,
   sorted this part too, add 3d vehicle and maybe road"): `RoadScene.tsx`, one

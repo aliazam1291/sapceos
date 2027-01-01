@@ -1,6 +1,6 @@
 """
 Sculpts Ali's standing figure from distance fields and writes one raw mesh per
-material to the folder given. tools/figure/pack.mjs packs them for the site.
+material to the folder given. head.py adds the head; pack.mjs packs the lot.
     python tools/figure/sculpt.py <out folder> [voxel size]
 
 Units: 1 = 1000 px of public/images/ali-astronaut.webp, x right, y up, z toward
@@ -16,7 +16,7 @@ H = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0095
 P.grid((-0.88, -4.3, -0.62), (0.88, 0.08, 0.78), H)
 
 
-parts = {k: np.full(P.SHAPE, FAR, np.float32) for k in ("suit", "plate", "trim", "light", "skin", "hair", "visor", "seam", "screen", "cloth")}
+parts = {k: np.full(P.SHAPE, FAR, np.float32) for k in ("suit", "plate", "trim", "light", "skin", "visor", "seam", "screen", "cloth")}
 
 
 W = ...
@@ -61,24 +61,9 @@ add("suit", cap((0.02, -0.69, -0.03), (0.02, -0.86, -0.03), 0.148, 0.165), 0.03)
 
 # ── Head, aligned to the picture ─────────────────────────────
 with P.window((-0.4, -1.0, -0.45), (0.4, 0.08, 0.5)) as W:
-    face = smin(ell((0.0, -0.36, -0.01), (0.196, 0.25, 0.225)), ell((0.0, -0.49, 0.05), (0.15, 0.138, 0.158)), 0.07)
-    face = smin(face, ell((-0.002, -0.585, 0.15), (0.06, 0.042, 0.05)), 0.05)  # chin
-    face = smin(face, cap((-0.01, -0.335, 0.2), (0.0, -0.425, 0.252), 0.017, 0.031), 0.035)  # nose
-    face = smin(face, cap((-0.14, -0.325, 0.168), (0.13, -0.305, 0.172), 0.024, 0.024), 0.05)  # brow
-    for x, y in ((-0.088, -0.378), (0.072, -0.357)):
-        face = smax(face, -ell((x, y, 0.246), (0.052, 0.03, 0.036)), 0.03)
-    for x, y in ((-0.1, -0.455), (0.1, -0.445)):
-        face = smin(face, ell((x, y, 0.13), (0.06, 0.05, 0.06)), 0.05)
-    face = smin(face, ell((0.005, -0.512, 0.2), (0.068, 0.024, 0.022)), 0.03)  # mouth
-    add("skin", face)
-    add("skin", neck[W], 0.03)
-    for s, x, y in ((-1, -0.195, -0.455), (1, 0.2, -0.4)):
-        add("skin", ell((x, y, -0.005), (0.022, 0.062, 0.04), (0, s * 0.35, -s * 0.15)), 0.015)
-
-    # The scalp under the locks; the locks themselves are ribbons, made at the end.
-    hair = smin(ell((-0.025, -0.24, -0.05), (0.226, 0.172, 0.222)), ell((-0.01, -0.38, -0.1), (0.208, 0.19, 0.166)), 0.06)
-    hair = smax(hair, -ell((0.0, -0.41, 0.25), (0.172, 0.2, 0.25)), 0.02)
-    add("hair", hair)
+    # The head itself is made from his picture by head.py; only the neck is here.
+    add("skin", cap((0.02, -0.5, -0.035), (0.02, -0.86, -0.035), 0.118, 0.13))
+    add("skin", ell((0.0, -0.36, -0.03), (0.15, 0.2, 0.12)))
 
     # ── Visor, as in the masked picture ──────────────────────────
     egg = smin(ell((0.0, -0.39, 0.02), (0.214, 0.245, 0.285)), ell((0.004, -0.6, 0.14), (0.092, 0.135, 0.145)), 0.13)
@@ -308,81 +293,6 @@ parts["suit"] = np.maximum(parts["suit"], -(cover + 0.03))
 parts["skin"] = np.maximum(parts["skin"], -(P.Y + 0.8))
 for k in ("suit", "plate", "trim", "light", "cloth"):
     parts[k] = parts[k].astype(np.float32)
-parts["hair"] = np.maximum(parts["hair"], -(parts["skin"] + 0.05))
 
-ids = {k: i for i, k in enumerate(parts)} | {"screen": 10}
-write(OUT, parts, ids, ("suit", "plate", "trim", "skin", "hair", "cloth"))
-
-# ── Hair: curved, tapering ribbons that lift, fall and flick out ──
-rng = np.random.default_rng(11)
-C, R = np.array([-0.022, -0.245, -0.05]), np.array([0.222, 0.182, 0.216])
-V, N, E, T = [], [], [], []
-SEG, RIM = 9, 6
-count = 0
-while count < 380:
-    u = rng.normal(size=3)
-    u /= np.linalg.norm(u)
-    low = u[1] < -0.25
-    if u[1] < -0.8 or (u[2] > 0.25 and u[1] < 0.12) or (low and u[2] > -0.1):
-        continue
-    if low and rng.random() < 0.35:
-        continue
-    count += 1
-    top = np.clip(u[1], 0, 1)
-    # Swept away from a parting on his left, back at the back.
-    f = np.array([(u[0] - 0.22) * 1.5 - 0.25 * (u[2] > 0.3), -0.55 - 0.3 * low, 0.55 if u[2] > 0.1 else -0.5])
-    f += rng.normal(size=3) * 0.28
-    f -= u * (f @ u)
-    f /= np.linalg.norm(f)
-    axis = np.cross(f, u)
-    length = (0.17 + 0.2 * top + rng.uniform(0, 0.08)) * (0.6 if low else 1)
-    wide = rng.uniform(0.025, 0.041)
-    flick = rng.random() < 0.26
-    curl, phase = rng.uniform(0.75, 1.25), rng.uniform(-0.5, 0.5)
-    p = C + u * R * (0.94 + 0.1 * rng.random())
-    base = sum(len(v) for v in V)
-    rings = []
-    for k in range(SEG):
-        a = k / (SEG - 1)
-        # Angle off the scalp: up at the root, over, then a flick at the tip.
-        lift = (0.95 - a * 2.6) * curl if a < 0.55 else (-0.48 + (a - 0.55) * (3.6 if flick else 0.9)) * curl
-        sway = 0.85 * np.sin(a * 7.5 + phase * 6)
-        d = f * np.cos(lift) + u * np.sin(lift) + axis * sway
-        d /= np.linalg.norm(d)
-        if k:
-            p = p + d * length / (SEG - 1)
-        q = (p - C) / R
-        m = np.linalg.norm(q)
-        if m < 1.02:
-            p = C + q / m * 1.02 * R
-        most = 1.17 + 0.42 * top
-        if m > most:
-            p = C + q / m * most * R
-        # The fringe stops above the glasses.
-        if p[2] > 0.1 and p[1] < -0.262:
-            p[1] = -0.262 - (-0.262 - p[1]) * 0.2
-        rings.append((p.copy(), d))
-    for k, (p, d) in enumerate(rings):
-        a = k / (SEG - 1)
-        o = (p - C) / R**2
-        o /= np.linalg.norm(o)
-        o -= d * (o @ d)
-        o /= max(np.linalg.norm(o), 1e-6)
-        x = np.cross(d, o)
-        w = wide * (0.55 + 0.45 * np.sin(min(1, a * 2.2) * np.pi / 2)) * (1 - a**7) * (1 - 0.35 * a) + 0.0015
-        ang = np.arange(RIM) * 2 * np.pi / RIM
-        V.append(p + np.outer(np.cos(ang), x) * w + np.outer(np.sin(ang), o) * w * 0.5)
-        n = np.outer(np.cos(ang), x) * 0.5 + np.outer(np.sin(ang), o)
-        N.append(n / np.linalg.norm(n, axis=1, keepdims=True))
-        deep = np.clip((np.linalg.norm((p - C) / R) - 1) * 3.2, 0, 1)
-        E.append(np.stack([0.4 + 0.6 * deep + 0.12 * np.sin(ang), np.cos(ang), np.full(RIM, 0.55 + 0.45 * top)]))
-        if k:
-            for i in range(RIM):
-                j = (i + 1) % RIM
-                q0, q1, q2, q3 = base + (k - 1) * RIM + i, base + (k - 1) * RIM + j, base + k * RIM + j, base + k * RIM + i
-                T += [(q0, q2, q1), (q0, q3, q2)]
-V, N, E, T = np.concatenate(V), np.concatenate(N), np.clip(np.concatenate(E, 1), -1, 1), np.array(T)
-face = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
-flip = (face * N[T[:, 0]]).sum(1) < 0
-T[flip] = T[flip][:, ::-1]
-save(f"{OUT}/{ids['hair']}-locks.raw", V, N, E, T)
+ids = {"suit": 0, "plate": 1, "trim": 2, "light": 3, "skin": 4, "visor": 6, "seam": 7, "cloth": 9, "screen": 10}
+write(OUT, parts, ids, ("suit", "plate", "trim", "skin", "cloth"))

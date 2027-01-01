@@ -18,7 +18,7 @@ export function useFigure() {
     let live = true;
     let face: THREE.Texture | null = null;
     let shape: THREE.BufferGeometry | null = null;
-    Promise.all([sculpt("ali"), new THREE.TextureLoader().loadAsync("/rings/ali-astronaut.webp")]).then(
+    Promise.all([sculpt("ali"), new THREE.TextureLoader().loadAsync("/figure/ali-head.webp")]).then(
       ([g, t]) => {
         if (!live) return void (g.dispose(), t.dispose());
         t.colorSpace = THREE.SRGBColorSpace;
