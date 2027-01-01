@@ -31,7 +31,7 @@ await Promise.all(
     await page.waitForSelector("section[data-play]");
     await page.locator("[data-road]").evaluate((e) => e.scrollIntoView());
     await page.waitForSelector("[data-road][data-play]", { timeout: 40000 });
-    await page.waitForTimeout(6500);
+    await page.waitForTimeout(9500);
     const road = await page.locator("[data-road] canvas").boundingBox();
     await page.addStyleTag({ content: hide });
     await save(await page.screenshot({ clip: road }), name.replace("hero", "road"), out);

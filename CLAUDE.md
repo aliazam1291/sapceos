@@ -35,7 +35,7 @@
   looping road with a sign per project. "The mess" breaks the road, tilts the
   signs and sets them in four clashing styles; "Sorted" mends it, nearest the
   car first, and the signs show the result. It sorts itself once after 3 s.
-  Project buttons drive the car there; "Hold to drive" keeps going. The car is
+  Project buttons drive the car there. The car is
   sculpted by `tools/figure/car.py` and packed as `car` and `wheel`. Signs must
   stand further apart than STOP plus the camera's distance, or the one behind
   blocks the view. The text below it is the real content, and needs no script.
@@ -44,6 +44,17 @@
   spin), blue floor light and the last word in Instrument Serif. `ali="stand"`
   or `"wave"` stands him in it: about, hire, contact, 404 and the end of home.
   Single articles, projects and tools keep their own picture. Buttons are pills.
+- **The car** (Ali: "we need better interaction in the car … search awards"):
+  a low orange coupé with seats behind its glass (`cabin()` in `figure.ts`).
+  It opens on the car's face and the camera swings round. Dragging walks round
+  the car, clicking it honks, four paints (`paints.ts`). "Take the wheel" makes
+  every sign a mess again and reaching one sorts it; boxes fly when hit; all
+  four ends on "Bring me yours". Borrowed from award-winning driving sites:
+  controls shown in words, touch as one finger, play leads to the work. Rules:
+  arrow keys act only while driving, Escape leaves, the page never loses its
+  scroll, every project stays a real link in HTML, sound only from a click.
+  Paint and glass need smooth normals (`smooth=` in `sdf.py`, 16-bit in the
+  packed file). After changing the car retake the stills and `car-top.webp`.
 - **Continuous** (Ali: "the website should feel continuous"): the 3D road comes
   out of the scene as `RoadLine`, seen from above, and runs down the whole home
   page to Ali at the end. It plots itself from each section's top padding, so a

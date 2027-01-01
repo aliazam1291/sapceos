@@ -11,14 +11,28 @@ import {
   personJsonLd,
   pieceJsonLd,
   websiteJsonLd,
+  workListJsonLd,
 } from "@/lib/seo";
 import { plainBody } from "@/lib/bodyText";
 import { siteUrl } from "@/lib/site";
 import { fieldNotes } from "@/content/field-notes";
 import { hostedWriting } from "@/content/writing";
 import { faqs } from "@/content/faq";
+import { problems } from "@/content/problems";
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+describe("workListJsonLd", () => {
+  it("lists every project on the home page with a full address and its result", () => {
+    const list = workListJsonLd(problems);
+    expect(list.numberOfItems).toBe(problems.length);
+    list.itemListElement.forEach((it, i) => {
+      expect(it.position).toBe(i + 1);
+      expect(it.url).toBe(`${siteUrl}${problems[i].href}`);
+      expect(it.description).toContain(problems[i].value);
+    });
+  });
+});
 
 describe("clipDescription", () => {
   it("leaves a short description alone, whitespace collapsed", () => {

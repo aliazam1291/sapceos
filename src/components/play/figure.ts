@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { PAINTS } from "./paints";
 
 /*
  * Ali's standing figure: geometry sculpted by tools/figure, lit in one shader
@@ -59,11 +60,11 @@ export const LAMPS = `
 /** Plain placement for the other sculpts, which share his light. */
 const thingVert = `
   attribute vec4 extra;
-  varying vec3 vN, vW, vV, vP; varying float vPart, vOpen, vFront; varying vec2 vMore;
+  varying vec3 vN, vW, vV, vP, vIn; varying float vPart, vOpen, vFront; varying vec2 vMore;
   void main(){
     vP = position; vPart = extra.x; vOpen = extra.y; vMore = extra.zw; vFront = 0.0;
     vec4 w = modelMatrix * vec4(position, 1.0);
-    vW = w.xyz; vV = cameraPosition - w.xyz; vN = mat3(modelMatrix) * normal;
+    vW = w.xyz; vV = cameraPosition - w.xyz; vN = mat3(modelMatrix) * normal; vIn = vV * mat3(modelMatrix);
     gl_Position = projectionMatrix * viewMatrix * w;
   }`;
 
@@ -81,6 +82,7 @@ const figureFrag = `
     return c + vec3(1.0, 0.98, 0.95) * top * 1.5 + vec3(0.45, 0.58, 1.0) * strip * 0.9 + vec3(0.1, 0.2, 1.0) * back * 1.3;
   }
   #ifdef THING
+  uniform vec3 uPaint; uniform float uBrake; varying vec3 vIn;
   ${LAMPS}
   // The street as the paint sees it: lamps passing overhead, a lit skyline
   // all round, dark road below.
@@ -95,6 +97,21 @@ const figureFrag = `
     if (r.y > 0.03) {
       float t = (5.7 - vW.y) / r.y; vec3 p = vW + r * t; float i = floor(-p.z / 13.0);
       for (int j = -1; j <= 1; j++) { float k = i + float(j); vec2 d = vec2((p.x - lampX(k)) / (1.1 + soft * 5.0), (-p.z - (k + 0.5) * 13.0) / (0.75 + soft * 7.0)); c += vec3(0.75, 0.86, 1.0) * exp(-dot(d, d) * 1.4) * 5.0 * exp(-t * 0.03); }
+    }
+    return c;
+  }
+  // Through the glass: two seats and a lit dashboard, with the street beyond.
+  vec3 cabin(){
+    vec3 d = normalize(-vIn), c = street(-normalize(vV), 0.12) * 0.3 + vec3(0.002, 0.003, 0.01);
+    float dz = abs(d.z) < 0.02 ? 0.02 : d.z;
+    vec3 q = vP + d * max((-0.62 - vP.z) / dz, 0.0);
+    float dash = step(q.y, 0.94) * step(0.0, (-0.62 - vP.z) / dz);
+    c = mix(c, vec3(0.003, 0.004, 0.012) + vec3(0.1, 0.24, 1.0) * (smoothstep(0.012, 0.0, abs(q.y - 0.915)) + 0.8 * smoothstep(0.17, 0.15, abs(q.x)) * smoothstep(0.05, 0.04, abs(q.y - 0.84))), dash);
+    for (int i = 0; i < 2; i++) {
+      float z = (d.z < 0.0) == (i == 0) ? 0.28 : 1.0, t = (z - vP.z) / dz; if (t < 0.0) continue;
+      q = vP + d * t; float x = abs(abs(q.x) - 0.35);
+      float rest = pow(pow(x / 0.12, 4.0) + pow(abs(q.y - 1.045) / 0.05, 4.0), 0.25), back = pow(pow(x / 0.235, 4.0) + pow(max(q.y - 0.7, 0.0) / 0.26, 4.0), 0.25), e = pow(min(rest, back), 6.0);
+      c = mix(c, vec3(0.007, 0.01, 0.026) + vec3(0.02, 0.05, 0.24) * e * 0.6, smoothstep(1.06, 0.96, min(rest, back)));
     }
     return c;
   }
@@ -127,7 +144,10 @@ const figureFrag = `
     #ifdef THING
     if (part == 6.0) { base = vec3(0.006, 0.009, 0.022); gloss = 0.07; soft = 0.03; }
     #endif
-    if (part == 8.0) { base = vec3(0.014, 0.045, 0.62) * (0.85 + 0.5 * step(0.93, hash(floor(vP * 260.0)))); gloss = 0.07; soft = 0.045; }
+    #ifdef THING
+    // Metallic paint under lacquer: full colour facing you, deep at the edges.
+    if (part == 8.0) { float f = max(dot(n, v), 0.0); base = uPaint * (0.34 + 0.78 * f * f); gloss = 0.085; soft = 0.06; }
+    #endif
     float lit = 1.0;
     if (part == 4.0) {
       vec4 f = texture2D(uFace, vec2((vP.x + 0.6) / 1.199, 1.0 + vP.y / 1.312));
@@ -148,15 +168,20 @@ const figureFrag = `
     #ifdef THING
     c = base * ao * (0.5 + 0.35 * fill + 1.5 * pools(vW) * max(n.y * 0.7 + 0.3, 0.0) + 0.5 * key * vec3(0.8, 0.88, 1.0));
     fres = gloss + (1.0 - gloss) * pow(1.0 - max(dot(n, v), 0.0), 5.0) * 0.85;
+    if (part == 6.0) c = cabin();
     c += street(r, soft) * fres * (0.35 + 0.65 * ao) * (part == 0.0 ? 0.4 : 1.0);
+    // The sky is a broad soft light along every upper edge.
+    if (part == 8.0) c += (uPaint * 0.8 + 0.06) * vec3(0.5, 0.66, 1.0) * smoothstep(0.35, 1.0, n.y) * 0.5 * ao;
     rim *= 0.12;
     // The tail light colours the paint beside it.
-    if (part == 8.0 || part == 0.0) c += vec3(0.5, 0.012, 0.01) * smoothstep(1.8, 2.25, vP.z) * exp(-abs(vP.y - 0.86) * 20.0) * 0.4;
+    if (part == 8.0 || part == 0.0) c += vec3(0.5, 0.012, 0.01) * smoothstep(1.8, 2.25, vP.z) * exp(-abs(vP.y - 0.8) * 20.0) * 0.25 * uBrake;
     #else
     c += room(r, soft) * fres * ao * (0.45 + 0.55 * sun) * (part == 6.0 ? 1.0 : 0.8);
     #endif
     c += vec3(0.08, 0.17, 1.0) * rim * ao * (0.35 + 0.65 * smoothstep(0.2, -0.7, n.z)) * 1.1;
-    if (part == 9.0) c = vec3(3.2, 0.12, 0.07);
+    #ifdef THING
+    if (part == 9.0) c = vec3(1.9, 0.05, 0.03) * uBrake;
+    #endif
     if (part == 3.0 || part == 7.0) c = vec3(0.16, 0.34, 1.0) * 1.5 + 0.32 * max(dot(n, v), 0.0);
     // The floor lights his boots.
     c += vec3(0.05, 0.1, 0.6) * smoothstep(-3.0, -4.2, vP.y) * (0.5 - 0.5 * n.y) * 0.35;
@@ -184,6 +209,8 @@ export function thingMaterial() {
   m.vertexShader = thingVert;
   m.defines = { THING: 1 };
   m.uniforms.uShow.value = 9;
+  m.uniforms.uPaint = { value: new THREE.Color(PAINTS[0].color) };
+  m.uniforms.uBrake = { value: 1 };
   return m;
 }
 
@@ -199,7 +226,8 @@ export async function sculpt(name: string) {
   file.catch(() => delete files[name]);
   const buf = await file;
   const [nv, ni] = new Uint32Array(buf, 0, 2);
-  const index = new Uint32Array(ni), pos = new Float32Array(nv * 3), nor = new Int8Array(nv * 4), extra = new Float32Array(nv * 4);
+  const index = new Uint32Array(ni), pos = new Float32Array(nv * 3), nor = new Int16Array(nv * 4), extra = new Float32Array(nv * 4);
+  const fine = 32767 / (name === "ali" ? 127 : 4000);
   let at = 8;
   const read = (src: ArrayLike<number>, n: number, set: (i: number, v: number) => void, wrap: (v: number) => number = (v) => v) => {
     for (let i = 0, v = 0; i < n; i++) set(i, (v = wrap(v + src[i])));
@@ -208,9 +236,9 @@ export async function sculpt(name: string) {
   at += ni * 4;
   for (let a = 0; a < 3; a++, at += nv * 2) read(new Int16Array(buf, at, nv), nv, (i, v) => (pos[i * 3 + a] = v / 7000), (v) => (v << 16) >> 16);
   const byte = (v: number) => (v << 24) >> 24;
+  for (let a = 0; a < 3; a++, at += nv * 2) read(new Int16Array(buf, at, nv), nv, (i, v) => (nor[i * 4 + a] = v * fine), (v) => (v << 16) >> 16);
   read(new Int8Array(buf, at, nv), nv, (i, v) => (extra[i * 4] = v), byte);
   at += nv;
-  for (let a = 0; a < 3; a++, at += nv) read(new Int8Array(buf, at, nv), nv, (i, v) => (nor[i * 4 + a] = v), byte);
   for (let a = 1; a < 4; a++, at += nv) read(new Int8Array(buf, at, nv), nv, (i, v) => (extra[i * 4 + a] = v / 127), byte);
   const g = new THREE.BufferGeometry();
   g.setIndex(new THREE.BufferAttribute(index, 1));

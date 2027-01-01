@@ -11,11 +11,12 @@ import { Timeline } from "@/components/ui-ace/timeline";
 import RoadLine from "@/components/play/RoadLine";
 import RoadPlay from "@/components/play/RoadPlay";
 import RingsPlay from "@/components/play/RingsPlay";
-import { designPicks, method, moreProblems, writingPicks } from "@/content/problems";
+import { designPicks, method, moreProblems, problems, writingPicks } from "@/content/problems";
 import { education, links, lookingFor, profile } from "@/content/profile";
 import { studioPieces } from "@/content/studio";
 import { rings } from "@/content/rings";
 import { allKeywords } from "@/lib/keywords";
+import { jsonLd, workListJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: `${profile.name} — Product Manager Portfolio · New Delhi` },
@@ -80,9 +81,10 @@ export default function Home() {
             <h2 className={h2}>
               Four messes, <em className="font-serif font-normal">sorted</em>
             </h2>
-            <p className="max-w-[34ch] text-lg">Flip the switch to put the road back together, then drive to each project.</p>
+            <p className="max-w-[34ch] text-lg">Flip the switch to put the road back together, or take the wheel and sort each one yourself.</p>
           </div>
           <RoadPlay />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(workListJsonLd(problems)) }} />
         </section>
 
         <section data-section="Results" className={`${shell} pt-28 md:pt-40`}>

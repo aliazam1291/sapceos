@@ -300,6 +300,24 @@ export function faqJsonLd(items: { q: string; a: string[] }[]) {
   };
 }
 
+/** The projects the home page shows, in its order, for search engines. */
+export function workListJsonLd(items: { name: string; href: string; problem: string; value: string; label: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${siteUrl}/#work`,
+    name: "Projects sorted by Ali Azam Kazmi",
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${siteUrl}${it.href}`,
+      name: it.name.split(",")[0],
+      description: `${it.problem}. Result: ${it.value} ${it.label}.`,
+    })),
+  };
+}
+
 export function jsonLd(...graphs: object[]) {
   // Written into a <script> with dangerouslySetInnerHTML, so a "</script>"
   // in any string would end the block. < is the same character to a

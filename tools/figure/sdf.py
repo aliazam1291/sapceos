@@ -5,6 +5,7 @@ Small distance-field toolkit: shapes are functions of the grid in P, and
 from contextlib import contextmanager
 
 import numpy as np
+from scipy.ndimage import gaussian_filter
 
 
 class P:
@@ -204,11 +205,12 @@ def save(path, pos, nor, extra, tri):
         tri.astype(np.uint32).tofile(fh)
 
 
-def write(out, parts, ids, solid, sun=(0.45, 0.6, 0.75)):
+def write(out, parts, ids, solid, sun=(0.45, 0.6, 0.75), smooth=()):
+    """`smooth` parts get blurred normals, so paint and glass reflect cleanly."""
     whole = np.minimum.reduce([parts[k] for k in solid])
     for name, d in parts.items():
         pos, tri = nets(d)
-        nor = normals(d, pos)
+        nor = normals(gaussian_filter(d, 1.6) if name in smooth else d, pos)
         save(f"{out}/{ids[name]}-{name}.raw", pos, nor, look(d, whole, pos, nor, sun), tri)
         print(name, len(pos), len(tri))
     return whole

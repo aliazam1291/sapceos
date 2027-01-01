@@ -3,7 +3,8 @@
  *   python tools/figure/sculpt.py <folder> && node tools/figure/pack.mjs <folder> ali
  *   python tools/figure/car.py <body> <wheel>, then pack those as car and wheel
  * Layout: u32 vertices, u32 indices, then planes that each hold the change
- * from the value before: i32 index, i16 x y z, i8 part, nx ny nz, openness edge sunlight.
+ * from the value before: i32 index, i16 x y z, i16 nx ny nz (finer, so paint reflects
+ * without bands), i8 part, openness edge sunlight.
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
@@ -14,7 +15,7 @@ const dir = process.argv[2];
 const name = process.argv[3];
 const keep = {
   ali: { suit: 11000, plate: 36000, trim: 12000, light: 5000, skin: 6500, hair: 1500, locks: 1e6, visor: 4500, seam: 1400, screen: 300 },
-  car: { under: 11000, paint: 22000, trim: 9000, light: 1400, tail: 800, glass: 9000 },
+  car: { under: 11000, paint: 34000, trim: 7000, light: 2000, tail: 1600, glass: 9000 },
   wheel: { under: 2600, trim: 3000, light: 500 },
 }[name];
 const P = [], N = [], L = [], I = [];
@@ -30,7 +31,7 @@ for (const f of readdirSync(dir).filter((n) => n.endsWith(".raw")).sort()) {
     if (!map.has(i)) {
       map.set(i, base + map.size);
       P.push(...[0, 1, 2].map((a) => Math.round(pos[i * 3 + a] * 7000)), Number(part));
-      N.push(...[0, 1, 2].map((a) => Math.round(nor[i * 3 + a] * 127)));
+      N.push(...[0, 1, 2].map((a) => Math.round(nor[i * 3 + a] * (name === "ali" ? 127 : 4000))));
       L.push(...[0, 1, 2].map((a) => Math.round(look[i + nv * a] * 127)));
     }
     I.push(map.get(i));
@@ -55,8 +56,8 @@ const out = Buffer.concat([
   Buffer.from(new Uint32Array([base, index.length]).buffer),
   delta(Int32Array, index.length, (i) => index[i]),
   ...[0, 1, 2].map((a) => delta(Int16Array, base, (i) => P[back[i] * 4 + a])),
+  ...[0, 1, 2].map((a) => delta(Int16Array, base, (i) => N[back[i] * 3 + a])),
   delta(Int8Array, base, (i) => P[back[i] * 4 + 3]),
-  ...[0, 1, 2].map((a) => delta(Int8Array, base, (i) => N[back[i] * 3 + a])),
   ...[0, 1, 2].map((a) => delta(Int8Array, base, (i) => L[back[i] * 3 + a])),
 ]);
 mkdirSync("public/figure", { recursive: true });
