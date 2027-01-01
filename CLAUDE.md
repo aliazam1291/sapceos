@@ -15,7 +15,18 @@ like the design at all, use prompt-to-3D tools, Aceternity"). On this branch
 headline), Spotlight, 3D Card, Container Scroll, Timeline, Lamp. Tailwind
 exists for those files and `app/page.tsx` only (`ui-ace/tailwind.css`, no
 preflight). The rest of the site still follows the section below until he
-approves this look. Models made from prompts are to follow.
+approves this look.
+
+"Make it better, interactive 3D" (2027-01-01): the first screen is a real scene
+(`components/play/HeroScene.tsx`), his work on a laptop, a phone and slabs that
+can be grabbed, thrown, and clicked to come closer. The switch changes the
+light. Each of the four project cards holds one object (`CardObjects.tsx`, one
+canvas for all four) that acts out the project when pointed at and spins when
+dragged. The marquee moved down to Design work. Everything is modelled in code;
+nothing is downloaded. Stills in `public/play/` show first, and stay for
+reduced motion, data saver, no script or no graphics chip. After changing an
+object, its place or the lights, run `node tools/play-stills.mjs <url>`.
+Models made from prompts still wait for his sign-in to a generator.
 
 ## The concept
 

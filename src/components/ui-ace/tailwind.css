@@ -4,6 +4,7 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" source(none);
 @source "./";
+@source "../play";
 @source "../../app/page.tsx";
 @custom-variant dark (&);
 

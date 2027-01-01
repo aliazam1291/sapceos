@@ -8,6 +8,8 @@ import { LampContainer } from "@/components/ui-ace/lamp";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
 import { Spotlight } from "@/components/ui-ace/spotlight-new";
 import { Timeline } from "@/components/ui-ace/timeline";
+import CardsPlay from "@/components/play/CardsPlay";
+import HeroPlay from "@/components/play/HeroPlay";
 import { designPicks, method, moreProblems, problems, writingPicks } from "@/content/problems";
 import { education, links, lookingFor, profile } from "@/content/profile";
 import { studioPieces } from "@/content/studio";
@@ -51,13 +53,10 @@ export default function Home() {
   return (
     <MotionRoot>
       <div data-night className="overflow-x-clip bg-black text-neutral-300">
-        <section data-section="Intro" className="relative flex min-h-[calc(100svh-69px)] items-end overflow-hidden md:items-center">
-          <div aria-hidden="true" className="absolute inset-0 md:left-[22%]">
-            <ThreeDMarquee images={wall} className="h-full rounded-none max-sm:h-full" />
-          </div>
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,#000_38%,transparent_88%)] md:bg-[linear-gradient(to_right,#000_30%,rgb(0_0_0/0.72)_48%,transparent_78%),linear-gradient(to_top,#000,transparent_22%)]" />
+        <HeroPlay>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000_42%,transparent_66%)] md:bg-none" />
           <Spotlight />
-          <div className={`${shell} relative z-10 py-10`}>
+          <div className={`${shell} pointer-events-none relative z-10 py-10 select-text [&_a]:pointer-events-auto`}>
             <h1 className="max-w-[13ch] text-[2.75rem] leading-[1] font-semibold tracking-tight text-balance text-white md:text-[clamp(3.5rem,6vw,6rem)]">
               I design, build and ship products.
             </h1>
@@ -73,26 +72,30 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </section>
+        </HeroPlay>
 
         <section id="work" data-section="Work" className={`${shell} pt-24 md:pt-36`}>
           <h2 className={h2}>Four problems, and what changed</h2>
+          <CardsPlay>
           <ul className="mt-12 grid list-none gap-6 p-0 md:grid-cols-2">
             {problems.map((p, i) => (
-              <li key={p.id}>
+              <li key={p.id} data-card className="relative">
                 <CardContainer containerClassName="block h-full py-0" className="h-full">
                   <CardBody className="relative flex h-full w-full flex-col rounded-2xl border border-solid border-white/15 bg-neutral-950 p-6 md:p-9">
                     <div aria-hidden="true" className={`absolute inset-0 rounded-2xl bg-radial-[at_85%_0%] ${glow[i]} to-transparent to-60%`} />
-                    <CardItem translateZ={90} className="relative text-6xl leading-none font-semibold tracking-tighter text-white md:text-8xl">
+                    <div data-slot aria-hidden="true" className="relative mx-auto mb-4 size-52 cursor-grab touch-pan-y md:absolute md:top-5 md:right-5 md:mb-0 md:size-[min(15rem,42%)] md:h-60">
+                      <Image src={`/play/${p.id}.webp`} alt="" fill sizes="240px" className="pointer-events-none object-contain group-data-play/play:invisible" />
+                    </div>
+                    <CardItem translateZ={60} className="relative text-6xl leading-none font-semibold tracking-tighter text-white lg:text-7xl">
                       {p.value}
                     </CardItem>
-                    <CardItem translateZ={60} className="relative mt-3 max-w-[34ch] text-neutral-200">
+                    <CardItem translateZ={45} className="relative mt-3 max-w-[22ch] text-neutral-200">
                       {p.label}
                     </CardItem>
-                    <CardItem as="h3" translateZ={50} className="relative mt-10 max-w-[22ch] text-2xl leading-tight font-semibold text-white">
+                    <CardItem as="h3" translateZ={35} className="relative mt-8 max-w-[22ch] md:mt-20 text-2xl leading-tight font-semibold text-white">
                       {p.problem}
                     </CardItem>
-                    <CardItem as="p" translateZ={35} className="relative mt-3 mb-6 max-w-[52ch] text-neutral-300">
+                    <CardItem as="p" translateZ={25} className="relative mt-3 mb-6 max-w-[52ch] text-neutral-300">
                       {p.did}
                     </CardItem>
                     <CardItem translateZ={25} className="relative mt-auto">
@@ -105,6 +108,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          </CardsPlay>
           <ul className="mt-6 grid list-none gap-px overflow-hidden rounded-2xl border border-solid border-white/15 bg-white/15 p-0 md:grid-cols-2 lg:grid-cols-4">
             {moreProblems.map((p) => (
               <li key={p.problem} className="bg-neutral-950 p-6">
@@ -154,6 +158,10 @@ export default function Home() {
 
         <section id="design" data-section="Design" className={`${shell} pt-28 md:pt-40`}>
           <h2 className={h2}>Design work</h2>
+          <div aria-hidden="true" className="relative mt-10">
+            <ThreeDMarquee images={wall} className="h-[26rem] w-full md:h-[36rem]" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000,transparent_30%,transparent_80%,#000)]" />
+          </div>
           <ul className="mt-12 grid list-none gap-6 p-0 md:grid-cols-2">
             {design.map((p) => (
               <li key={p.slug}>
