@@ -21,17 +21,39 @@
   word or two in the headline only.
 - **Ali in 3D** ("create my 3d standing model", 2027-01-01): a real full-body
   mesh, not a picture. `tools/figure/sculpt.py` sculpts it from distance fields,
-  `pack.mjs` packs it (`public/figure/ali.bin.gz`, 412 KB), `still.mjs` takes
+  `pack.mjs` packs it (`public/figure/ali.bin.gz`, 655 KB), `still.mjs` takes
   the fallback picture. `components/play/figure.ts` lights and moves it: the
   head follows the pointer, the visor lifts, the right arm waves. The face is
   his own character picture (`public/images/ali-astronaut.webp`) projected onto
   the head, so the head's features sit at that picture's pixel positions.
   `<Ali>` puts him on a page; in the rings he rides a lit pad up the levels.
+  Each point also carries baked openness, edge wear and sunlight (`sdf.py`
+  `look`). Hair is 330 ribbons, not blobs. Sculpt parts inside `P.window` or a
+  full-detail run takes minutes. He holds a tablet in his left hand.
+- **Four messes, sorted** (Ali, from a before/after brand board: "our messes,
+  sorted this part too, add 3d vehicle and maybe road"): `RoadScene.tsx`, one
+  looping road with a sign per project. "The mess" breaks the road, tilts the
+  signs and sets them in four clashing styles; "Sorted" mends it, nearest the
+  car first, and the signs show the result. It sorts itself once after 3 s.
+  Project buttons drive the car there; "Hold to drive" keeps going. The car is
+  sculpted by `tools/figure/car.py` and packed as `car` and `wheel`. Signs must
+  stand further apart than STOP plus the camera's distance, or the one behind
+  blocks the view. The text below it is the real content, and needs no script.
 - **One world on every page:** `PageHeader scene="products|cases|tools|design"`
   opens the page with that ring seen from inside (`HeaderRing`, CSS 3D, drag to
   spin), blue floor light and the last word in Instrument Serif. `ali="stand"`
   or `"wave"` stands him in it: about, hire, contact, 404 and the end of home.
   Single articles, projects and tools keep their own picture. Buttons are pills.
+- **Continuous** (Ali: "the website should feel continuous"): the 3D road comes
+  out of the scene as `RoadLine`, seen from above, and runs down the whole home
+  page to Ali at the end. It plots itself from each section's top padding, so a
+  section inside `<RoadLine>` needs that gap (or a `data-stop` child) for the
+  road to cross in. No boxed sections there. `NextStop` (layout) ends every
+  other page with the same road and car, pointing at the next page on one route.
+- **Render** (Ali: "better render"): the street is wet and mirrors the scene
+  (`RoadScene`, a second view from under the ground at 45% size, drawn as if to
+  the screen so it reuses the same shaders). Windows, tarmac, lamp pools and
+  car reflections are all in shaders; no picture files.
 - **3D contract:** `usePlay` mounts a scene when idle and near, never for
   reduced motion, data saver or software rendering. The page then keeps a
   still and its normal height. `tools/play-stills.mjs` retakes the stills.
@@ -54,9 +76,7 @@ approves this look.
 "Make it better, interactive 3D" (2027-01-01): the first screen is a real scene
 (`components/play/HeroScene.tsx`), his work on a laptop, a phone and slabs that
 can be grabbed, thrown, and clicked to come closer. The switch changes the
-light. Each of the four project cards holds one object (`CardObjects.tsx`, one
-canvas for all four) that acts out the project when pointed at and spins when
-dragged. The marquee moved down to Design work. Everything is modelled in code;
+light. The four project cards with one object each are gone; see the road above. The marquee moved down to Design work. Everything is modelled in code;
 nothing is downloaded. Stills in `public/play/` show first, and stay for
 reduced motion, data saver, no script or no graphics chip. After changing an
 object, its place or the lights, run `node tools/play-stills.mjs <url>`.

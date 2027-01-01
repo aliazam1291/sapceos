@@ -8,9 +8,10 @@ import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation"
 import { Scene } from "@/components/ui";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
 import { Timeline } from "@/components/ui-ace/timeline";
-import CardsPlay from "@/components/play/CardsPlay";
+import RoadLine from "@/components/play/RoadLine";
+import RoadPlay from "@/components/play/RoadPlay";
 import RingsPlay from "@/components/play/RingsPlay";
-import { designPicks, method, moreProblems, problems, writingPicks } from "@/content/problems";
+import { designPicks, method, moreProblems, writingPicks } from "@/content/problems";
 import { education, links, lookingFor, profile } from "@/content/profile";
 import { studioPieces } from "@/content/studio";
 import { rings } from "@/content/rings";
@@ -35,7 +36,6 @@ const work = [
 const design = designPicks.map((slug) => studioPieces.find((p) => p.slug === slug)!);
 const linkedin = links.find((l) => l.label === "LinkedIn")!.href;
 
-const glow = ["from-sky-500/35", "from-violet-500/35", "from-emerald-500/30", "from-amber-500/30"];
 const shell = "mx-auto w-full max-w-7xl px-5 md:px-10";
 const h2 = "text-balance text-[clamp(2.5rem,6vw,6rem)] leading-[0.98] font-medium tracking-[-0.045em] text-white";
 const more = "inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline";
@@ -74,44 +74,22 @@ export default function Home() {
           </div>
         </RingsPlay>
 
-        <section id="work" data-section="Work" className={`${shell} pt-24 md:pt-36`}>
-          <h2 className={h2}>Four messes, sorted</h2>
-          <CardsPlay>
-          <ul className="mt-12 grid list-none gap-6 p-0 md:grid-cols-2">
-            {problems.map((p, i) => (
-              <li key={p.id} data-card className="relative">
-                <CardContainer containerClassName="block h-full py-0" className="h-full">
-                  <CardBody className="relative flex h-full w-full flex-col rounded-2xl border border-solid border-white/15 bg-neutral-950 p-6 md:p-9">
-                    <div aria-hidden="true" className={`absolute inset-0 rounded-2xl bg-radial-[at_85%_0%] ${glow[i]} to-transparent to-60%`} />
-                    <div data-slot aria-hidden="true" className="relative mx-auto mb-4 size-52 cursor-grab touch-pan-y md:absolute md:top-5 md:right-5 md:mb-0 md:size-[min(15rem,42%)] md:h-60">
-                      <Image src={`/play/${p.id}.webp`} alt="" fill sizes="240px" className="pointer-events-none object-contain group-data-play/play:invisible" />
-                    </div>
-                    <CardItem translateZ={60} className="relative text-6xl leading-none font-semibold tracking-tighter text-white lg:text-7xl">
-                      {p.value}
-                    </CardItem>
-                    <CardItem translateZ={45} className="relative mt-3 max-w-[22ch] text-neutral-200">
-                      {p.label}
-                    </CardItem>
-                    <CardItem as="h3" translateZ={35} className="relative mt-8 max-w-[22ch] md:mt-20 text-2xl leading-tight font-semibold text-white">
-                      {p.problem}
-                    </CardItem>
-                    <CardItem as="p" translateZ={25} className="relative mt-3 mb-6 max-w-[52ch] text-neutral-300">
-                      {p.did}
-                    </CardItem>
-                    <CardItem translateZ={25} className="relative mt-auto">
-                      <Link href={p.href} className={more}>
-                        {p.name} <span aria-hidden="true">→</span>
-                      </Link>
-                    </CardItem>
-                  </CardBody>
-                </CardContainer>
-              </li>
-            ))}
-          </ul>
-          </CardsPlay>
-          <ul className="mt-6 grid list-none gap-px overflow-hidden rounded-2xl border border-solid border-white/15 bg-white/15 p-0 md:grid-cols-2 lg:grid-cols-4">
+        <RoadLine>
+        <section id="work" data-section="Work" className="pt-12 md:pt-20">
+          <div className={`${shell} relative z-10 mb-4 flex flex-wrap items-end justify-between gap-x-12 gap-y-4`}>
+            <h2 className={h2}>
+              Four messes, <em className="font-serif font-normal">sorted</em>
+            </h2>
+            <p className="max-w-[34ch] text-lg">Flip the switch to put the road back together, then drive to each project.</p>
+          </div>
+          <RoadPlay />
+        </section>
+
+        <section data-section="Results" className={`${shell} pt-28 md:pt-40`}>
+          <div>
+          <ul className="grid list-none gap-x-8 gap-y-8 p-0 md:grid-cols-2 lg:grid-cols-4">
             {moreProblems.map((p) => (
-              <li key={p.problem} className="bg-neutral-950 p-6">
+              <li key={p.problem} className="border-0 border-t border-solid border-white/20 pt-5">
                 <strong className="text-xl text-white">{p.change}</strong>
                 <p className="mt-2 text-neutral-300">{p.problem}. {p.did}</p>
               </li>
@@ -120,6 +98,7 @@ export default function Home() {
           <Link href="/missions" className={`${more} mt-6`}>
             All projects <span aria-hidden="true">→</span>
           </Link>
+          </div>
         </section>
 
         <section id="method" data-section="Method" className={`${shell} pt-28 md:pt-40`}>
@@ -219,7 +198,7 @@ export default function Home() {
         </section>
 
         <section data-section="Playground" className={`${shell} pt-28 md:pt-40`}>
-          <Link href="/play" className="group block rounded-2xl bg-signal p-7 text-white no-underline transition-colors hover:bg-white hover:text-black md:p-14">
+          <Link href="/play" className="group block text-white no-underline transition-colors hover:text-hot">
             <h2 className="text-[clamp(2.5rem,7vw,7rem)] leading-[0.95] font-semibold tracking-tighter">Things I made just to play with</h2>
             <p className="mt-6 max-w-[50ch] text-lg font-medium">A black hole you can dive into, a fax machine that prints my résumé, a playing card, a tunnel of design work and a galaxy of my projects.</p>
             <span className="mt-8 inline-block text-xl font-semibold underline-offset-4 group-hover:underline">Open the playground →</span>
@@ -242,8 +221,8 @@ export default function Home() {
           </Link>
         </section>
 
-        <section id="contact" data-section="Contact" className="relative overflow-hidden pt-24 text-center md:pt-36">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,rgb(47_77_255/0.62),transparent_78%)]" />
+        <section id="contact" data-section="Contact" className="relative overflow-hidden pt-44 text-center md:pt-64">
+          <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[radial-gradient(60%_50%_at_50%_100%,rgb(47_77_255/0.62),transparent_78%)]" />
           <div className="relative px-5">
             <h2 className={h2}>
               Got a mess? <em className="font-serif font-normal">Bring it.</em>
@@ -263,6 +242,7 @@ export default function Home() {
           </div>
           <Scene ring="design" ali="wave" centre />
         </section>
+        </RoadLine>
       </div>
     </MotionRoot>
   );

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import * as THREE from "three";
 import { quietGL } from "@/lib/gl";
 import { decidePerfLevel } from "@/lib/perf";
-import { figureGeometry, figureMaterial, padMaterial } from "./figure";
+import { figureMaterial, padMaterial, sculpt } from "./figure";
 import { Pace, Warm } from "./parts";
 
 /** Loads the sculpt and his face into a material; the scene places the meshes. */
@@ -18,7 +18,7 @@ export function useFigure() {
     let live = true;
     let face: THREE.Texture | null = null;
     let shape: THREE.BufferGeometry | null = null;
-    Promise.all([figureGeometry(), new THREE.TextureLoader().loadAsync("/rings/ali-astronaut.webp")]).then(
+    Promise.all([sculpt("ali"), new THREE.TextureLoader().loadAsync("/rings/ali-astronaut.webp")]).then(
       ([g, t]) => {
         if (!live) return void (g.dispose(), t.dispose());
         t.colorSpace = THREE.SRGBColorSpace;

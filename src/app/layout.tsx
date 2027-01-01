@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
+import NextStop from "@/components/NextStop";
 import Footer from "@/components/Footer";
 import CommandPaletteLoader from "@/components/CommandPaletteLoader";
 import { profile } from "@/content/profile";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <CommandPaletteLoader />
         <main id="main">{children}</main>
+        <NextStop />
         <Footer />
         <Analytics />
         <SpeedInsights />

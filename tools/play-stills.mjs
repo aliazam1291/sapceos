@@ -26,18 +26,15 @@ await Promise.all(
     const box = await page.locator("[data-stage]").boundingBox();
     await page.addStyleTag({ content: hide });
     await save(await page.screenshot({ omitBackground: true, clip: { ...box, height: Math.min(box.height, h - box.y) } }), name, out);
-    if (name === "hero") {
-      await page.evaluate(() => document.querySelector("[data-card]").scrollIntoView({ block: "start" }));
-      await page.waitForSelector("div[data-play]", { state: "attached", timeout: 30000 });
-      await page.waitForTimeout(1500);
-      for (const [i, id] of ["billing", "answers", "roles", "coupons"].entries()) {
-        const slot = page.locator("[data-slot]").nth(i);
-        await slot.evaluate((e) => e.scrollIntoView({ block: "center" }));
-        await page.waitForTimeout(400);
-        const b = await slot.boundingBox();
-        await save(await page.screenshot({ omitBackground: true, clip: b }), id, 480);
-      }
-    }
+    // The road, sorted, as it stands at the first sign.
+    await page.reload();
+    await page.waitForSelector("section[data-play]");
+    await page.locator("[data-road]").evaluate((e) => e.scrollIntoView());
+    await page.waitForSelector("[data-road][data-play]", { timeout: 40000 });
+    await page.waitForTimeout(6500);
+    const road = await page.locator("[data-road] canvas").boundingBox();
+    await page.addStyleTag({ content: hide });
+    await save(await page.screenshot({ clip: road }), name.replace("hero", "road"), out);
   }),
 );
 await browser.close();
