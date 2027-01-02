@@ -7,8 +7,40 @@
 }
 
 .entry {
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--line);
+  @include slab-row;
+
+  @media (min-width: 701px) {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+
+    // Pieces without a picture keep the same margin.
+    > :only-child {
+      grid-column: 2;
+    }
+  }
+}
+
+.thumb {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: scale 0.6s var(--ease-out);
+
+    .entry:hover & {
+      scale: 1.05;
+    }
+  }
+
+  @media (max-width: 700px) {
+    margin-bottom: var(--space-4);
+  }
 }
 
 .body {
@@ -31,7 +63,9 @@
 }
 
 .title {
-  font-size: var(--type-medium);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
 .link {
@@ -67,5 +101,6 @@
   img {
     width: 100%;
     height: auto;
+    border-radius: 18px;
   }
 }

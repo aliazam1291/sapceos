@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { placeOf } from "@/content/places";
+import { see } from "@/lib/seen";
+import WorldMap from "./world/WorldMap";
 import styles from "./SiteHeader.module.scss";
 
 const items = [
@@ -18,8 +21,8 @@ const items = [
 
 /**
  * The one header on every page: a name, plain links and search. It goes as the
- * reader scrolls down and comes back as soon as they scroll up. On a phone the
- * links open as a full screen.
+ * reader scrolls down and comes back as soon as they scroll up. Its
+ * last button opens the map (world/WorldMap.tsx), which is the menu on a phone.
  */
 export default function SiteHeader({ calendly }: { calendly: string }) {
   const path = usePathname();
@@ -40,13 +43,17 @@ export default function SiteHeader({ calendly }: { calendly: string }) {
     addEventListener("scroll", read, { passive: true });
     return () => removeEventListener("scroll", read);
   }, []);
-  useEffect(() => menu.current?.close(), [path]);
+  useEffect(() => {
+    menu.current?.close();
+    const here = placeOf(path);
+    if (here) see(here.href);
+  }, [path]);
   // Anything else that sticks to the top makes room for it (ReportNav).
   useEffect(() => document.documentElement.style.setProperty("--header", at === "up" ? "84px" : "0px"), [at]);
 
-  const links = (onClick?: () => void) =>
+  const links = () =>
     items.map((n) => (
-      <Link key={n.href} href={n.href} onClick={onClick} className={styles.link} aria-current={path === n.href ? "page" : path.startsWith(`${n.href}/`) ? "true" : undefined}>
+      <Link key={n.href} href={n.href} className={styles.link} aria-current={path === n.href ? "page" : path.startsWith(`${n.href}/`) ? "true" : undefined}>
         {n.label}
       </Link>
     ));
@@ -57,7 +64,6 @@ export default function SiteHeader({ calendly }: { calendly: string }) {
     nav.style.setProperty("--x", `${a.offsetLeft}px`);
     nav.style.setProperty("--w", `${a.offsetWidth}px`);
   };
-  const close = () => menu.current!.close();
 
   return (
     <header className={styles.header} data-at={at}>
@@ -73,29 +79,20 @@ export default function SiteHeader({ calendly }: { calendly: string }) {
             <circle cx="7" cy="7" r="4.6" />
             <path d="M10.6 10.6 14 14" />
           </svg>
-          Search
+          <span>Search</span>
+        </button>
+        <button type="button" aria-haspopup="dialog" className={`${styles.search} ${styles.juno}`} onClick={() => window.dispatchEvent(new Event("site:juno"))}>
+          Juno
         </button>
         <a href={calendly} target="_blank" rel="noreferrer" className={styles.call}>
           Book a call
         </a>
         <button type="button" className={`${styles.search} ${styles.open}`} aria-haspopup="dialog" onClick={() => menu.current!.showModal()}>
-          Menu
+          <span>Map</span>
+          <span>Menu</span>
         </button>
       </div>
-      <dialog ref={menu} className={styles.menu} aria-label="Menu">
-        <button type="button" className={`${styles.search} ${styles.close}`} onClick={close}>
-          Close
-        </button>
-        <nav aria-label="Menu">{links(close)}</nav>
-        <p>
-          <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer">
-            Résumé (PDF)
-          </a>
-          <a href={calendly} target="_blank" rel="noreferrer">
-            Book a call
-          </a>
-        </p>
-      </dialog>
+      <WorldMap dialog={menu} calendly={calendly} />
     </header>
   );
 }

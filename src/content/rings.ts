@@ -10,7 +10,7 @@ export type Panel = { id: string; title: string; kind: string; line: string; hre
 /** `href` is the page that has everything on that ring. */
 export type Ring = { id: string; name: string; text: string; href: string; panels: Panel[] };
 
-/** Its picture is a poster drawn by tools/posters.mjs, or the real thing. */
+/** Its picture is a small 3D set shot by tools/covers3d.mjs, or the real thing. */
 const poster = (id: string) => ({ img: `/rings/${id}.webp`, full: `/posters/${id}.webp` });
 const bake = (src: string) => `/rings/${src.split("/").pop()!.replace(/\.\w+$/, ".webp")}`;
 
@@ -25,9 +25,9 @@ const watchsense = building.find((b) => b.name === "WatchSense")!;
 const products: Panel[] = [
   result("billing", "Self-serve billing", "mappls-shop"),
   result("answers", "Operations app", "intouch"),
-  { id: "dumbmoney", title: "DumbMoney", kind: "My company", line: building.find((b) => b.name === "DumbMoney")!.line, href: "/dumbmoney", img: "/rings/dumbmoney.webp", full: "/ventures/dumbmoney.png" },
+  { id: "dumbmoney", title: "DumbMoney", kind: "My company", line: building.find((b) => b.name === "DumbMoney")!.line, href: "/dumbmoney", ...poster("dumbmoney") },
   result("roles", "Role-based app", "indane-yatra-mitra"),
-  { id: "watchsense", title: watchsense.name, kind: watchsense.role, line: watchsense.line, href: watchsense.url, img: "/rings/watchsense.webp", full: "/rings/watchsense.webp" },
+  { id: "watchsense", title: watchsense.name, kind: watchsense.role, line: watchsense.line, href: watchsense.url, ...poster("watchsense") },
   ...labEntries.map((l) => ({ id: slugOf(l.title), title: l.title, kind: "Built on my own", line: l.premise, href: "/lab", ...poster(slugOf(l.title)) })),
 ];
 

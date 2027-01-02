@@ -17,7 +17,7 @@ export default function LabPage() {
   return (
     <>
       <Crumbs name="Lab" path="/lab" />
-      <PageHeader scene="design"
+      <PageHeader sky="moon" scene="design"
        
         title="Experiments"
         lede="Things I built to find out whether they would work. No client and no deadline."

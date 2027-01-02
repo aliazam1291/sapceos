@@ -132,7 +132,7 @@ export function missionJsonLd(mission: Mission) {
     headline: `${mission.title} — Case Study`,
     genre: "Product case study",
     description: mission.seo?.description ?? mission.premise,
-    image: `${siteUrl}${mission.cover ?? shareCard("missions", mission.slug)}`,
+    image: `${siteUrl}${shareImage(mission.cover) ?? shareCard("missions", mission.slug)}`,
     author: { "@id": personId },
     creator: { "@id": personId },
     sourceOrganization: { "@type": "Organization", name: mission.org },
@@ -179,7 +179,7 @@ export function pieceJsonLd(p: Piece) {
     url: `${siteUrl}/writing/${p.slug}`,
     headline: p.title,
     description: p.description ?? p.line,
-    image: `${siteUrl}${p.cover ?? shareCard("writing", p.slug!)}`,
+    image: `${siteUrl}${shareImage(p.cover) ?? shareCard("writing", p.slug!)}`,
     author: { "@id": personId },
     publisher: { "@id": personId },
     datePublished: p.date,
@@ -202,7 +202,7 @@ export function noteJsonLd(note: FieldNote) {
     url: `${siteUrl}/field-notes/${note.slug}`,
     headline: note.title,
     description: note.premise,
-    image: note.cover ? `${siteUrl}${note.cover}` : undefined,
+    image: note.cover ? `${siteUrl}${shareImage(note.cover)}` : undefined,
     author: { "@id": personId },
     publisher: { "@id": personId },
     datePublished: note.published,
@@ -272,6 +272,9 @@ export function caseStudyTitle(title: string, max = 62) {
   const full = `${title}: Product Case Study`;
   return full.length <= max ? namedTitle(full, max) : namedTitle(title, max);
 }
+
+/** A cover as link previews want it: a 1200 x 630 JPEG, shot with it by tools/covers3d.mjs. */
+export const shareImage = (cover?: string) => cover?.replace(/^\/posters\/(.+)\.webp$/, "/share/$1.jpg");
 
 /** The share card for an entry with no cover of its own (app/og/[kind]/[slug]). */
 export const shareCard = (kind: "writing" | "missions", slug: string) => `/og/${kind}/${slug}`;

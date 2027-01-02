@@ -112,7 +112,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
                 </p>
               </div>
             ))}
-            <nav aria-label="Rings of work" className="absolute inset-x-5 bottom-5 flex flex-wrap transition-opacity max-xl:invisible max-xl:opacity-0 max-xl:group-data-left/hero:visible max-xl:group-data-left/hero:opacity-100 items-center gap-2 md:inset-x-10 md:bottom-8">
+            <nav aria-label="Rings of work" className="absolute inset-x-5 bottom-5 flex flex-wrap transition-opacity max-xl:invisible max-xl:opacity-0 max-xl:group-data-left/hero:visible max-xl:group-data-left/hero:opacity-100 items-center gap-2 md:right-44 md:left-10 md:bottom-6">
               {rings.map((r, i) => (
                 <button key={r.id} type="button" aria-current={ring === i || undefined} onClick={() => visit(i)} className={`${pill} max-md:px-4 ${ring === i ? "bg-white text-black" : "bg-[#151c3a] text-white hover:bg-signal"}`}>
                   {r.name}

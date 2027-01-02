@@ -3,6 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import SkyDome from "@/components/fly/SkyDome";
 import { Pace, Warm } from "@/components/play/parts";
 import { quietGL } from "@/lib/gl";
 import { decidePerfLevel, perf } from "@/lib/perf";
@@ -50,7 +51,6 @@ function Flight({ controls, onEvent, onNoise }: { controls: RefObject<Controls>;
       burn: flameMaterial("#6a6cff"),
       burnFoe: flameMaterial("#ff5a1a"),
       sky: skyMaterial(perf.level === "high" ? 22 : 16),
-      dome: new THREE.SphereGeometry(10, 48, 32),
       mess: messGeometry(),
       messSkin: messMaterial(),
       knot: new THREE.IcosahedronGeometry(1.15, 3),
@@ -398,7 +398,7 @@ function Flight({ controls, onEvent, onNoise }: { controls: RefObject<Controls>;
 
   return (
     <>
-      <mesh geometry={kit.dome} material={kit.sky} frustumCulled={false} renderOrder={-1} />
+      <SkyDome material={kit.sky} />
       <group ref={me}>
         <mesh geometry={kit.jet} material={kit.mine} />
         <mesh ref={flame} geometry={kit.flame} material={kit.burn} />

@@ -128,7 +128,7 @@ export const largestReach = results.reduce((best, r) => (r.kind === "scale" && r
 
 export const coverage: Series = [
   { label: "Projects with a written report", value: missions.length, note: "all of them" },
-  { label: "Projects with a real picture", value: missions.filter((m) => m.cover).length },
+  { label: "Projects with a picture", value: missions.filter((m) => m.cover).length },
   { label: "Projects with ownership declared", value: missions.filter((m) => m.ownership).length },
   { label: "Decisions with evidence attached", value: decisions.length, note: "how I decide" },
   { label: "Certifications on file", value: certifications.length },

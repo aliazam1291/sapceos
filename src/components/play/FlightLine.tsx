@@ -97,8 +97,17 @@ export default function FlightLine({ children }: { children: ReactNode }) {
       const settled = put();
       frame = Math.abs(gap) > 0.5 || !settled ? requestAnimationFrame(step) : 0;
     };
+    // The journey's sky covers the whole screen while it is flown: nothing to draw behind it.
+    const sky = el.querySelector("[data-sky]");
+    let hidden = false;
     const wake = () => {
-      const b = el.getBoundingClientRect();
+      const b = el.getBoundingClientRect(), over = sky?.getBoundingClientRect();
+      if (over && over.top <= 0 && over.bottom >= innerHeight) {
+        hidden = true;
+        return;
+      }
+      if (hidden) at = want();
+      hidden = false;
       if (!frame && b.top < innerHeight && b.bottom > 0) {
         then = performance.now();
         frame = requestAnimationFrame(step);

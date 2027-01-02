@@ -30,7 +30,7 @@ export default function DecisionsPage() {
           ),
         }}
       />
-      <PageHeader scene="cases"
+      <PageHeader sky="ridge" scene="cases"
        
         title="How I decide"
         lede="Seven decisions from real work, and the fact each one was based on."

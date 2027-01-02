@@ -187,41 +187,6 @@ $line: rgb(147 166 255 / 0.28);
   @include swipe(1.25rem);
 }
 
-.log {
-  margin: 4rem 0 2rem;
-  padding: 0;
-  list-style: none;
-
-  > li {
-    display: grid;
-    gap: 0.5rem 2rem;
-    padding: 1.6rem 0;
-    border-top: 1px solid $line;
-
-    @media (min-width: 900px) {
-      align-items: baseline;
-      grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.5fr);
-    }
-  }
-
-  p {
-    margin: 0;
-  }
-
-  p:first-child {
-    color: #a9b9ff;
-  }
-
-  h3 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-  }
-}
-
 .takeoff {
   position: relative;
   isolation: isolate;

@@ -95,20 +95,6 @@ export function Gallery({ items }: { items: { slug: string; cover: string; title
 }
 
 /** Where he has worked, as a pilot's log: newest first. */
-export function Logbook({ items }: { items: { when: string; org: string; what: string }[] }) {
-  return (
-    <ol className={s.log}>
-      {items.map((w) => (
-        <li key={w.org}>
-          <p>{w.when}</p>
-          <h3>{w.org}</h3>
-          <p>{w.what}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function Takeoff({ href, title, text, action }: { href: string; title: string; text: string; action: string }) {
   return (
     <Link href={href} className={s.takeoff}>

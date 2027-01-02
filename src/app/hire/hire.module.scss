@@ -1,12 +1,13 @@
+@use "../../styles/tokens.scss" as *;
+
 .list {
   margin: 0;
 }
 
 .row {
+  @include slab-row;
   display: grid;
   gap: var(--space-3) var(--space-10);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--line);
 
   @media (min-width: 800px) {
     grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -14,7 +15,9 @@
 }
 
 .claim {
-  font-size: var(--type-medium);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .evidence {

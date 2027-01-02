@@ -21,7 +21,7 @@ export default function MissionsPage() {
   return (
     <>
       <Crumbs name="Projects" path="/missions" />
-      <PageHeader scene="products"
+      <PageHeader sky="orbit" scene="products"
        
         title="Products I’ve worked on"
         lede="Each one is written up the same way: the problem, what I owned, what shipped, and what was measured."

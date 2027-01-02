@@ -154,11 +154,45 @@
   }
 }
 
-.open,
-.menu {
-  // The header lets clicks through; its menu must not.
-  pointer-events: auto;
+.open {
+  background: var(--ink);
+  color: var(--bg-primary);
+
+  span:last-child {
+    display: none;
+  }
+}
+
+// Her light floats in the corner on a wide screen (Juno.module.scss).
+.juno {
   display: none;
+  background: #26305c;
+
+  @media (max-width: 767px) {
+    display: inline-flex;
+  }
+}
+
+// On a phone Search is its glass, so all three fit beside the name.
+@media (max-width: 479px) {
+  .bar .search {
+    padding-inline: 0.85rem;
+
+    &[data-search] span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+// The map holds every page, so search can give up its room.
+@media (max-width: 359px) {
+  .bar .search[data-search] {
+    display: none;
+  }
 }
 
 @media (max-width: 979px) {
@@ -170,66 +204,11 @@
     display: none;
   }
 
-  .open {
-    display: inline-flex;
-    background: var(--ink);
-    color: var(--bg-primary);
-  }
+  .open span {
+    display: none;
 
-  .menu[open] {
-    position: fixed;
-    inset: 0;
-    display: grid;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: var(--space-3) var(--band-pad) var(--space-8);
-    overflow-y: auto;
-    align-content: space-between;
-    border: 0;
-    background: radial-gradient(90% 50% at 50% 100%, rgb(47 77 255 / 0.55), transparent), var(--bg-primary);
-
-    nav {
-      display: grid;
-      padding-block: var(--space-6);
+    &:last-child {
+      display: inline;
     }
-
-    .link {
-      min-height: 0;
-      padding-block: 0.16em;
-      font-size: clamp(2.25rem, min(11vw, 7.6dvh), 3.5rem);
-      letter-spacing: -0.045em;
-      line-height: 1.05;
-    }
-
-    p {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      margin: 0;
-    }
-
-    p a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 48px;
-      padding-inline: var(--space-5);
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--bg-primary);
-      font-weight: 600;
-      text-decoration: none;
-
-      + a {
-        background: var(--signal);
-        color: var(--on-signal);
-      }
-    }
-  }
-
-  .close {
-    justify-self: end;
   }
 }

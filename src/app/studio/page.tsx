@@ -52,7 +52,7 @@ export default function StudioPage() {
           ),
         }}
       />
-      <PageHeader scene="design"
+      <PageHeader sky="cover" scene="design"
         title="Design work"
         lede={`Brands, websites and product screens. Client work is through ${studio.name}, the studio I have run since ${studio.since}. The rest are my own projects.`}
         actions={

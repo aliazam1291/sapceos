@@ -3,6 +3,7 @@ import { Geist, Instrument_Serif } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import NextStop from "@/components/NextStop";
 import Footer from "@/components/Footer";
+import Juno from "@/components/Juno";
 import CommandPaletteLoader from "@/components/CommandPaletteLoader";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <NextStop />
         <Footer />
+        <Juno />
         <Analytics />
         <SpeedInsights />
         <ResumeTracker />

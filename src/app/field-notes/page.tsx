@@ -81,7 +81,7 @@ export default function FieldNotesPage() {
     <>
       <Crumbs name="Case studies" path="/field-notes" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionJsonLd()) }} />
-      <PageHeader scene="cases"
+      <PageHeader sky="sunset" scene="cases"
        
         title="Case studies"
         lede="First the products I own. Then studies of AI products, and close readings of apps I don’t work on."

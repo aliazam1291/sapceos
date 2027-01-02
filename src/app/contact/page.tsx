@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <>
       <Crumbs name="Contact" path="/contact" />
-      <PageHeader scene="design" ali
+      <PageHeader sky="orbit" scene="design" ali
         title="Contact"
         lede={`I’m looking for ${lookingFor}. I also take on design and website projects.`}
         actions={

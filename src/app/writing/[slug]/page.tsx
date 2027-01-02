@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import AuthorBio from "@/components/AuthorBio";
 import { Body, ButtonLink, DraftFlag, NextStep, PageHeader, Section, ui } from "@/components/ui";
 import { hostedWriting, isLive } from "@/content/writing";
-import { breadcrumbJsonLd, describe, jsonLd, namedTitle, pieceJsonLd, shareCard } from "@/lib/seo";
+import { breadcrumbJsonLd, describe, jsonLd, namedTitle, pieceJsonLd, shareCard, shareImage } from "@/lib/seo";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords, aiKeywords } from "@/lib/keywords";
 import { plainBody } from "@/lib/bodyText";
 import styles from "../writing.module.scss";
@@ -55,11 +55,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       // carrying its own title, so a shared link never unfurls as the home page.
       images: [
         piece.cover
-          ? { url: piece.cover, width: 1200, height: 630, alt: piece.title }
+          ? { url: shareImage(piece.cover)!, width: 1200, height: 630, alt: piece.title }
           : { url: shareCard("writing", slug), width: 1200, height: 630, alt: piece.title },
       ],
     },
-    twitter: { card: "summary_large_image", title: piece.title, description, images: [piece.cover ?? shareCard("writing", slug)] },
+    twitter: { card: "summary_large_image", title: piece.title, description, images: [shareImage(piece.cover) ?? shareCard("writing", slug)] },
   };
 }
 
@@ -104,10 +104,9 @@ export default async function WritingPiece({ params }: Params) {
           </div>
         ) : null}
         {piece.cover ? (
-          // The piece's drawn cover: a wireframe figure, so a hairline frame
-          // and no card. Below the header, so lazy: the title stays the LCP.
+          // Below the header, so lazy: the title stays the largest thing painted.
           <figure className={styles.cover}>
-            <Image src={piece.cover} alt={`Cover: ${piece.title}`} width={1200} height={630} sizes="(max-width: 900px) 100vw, 760px" />
+            <Image src={piece.cover} alt={`Cover: ${piece.title}`} width={1200} height={796} sizes="(max-width: 900px) 100vw, 760px" />
           </figure>
         ) : null}
         <p className={styles.byline}>

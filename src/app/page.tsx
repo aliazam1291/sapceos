@@ -1,3 +1,5 @@
+import Globe from "@/components/world/Globe";
+import { places } from "@/content/places";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,13 +8,14 @@ import { skillsLibrary, tools } from "@/content/tools";
 import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation";
 import { Scene } from "@/components/ui";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
-import { Gallery, Logbook, SmallResults, Steps, Takeoff, ToolList } from "@/components/play/Stops";
+import { Gallery, Results, SmallResults, Steps, Takeoff, ToolList } from "@/components/play/Stops";
 import FlightLine from "@/components/play/FlightLine";
 import SkyPlay from "@/components/play/SkyPlay";
 import RingsPlay from "@/components/play/RingsPlay";
 import { designPicks, method, moreProblems, problems, writingPicks } from "@/content/problems";
-import { education, links, lookingFor, profile } from "@/content/profile";
+import { links, lookingFor, profile } from "@/content/profile";
 import { studioPieces } from "@/content/studio";
+import { readJourney } from "@/content/journey";
 import { rings } from "@/content/rings";
 import { allKeywords } from "@/lib/keywords";
 import { jsonLd, workListJsonLd } from "@/lib/seo";
@@ -25,14 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const work = [
-  { when: "Sep 2024 to now", org: "MapMyIndia", what: "Associate Project Owner since July 2026. Joined as a software developer and took on product work from March 2025." },
-  { when: "Now", org: "DumbMoney", what: "Founder and Chief Product Officer, with co-founder Akshat Somani." },
-  { when: "2023 to now", org: "Smaak.ux", what: "Founder and product designer. My freelance studio, 10+ clients." },
-  { when: "2023", org: "Wise Work and Datamatics", what: "Full-stack intern, then research and development intern." },
-  { when: "2020 to 2024", org: education.school, what: `${education.degree}, ${education.detail.replace(" / ", "\u00a0/\u00a0")}.` },
-];
-
+const journey = readJourney();
 const design = designPicks.map((slug) => studioPieces.find((p) => p.slug === slug)!);
 const linkedin = links.find((l) => l.label === "LinkedIn")!.href;
 
@@ -78,14 +74,36 @@ export default function Home() {
         </RingsPlay>
 
         <FlightLine>
-        <section id="work" data-section="Work" className="pt-12 md:pt-20">
-          <div className={`${shell} relative z-10 mb-4 flex flex-wrap items-end justify-between gap-x-12 gap-y-4`}>
+        <section id="journey" data-section="Journey" className="pt-12 md:pt-20">
+          <div className={`${shell} relative z-10 mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4`}>
             <h2 className={h2}>
-              Four messes, <em className="font-serif font-normal">sorted</em>
+              My journey, <em className="font-serif font-normal">flown</em>
             </h2>
-            <p className="max-w-[34ch] text-lg">Each tangle is a real problem. Sort it, and fly through what it turns into.</p>
+            <p className="max-w-[34ch] text-lg">Keep scrolling to fly it, from my first year of college to now. Every ring is one real step.</p>
           </div>
-          <SkyPlay />
+          <SkyPlay stops={journey} />
+        </section>
+
+        <section id="work" data-section="Work" className={`${shell} pt-28 md:pt-40`}>
+          <h2 className={`${h2} mb-10 md:mb-16`}>
+            Four messes, <em className="font-serif font-normal">sorted</em>
+          </h2>
+          <Results
+            items={problems.map((q) => ({
+              key: q.id,
+              value: q.value,
+              label: q.label,
+              children: (
+                <>
+                  <h3 className="mt-6 text-2xl leading-tight font-semibold text-white">{q.problem}</h3>
+                  <p className="mt-3 mb-4 text-neutral-300">{q.did}</p>
+                  <Link href={q.href} className="mt-auto inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline">
+                    {q.name} <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              ),
+            }))}
+          />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(workListJsonLd(problems)) }} />
         </section>
 
@@ -155,14 +173,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" data-section="Experience" className={`${shell} pt-28 md:pt-40`}>
-          <h2 className={h2}>Where I’ve worked</h2>
-          <Logbook items={work} />
-          <Link href="/mission-history" className={more}>
-            Every role in detail <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-
         <section data-section="Playground" className={`${shell} pt-28 md:pt-40`}>
           <Takeoff href="/fly" title="Rather fly through all this?" text="Twelve jets, each carrying a problem I’ve worked on. Bring them down with Juno, my AI co-pilot." action="Take off" />
           <Link href="/play" className={`${more} mt-6`}>
@@ -187,6 +197,18 @@ export default function Home() {
           <Link href="/writing" className={`${more} mt-4`}>
             All writing <span aria-hidden="true">→</span>
           </Link>
+        </section>
+
+        <section id="places" data-section="Places" className="pt-28 md:pt-40">
+          <div className={shell}>
+            <h2 className={h2}>
+              Every page is a <em className="font-serif font-normal">place</em>
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-lg">Spin the planet and pick one. The jet will take you. See all {places.length} and it turns gold.</p>
+          </div>
+          <div className="mt-6 h-[74svh] min-h-[26rem] md:h-[92svh]">
+            <Globe />
+          </div>
         </section>
 
         <section id="contact" data-section="Contact" className="relative overflow-hidden pt-44 text-center md:pt-64">

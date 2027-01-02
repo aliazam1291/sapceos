@@ -7,7 +7,7 @@ import Figure from "@/components/Figure";
 import UiSketch from "@/components/UiSketch";
 import { fieldNotes, getFieldNote } from "@/content/field-notes";
 import { DRAFT } from "@/content/types";
-import { breadcrumbJsonLd, caseStudyTitle, describe, jsonLd, noteJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, caseStudyTitle, describe, jsonLd, noteJsonLd, shareImage } from "@/lib/seo";
 import { contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       publishedTime: note.published,
       authors: ["Ali Azam Kazmi"],
       images: note.cover
-        ? [{ url: note.cover, width: 1200, height: 675, alt: note.title }]
+        ? [{ url: shareImage(note.cover)!, width: 1200, height: 630, alt: note.title }]
         : [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Ali Azam Kazmi" }],
     },
     twitter: { card: "summary_large_image", title: note.title, description },

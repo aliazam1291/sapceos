@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NextStep, PageHeader, Section, ui } from "@/components/ui";
 import { listedWriting } from "@/content/writing";
 import { links } from "@/content/profile";
+import Image from "next/image";
 import { breadcrumbJsonLd, jsonLd, personId, withOpenGraph } from "@/lib/seo";
 import { aiKeywords, contentKeywords, identityKeywords, keywordsFor, roleKeywords } from "@/lib/keywords";
 import { siteUrl } from "@/lib/site";
@@ -50,7 +51,7 @@ export default function WritingPage() {
           ),
         }}
       />
-      <PageHeader scene="cases"
+      <PageHeader sky="sunrise" scene="cases"
        
         title="Writing"
         lede="Guides, essays and case studies, mostly about using AI in product work. Newest first."
@@ -60,6 +61,11 @@ export default function WritingPage() {
         <ol className={styles.log} aria-label="Published writing, newest first">
           {sorted.map((p) => (
             <li key={p.href} className={styles.entry}>
+              {p.cover ? (
+                <span className={styles.thumb}>
+                  <Image src={p.cover} alt="" width={1200} height={796} sizes="(max-width: 700px) 88vw, 300px" />
+                </span>
+              ) : null}
               <div className={styles.body}>
                 <p className={styles.meta}>
                   <span className={styles.outlet}>

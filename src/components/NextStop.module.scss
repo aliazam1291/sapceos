@@ -1,11 +1,26 @@
+@use "../styles/tokens.scss" as *;
+
 .stop {
   overflow: clip;
-  background: radial-gradient(60% 55% at 50% 78%, rgb(47 77 255 / 0.28), transparent) #060810;
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--space-section);
+  background: #060810;
+
+  // Over the clouds to the next page.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(6 8 16 / 0.7), transparent 70%), url("/skies/sunset.webp") 50% 55% / cover;
+    mask-image: linear-gradient(transparent, #000 38%, #000 62%, transparent);
+  }
 }
 
 .link {
   display: block;
-  padding-top: clamp(4rem, 9vw, 8rem);
+  padding-top: clamp(9rem, 20vw, 17rem);
   color: #fff;
   text-decoration: none;
 }
@@ -37,7 +52,6 @@
   display: block;
   height: 9rem;
   margin: clamp(2rem, 5vw, 4rem) 0;
-  background: radial-gradient(circle, #5d7bff 1px, transparent 1.6px) 0 50% / 14px 4px repeat-x;
 }
 
 // The jet crosses by moving this full-width layer, never `left`.

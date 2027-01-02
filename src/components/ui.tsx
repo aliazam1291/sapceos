@@ -3,6 +3,8 @@ import HeaderRing from "@/components/HeaderRing";
 import { rings, type Ring } from "@/content/rings";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import LiveSky from "@/components/world/LiveSky";
+import { skies, type Sky } from "@/content/skies";
 import { DRAFT } from "@/content/types";
 import CopyBlock from "./CopyBlock";
 import { BODY_FIGURE, BODY_LINK, bodyTable, bodyTemplate } from "@/lib/bodyText";
@@ -33,7 +35,6 @@ export function SectionHead({ title, action }: { title: string; action?: ReactNo
   );
 }
 
-/** Every inner page opens the same way: a yellow band, a plain title, one or two sentences. */
 /** A ring of work, with or without Ali standing in it. */
 export function Scene({ ring, ali, centre, first }: { ring: Ring["id"]; first?: number; ali?: boolean; centre?: boolean }) {
   return (
@@ -56,6 +57,7 @@ export function PageHeader({
   actions,
   scene,
   ali,
+  sky,
 }: {
   /** Only where the title alone does not say what kind of page this is. */
   label?: string;
@@ -68,11 +70,18 @@ export function PageHeader({
   scene?: Ring["id"];
   /** Ali stands in the ring. */
   ali?: boolean;
+  /** Which sky is behind it (public/skies). Left out, the title picks one and keeps it. */
+  sky?: Sky;
 }) {
   const words = title.split(" ");
   const last = scene && words.length > 1 ? words.splice(words[words.length - 1].length < 4 && words.length > 3 ? -2 : -1).join(" ") : null;
+  const names = Object.keys(skies) as Sky[];
+  const behind = sky ?? names[[...title].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 0) % names.length];
   return (
-    <div className={styles.pageHeader} data-figure={figure ? "" : undefined} data-scene={scene} data-ali={ali || undefined}>
+    <div className={styles.pageHeader} data-sky-head data-figure={figure ? "" : undefined} data-scene={scene} data-ali={ali || undefined}>
+      <div className={styles.pageSky} aria-hidden="true">
+        <LiveSky sky={behind} />
+      </div>
       <div className={styles.pageText}>
         {label ? <p className={styles.pageLabel}>{label}</p> : null}
         <h1 className={styles.pageTitle}>

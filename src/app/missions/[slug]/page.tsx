@@ -22,7 +22,7 @@ import Blueprint from "@/components/Blueprint";
 import Figure from "@/components/Figure";
 import { sectionSlug } from "@/lib/slug";
 import { getMission, missions } from "@/content/missions";
-import { breadcrumbJsonLd, describe, jsonLd, missionJsonLd, shareCard } from "@/lib/seo";
+import { breadcrumbJsonLd, describe, jsonLd, missionJsonLd, shareCard, shareImage } from "@/lib/seo";
 import { domainKeywords, identityKeywords, keywordsFor } from "@/lib/keywords";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       // the root opengraph-image from the four missions without one.
       // A mission without a cover gets a card with its own title (2026-12-16).
       images: mission.cover
-        ? [{ url: mission.cover, width: 1200, height: 675, alt: `${mission.title} interface` }]
+        ? [{ url: shareImage(mission.cover)!, width: 1200, height: 630, alt: mission.title }]
         : [{ url: shareCard("missions", mission.slug), width: 1200, height: 630, alt: `${mission.title} — Case Study` }],
     },
     twitter: { card: "summary_large_image", title: mission.title, description },
@@ -96,7 +96,7 @@ export default async function MissionReport({ params }: Params) {
         label={mission.org}
         title={mission.title}
         lede={mission.premise}
-        figure={mission.cover ? <Figure src={mission.cover} alt={`${mission.title}: the interface`} priority /> : undefined}
+        figure={mission.cover ? <Figure src={mission.cover} alt="" priority /> : undefined}
       />
       <Pager
         unit="Project"

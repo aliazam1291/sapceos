@@ -1,9 +1,10 @@
+@use "../styles/tokens.scss" as *;
+
 .row {
   display: grid;
   gap: var(--space-5) var(--space-10);
   align-items: start;
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--line);
+  @include slab-row;
 
   @media (min-width: 860px) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -18,7 +19,9 @@
 }
 
 .title {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .meta {
@@ -42,8 +45,8 @@
   }
 
   dd {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 600;
     line-height: 1.3;
   }
 }

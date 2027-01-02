@@ -2,7 +2,25 @@
 
 .section {
   @include shell;
+  position: relative;
+  isolation: isolate;
   padding-block: var(--space-section) 0;
+
+  // Light from off to one side, then the other, all the way down the page.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    z-index: -1;
+    width: 100vw;
+    translate: -50%;
+    background: radial-gradient(46rem 34rem at 96% 16rem, rgb(47 77 255 / 0.2), transparent 70%);
+    pointer-events: none;
+  }
+
+  &:nth-of-type(even)::before {
+    background: radial-gradient(44rem 32rem at 4% 14rem, rgb(214 116 62 / 0.15), transparent 70%);
+  }
 }
 
 .sectionHead {
@@ -60,15 +78,21 @@
   gap: var(--space-8) clamp(var(--space-8), 5vw, var(--space-20));
   align-items: center;
   padding: clamp(var(--space-6), 4vw, var(--space-16)) var(--band-pad) clamp(var(--space-8), 5vw, var(--space-16));
-  // The home page's light, on every page.
-  background: radial-gradient(70% 34rem at 78% 100%, rgb(47 77 255 / 0.34), transparent 75%), var(--bg-primary);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: clamp(8rem, 10vw, 10rem);
+  background: var(--bg-primary);
   color: var(--ink);
 
   &[data-scene] {
-    position: relative;
-    padding-top: clamp(8rem, 10vw, 10rem);
     padding-bottom: 0;
-    background: radial-gradient(60% 46% at 50% 100%, rgb(47 77 255 / 0.62), transparent 78%), var(--bg-primary);
+  }
+
+  // No ring here: the sky has the space instead.
+  &:not([data-scene]) {
+    align-content: end;
+    min-height: min(78svh, 46rem);
   }
 
   // Room beside him.
@@ -82,6 +106,64 @@
     &[data-figure] {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
+  }
+}
+
+// One of the places the jet has been (tools/skies.mjs), fading into the page.
+.pageSky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-primary);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  canvas {
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  [data-live] canvas {
+    opacity: 1;
+  }
+
+  // Once the live one has faded in, the photograph is work for nothing.
+  [data-live] > img {
+    visibility: hidden;
+    transition: visibility 0s 0.9s;
+  }
+
+  // So white words hold on a bright cloud.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(6 8 16 / 0.5), transparent 9rem), linear-gradient(90deg, rgb(6 8 16 / 0.78), rgb(6 8 16 / 0.5) 42%, rgb(6 8 16 / 0) 78%), linear-gradient(transparent 50%, var(--bg-primary));
+
+    @media (max-width: 767px) {
+      background: linear-gradient(transparent 60%, var(--bg-primary)), linear-gradient(rgb(6 8 16 / 0.62), rgb(6 8 16 / 0.5));
+    }
+  }
+
+  // It sinks more slowly than the page.
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      img {
+        animation: sink linear both;
+        animation-timeline: scroll();
+        animation-range: 0 100vh;
+      }
+    }
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(14%) scale(1.08);
   }
 }
 
@@ -116,8 +198,8 @@
   min-width: 0;
 
   img {
-    border-radius: 14px;
-    box-shadow: 0 2rem 6rem rgb(47 77 255 / 0.35);
+    border-radius: 18px;
+    box-shadow: 0 2.5rem 6rem rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.16);
   }
 }
 
@@ -132,7 +214,7 @@
     // Out of the padding, edge to edge.
     width: 100vw;
     max-width: none;
-    margin-inline: calc(-1 * var(--band-pad));
+    margin-inline: calc(50% - 50vw);
   }
 
   &[data-ali] {
@@ -207,7 +289,7 @@
 .readout {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0 var(--space-8);
+  gap: 0.75rem;
 }
 
 .manifestCell,
@@ -216,8 +298,8 @@
   align-content: start;
   gap: var(--space-1);
   min-width: 0;
-  padding-block: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--line);
+  @include slab;
+  padding: 1.25rem 1.4rem 1.35rem;
 }
 
 .manifestCell {
@@ -254,16 +336,21 @@
 }
 
 .readoutCell {
-  border-top: 2px solid var(--ink);
+  min-height: 12rem;
+  align-content: space-between;
+  background: linear-gradient(150deg, #2f4dff, #16207a 70%);
+
+  &:nth-child(even) {
+    background: linear-gradient(140deg, #1a2350, #0d1330 70%);
+  }
 }
 
 .readoutValue,
 .resultValue {
-  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.035em;
-  overflow-wrap: anywhere;
+  letter-spacing: -0.055em;
 }
 
 .readoutLabel {
@@ -271,7 +358,7 @@
 }
 
 .readoutNote {
-  color: var(--text-tertiary);
+  color: #c9d2f2;
   font-weight: 400;
 }
 
@@ -287,7 +374,8 @@
 .tag,
 .tagLink {
   padding: var(--space-1) var(--space-3);
-  background: var(--bg-raised);
+  border-radius: 999px;
+  background: #1b2447;
   font-size: 0.9375rem;
   font-weight: 400;
 }
@@ -334,10 +422,9 @@
 }
 
 .row {
+  @include slab-row;
   display: grid;
   gap: var(--space-2) var(--space-8);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--line);
 
   @media (min-width: 760px) {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
@@ -345,9 +432,10 @@
 }
 
 .rowLabel {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: var(--type-medium);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .rowBody {
@@ -428,10 +516,9 @@
 // ── Experience ─────────────────────────────────────────────────
 
 .timelineItem {
+  @include slab-row;
   display: grid;
   gap: var(--space-2) var(--space-8);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--line);
 
   @media (min-width: 760px) {
     grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
@@ -439,11 +526,15 @@
 }
 
 .timelinePeriod {
-  color: var(--text-secondary);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .timelineRole {
-  font-size: var(--type-medium);
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .timelinePoints {
@@ -465,8 +556,7 @@
   display: grid;
   gap: var(--space-3);
   justify-items: start;
-  padding: var(--space-5);
-  background: var(--bg-raised);
+  @include slab-row;
 }
 
 // ── Where to next ──────────────────────────────────────────────
@@ -613,15 +703,17 @@
 .resultsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-6) var(--space-8);
+  gap: 0.75rem;
 }
 
 .resultCell {
   display: grid;
   gap: var(--space-2);
   align-content: start;
-  padding-top: var(--space-4);
-  border-top: 2px solid var(--ink);
+  @include slab;
+  min-height: 12rem;
+  align-content: space-between;
+  padding: 1.25rem 1.4rem 1.35rem;
 }
 
 .resultLabel {
@@ -648,11 +740,13 @@
 .ownership {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--space-8);
+  gap: 0.75rem;
   margin-top: var(--space-12);
 }
 
 .ownCell {
+  @include slab;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
   display: grid;
   gap: var(--space-3);
   align-content: start;
@@ -709,7 +803,7 @@
 .footerBase {
   @include shell;
   padding-block: var(--space-5);
-  color: #c9c5b6;
+  color: var(--text-tertiary);
   font-size: var(--type-micro);
 }
 
@@ -725,8 +819,9 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-1) var(--space-8);
-    padding-block: var(--space-3);
-    border-top: 1px solid var(--line);
+    @include slab;
+    margin-bottom: 0.5rem;
+    padding: var(--space-3) 1.4rem;
   }
 
   a {

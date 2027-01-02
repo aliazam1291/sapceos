@@ -1,7 +1,22 @@
+@use "../styles/tokens.scss" as *;
+
 .list {
+  counter-reset: call;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.where::before {
+  counter-increment: call;
+  content: counter(call);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
 }
 
 .where,
@@ -11,5 +26,7 @@
 
 .call {
   margin-bottom: var(--space-3);
-  font-size: var(--type-medium);
+  font-size: clamp(1.5rem, 2.8vw, 2.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }

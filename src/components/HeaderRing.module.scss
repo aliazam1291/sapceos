@@ -13,7 +13,8 @@
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  // No mask and no filters in here: it turns all the time over a live sky, and
+  // each of them cost a picture of the whole width every frame.
 
   &:active {
     cursor: grabbing;
@@ -46,13 +47,5 @@
     height: 100%;
     border-radius: calc(var(--u) * 0.12);
     object-fit: cover;
-    filter: brightness(0.92);
-    transition: filter var(--dur-base);
-  }
-
-  @include hover-only {
-    &:hover img {
-      filter: none;
-    }
   }
 }
