@@ -4,8 +4,10 @@ import SiteHeader from "@/components/SiteHeader";
 import NextStop from "@/components/NextStop";
 import Footer from "@/components/Footer";
 import Juno from "@/components/Juno";
+import Feel from "@/components/Feel";
 import CommandPaletteLoader from "@/components/CommandPaletteLoader";
 import { profile } from "@/content/profile";
+import { problems } from "@/content/problems";
 import { siteUrl } from "@/lib/site";
 import { jsonLd, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { allKeywords } from "@/lib/keywords";
@@ -18,6 +20,11 @@ import "@/components/ui-ace/tailwind.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument", display: "swap" });
+
+/** What opens under "Work" in the header: the same four results the front page leads with. */
+const short: Record<string, string> = { billing: "collections", answers: "active vehicles", roles: "on Google Play", coupons: "at dumbmoney.in" };
+const covers: Record<string, string> = { billing: "mappls-shop", answers: "intouch", roles: "indane-yatra-mitra", coupons: "dumbmoney" };
+const work = problems.map((p) => ({ href: p.href, name: p.name.split(",")[0], value: p.value, label: short[p.id], img: `/rings/${covers[p.id]}.webp` }));
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -85,12 +92,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteHeader calendly={profile.calendly} />
+        <SiteHeader calendly={profile.calendly} work={work} />
         <CommandPaletteLoader />
         <main id="main">{children}</main>
         <NextStop />
         <Footer />
         <Juno />
+        <Feel />
         <Analytics />
         <SpeedInsights />
         <ResumeTracker />

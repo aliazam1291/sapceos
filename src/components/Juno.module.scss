@@ -26,7 +26,7 @@
     }
   }
 
-  // On a phone it lives in the header, out of the way of the words.
+  // On a phone it lives in the bar at the bottom.
   @media (max-width: 767px) {
     display: none;
   }
@@ -58,8 +58,8 @@
   z-index: 60;
   display: flex;
   flex-direction: column;
-  width: min(25rem, calc(100vw - 24px));
-  height: min(36rem, calc(100dvh - 108px));
+  width: min(26rem, calc(100vw - 24px));
+  height: min(42rem, calc(100dvh - 108px));
   border-radius: 22px;
   background: #0c1126;
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(148 166 255 / 0.18);
@@ -73,8 +73,8 @@
 
   @media (max-width: 767px) {
     right: 12px;
-    bottom: 12px;
-    height: min(34rem, calc(100dvh - 24px));
+    bottom: 76px;
+    height: min(36rem, calc(100dvh - 92px));
   }
 
   header {
@@ -181,12 +181,146 @@
   }
 
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+}
+
+.turn {
+  animation: rise 0.3s ease-out;
+
+  + .turn {
+    margin-top: 1.2rem;
+  }
+}
+
+.step {
+  margin: 0 0 0.3rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  // Hiring: the next of the four steps is the one to press.
+  &[data-hiring] li:first-child button {
+    background: var(--signal);
+
+    @include hover-only {
+      &:hover {
+        background: #fff;
+        color: #060810;
+      }
+    }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0.9rem 0 0;
+
+  > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  dt {
+    color: #a9b3d4;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  dd {
+    margin: 0;
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+}
+
+.cards {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem !important;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 56px;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border-radius: 14px;
+  background: #161d3c;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  img {
+    width: 84px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  span:only-child {
+    padding-left: 0.5rem;
+  }
+
+  b,
+  small {
+    display: block;
+    line-height: 1.3;
+  }
+
+  b {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  small {
+    margin-top: 0.15rem;
+    color: #a9b3d4;
+    font-size: 0.875rem;
+  }
+
+  @include hover-only {
+    &:hover {
+      background: #26305c;
+    }
+  }
+}
+
+// One thing on its own gets its picture at full width.
+.cards[data-one] .card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.5rem 0.5rem 0.8rem;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 800 / 530;
+  }
+
+  > span {
+    padding-left: 0.5rem;
+  }
+
+  small {
+    color: var(--accent);
+    font-weight: 600;
   }
 }
 
@@ -250,6 +384,7 @@
 @media (prefers-reduced-motion: reduce) {
   .core::after,
   .panel,
+  .turn,
   .panel[data-talking] header .core {
     animation: none;
   }

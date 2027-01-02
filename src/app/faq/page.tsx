@@ -92,7 +92,7 @@ export default function FaqPage() {
           ))}
         </dl>
 
-        <div className={ui.buttonRow}>
+        <div data-pull className={ui.buttonRow}>
           <ButtonLink href="/contact" primary>
             Ask something else
           </ButtonLink>

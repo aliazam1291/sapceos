@@ -210,7 +210,7 @@
   }
 
   // The ones already seen carry the trail's colour.
-  li[data-seen] > a::after {
+  nav li[data-seen] > a::after {
     content: "";
     align-self: center;
     order: -1;

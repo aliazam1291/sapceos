@@ -1,31 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import ResultValue from "../ResultValue";
 import s from "./stops.module.scss";
 
 /** What the jet passes on its way down the home page. */
-
-/** The results: a number, what it counts, and the story below it. */
-export function Results({ items }: { items: { key: string; value: string; label: string; children: ReactNode }[] }) {
-  return (
-    <ul className={s.row} tabIndex={0} aria-label="Results">
-      {items.map((p) => (
-        <li key={p.key}>
-          <p className={s.value}>{p.value}</p>
-          <p className={s.label}>{p.label}</p>
-          {p.children}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function SmallResults({ items }: { items: { value: string; text: string }[] }) {
   return (
     <ul className={`${s.row} ${s.small}`} tabIndex={0} aria-label="More results">
       {items.map((p) => (
         <li key={p.value}>
-          <strong className={s.value}>{p.value}</strong>
+          <strong className={s.value}>
+            <ResultValue value={p.value} />
+          </strong>
           <p className="mt-4 text-neutral-300">{p.text}</p>
         </li>
       ))}
@@ -85,7 +72,9 @@ export function Gallery({ items }: { items: { slug: string; cover: string; title
     <ul className={s.gallery} tabIndex={0} aria-label="Design work">
       {items.map((p) => (
         <li key={p.slug}>
-          <Image src={p.cover} alt={p.alt} width={1200} height={800} sizes="(max-width: 768px) 92vw, 600px" />
+          <span data-tilt className="block">
+            <Image src={p.cover} alt={p.alt} width={1200} height={800} sizes="(max-width: 768px) 92vw, 600px" />
+          </span>
           <h3 className="mt-5 text-xl font-semibold text-white">{p.title}</h3>
           <p className="mt-1 max-w-[56ch]">{p.text}</p>
         </li>

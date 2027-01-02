@@ -67,7 +67,7 @@ A free tool also needs its own working page, so ask Claude to build that.
 ## Make a cover
 
 Each cover is a small 3D scene with one idea. The scenes are in
-`tools/covers3d/scenes.ts`. Copy a row, give it the same id as the page's web
+`src/components/covers/scenes.ts`. Copy a row, give it the same id as the page's web
 address, and build the idea from the shapes there (box, ball, tube, letters).
 
 Shoot it (put your id in place of `linear-vs-jira`):
@@ -105,7 +105,7 @@ so Google knows to look again.
 ## Next steps and enhancements
 
 Written on 3 January 2027, after using each part the way a visitor would.
-Nothing in this section is built yet.
+Ticked items are built; the rest are still to do.
 
 **The direction:** you fly through my work instead of reading a list of it. The
 jet, Juno, the map and the buttons should all feel like one aircraft. A busy
@@ -113,7 +113,7 @@ recruiter must still reach the résumé in one click.
 
 ### 1. A better chatbot (Juno)
 
-What is wrong today, from asking Juno 30 ordinary questions:
+What was wrong, from asking Juno 30 ordinary questions:
 
 - Six got no answer, among them "does he know SQL" and "what did he do at MapMyIndia".
 - Some got the wrong one. "Show me a case study" talks about education. "Can you build me a website" talks about WatchSense.
@@ -121,13 +121,17 @@ What is wrong today, from asking Juno 30 ordinary questions:
 
 What to build:
 
-- [ ] Answers for every job, product, skill and case study on the site, and a test that asks at least 100 real questions.
-- [ ] Follow-ups: "tell me more", "what was the result", "show me".
-- [ ] Replies that show things: a cover, a number, a button, not only a line of text.
-- [ ] Juno knows which page you are on and offers a question about it.
-- [ ] Juno can take you places: "show me the design work" flies you there.
-- [ ] A recruiter mode: role, proof, résumé and a call in four taps.
-- [ ] When there is no answer, say so and offer to email me the question.
+- [x] Answers for every job, product, skill and case study on the site, and a test that asks at least 100 real questions.
+- [x] Follow-ups: "tell me more", "what was the result", "show me".
+- [x] Replies that show things: a cover, a number, a button, not only a line of text.
+- [x] Juno knows which page you are on and offers a question about it.
+- [x] Juno can take you places: "show me the design work" flies you there.
+- [x] A recruiter mode: role, proof, résumé and a call in four taps.
+- [x] When there is no answer, say so and offer to email me the question.
+
+To add an answer, add a row in `src/content/juno-brain.ts`. A new project,
+article or tool needs nothing: Juno learns it from its own file. If Juno gets a
+question wrong, add it to `tests/unit/juno.test.ts` first, then fix it.
 
 A choice for later: a paid AI model would let Juno talk freely. It costs money
 for every chat and must still be held to the facts on this site.
@@ -164,7 +168,7 @@ Then the enhancements:
 What is wrong today: in the menu it is one small word, "Play". On the home page
 it is a button and a card a long way down.
 
-- [ ] A jet button in the menu that moves when you point at it.
+- [x] A jet button in the menu that moves when you point at it.
 - [ ] A short playable piece of the game on the home page, high up.
 - [ ] Its own picture when the link is shared, showing the jet and the score.
 - [ ] "Beat my score" links to send to friends.
@@ -175,18 +179,18 @@ it is a button and a card a long way down.
 What is wrong today: eleven things in one row, all the same weight, so nothing
 stands out.
 
-- [ ] Five at most: Work, Design, Writing, About, Play. The rest go in the map.
-- [ ] Opening Work shows the real covers, with the result of each.
-- [ ] One clear main button for recruiters.
-- [ ] A marker that slides to the page you are on, and a thin line for how far you have read.
-- [ ] On a phone: a bar at the bottom, in reach of a thumb.
+- [x] Five at most: Work, Design, Writing, About, Play. The rest go in the map.
+- [x] Opening Work shows the real covers, with the result of each.
+- [x] One clear main button for recruiters.
+- [x] A marker that slides to the page you are on, and a thin line for how far you have read.
+- [x] On a phone: a bar at the bottom, in reach of a thumb.
 
 ### 5. Buttons, cards and sections that respond
 
-- [ ] Cards tilt toward the pointer and the light moves across them.
-- [ ] The object on a cover moves when you point at it.
-- [ ] Buttons pull gently toward the pointer and give when pressed.
-- [ ] Numbers count up once, when you reach them.
+- [x] Cards tilt toward the pointer and the light moves across them.
+- [x] The object on a cover moves when you point at it. You can also spin it, throw its pieces and take it apart.
+- [x] Buttons pull gently toward the pointer and give when pressed.
+- [x] Numbers count up once, when you reach them.
 - [ ] Before and after sliders in the case studies.
 - [ ] Moving between pages feels like flying, with no blank moment.
 - [ ] Small sounds, off until someone turns them on.

@@ -3,6 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { bakedRoom } from "@/lib/bakedRoom";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 export function roundedShape(w: number, h: number, r: number) {
@@ -61,32 +62,13 @@ export function Screen({ w, h, r, map, top = false, ...mesh }: { w: number; h: n
   );
 }
 
-/** The studio lights, blurred in advance (tools/studio-env.mjs). */
-async function studioMap() {
-  const img = await new THREE.ImageLoader().loadAsync("/play/studio.webp");
-  const c = document.createElement("canvas");
-  c.width = img.width;
-  c.height = img.height;
-  const g = c.getContext("2d", { willReadFrequently: true })!;
-  g.drawImage(img, 0, 0);
-  const px = g.getImageData(0, 0, c.width, c.height).data;
-  const half = Uint16Array.from({ length: 256 }, (_, v) => THREE.DataUtils.toHalfFloat((v / 255) ** 2 * 8));
-  const data = new Uint16Array(px.length);
-  for (let i = 0; i < px.length; i++) data[i] = i % 4 === 3 ? 15360 : half[px[i]];
-  const t = new THREE.DataTexture(data, c.width, c.height, THREE.RGBAFormat, THREE.HalfFloatType);
-  t.mapping = THREE.CubeUVReflectionMapping;
-  t.minFilter = t.magFilter = THREE.LinearFilter;
-  t.needsUpdate = true;
-  return t;
-}
-
 /** Studio lights to reflect. `Warm` waits for them. */
 export function Studio() {
   const scene = useThree((s) => s.scene);
   useEffect(() => {
     let map: THREE.Texture | null = null;
     let live = true;
-    scene.userData.env = studioMap().then((t) => {
+    scene.userData.env = bakedRoom("/play/studio.webp", 8).then((t) => {
       if (!live) return t.dispose();
       scene.environment = map = t;
     }, () => null);

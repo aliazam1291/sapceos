@@ -59,7 +59,7 @@ export default function VenturePage() {
         label="My company"
         title={venture.title}
         lede={venture.premise}
-        figure={<Figure src={venture.cover} alt="The DumbMoney home page" priority />}
+        figure={<Figure src="/covers/dumbmoney.webp" alt="The DumbMoney home page on a screen, beside stacks of coins" priority live />}
       />
 
       <Section id="manifest" data-section="Facts">
@@ -179,7 +179,7 @@ export default function VenturePage() {
       </Section>
 
       <Section>
-        <div className={ui.buttonRow}>
+        <div data-pull className={ui.buttonRow}>
           <ButtonLink href={venture.url} external primary>
             Visit dumbmoney.in
           </ButtonLink>

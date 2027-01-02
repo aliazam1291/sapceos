@@ -124,3 +124,84 @@ test("the header comes back on the way up, and the phone menu opens and leads on
   await expect(page).toHaveURL(/\/about$/);
   await expect(menu).toBeHidden();
 });
+
+test("the work menu opens without a mouse, and Escape closes it", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the phone has the bar at the bottom");
+  await page.goto("/about");
+  const button = page.getByRole("button", { name: "Show the work" });
+  await expect(async () => {
+    await button.press("Enter");
+    await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+  }).toPass();
+  await expect(page.locator("#work-peek").getByRole("link", { name: /Mappls Shop.*4×/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#work-peek")).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test("on a phone everything is in thumb reach, and nothing sits under the bar", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone only");
+  await page.goto("/about");
+  const bar = page.getByRole("navigation", { name: "Quick links" });
+  for (const name of ["Work", "Design", "Play"]) await expect(bar.getByRole("link", { name })).toBeVisible();
+  for (const name of ["Juno", "Menu"]) await expect(bar.getByRole("button", { name })).toBeVisible();
+  await expect(page.locator("header").getByRole("link", { name: "Résumé" })).toHaveAttribute("href", /\.pdf$/);
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  const end = await page.locator("footer").last().evaluate((f) => f.getBoundingClientRect().bottom);
+  expect(end).toBeLessThanOrEqual((await bar.boundingBox())!.y + 1);
+  await page.goto("/fly");
+  await expect(bar).toHaveCount(0);
+});
+
+test("opening a result on the home page brings its picture, one at a time", async ({ page }) => {
+  await page.goto("/");
+  const work = page.locator("#work");
+  await expect(work.locator('img[src*="mappls-shop"]')).toBeAttached();
+  const roles = work.locator("summary", { hasText: "Indane Yatra Mitra" });
+  await roles.focus();
+  await page.keyboard.press("Enter");
+  await expect(work.locator('img[src*="indane-yatra-mitra"]')).toBeAttached();
+  await expect(work.locator("details[open]")).toHaveCount(1);
+  await expect(work.getByRole("link", { name: /Read about Indane Yatra Mitra/ })).toBeVisible();
+});
+
+test("how I sort one out is four steps you can read without the 3D", async ({ browser }) => {
+  const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
+  await page.goto("/");
+  const method = page.locator("#method");
+  for (const step of ["Find the decision nobody has made", "Draw it before writing much", "Build it with the team", "Check what happened"]) await expect(method.getByText(step, { exact: true })).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(method.locator("canvas")).toHaveCount(0);
+  await page.close();
+});
+
+test("a cover keeps its picture for people who ask for less motion", async ({ browser }) => {
+  const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage();
+  await page.goto("/missions/intouch");
+  await expect(page.locator('main [data-shape] img[src*="intouch"]')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(page.locator("main [data-shape] canvas")).toHaveCount(0);
+  await page.close();
+});
+
+test("Juno knows the page, follows the conversation and takes you there", async ({ page, isMobile }) => {
+  await page.goto("/missions/intouch");
+  await page.getByRole("button", { name: isMobile ? "Juno" : "Ask Juno", exact: true }).click();
+  const juno = page.getByRole("dialog", { name: /Juno/ }), said = juno.getByRole("log");
+  await expect(said).toContainText("You’re looking at Mappls Intouch");
+  const ask = async (q: string) => {
+    await juno.getByLabel("Ask Juno a question").fill(q);
+    await juno.getByLabel("Ask Juno a question").press("Enter");
+  };
+  await ask("what was the result?");
+  await expect(said).toContainText("10,000+");
+  await ask("what is the capital of France");
+  await expect(said.getByRole("link", { name: /Send it to Ali/ })).toHaveAttribute("href", /^mailto:.*capital/);
+  await ask("i am a recruiter");
+  for (const [i, name] of ["The proof", "The résumé", "Book a call"].entries()) {
+    await said.getByRole("button", { name }).first().click();
+    await expect(said).toContainText(`${i + 2} of 4`);
+  }
+  await ask("take me to the design work");
+  await expect(page).toHaveURL(/\/studio$/);
+});

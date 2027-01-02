@@ -106,3 +106,47 @@ p {
   white-space: nowrap;
   border: 0;
 }
+
+/* Pictures that lean towards the pointer, and buttons that are pulled to it (components/Feel.tsx). */
+[data-tilt] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), rgb(190 204 255 / 0.28), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  &[data-lit] {
+    transition-duration: 0.12s;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+[data-pull] > a,
+[data-pull] > button {
+  transition: translate 0.3s var(--ease-out), scale 0.15s, background-color 0.2s, color 0.2s, border-color 0.2s !important;
+}
+
+[data-pull] > a:active,
+[data-pull] > button:active,
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt],
+  [data-pull] > * {
+    transition: none !important;
+  }
+}

@@ -28,6 +28,7 @@
 // One dark pane, lit along its upper edge. No blur: it would redraw the whole
 // 3D scene behind it on every frame.
 .bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -109,14 +110,220 @@
   white-space: nowrap;
 }
 
-// Where you are.
-.nav .link[aria-current]::after {
+// Where you are: one mark that slides from link to link.
+.nav::after {
   content: "";
   position: absolute;
-  inset: auto 0.8rem 7px;
+  bottom: 5px;
+  left: 0;
+  // Scaled, not resized, so nothing is laid out while it moves.
+  width: 1px;
   height: 2px;
-  border-radius: 2px;
   background: #94a6ff;
+  transform: translateX(var(--at, 0)) scaleX(var(--wide, 0));
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// "Work" is a link, and the small arrow beside it opens the covers.
+.pair {
+  display: inline-flex;
+  position: relative;
+
+  .link {
+    padding-right: 0.15rem;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    svg {
+      transition: transform 0.2s;
+    }
+
+    &[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+// The jet banks away when it is pointed at.
+.jet {
+  flex: none;
+  transform: rotate(45deg);
+  transition: transform 0.45s var(--ease-out);
+
+  @include hover-only {
+    a:hover > & {
+      transform: translate(5px, -5px) rotate(58deg) scale(1.15);
+    }
+  }
+
+  a:focus-visible > & {
+    transform: translate(5px, -5px) rotate(58deg) scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// How far down the page you are. Drawn by the browser from the scroll itself.
+.read {
+  display: none;
+
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    position: absolute;
+    inset: auto 30px 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2f4dff, #94a6ff);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+
+  // The front page's first screen is a flight, not reading.
+  :global(body:has([data-rings])) & {
+    display: none;
+  }
+}
+
+@keyframes read {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.peek {
+  width: min(66rem, 100%);
+  margin: var(--space-2) auto 0;
+  padding: var(--space-4);
+  border-radius: 26px;
+  background: #0b0f20;
+  box-shadow:
+    inset 0 0 0 1px rgb(148 166 255 / 0.18),
+    0 30px 60px -20px rgb(0 0 0 / 0.8);
+  pointer-events: auto;
+  animation: drop 0.28s var(--ease-out);
+
+  &[hidden] {
+    display: none;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: grid;
+    gap: 0.15rem;
+    height: 100%;
+    align-content: start;
+    padding: 0.5rem 0.5rem 0.9rem;
+    border-radius: 18px;
+    color: #c5cce2;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    > :not(img) {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.6rem;
+    border-radius: 12px;
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  b {
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding-left: 0.5rem;
+  }
+
+  p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    background: rgb(148 166 255 / 0.14);
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  @include hover-only {
+    li a:hover {
+      background: #161d3c;
+
+      img {
+        transform: translateY(-3px);
+      }
+    }
+
+    p a:hover {
+      background: rgb(148 166 255 / 0.3);
+    }
+  }
+
+  @media (max-width: 899px) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    img {
+      transition: none;
+    }
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
 .search,
@@ -149,34 +356,20 @@
     }
   }
 
-  @media (max-width: 1119px) {
-    display: none;
-  }
 }
 
-.open {
-  background: var(--ink);
-  color: var(--bg-primary);
-
-  span:last-child {
-    display: none;
-  }
-}
-
-// Her light floats in the corner on a wide screen (Juno.module.scss).
-.juno {
+.map {
   display: none;
-  background: #26305c;
 
-  @media (max-width: 767px) {
+  @media (min-width: 768px) {
     display: inline-flex;
   }
 }
 
-// On a phone Search is its glass, so all three fit beside the name.
+// On a phone Search is its glass, so both fit beside the name.
 @media (max-width: 479px) {
   .bar .search {
-    padding-inline: 0.85rem;
+    padding-inline: 0.9rem;
 
     &[data-search] span {
       position: absolute;
@@ -188,14 +381,7 @@
   }
 }
 
-// The map holds every page, so search can give up its room.
-@media (max-width: 359px) {
-  .bar .search[data-search] {
-    display: none;
-  }
-}
-
-@media (max-width: 979px) {
+@media (max-width: 899px) {
   .bar {
     padding-left: var(--space-4);
   }
@@ -203,12 +389,66 @@
   .nav {
     display: none;
   }
+}
 
-  .open span {
-    display: none;
+// The phone's menu: five things, where a thumb reaches.
+.thumb {
+  display: none;
 
-    &:last-child {
-      display: inline;
+  // The last line of a page stays clear of it.
+  :global(body):has(> &) {
+    @media (max-width: 767px) {
+      padding-bottom: 66px;
     }
   }
+
+  @media (max-width: 767px) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(148 166 255 / 0.2);
+    background: #0b0f20;
+
+    > * {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 4px;
+      min-height: 52px;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: none;
+      color: #c5cce2;
+      font: 500 0.8125rem/1 inherit;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:active {
+        background: #1b2447;
+      }
+    }
+
+    [aria-current] {
+      background: #1b2447;
+      color: #fff;
+    }
+
+    .jet {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}
+
+.orb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fff 0 8%, #a9b9ff 22%, #2f4dff 56%, #0b1452 100%);
+  box-shadow: 0 0 0 2px #0b0f20, 0 0 0 3.5px rgb(148 166 255 / 0.7);
 }

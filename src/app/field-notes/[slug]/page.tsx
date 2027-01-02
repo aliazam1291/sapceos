@@ -75,7 +75,7 @@ export default async function FieldNote({ params }: Params) {
         label="Independent case study"
         title={note.title}
         lede={note.premise}
-        figure={note.cover ? <Figure src={note.cover} alt="" priority /> : undefined}
+        figure={note.cover ? <Figure src={note.cover} alt="" priority live /> : undefined}
       />
       {fieldNotes.length > 1 ? (
         <Pager
@@ -109,7 +109,7 @@ export default async function FieldNote({ params }: Params) {
         <RelatedWriting href={`/field-notes/${note.slug}`} />
         <AuthorBio />
 
-        <div className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
+        <div data-pull className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
           <ButtonLink href="/field-notes">All case studies</ButtonLink>
         </div>
       </Section>

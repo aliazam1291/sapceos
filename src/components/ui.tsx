@@ -89,7 +89,7 @@ export function PageHeader({
           {last ? <em> {last}</em> : null}
         </h1>
         {lede ? <p className={styles.lede}>{lede}</p> : null}
-        {actions ? <div className={styles.buttonRow}>{actions}</div> : null}
+        {actions ? <div data-pull className={styles.buttonRow}>{actions}</div> : null}
       </div>
       {figure ? <div className={styles.pageFigure}>{figure}</div> : null}
       {scene ? <Scene ring={scene} ali={ali} first={[...title].reduce((n, c) => n + c.charCodeAt(0), 0) % 9} /> : null}

@@ -168,7 +168,7 @@ export default function HirePage() {
 
       <Section id="next" data-section="Next step">
         <SectionHead title="Next step" />
-        <div className={ui.buttonRow}>
+        <div data-pull className={ui.buttonRow}>
           <ButtonLink href="/Ali_Azam_Kazmi_.pdf" external primary>
             Résumé (PDF)
           </ButtonLink>

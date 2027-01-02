@@ -1,4 +1,4 @@
-"""The site's own typeface, semi-bold, as outlines for 3D letters: tools/covers3d/geist.json."""
+"""The site's own typeface, semi-bold, as outlines for 3D letters: src/components/covers/geist.json."""
 import json
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -27,5 +27,5 @@ for c in "0123456789.+%×#/?{}[]<>-—–:,&'’“”\" " + "ABCDEFGHIJKLMNOPQR
         g.draw(pen)
         out[c] = {"ha": round(g.width), "o": " ".join(str(x if isinstance(x, str) else round(x)) for x in pen.o)}
 h = f["hhea"]
-json.dump({"glyphs": out, "familyName": "Geist", "ascender": h.ascent, "descender": h.descent, "underlinePosition": -100, "underlineThickness": 50, "boundingBox": {"yMin": -250, "xMin": 0, "yMax": 950, "xMax": 1000}, "resolution": f["head"].unitsPerEm, "original_font_information": {}}, open("tools/covers3d/geist.json", "w"))
+json.dump({"glyphs": out, "familyName": "Geist", "ascender": h.ascent, "descender": h.descent, "underlinePosition": -100, "underlineThickness": 50, "boundingBox": {"yMin": -250, "xMin": 0, "yMax": 950, "xMax": 1000}, "resolution": f["head"].unitsPerEm, "original_font_information": {}}, open("src/components/covers/geist.json", "w"))
 print(len(out))

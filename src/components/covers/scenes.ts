@@ -1,9 +1,8 @@
 /* One idea per cover, built out of simple things. Floor is y = 0; the title
  * sits over the top left, so what matters stands low or to the right. */
 import * as THREE from "three";
-import { ball, box, C, can, cut, many, ring, screen, set, tube, turned, word, type Shot, type Tone } from "./studio";
+import { ball, box, C, can, cut, many, ring, screen, set, tube, turned, word, type Shot, type Tone } from "./parts";
 
-export type Cover = { id: string; title: string; kind: string; ink: "dark" | "light" } & (() => Shot | Promise<Shot>);
 type Row = [id: string, tone: Tone, title: string, kind: string, build: () => THREE.Object3D[] | Promise<THREE.Object3D[]>, view?: Partial<Shot>];
 const P = Math.PI;
 const star = (r: number) => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = P / 2 + (i * P) / 5, k = i % 2 ? r * 0.48 : r; s[i ? "lineTo" : "moveTo"](Math.cos(a) * k, Math.sin(a) * k); } s.closePath(); return s; };
@@ -69,8 +68,8 @@ const rows: Row[] = [
   ["claude-skills-library", "navy", "Claude skills library", "Free tool", () => [box(11, 0.25, 2.5, C.white, { at: [0, 0.125, 0] }), ...many(15, (i) => { const h = 2.1 + ((i * 37) % 10) * 0.11, w = 0.42 + ((i * 13) % 4) * 0.09, lean = i === 14; return box(w, h, 1.7, [C.orange, C.blue, C.white, C.sky, C.blue][i % 5], { at: [-4.85 + i * 0.66 + (lean ? 0.3 : 0), 0.25 + h / 2, 0], turn: [0, 0, lean ? 0.2 : 0], r: 0.06 }); })]],
 
   // Real screens, on real screens
-  ["dumbmoney", "navy", "DumbMoney", "My company", async () => [await screen("/shots/dumbmoney.png", 6.4, 3.72, { at: [1.85, 1.95, -0.2], turn: [-0.06, -0.3, 0] }), ...stack(5, -4, 1.4, C.orange), ...stack(3, -2.5, 1.9, C.orange), coin(-3.6, 0, 2.9, C.orange)]],
-  ["watchsense", "blue", "WatchSense", "Building it now", async () => [await screen("/shots/watchsense.png", 6.4, 3.72, { at: [1.85, 1.95, -0.2], turn: [-0.06, -0.3, 0] }), ball(0.62, C.white, { at: [-4, 0.62, 1.6] }), ball(0.4, C.orange, { at: [-2.7, 0.4, 2.3] }), ball(0.28, C.navy, { at: [-4.9, 0.28, 2.5] })]],
+  ["dumbmoney", "navy", "DumbMoney", "My company", async () => [await screen("/ventures/dumbmoney.png", 6.4, 3.72, { at: [1.85, 1.95, -0.2], turn: [-0.06, -0.3, 0] }), ...stack(5, -4, 1.4, C.orange), ...stack(3, -2.5, 1.9, C.orange), coin(-3.6, 0, 2.9, C.orange)]],
+  ["watchsense", "blue", "WatchSense", "Building it now", async () => [await screen("/previews/watchsense.webp", 6.4, 3.72, { at: [1.85, 1.95, -0.2], turn: [-0.06, -0.3, 0] }), ball(0.62, C.white, { at: [-4, 0.62, 1.6] }), ball(0.4, C.orange, { at: [-2.7, 0.4, 2.3] }), ball(0.28, C.navy, { at: [-4.9, 0.28, 2.5] })]],
 ];
 function mesh3(r: number, h: number) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 40), new THREE.MeshPhysicalMaterial({ color: C.ink, roughness: 0.4 })); m.position.y = 1.85; m.castShadow = true; return m; }
 

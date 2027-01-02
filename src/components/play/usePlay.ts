@@ -6,9 +6,10 @@ import { decidePerfLevel, perf } from "@/lib/perf";
 /**
  * When a 3D scene may exist and when it should draw. It mounts once the page
  * is idle and its place is near the screen, and never with reduced motion or
- * without a real graphics chip: the still picture in its place stays.
+ * without a real graphics chip: the still picture in its place stays. `atOnce`
+ * is for a scene that is itself near the top of its page.
  */
-export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px") {
+export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px", atOnce = false) {
   const [mount, setMount] = useState(false);
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
@@ -23,7 +24,7 @@ export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px") {
     const soon = new IntersectionObserver(
       ([e]) => {
         clearTimeout(timer);
-        if (e.isIntersecting) timer = window.setTimeout(() => idle(() => setMount(true)), scrollY < 50 && host.current!.getBoundingClientRect().top > 100 ? 6000 : 0);
+        if (e.isIntersecting) timer = window.setTimeout(() => idle(() => setMount(true)), !atOnce && scrollY < 50 && host.current!.getBoundingClientRect().top > 100 ? 6000 : 0);
       },
       { rootMargin: margin },
     );
@@ -35,7 +36,7 @@ export function usePlay(host: RefObject<HTMLElement | null>, margin = "400px") {
       soon.disconnect();
       now.disconnect();
     };
-  }, [host, margin]);
+  }, [host, margin, atOnce]);
   return {
     mount,
     // It draws until its first picture is ready, even before it is on screen.

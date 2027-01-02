@@ -42,6 +42,7 @@ next-env.d.ts
 
 # Production build used for weight/verification checks
 .next-prod
+.next-juno
 tools/shots
 
 # Playwright (npm run test:e2e)

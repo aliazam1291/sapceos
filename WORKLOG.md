@@ -4,10 +4,20 @@ A plain diary of the rebuild: newest first, what changed and why. How the code
 works is in `CLAUDE.md`; the story on the home page is in `JOURNEY.md`;
 how to add or change things yourself is in `CREATE.md`.
 
-Everything below went live on 3 January 2027.
+Everything from "3 January 2027" down is live. "Not live yet" is waiting for Ali's yes.
 
 ## 3 January 2027
 
+- **Juno understands far more.** The test went from 25 questions to more than 230, asked the way people type: spelling slips, half sentences, a little Hindi. Every project, job, skill, article and free tool is known by name, and a new one is learned from its own file.
+- **Juno follows the conversation.** "Tell me more", "what was the result", "another one" and "yes" all work. Answers can show a cover and the numbers, and Juno opens with the page you are on.
+- **Juno takes you places.** "Take me to the design work" opens it. Say you are hiring and it is four taps: role, proof, résumé, call.
+- **Juno still doesn't guess.** With no answer, it says so and offers to email the question to Ali.
+- **A shorter menu.** Five links, Search, Map and one blue Résumé button. Pointing at Work shows four covers with their results. A mark slides to the page you are on, and a thin line shows how far you have read. Free tools, Experience and Contact are in the map and the footer.
+- **On a phone** the menu is a bar at the bottom: Work, Design, Juno, Play, Menu.
+- **The covers are real 3D now.** On every project, case study, article and in the rings window you can spin the cover, pick up a piece and throw it, tap one, or take it all apart. It runs at 60 frames a second on this laptop. Without 3D, or for people who ask for less motion, the picture stays.
+- **How I sort one out, as one 3D scene.** On the home page a heap of 240 blocks sorts itself as you scroll: the one decision nobody had made rises out of it, the blocks draw the plan, build the product, and end as two piles, one exactly four times the other. Move the mouse through it, or press "Mess it up".
+- **Four messes, in 3D.** On the home page, open a result and its pieces fall into place: the 4×, the 10,000+, the 4.5 stars, the DumbMoney screen.
+- **The site answers the pointer.** Covers lean and catch the light, main buttons pull a little, numbers count up once. None of it runs for people who ask for less motion.
 - **The new site is live**, with Ali's yes. 227 old addresses were checked before and after, and every one still works.
 - **Next for the game: mountains and space.** The home page has them, the game does not yet. The steps are in `CREATE.md`.
 - **`CREATE.md`.** A short guide to changing the site: the story, a new article, a cover, and how it goes online.

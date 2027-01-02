@@ -96,7 +96,7 @@ export default async function MissionReport({ params }: Params) {
         label={mission.org}
         title={mission.title}
         lede={mission.premise}
-        figure={mission.cover ? <Figure src={mission.cover} alt="" priority /> : undefined}
+        figure={mission.cover ? <Figure src={mission.cover} alt="" priority live /> : undefined}
       />
       <Pager
         unit="Project"
@@ -236,7 +236,7 @@ export default async function MissionReport({ params }: Params) {
       </ReportLayout>
 
       <Section>
-        <div className={ui.buttonRow}>
+        <div data-pull className={ui.buttonRow}>
           <ButtonLink href="/contact" primary>
             Get in touch
           </ButtonLink>

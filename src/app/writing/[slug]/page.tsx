@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import LiveCover from "@/components/covers/LiveCover";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AuthorBio from "@/components/AuthorBio";
@@ -106,7 +106,7 @@ export default async function WritingPiece({ params }: Params) {
         {piece.cover ? (
           // Below the header, so lazy: the title stays the largest thing painted.
           <figure className={styles.cover}>
-            <Image src={piece.cover} alt={`Cover: ${piece.title}`} width={1200} height={796} sizes="(max-width: 900px) 100vw, 760px" />
+            <LiveCover src={piece.cover} alt={`Cover: ${piece.title}`} />
           </figure>
         ) : null}
         <p className={styles.byline}>
@@ -126,7 +126,7 @@ export default async function WritingPiece({ params }: Params) {
           </p>
         ) : null}
         <AuthorBio />
-        <div className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
+        <div data-pull className={ui.buttonRow} style={{ marginTop: "var(--space-12)" }}>
           <ButtonLink href="/writing">All writing</ButtonLink>
           <ButtonLink href="/contact">Get in touch</ButtonLink>
         </div>

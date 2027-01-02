@@ -4,6 +4,35 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Route = { d: string; w: number; h: number; r: number };
 
+/** N + 1 places evenly along a path of `L` and `C` pieces. (Asking the browser for each took 0.4 s on a page this tall.) */
+function walk(d: string, N: number) {
+  const raw: { x: number; y: number; l: number }[] = [];
+  const add = (x: number, y: number) => {
+    const p = raw.at(-1);
+    raw.push({ x, y, l: p ? p.l + Math.hypot(x - p.x, y - p.y) : 0 });
+  };
+  for (const [, kind, rest] of d.matchAll(/([MLC])([^MLC]+)/g)) {
+    const n = rest.trim().split(/[\s,]+/).map(Number);
+    if (kind !== "C") add(n[0], n[1]);
+    else {
+      const { x, y } = raw.at(-1)!;
+      for (let i = 1; i <= 32; i++) {
+        const t = i / 32, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+        add(a * x + b * n[0] + c * n[2] + e * n[4], a * y + b * n[1] + c * n[3] + e * n[5]);
+      }
+    }
+  }
+  const long = raw.at(-1)!.l;
+  let k = 1;
+  const pts = Array.from({ length: N + 1 }, (_, i) => {
+    const l = (i / N) * long;
+    while (k < raw.length - 1 && raw[k].l < l) k++;
+    const p = raw[k - 1], q = raw[k], t = q.l > p.l ? Math.min(1, (l - p.l) / (q.l - p.l)) : 0;
+    return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t };
+  });
+  return { pts, long };
+}
+
 /**
  * The jet's route down the page. It keeps to the margin beside each section,
  * crosses over in the gap before the next, and flies as the reader scrolls.
@@ -11,7 +40,6 @@ type Route = { d: string; w: number; h: number; r: number };
  */
 export default function FlightLine({ children }: { children: ReactNode }) {
   const host = useRef<HTMLDivElement>(null);
-  const line = useRef<SVGPathElement>(null);
   const jet = useRef<HTMLDivElement>(null);
   const trail = useRef<SVGGElement>(null);
   const [route, setRoute] = useState<Route | null>(null);
@@ -49,10 +77,9 @@ export default function FlightLine({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!route || !line.current) return;
-    const path = line.current, el = host.current!, body = jet.current!, puffs = [...trail.current!.children];
-    const long = path.getTotalLength(), N = 700;
-    const pts = Array.from({ length: N + 1 }, (_, i) => path.getPointAtLength((i / N) * long));
+    if (!route) return;
+    const el = host.current!, body = jet.current!, puffs = [...trail.current!.children];
+    const N = 700, { pts, long } = walk(route.d, N);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const spot = (l: number) => {
       const f = Math.min(N - 0.001, Math.max(0, (l / long) * N)), i = Math.floor(f), a = pts[i], b = pts[i + 1];
@@ -127,7 +154,7 @@ export default function FlightLine({ children }: { children: ReactNode }) {
       {route ? (
         <div aria-hidden="true" data-flightline className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
           <svg width={route.w} height={route.h} fill="none" className="absolute top-0 left-0 block">
-            <path ref={line} d={route.d} stroke="#5d7bff" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="2 12" strokeLinecap="round" />
+            <path d={route.d} stroke="#5d7bff" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="2 12" strokeLinecap="round" />
           </svg>
           <svg width={route.w} height={route.h} fill="none" stroke="#dfe6ff" strokeLinecap="round" strokeLinejoin="round" className="absolute top-0 left-0 block">
             <g ref={trail}>

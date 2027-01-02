@@ -8,8 +8,10 @@ import { skillsLibrary, tools } from "@/content/tools";
 import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation";
 import { Scene } from "@/components/ui";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
-import { Gallery, Results, SmallResults, Steps, Takeoff, ToolList } from "@/components/play/Stops";
+import ResultStage from "@/components/play/ResultStage";
+import { Gallery, SmallResults, Steps, Takeoff, ToolList } from "@/components/play/Stops";
 import FlightLine from "@/components/play/FlightLine";
+import SortMess from "@/components/play/SortMess";
 import SkyPlay from "@/components/play/SkyPlay";
 import RingsPlay from "@/components/play/RingsPlay";
 import { designPicks, method, moreProblems, problems, writingPicks } from "@/content/problems";
@@ -28,6 +30,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** The 3D set that stands for each result (components/covers/scenes.ts). */
+const art: Record<string, string> = { billing: "mappls-shop", answers: "intouch", roles: "indane-yatra-mitra", coupons: "dumbmoney" };
 const journey = readJourney();
 const design = designPicks.map((slug) => studioPieces.find((p) => p.slug === slug)!);
 const linkedin = links.find((l) => l.label === "LinkedIn")!.href;
@@ -55,18 +59,18 @@ export default function Home() {
           <p className="absolute left-5 max-w-[24ch] text-white max-xl:hidden xl:top-1/2 xl:left-10 xl:-translate-y-1/2 xl:text-lg">
             Product owner in New Delhi. I find the real problem, design the answer and ship it.
           </p>
-          <div className="absolute inset-x-5 bottom-6 xl:inset-x-auto xl:top-1/2 xl:right-10 xl:bottom-auto xl:max-w-[15rem] xl:-translate-y-1/2 [&_a]:pointer-events-auto">
+          <div className="absolute inset-x-5 bottom-22 md:bottom-6 xl:inset-x-auto xl:top-1/2 xl:right-10 xl:bottom-auto xl:max-w-[15rem] xl:-translate-y-1/2 [&_a]:pointer-events-auto">
             <p className="text-white max-xl:mx-auto max-xl:max-w-[34ch] md:max-xl:max-w-[60ch] max-xl:text-center xl:text-lg">
               <span className="xl:hidden">Product owner in New Delhi. </span>Looking for {lookingFor}.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 max-xl:justify-center">
+            <div data-pull className="mt-4 flex flex-wrap gap-2 max-xl:justify-center">
               <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-medium text-black no-underline transition-colors hover:bg-hot">
                 Résumé (PDF)
               </a>
               <a href={profile.calendly} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-signal px-5 font-medium text-white no-underline transition-colors hover:bg-white hover:text-black">
                 Book a call
               </a>
-              <Link href="/fly" className="inline-flex min-h-11 items-center rounded-full bg-[#151c3a] px-5 font-medium text-white no-underline transition-colors hover:bg-white hover:text-black">
+              <Link href="/fly" className="hidden min-h-11 md:inline-flex items-center rounded-full bg-[#151c3a] px-5 font-medium text-white no-underline transition-colors hover:bg-white hover:text-black">
                 Fly through my work
               </Link>
             </div>
@@ -88,17 +92,19 @@ export default function Home() {
           <h2 className={`${h2} mb-10 md:mb-16`}>
             Four messes, <em className="font-serif font-normal">sorted</em>
           </h2>
-          <Results
+          <ResultStage
             items={problems.map((q) => ({
               key: q.id,
+              cover: `/covers/${art[q.id]}.webp`,
+              name: q.name,
               value: q.value,
               label: q.label,
               children: (
                 <>
-                  <h3 className="mt-6 text-2xl leading-tight font-semibold text-white">{q.problem}</h3>
+                  <h3 className="mt-4 text-2xl leading-tight font-semibold text-white">{q.problem}</h3>
                   <p className="mt-3 mb-4 text-neutral-300">{q.did}</p>
-                  <Link href={q.href} className="mt-auto inline-flex min-h-11 items-center gap-2 font-medium text-hot no-underline hover:underline">
-                    {q.name} <span aria-hidden="true">→</span>
+                  <Link href={q.href} className={more}>
+                    Read about {q.name.replace(/,.*/, "")} <span aria-hidden="true">→</span>
                   </Link>
                 </>
               ),
@@ -116,12 +122,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="method" data-section="Method" className={`${shell} pt-28 md:pt-40`}>
-          <h2 className={h2}>How I sort one out</h2>
-          <Steps items={method} />
-          <Link href="/decisions" className={`${more} mt-8`}>
-            Seven decisions, and what each one was based on <span aria-hidden="true">→</span>
-          </Link>
+        <section id="method" data-section="Method" className="pt-28 md:pt-40">
+          <SortMess
+            title={
+              <h2 className={h2}>
+                How I sort <em className="font-serif font-normal">one out</em>
+              </h2>
+            }
+            steps={method}
+          >
+            <Steps items={method} />
+          </SortMess>
+          <div className={shell}>
+            <Link href="/decisions" className={`${more} mt-8`}>
+              Seven decisions, and what each one was based on <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </section>
 
         <section id="tools" data-section="Free tools" className={`${shell} pt-28 md:pt-40`}>
@@ -186,7 +202,7 @@ export default function Home() {
             {writingPicks.map((w) => (
               <li key={w.href}>
                 <Link href={w.href} className="group/w block text-white no-underline">
-                  <span className="block overflow-hidden rounded-xl">
+                  <span data-tilt className="block overflow-hidden rounded-xl">
                     <Image src={`/covers/${w.href.split("/").pop()}.webp`} alt="" width={1200} height={796} sizes="(max-width: 768px) 92vw, 400px" className="block h-auto w-full transition-transform duration-500 ease-out group-hover/w:scale-[1.04]" />
                   </span>
                   <span className="mt-4 block text-xl leading-snug font-medium underline-offset-4 group-hover/w:underline md:text-2xl">{w.title}</span>
@@ -218,7 +234,7 @@ export default function Home() {
               Got a mess? <em className="font-serif font-normal">Bring it.</em>
             </h2>
             <p className="mt-5 mb-8 text-lg">{profile.email}</p>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div data-pull className="flex flex-wrap justify-center gap-3">
               <a href={`mailto:${profile.email}`} className={solid}>
                 Email me
               </a>

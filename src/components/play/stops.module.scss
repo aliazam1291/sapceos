@@ -55,16 +55,87 @@ $line: rgb(147 166 255 / 0.28);
   white-space: nowrap;
 }
 
-.label {
-  margin: 0.9rem 0 0;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid $line;
-  color: #a9b9ff;
-  line-height: 1.4;
+// A 3D set, and the results it can show.
+.stage {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem 3rem;
 
   @media (min-width: 1024px) {
-    min-height: 5.8rem;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
   }
+
+  // Above the list, the picture stays while the results go by under it.
+  @media (max-width: 1023px) and (min-height: 600px) {
+    > :first-child {
+      position: sticky;
+      top: calc(var(--header, 4.5rem) + 0.5rem);
+      z-index: 1;
+    }
+  }
+
+  details {
+    border-bottom: 1px solid $line;
+    // Clear of the picture that stays above it.
+    scroll-margin: calc((100vw - 2.5rem) / 1.507 + 6rem) 0 6rem;
+
+    @media (min-width: 1024px) {
+      scroll-margin: 6rem 0;
+    }
+  }
+
+  details[open] {
+    padding-bottom: 1rem;
+  }
+
+  summary {
+    display: flex;
+    min-height: 4.6rem;
+    align-items: center;
+    gap: 0.9rem;
+    color: #bcc3da;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: #fff;
+    }
+
+    svg {
+      flex: none;
+      transition: rotate 0.3s;
+    }
+  }
+
+  details[open] > summary {
+    color: #fff;
+
+    svg {
+      rotate: 180deg;
+    }
+  }
+
+  .value {
+    color: inherit;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+  }
+}
+
+.name {
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.about {
+  margin: 0;
+  color: #a9b9ff;
+  line-height: 1.4;
 }
 
 .small .value {
@@ -182,6 +253,10 @@ $line: rgb(147 166 255 / 0.28);
     aspect-ratio: 3 / 2;
     border-radius: 0.9rem;
     object-fit: cover;
+  }
+
+  [data-tilt] {
+    border-radius: 0.9rem;
   }
 
   @include swipe(1.25rem);

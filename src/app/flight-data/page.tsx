@@ -169,7 +169,7 @@ export default function FlightDataPage() {
           Built from <code>src/content/</code> at compile time. If a project gains a measured result, this page changes
           on the next deploy — nobody edits a number here, because there is no number here to edit.
         </p>
-        <div className={ui.buttonRow}>
+        <div data-pull className={ui.buttonRow}>
           <ButtonLink href="/missions" primary>
             The projects behind this
           </ButtonLink>

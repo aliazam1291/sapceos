@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Panel, Ring } from "@/content/rings";
 import type { Hover } from "./RingsScene";
+import LiveCover from "@/components/covers/LiveCover";
 import { usePlay } from "./usePlay";
 
 const RingsScene = dynamic(() => import("./RingsScene"), { ssr: false });
@@ -27,7 +28,7 @@ function Go({ panel, children, className }: { panel: Panel; children: ReactNode;
 export default function RingsPlay({ rings, children }: { rings: Ring[]; children: ReactNode }) {
   const host = useRef<HTMLElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null), shut = useRef<HTMLButtonElement>(null);
   const play = usePlay(host);
   const [hover, setHover] = useState<Hover>(null);
   const [ring, setRing] = useState(-1);
@@ -102,7 +103,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
               Scroll to step inside
             </p>
             {rings.map((r, i) => (
-              <div key={r.id} className={`pointer-events-none absolute bottom-32 left-5 transition duration-500 md:bottom-28 md:left-10 ${ring === i ? "" : "invisible translate-y-6 opacity-0"}`}>
+              <div key={r.id} className={`pointer-events-none absolute bottom-50 left-5 transition duration-500 md:bottom-28 md:left-10 ${ring === i ? "" : "invisible translate-y-6 opacity-0"}`}>
                 <h2 className="text-[clamp(2.75rem,7vw,7rem)] leading-[0.9] font-medium tracking-tighter text-white">{r.name}</h2>
                 <p className="mt-3 flex flex-wrap items-center gap-x-4 text-lg text-white">
                   {r.text}
@@ -112,7 +113,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
                 </p>
               </div>
             ))}
-            <nav aria-label="Rings of work" className="absolute inset-x-5 bottom-5 flex flex-wrap transition-opacity max-xl:invisible max-xl:opacity-0 max-xl:group-data-left/hero:visible max-xl:group-data-left/hero:opacity-100 items-center gap-2 md:right-44 md:left-10 md:bottom-6">
+            <nav aria-label="Rings of work" className="absolute inset-x-5 bottom-5 max-md:bottom-22 flex flex-wrap transition-opacity max-xl:invisible max-xl:opacity-0 max-xl:group-data-left/hero:visible max-xl:group-data-left/hero:opacity-100 items-center gap-2 md:right-44 md:left-10 md:bottom-6">
               {rings.map((r, i) => (
                 <button key={r.id} type="button" aria-current={ring === i || undefined} onClick={() => visit(i)} className={`${pill} max-md:px-4 ${ring === i ? "bg-white text-black" : "bg-[#151c3a] text-white hover:bg-signal"}`}>
                   {r.name}
@@ -158,15 +159,22 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
                   </button>
                 </>
               ) : null}
-              <button type="button" autoFocus onClick={() => setOpen(null)} className={`${pill} ml-auto bg-white text-black hover:bg-hot`}>
+              <button ref={shut} type="button" autoFocus onClick={() => setOpen(null)} className={`${pill} ml-auto bg-white text-black hover:bg-hot`}>
                 Close
               </button>
             </div>
+            {/* One set after another on the same stage. */}
+            {piece && piece.full.startsWith("/covers/") ? (
+              <div className="mx-auto w-full max-w-[calc(58svh*1.507)]">
+                <LiveCover src={piece.full} alt="" />
+              </div>
+            ) : piece ? (
+              <div key={piece.id} className="rings-rise relative aspect-[1200/796] max-h-[58svh] w-full overflow-hidden rounded-xl bg-[#060810]">
+                <Image src={piece.full} alt="" fill sizes="(max-width: 1200px) 94vw, 1150px" className="object-contain" />
+              </div>
+            ) : null}
             {piece ? (
               <article key={piece.id} className="rings-rise">
-                <div className="relative aspect-[1200/796] max-h-[58svh] w-full overflow-hidden rounded-xl bg-[#060810]">
-                  <Image src={piece.full} alt="" fill sizes="(max-width: 1200px) 94vw, 1150px" className="object-contain" />
-                </div>
                 <div className="mt-6 grid gap-x-12 gap-y-4 md:grid-cols-2">
                   <div>
                     <h2 className="text-4xl leading-none font-medium tracking-tight text-white md:text-5xl">{piece.title}</h2>
@@ -187,7 +195,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
                   <ul className="grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-3">
                     {r.panels.map((p, pi) => (
                       <li key={p.id}>
-                        <button type="button" onClick={() => setOpen(ri * r.panels.length + pi)} className="group/p block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-white">
+                        <button type="button" onClick={() => (setOpen(ri * r.panels.length + pi), shut.current?.focus())} className="group/p block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-white">
                           <Image src={p.img} alt="" width={800} height={530} sizes="(max-width: 768px) 45vw, 360px" className="block h-auto w-full rounded-lg" />
                           <span className="mt-2 block font-medium group-hover/p:underline">{p.title}</span>
                         </button>
