@@ -1,10 +1,15 @@
 # What we have been doing
 
 A plain diary of the rebuild: newest first, what changed and why. How the code
-works is in `CLAUDE.md`; the story on the home page is in `JOURNEY.md`.
+works is in `CLAUDE.md`; the story on the home page is in `JOURNEY.md`;
+how to add or change things yourself is in `CREATE.md`.
 
 Nothing below is on the live site yet. It is on the review branch
 `claude/aceternity-home`, waiting for a yes.
+
+## 3 January 2027
+
+- **`CREATE.md`.** A short guide to changing the site: the story, a new article, a cover, and how it goes online.
 
 ## 2 January 2027
 
