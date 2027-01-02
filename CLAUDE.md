@@ -61,6 +61,12 @@
   shoulders, a deep chest, a straight waist, narrow hips and strong arms as he is
   drawn (the picture still lands, since it is looked up by the old place). Never
   show him without it.
+- **His face** ("face is not proper", 2027-01-02): his chin is at 104 mm on
+  `face.py`'s own grid, and the beard must end there; drawn lower it makes the face
+  long and boxy. The generated jaw hung 30 mm lower, so `jaw()` lifts it to his.
+  `paint.py` evens the sunset light into one skin colour. The picture cannot show
+  the sides of his head, so the shader gives them plain skin, and beard from the
+  jaw up into the sideburns. His head, tilted in the picture, stands level.
 - **Real, not glassy** ("better render real and navbar", 2027-01-02): the jet is
   satin grey paint with wear, panel gaps, missiles, petals and baked shade
   (`shade()` in `jet.ts`); the clouds are a landscape each pixel walks along

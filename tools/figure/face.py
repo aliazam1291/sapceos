@@ -20,6 +20,8 @@ PAINTED = [
     ([(199, 215), (210, 211), (222, 213)], False),
     ([(119, 221), (109, 224)], False),
     ([(303, 191), (312, 189)], False),
+    ([(226, 213), (228, 222), (233, 231)], False),
+    ([(198, 218), (197, 228), (193, 238)], False),
 ]
 # The ones he wears: black, square and thick. In mm on his face.
 LENS = [(66, -9), (52, -10.5), (30, -11), (11, -9.5), (8, -5), (9.5, 8), (15, 22), (25, 29), (46, 30), (58, 25), (63.5, 10)]
@@ -52,16 +54,19 @@ def unframe(u, v):
 
 
 def beard(u, v):
-    """How thick it grows, 0 to 1."""
+    """How thick it grows, 0 to 1: full along his jaw and chin, thin up the
+    cheeks, and joined to his sideburns."""
     s = abs(u)
-    jaw = 116 - (s / 60) ** 2 * 40  # where the face ends
-    cheek = np.interp(s, [0, 24, 32, 44, 56, 66], [60, 58, 51, 40, 14, -4])  # and where it starts
-    side = step(cheek - 3, cheek + 10, v) * step(jaw + 8, jaw - 3, v) * step(20, 30, s) * step(74, 60, s)
-    chin = step(66, 76, v + 0.1 * s) * step(124, 112, v) * step(42, 30, s)
-    lip = step(39, 42.5, v - 0.012 * u * u) * step(50.5, 47, v + 0.006 * u * u) * step(36, 29, s) * (1 - 0.35 * bell(u, 3))
-    ends = step(25, 29, s) * step(38, 33, s) * step(42, 47, v) * step(84, 70, v)
-    patch = bell(u, 8) * step(62, 66, v) * step(80, 70, v) * 0.8
-    return np.clip(np.maximum.reduce([side * 0.62, chin * 0.85, lip * 0.9, ends * 0.7, patch * 0.8]), 0, 1)
+    jaw = np.interp(s, [0, 12, 20, 30, 40, 48, 54, 60, 66, 80], [104, 104, 102, 98, 92, 87, 82, 78, 74, 70])
+    cheek = np.interp(s, [0, 22, 28, 36, 44, 52, 58, 63, 90], [70, 66, 58, 54, 46, 38, 28, 0, -14])
+    full = step(cheek - 3, cheek + 9, v) * step(jaw + 3, jaw - 3, v)
+    thick = 0.45 + 0.55 * step(jaw - 34, jaw - 12, v)
+    thick = np.where(s < 34, np.maximum(thick, 0.8), thick)
+    lip = step(39, 43, v - 0.012 * u * u) * step(50.5, 47, v + 0.006 * u * u) * step(37, 30, s) * (1 - 0.3 * bell(u, 3))
+    ends = step(25, 29, s) * step(40, 34, s) * step(43, 49, v) * step(84, 70, v)
+    patch = bell(u, 8) * step(61, 65, v) * step(84, 74, v)
+    full = full * step(78, 70, s)
+    return np.clip(np.maximum.reduce([full * thick, lip * 0.85, ends * 0.8, patch * 0.75]), 0, 1)
 
 
 def features(u, v):
@@ -85,8 +90,23 @@ def features(u, v):
     return z
 
 
+def jaw(pos):
+    """The generated jaw hangs 30 mm below his own: up it goes, and the neck follows."""
+    u, v = frame(*sheet(pos[:, 0], pos[:, 1]))
+    s, z = abs(u), pos[:, 2] * 2.12
+    at = [0, 20, 35, 45, 52, 60, 70]
+    end, own = np.interp(s, at, [138, 132, 120, 111, 103, 86, 62]), np.interp(s, at, [106, 104, 96, 87, 77, 63, 52])
+    top = np.interp(s, [0, 45, 60, 70], [66, 60, 42, 30])
+    lift = (end - own) * np.where(v < end, np.clip((v - top) / (end - top), 0, 1), np.clip(1 - (v - end) / 55, 0, 1))
+    lift *= step(0.02, 0.14, z) * step(70, 58, s) * np.where(v > end + 6, step(0.3, 0.26, z), 1)
+    out = pos.copy()
+    out[:, 1] += lift * UNIT
+    return out, step(0, 4, lift)
+
+
 def sculpt(pos, nor):
     """New depths for the points of his face, and how much each one is face."""
+    pos, moved = jaw(pos)
     u, v = frame(*sheet(pos[:, 0], pos[:, 1]))
     front = (pos[:, 2] > 0) & (nor[:, 2] > 0.05)
     oval = np.hypot(u / 60, (v - 32) / 68)
@@ -103,7 +123,7 @@ def sculpt(pos, nor):
     base = lambda u, v: terms(u, v) @ fit
     out = pos.copy()
     out[:, 2] += w * ((base(u, v) + features(u, v) - 1) * UNIT - pos[:, 2])
-    return out, w, base
+    return out, np.maximum(w, moved), base
 
 
 def curve(points, closed, n):

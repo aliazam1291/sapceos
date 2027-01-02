@@ -44,6 +44,9 @@ const figureVert = `
     p.xz = b.xy;
     // A smaller head on wider shoulders.
     p = mix(p, vec3(-0.02, -0.74, -0.06) + (p - vec3(-0.02, -0.74, -0.06)) * 0.95, vHead);
+    // He stands with his head level (it is tilted in the picture).
+    vec3 level = vec3(-0.02, -0.78, 0.0);
+    p = turn(p, level, vec3(0.0, 0.0, 1.0), -0.13 * vHead); n = spin(n, vec3(0.0, 0.0, 1.0), -0.13 * vHead);
     // Breathing.
     p += n * smoothstep(-1.7, -1.3, p.y) * smoothstep(-0.9, -1.1, p.y) * 0.006 * sin(uTime * 1.6);
     // The head looks at the pointer.
@@ -112,8 +115,21 @@ const figureFrag = `
     // The back of the suit wears the same plates, except at the collar and knees.
     float plates = smoothstep(-0.05, -0.45, vO.z) * smoothstep(0.52, 0.47, m.y) * smoothstep(0.0, 0.06, abs(m.y + 0.47) - 0.13);
     plain = mix(plain, pic * 0.85, plates);
+    // Across and down his face in mm, as in tools/figure/face.py. Past the edge
+    // of the picture, his cheeks, ears and neck are skin, with the beard running
+    // from the jaw up into the sideburns.
+    float gx = hi.x - 660.0, cx = 221.0 + (hi.y - 262.0) * 0.08, across = gx - cx;
+    float du = abs(across) / 1.515, dv = (hi.y - 219.0 + 0.147 * across) / 1.515;
+    float shown = smoothstep(0.3, 0.8, seen) * (1.0 - smoothstep(0.17, 0.12, vP.z) * smoothstep(44.0, 54.0, dv)), lum = dot(pic, vec3(0.3, 0.6, 0.1));
+    float side = head * (1.0 - shown) * smoothstep(-16.0, -6.0, dv) * smoothstep(-0.02, 0.05, vP.z + 0.13 * smoothstep(20.0, 34.0, dv)) * smoothstep(122.0, 108.0, dv) * (1.0 - smoothstep(78.0, 86.0, du) * smoothstep(46.0, 60.0, dv));
+    side *= 1.0 - smoothstep(0.1, 0.03, lum) * smoothstep(30.0, 12.0, dv);
+    float jaw = 60.0 + 42.0 * smoothstep(0.08, 0.34, vP.z);
+    float hairs = noise(vec3(vP.z * 150.0 + vP.y * 50.0, vP.y * 60.0, vP.x * 50.0));
+    float burn = smoothstep(jaw + 4.0, jaw - 4.0, dv + 5.0 * hairs - 2.5) * smoothstep(0.125, 0.155, vP.z + 0.02 * hairs - 0.0006 * (dv - 20.0)) * max(smoothstep(0.24, 0.2, vP.z), smoothstep(30.0, 52.0, dv)) * (1.0 - smoothstep(80.0, 88.0, du));
+    vec3 flesh = mix(vec3(0.6, 0.31, 0.185) * (0.92 + 0.14 * noise(vP * 22.0)), vec3(0.008, 0.007, 0.007), burn * (0.72 + 0.25 * hairs));
     vec3 rear = mix(plain, mix(b * 0.8, hair, behind), head);
     vec3 base = mix(rear, pic, max(seen, head * (1.0 - behind)));
+    base = mix(base, flesh, side);
     // Light strips.
     float glow = smoothstep(0.1, 0.35, min(base.g, base.b) - base.r) * (1.0 - head);
     float ao = vOpen * vOpen * 0.8 + 0.2;

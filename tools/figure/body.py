@@ -18,7 +18,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-from face import glasses, sculpt
+from face import frame, glasses, sculpt, sheet
 from sdf import P, nets, normals, sample, save
 
 OUT = sys.argv[1]
@@ -155,6 +155,15 @@ tri = tri[~((tall[tri] < -2.0) & (tall[tri] > -2.66) & (side[tri] > np.where(tal
 # Whatever that left loose goes.
 _, piece = connected_components(coo_matrix((np.ones(len(tri) * 2), (np.r_[tri[:, 0], tri[:, 1]], np.r_[tri[:, 1], tri[:, 2]])), (len(pos),) * 2), False)
 tri = tri[np.bincount(piece[tri[:, 0]], minlength=piece.max() + 1)[piece[tri[:, 0]]] > 4000]
+
+# A crease across his forehead reads as a scar.
+fu, fv = frame(*sheet(pos[:, 0], pos[:, 1]))
+fore = np.flatnonzero((abs(fu) < 60) & (fv > -52) & (fv < 0) & (pos[:, 2] > 0.05) & (nor[:, 2] > 0.1))
+close = cKDTree(pos[fore]).query(pos[fore], k=900, workers=-1)[1]
+ease = (step(56, 44, abs(fu[fore])) * step(-46, -38, fv[fore]) * step(-6, -14, fv[fore]))[:, None]
+calm = nor[fore][close].mean(1)
+nor[fore] = nor[fore] * (1 - ease) + calm / np.linalg.norm(calm, axis=1, keepdims=True) * ease
+open_[fore] = open_[fore] * (1 - ease[:, 0]) + open_[fore][close].mean(1) * ease[:, 0]
 
 q = (pos - [0, TOP, 0]) * SCALE
 save(f"{OUT}/0-body.raw", q, nor, np.stack([open_, np.where(head > 0, head, -arm), front]), tri)

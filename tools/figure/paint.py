@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 
-from face import PAINTED, beard, curve, frame, step
+from face import PAINTED, beard, bell, curve, frame, step
 
 read = lambda p: cv2.imdecode(np.fromfile(p, np.uint8), -1).astype(np.float32) / 255
 full, bust = read("tools/figure/source/full.png"), cv2.imdecode(np.fromfile("public/images/ali-astronaut.webp", np.uint8), -1).astype(np.float32) / 255
@@ -112,7 +112,7 @@ sheet[UH + 20 : UH + 320, 520:820] = hair
 # His glasses are a frame of their own (face.py), so the painted ones go.
 worn = np.zeros((HH, HW), np.uint8)
 for line, closed in PAINTED:
-    cv2.polylines(worn, [np.round(curve(line, closed, 120) * 8).astype(np.int32)], closed, 255, 5, cv2.LINE_8, 3)
+    cv2.polylines(worn, [np.round(curve(line, closed, 120) * 8).astype(np.int32)], closed, 255, 7, cv2.LINE_8, 3)
 eight = np.clip(alone * 255, 0, 255).astype(np.uint8)
 bare = cv2.inpaint(eight, worn, 4, cv2.INPAINT_TELEA).astype(np.float32) / 255
 off = gaussian_filter((worn > 0).astype(np.float32), 0.7)[..., None]
@@ -122,25 +122,42 @@ alone = alone * (1 - off) + bare * off
 gu, gv = np.meshgrid(np.arange(HW, dtype=float), np.arange(HH, dtype=float))
 u, v = frame(gu, gv)
 grey = alone @ [0.1, 0.5, 0.4]
-hair_here = np.maximum(step(0.62, 0.38, grey + 0.25 * step(-30, -14, v)), step(62, 70, np.hypot(u, (v - 25) * 0.8)) * step(30, 10, v))
+hair_here = np.maximum(step(0.62, 0.38, grey + 0.25 * step(-30, -14, v)), step(76, 86, np.hypot(u, (v - 25) * 0.8)) * step(30, 10, v))
 hair_here = gaussian_filter(hair_here * step(40, 15, v) * np.maximum(step(-16, -24, v), step(54, 62, abs(u))), 1.2)[..., None]
 dark = np.clip(grey, 0, 1)[..., None] ** 1.15 * np.array([0.5, 0.53, 0.6])
 alone = alone * (1 - hair_here) + dark * hair_here
+# One even light on his skin, in one colour: the sunset in the picture lit one
+# side orange, and the cut-out had left the edges of his cheeks grey.
+lab = cv2.cvtColor(np.clip(alone, 0, 1).astype(np.float32), cv2.COLOR_BGR2LAB)
+bald = (1 - hair_here[..., 0]) * step(38, 50, lab[..., 0]) * step(-46, -40, v)
+inside = bald * step(56, 46, abs(u)) * step(98, 92, v) * (abs(u) > 8)
+want = [np.median(lab[..., c][inside > 0.9]) for c in range(3)]
+want = np.array([want[0] * 0.5 + 32.5, want[1] * 0.3 + 11.2, want[2] * 0.3 + 15.4])
+lips = step(36, 28, abs(u)) * step(42, 46, v + 0.006 * u * u) * step(70, 65, v + 0.006 * u * u)
+eyes = bell(abs(u) - 31, 16) * bell(v, 9)
+for c, wide, much in ((0, 20, 0.62), (1, 9, 0.9), (2, 9, 0.9)):
+    low = gaussian_filter(lab[..., c] * bald, wide) / (gaussian_filter(bald, wide) + 1e-3)
+    lab[..., c] += (want[c] - low) * much * gaussian_filter(bald, 2) * (1 - lips * (0.5 if c == 0 else 0.85)) * (1 - 0.7 * eyes)
+alone = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+# One stray hair across his forehead reads as a scar.
+brow = gaussian_filter(step(8, 14, u) * step(54, 49, u) * step(-45, -41, v) * step(-23, -27, v), 2)[..., None]
+alone = alone * (1 - brow) + np.stack([gaussian_filter(alone[..., c], 6) for c in range(3)], -1) * brow
+print("skin", (np.array([*cv2.cvtColor(np.float32([[want]]), cv2.COLOR_LAB2RGB)[0, 0]]) ** 2.2).round(3))
 rng = np.random.default_rng(4)
 SS = 4
 grow = beard(u, v)
 strokes = np.zeros((HH * SS, HW * SS), np.uint8)
-for _ in range(46000):
-    x, y = rng.uniform(60, HW - 40), rng.uniform(215, 418)
-    if rng.random() > grow[int(y), int(x)] ** 1.2:
+for _ in range(60000):
+    x, y = rng.uniform(60, HW - 40), rng.uniform(190, 385)
+    if rng.random() > grow[int(y), int(x)] ** 1.3:
         continue
-    lean = np.clip((x - 223) / 90, -1, 1) * 0.5 + rng.normal(0, 0.45)
-    size = rng.uniform(2.2, 5.5)
+    lean = np.clip((x - 223) / 90, -1, 1) * 0.5 + rng.normal(0, 0.4)
+    size = rng.uniform(1.8, 4.2)
     ends = [(int(a * SS), int(b * SS)) for a, b in ((x, y), (x + np.sin(lean) * size, y + np.cos(lean) * size))]
-    cv2.line(strokes, *ends, int(rng.uniform(120, 255)), 1 + (rng.random() > 0.6), cv2.LINE_AA)
+    cv2.line(strokes, *ends, int(rng.uniform(130, 255)), 1 + (rng.random() > 0.7), cv2.LINE_AA)
 strokes = cv2.resize(strokes, (HW, HH), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-cover = np.clip(0.55 * gaussian_filter(grow, 2.5) + 0.62 * strokes * step(58, 42, abs(u)), 0, 0.9)[..., None]
-alone = alone * (1 - cover) + np.array([0.06, 0.068, 0.085]) * cover
+cover = np.clip(0.62 * gaussian_filter(grow, 2) + 0.5 * strokes, 0, 0.94)[..., None]
+alone = alone * (1 - cover) + np.array([0.072, 0.074, 0.084]) * cover
 sheet[1264 - HH :, 1280 - HW :] = alone
 patch = sheet[:, 520:820][-454:-154]
 patch[:] = (patch @ [0.1, 0.5, 0.4])[..., None] * [0.62, 0.64, 0.7]
