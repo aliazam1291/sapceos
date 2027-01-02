@@ -8,7 +8,7 @@ import { decidePerfLevel } from "@/lib/perf";
 import { figureMaterial, padMaterial, sculpt } from "./figure";
 import { Pace, Warm } from "./parts";
 
-/** Loads the sculpt and his face into a material; the scene places the meshes. */
+/** Loads the shape and its colours into a material; the scene places the meshes. */
 export function useFigure() {
   const gl = useThree((s) => s.gl);
   const body = useMemo(() => figureMaterial(), []);
@@ -16,15 +16,15 @@ export function useFigure() {
   const [geometry, setGeometry] = useState<THREE.BufferGeometry | null>(null);
   useEffect(() => {
     let live = true;
-    let face: THREE.Texture | null = null;
+    let skin: THREE.Texture | null = null;
     let shape: THREE.BufferGeometry | null = null;
-    Promise.all([sculpt("ali"), new THREE.TextureLoader().loadAsync("/figure/ali-head.webp")]).then(
+    Promise.all([sculpt("ali"), new THREE.TextureLoader().loadAsync("/figure/ali-skin.webp")]).then(
       ([g, t]) => {
         if (!live) return void (g.dispose(), t.dispose());
         t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = 4;
         gl.initTexture(t);
-        body.uniforms.uFace.value = face = t;
+        body.uniforms.uSkin.value = skin = t;
         body.uniforms.uHas.value = 1;
         setGeometry((shape = g));
       },
@@ -32,7 +32,7 @@ export function useFigure() {
     );
     return () => {
       live = false;
-      face?.dispose();
+      skin?.dispose();
       shape?.dispose();
     };
   }, [gl, body]);
@@ -97,8 +97,7 @@ function Man({ host, wave, onReady }: { host: RefObject<HTMLElement | null>; wav
     u.uTime.value = pad.uniforms.uTime.value = q.t;
     const hi = wave && ((q.t > 0.7 && q.t < 4.2) || q.over);
     u.uWave.value += ((hi && !q.held ? 1 : 0) - u.uWave.value) * k(5);
-    u.uLift.value += ((q.t > 0.5 ? 1 : 0) - u.uLift.value) * k(3);
-    (u.uLook.value as THREE.Vector2).set(q.x * 0.6, q.y * 0.3);
+    (u.uLook.value as THREE.Vector2).set(q.x * 0.45, q.y * 0.2);
     group.current!.rotation.y = -0.2 + q.x * 0.22 + q.turn;
     if (++q.frames === 2) onReady();
   });

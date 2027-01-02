@@ -30,6 +30,7 @@ const groups = [
       { href: "/faq", label: "Questions" },
       { href: "/contact", label: "Contact" },
       { href: "/flight-data", label: "The site in numbers" },
+      { href: "/fly", label: "The fighter jet game" },
       { href: "/play", label: "Playground" },
       { href: "/galaxy", label: "The old galaxy, in 3D" },
     ],

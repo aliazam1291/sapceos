@@ -70,6 +70,9 @@ export default function Home() {
               <a href={profile.calendly} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-signal px-5 font-medium text-white no-underline transition-colors hover:bg-white hover:text-black">
                 Book a call
               </a>
+              <Link href="/fly" className="inline-flex min-h-11 items-center rounded-full bg-[#151c3a] px-5 font-medium text-white no-underline transition-colors hover:bg-white hover:text-black">
+                Fly through my work
+              </Link>
             </div>
           </div>
         </RingsPlay>
@@ -161,7 +164,10 @@ export default function Home() {
         </section>
 
         <section data-section="Playground" className={`${shell} pt-28 md:pt-40`}>
-          <Detour href="/play" title="Things I made just to play with" text="A black hole you can dive into, a fax machine that prints my résumé, a playing card, a tunnel of design work and a galaxy of my projects." action="Open the playground" />
+          <Detour href="/fly" title="Rather fly through all this?" text="Twelve jets, each carrying a problem I’ve worked on. Bring them down with Juno, my AI co-pilot." action="Take off" />
+          <Link href="/play" className={`${more} mt-6`}>
+            More things I made just to play with <span aria-hidden="true">→</span>
+          </Link>
         </section>
 
         <section id="writing" data-section="Writing" className={`${shell} py-28 md:py-40`}>

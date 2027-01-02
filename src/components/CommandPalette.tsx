@@ -46,6 +46,7 @@ function buildEntries(): Entry[] {
     { id: "/mission-history", label: "Experience", meta: "Every role, in order", href: "/mission-history", keywords: "resume cv career jobs" },
     { id: "/writing", label: "Writing", meta: "Guides and essays", href: "/writing", keywords: "blog medium articles posts" },
     { id: "/about", label: "About", href: "/about", keywords: "bio profile who" },
+    { id: "/fly", label: "Clear the sky", meta: "Fly through the work in a jet", href: "/fly", keywords: "game play fighter jet plane fly juno ai" },
     { id: "/hire", label: "For recruiters", meta: "The short version", href: "/hire", keywords: "hire hr brief product manager resume cv job" },
     { id: "/decisions", label: "How I decide", meta: "Seven decisions and their evidence", href: "/decisions", keywords: "principles judgement flight rules" },
     { id: "/dumbmoney", label: "DumbMoney", meta: "My company", href: "/dumbmoney", keywords: "startup coupon deals founder cpo" },

@@ -27,23 +27,35 @@
 - **Look, whole site:** blue-black `#060810`, white, one electric blue
   (`--signal` fill, `--accent` text). Geist, with Instrument Serif italic for a
   word or two in the headline only.
-- **Ali in 3D** ("create my 3d standing model", 2027-01-01): a real full-body
-  mesh, not a picture. `tools/figure/sculpt.py` sculpts it from distance fields,
-  `pack.mjs` packs it (`public/figure/ali.bin.gz`, 850 KB), `still.mjs` takes
-  the fallback picture. `components/play/figure.ts` lights and moves it: the
-  head follows the pointer, the visor lifts, the right arm waves. "This
-  isn't me" (2027-01-01) was said of a generic head with ribbon hair: his head
-  is now built from his own character picture (`public/images/ali-astronaut.webp`)
-  by `tools/figure/head.py`, which cuts it out, gives each pixel depth and closes
-  the back with more of his hair (`public/figure/ali-head.webp`). Never replace
-  it with modelled features or hair. His face shows whenever he is standing.
-  `<Ali>` puts him on a page; in the rings he rides a lit pad up the levels.
-  Each point also carries baked openness, edge wear and sunlight (`sdf.py`
-  `look`). He follows his masked picture (`ali-masked.webp`): twill scarf,
-  bevelled plates in two layers (`armour`), and one orange band for the car.
-  Anything on the torso past |x| .32 tears when he waves (`edge` in
-  `figureVert`), so look at the wave after changing it. Sculpt parts inside `P.window` or a
-  full-detail run takes minutes. He holds a tablet in his left hand.
+- **Ali in 3D** ("create my 3d standing model"; "this isn't me"; "we need a
+  better 3d model", 2027-01-02): a generated model, not a hand-sculpted one.
+  His own character picture (`public/images/ali-astronaut.webp`) was continued
+  down to the boots (`tools/figure/source/full.png`, FLUX Kontext) and turned
+  into a shape (`source/shape.glb`, Hunyuan3D-2, both free Hugging Face Spaces,
+  limited per day). `tools/figure/paint.py` makes the colour sheet
+  (`public/figure/ali-skin.webp`; face and chest come from the original picture,
+  with the near-black hair and short beard he has now drawn on), `face.py` gives
+  him a real nose, sockets and lips (points move front to back only, so the
+  picture still lands) and his black square glasses, as a frame of their own.
+  He sent photographs as a guide for this ("that's me"): features were measured
+  from them, no photograph is used or stored.
+  `body.py` cleans the shape (the slow part is kept in `clean.npz`) and works out what follows the head and the waving
+  arm, `pack.mjs` packs it, `still.mjs` takes the fallback picture.
+  `components/play/figure.ts` projects the picture on from the front and lights
+  and moves him. Never go back to modelled features, hair or armour; for a better
+  shape, generate again and rerun the scripts. Look at both sides, the back, the
+  wave and a turned head after any change. `<Ali>` puts him on a page; in the
+  rings he rides a lit pad up the levels.
+- **The game at /fly** ("an interactive top gun kinda game for my entire
+  portfolio", "fighter jets and a story like Tony Stark's Jarvis", 2027-01-02):
+  twelve orange jets in four waves (`content/flight.ts`, the first three panels of
+  each ring), then one big tangle that straightens into a ring you fly through.
+  The co-pilot is Juno (`content/juno.ts`): our own name and words, never a film's.
+  `components/fly`: `FlyPlay` is the story, the screen and the sound switch;
+  `FlyScene` the flying; `jet.ts`, `sky.ts` and `sound.ts` make everything in code,
+  with no files to load. Nobody can lose. Sound and her voice (the browser's own)
+  are asked for first. Without 3D or with reduced motion the work is a list on the
+  same page. Phones drag to steer and fire by themselves.
 - **Four messes, sorted** (Ali, from a before/after brand board: "our messes,
   sorted this part too, add 3d vehicle and maybe road"): `RoadScene.tsx`, one
   looping road with a sign per project. "The mess" breaks the road, tilts the

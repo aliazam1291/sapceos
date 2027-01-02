@@ -12,6 +12,7 @@ const items = [
   { href: "/mission-history", label: "Experience" },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
+  { href: "/fly", label: "Play" },
   { href: "/contact", label: "Contact" },
 ];
 

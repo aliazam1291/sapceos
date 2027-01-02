@@ -567,7 +567,6 @@ function World({ problems, drive, messy, driving, onStop, onOpen, onSorted, onHo
     mu.uTime.value = man.pad.uniforms.uTime.value = s.t;
     mu.uShow.value = s.aliShow;
     man.pad.uniforms.uShow.value = s.aliShow;
-    mu.uLift.value += ((messy ? 0 : 1) - mu.uLift.value) * k(3);
     mu.uWave.value += ((!messy && near && s.v > 0.8 ? 1 : 0) - mu.uWave.value) * k(4);
     (mu.uLook.value as THREE.Vector2).set(0.25 + s.x * 0.4, -0.05 - s.y * 0.15);
 

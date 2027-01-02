@@ -2,55 +2,109 @@ import * as THREE from "three";
 import { PAINTS } from "./paints";
 
 /*
- * Ali's standing figure: geometry sculpted by tools/figure, lit in one shader
- * so it looks the same in the rings and on every page that shows him. His face
- * is projected from his own character picture, which the head was shaped on.
+ * Ali's standing figure: a shape made from his own character picture by
+ * tools/figure/body.py, coloured by that same picture (tools/figure/paint.py)
+ * and lit in one shader, so he looks the same in the rings, on the road and on
+ * every page that shows him. Each point carries how open it is, what it follows
+ * (the head above 0, the waving arm below) and how well the picture sees it.
  */
 const figureVert = `
   attribute vec4 extra;
-  uniform float uTime, uWave, uLift; uniform vec2 uLook;
-  varying vec3 vN, vW, vV, vP; varying float vPart, vOpen, vFront; varying vec2 vMore;
+  uniform float uTime, uWave; uniform vec2 uLook;
+  varying vec3 vN, vW, vV, vP, vO; varying float vOpen, vFront, vHead, vPart;
   vec3 turn(vec3 p, vec3 o, vec3 k, float a){ p -= o; float c = cos(a), s = sin(a); return o + p * c + cross(k, p) * s + k * dot(k, p) * (1.0 - c); }
   vec3 spin(vec3 n, vec3 k, float a){ return turn(n, vec3(0.0), k, a); }
   void main(){
-    vec3 p = position, n = normal; vPart = extra.x; vOpen = extra.y; vMore = extra.zw; vP = position; vFront = normal.z;
+    vec3 p = position, n = normal; vO = normal; vP = position; vOpen = extra.y; vFront = extra.w; vHead = max(extra.z, 0.0); vPart = extra.x;
     // Breathing.
-    float chest = smoothstep(-1.7, -1.1, p.y) * smoothstep(-0.6, -0.85, p.y);
-    p += n * chest * 0.005 * sin(uTime * 1.6);
-    // The visor slides up and back over his hair.
-    if (extra.x > 5.5 && extra.x < 7.5) {
-      vec3 o = vec3(0.0, -0.36, -0.06);
-      p = turn(p, o, vec3(1.0, 0.0, 0.0), -1.45 * uLift); n = spin(n, vec3(1.0, 0.0, 0.0), -1.45 * uLift);
-      p.y += 0.1 * uLift; p.xz *= 1.0 + 0.1 * uLift;
-    }
-    // Under the visor his face sits a little further in.
-    if (extra.x == 5.0 && p.z > 0.0) p.z *= 0.72 + 0.28 * uLift;
-    // His head is drawn at the size of his picture; the body wants it smaller.
-    if (extra.x > 3.5 && extra.x < 7.5) p = mix(vec3(0.015, -0.74, -0.02), p, 0.87);
+    p += n * smoothstep(-1.7, -1.3, p.y) * smoothstep(-0.9, -1.1, p.y) * 0.006 * sin(uTime * 1.6);
     // The head looks at the pointer.
-    float head = extra.x > 3.5 && extra.x < 7.5 ? smoothstep(-0.84, -0.6, position.y) : 0.0;
-    vec3 neck = vec3(0.02, -0.68, -0.03);
-    p = turn(p, neck, vec3(0.0, 1.0, 0.0), uLook.x * head); n = spin(n, vec3(0.0, 1.0, 0.0), uLook.x * head);
-    p = turn(p, neck, vec3(1.0, 0.0, 0.0), uLook.y * head); n = spin(n, vec3(1.0, 0.0, 0.0), uLook.y * head);
+    vec3 neck = vec3(-0.02, -0.72, -0.08);
+    p = turn(p, neck, vec3(1.0, 0.0, 0.0), uLook.y * vHead); n = spin(n, vec3(1.0, 0.0, 0.0), uLook.y * vHead);
+    p = turn(p, neck, vec3(0.0, 1.0, 0.0), uLook.x * vHead); n = spin(n, vec3(0.0, 1.0, 0.0), uLook.x * vHead);
     // His right arm comes up and waves from the elbow.
-    float side = -(position.x - 0.01);
-    float edge = mix(0.325, 0.37, clamp((-1.1 - position.y) * 2.5, 0.0, 1.0)) + 0.08 * smoothstep(-2.05, -2.2, position.y);
-    edge -= 0.055 * smoothstep(-1.56, -1.64, position.y) * smoothstep(-1.86, -1.8, position.y);
-    float arm = smoothstep(edge, edge + 0.015, side) * smoothstep(-0.86, -0.98, position.y) * step(-2.5, position.y) * step(extra.x, 3.5);
+    float arm = max(-extra.z, 0.0);
     if (arm > 0.0 && uWave > 0.0) {
-      vec3 z = vec3(0.0, 0.0, 1.0);
-      float fore = smoothstep(-1.58, -1.7, position.y) * uWave * arm;
+      vec3 z = vec3(0.0, 0.0, 1.0), along = normalize(vec3(-0.13, -0.99, 0.06));
       // The palm turns to face you.
-      float palm = -1.35 * uWave * smoothstep(-1.95, -2.12, position.y);
-      p = turn(p, vec3(-0.56, 0.0, 0.07), vec3(0.0, 1.0, 0.0), palm); n = spin(n, vec3(0.0, 1.0, 0.0), palm);
-      float a = -(2.15 + 0.22 * sin(uTime * 6.0)) * fore;
-      p = turn(p, vec3(-0.525, -1.63, -0.05), z, a); n = spin(n, z, a);
-      float up = -0.55 * uWave * arm;
-      p = turn(p, vec3(-0.445, -1.0, -0.01), z, up); n = spin(n, z, up);
+      float palm = -1.3 * uWave * smoothstep(-1.62, -2.05, position.y);
+      p = turn(p, vec3(-0.66, -1.75, 0.0), along, palm); n = spin(n, along, palm);
+      float fore = smoothstep(-1.4, -1.62, position.y) * uWave;
+      float a = -(2.0 + 0.2 * sin(uTime * 6.0)) * fore;
+      p = turn(p, vec3(-0.6, -1.5, -0.07), z, a); n = spin(n, z, a);
+      float up = -0.62 * uWave * arm;
+      p = turn(p, vec3(-0.44, -1.12, -0.08), z, up); n = spin(n, z, up);
     }
     vec4 w = modelMatrix * vec4(p, 1.0);
     vW = w.xyz; vV = cameraPosition - w.xyz; vN = mat3(modelMatrix) * n;
     gl_Position = projectionMatrix * viewMatrix * w;
+  }`;
+
+const NOISE = `
+  float hash(vec3 p){ return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.5); }
+  float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); vec2 e = vec2(0.0, 1.0);
+    return mix(mix(mix(hash(i), hash(i+e.yxx), f.x), mix(hash(i+e.xyx), hash(i+e.yyx), f.x), f.y), mix(mix(hash(i+e.xxy), hash(i+e.yxy), f.x), mix(hash(i+e.xyy), hash(i+e.yyy), f.x), f.y), f.z); }`;
+
+const figureFrag = `
+  uniform sampler2D uSkin; uniform float uShow, uHas, uTime; varying vec3 vN, vW, vV, vP, vO; varying float vOpen, vFront, vHead, vPart;
+  ${NOISE}
+  // A dark room: one soft white panel above, blue light behind and low.
+  vec3 room(vec3 r, float soft){
+    vec3 c = mix(vec3(0.012, 0.016, 0.04), vec3(0.05, 0.07, 0.17), 0.5 + 0.5 * r.y);
+    float top = smoothstep(0.55 - soft, 0.75 + soft, dot(r, normalize(vec3(0.35, 0.75, 0.6))));
+    float strip = smoothstep(0.16 + soft, 0.06, abs(r.x + 0.62)) * smoothstep(-0.5, 0.1, r.y) * smoothstep(-0.3, 0.3, r.z);
+    float back = smoothstep(0.1 - soft, 0.9, -r.z);
+    return c + vec3(1.0, 0.98, 0.95) * top * 1.5 + vec3(0.45, 0.58, 1.0) * strip * 0.9 + vec3(0.1, 0.2, 1.0) * back * 0.5;
+  }
+  void main(){
+    // He is built from the boots up.
+    float line = vP.y + 4.3 - uShow * 4.5;
+    if (line > 0.0 || uHas < 0.5) discard;
+    vec3 n = normalize(vN), v = normalize(vV), r = reflect(-v, n);
+    float head = smoothstep(0.05, 0.3, vHead), behind = smoothstep(0.0, -0.15, vP.z);
+    // Where this point is in the picture: full length on the left of the
+    // sheet, sharper from the chest up on the right.
+    // Round the side of his head it reaches a little further in, off the outline.
+    float seen = vFront;
+    vec2 m = vec2((vP.x + 0.027) * mix(1.0, 0.9, head * (1.0 - seen)) / 2.12 - 0.0127, vP.y / 2.12 + 0.9737);
+    vec2 px = vec2(554.436 * m.x + 1.415 * m.y + 421.766, -0.95 * m.x - 569.947 * m.y + 613.912);
+    vec2 low = vec2(px.x - 170.0, px.y - 30.0), hi = vec2(2.0971 * px.x + 8.24, 2.1013 * px.y - 100.7);
+    vec2 sheet = vec2(1280.0, 1264.0), dx = dFdx(px) / sheet, dy = dFdy(px) / sheet;
+    vec3 a = textureGrad(uSkin, vec2(low.x, 1264.0 - low.y) / sheet, dx, dy).rgb;
+    vec3 b = textureGrad(uSkin, vec2(hi.x, 1264.0 - hi.y) / sheet, dx * 2.1, dy * 2.1).rgb;
+    // His head has a sheet of its own, with the skin carried on behind the collar.
+    vec2 own = clamp(hi - vec2(660.0, 0.0), vec2(4.0), vec2(436.0, 456.0)) + vec2(840.0, 804.0);
+    b = mix(b, textureGrad(uSkin, vec2(own.x, 1264.0 - own.y) / sheet, dx * 2.1, dy * 2.1).rgb, head * smoothstep(-0.82, -0.72, vP.y));
+    vec3 pic = mix(a, b, max(head, smoothstep(770.0, 700.0, hi.y) * smoothstep(530.0, 560.0, hi.x) * smoothstep(1230.0, 1200.0, hi.x)));
+    // What the picture cannot see: more of the suit, and his hair at the back.
+    float grain = noise(vP * 95.0);
+    vec3 plain = vec3(0.013, 0.0135, 0.016) * (0.75 + 0.5 * grain);
+    vec2 lock = clamp(vec2(atan(vP.x + 0.02, -vP.z - 0.1) * 0.28 + 0.5 + 0.02 * sin(vP.y * 30.0), 0.05 - vP.y * 1.25), 0.02, 0.98);
+    vec3 hair = textureGrad(uSkin, vec2(526.0 + 288.0 * lock.x, 1264.0 - 816.0 - 288.0 * lock.y) / sheet, dx * 1.4, dy * 1.4).rgb * 0.5;
+    // The back of the suit wears the same plates, except at the collar and knees.
+    float plates = smoothstep(-0.05, -0.45, vO.z) * smoothstep(0.52, 0.47, m.y) * smoothstep(0.0, 0.06, abs(m.y + 0.47) - 0.13);
+    plain = mix(plain, pic * 0.85, plates);
+    vec3 rear = mix(plain, mix(b * 0.8, hair, behind), head);
+    vec3 base = mix(rear, pic, max(seen, head * (1.0 - behind)));
+    // Light strips.
+    float glow = smoothstep(0.1, 0.35, min(base.g, base.b) - base.r) * (1.0 - head);
+    float ao = vOpen * vOpen * 0.8 + 0.2;
+    float skin = head * smoothstep(0.03, 0.2, base.r - base.b) * smoothstep(0.1, 0.25, base.r);
+    float key = max(dot(n, normalize(vec3(0.45, 0.6, 0.75))), 0.0), facing = max(dot(n, v), 0.0);
+    // The picture carries its own light; the room adds a little more.
+    vec3 c = base * (mix(0.62, 0.78, head) + vec3(0.9, 0.95, 1.1) * key * mix(1.5, 0.34, head) + 0.25 * n.y * (1.0 - head)) * mix(ao, 1.0, head * 0.55);
+    float gloss = mix(0.05 + 0.03 * grain, 0.012, head), soft = mix(0.16, 0.5, head);
+    float fres = gloss + (1.0 - gloss) * pow(1.0 - facing, 5.0) * mix(0.55, 0.06, head);
+    c += room(r, soft) * fres * ao;
+    c += vec3(0.08, 0.17, 1.0) * pow(1.0 - facing, 3.0) * ao * (0.35 + 0.45 * smoothstep(0.2, -0.7, n.z)) * mix(1.0, 0.3, head) * (1.0 - skin);
+    c = mix(c, vec3(0.16, 0.42, 1.0) * 1.45 + 0.34 * facing, glow);
+    // His glasses: black metal.
+    if (vPart > 0.5) c = vec3(0.006, 0.006, 0.008) + room(r, 0.12) * (0.05 + 0.3 * pow(1.0 - facing, 5.0));
+    // The floor lights his boots.
+    c += vec3(0.05, 0.1, 0.6) * smoothstep(-3.0, -4.2, vP.y) * (0.5 - 0.5 * n.y) * 0.2;
+    c += vec3(0.25, 0.42, 1.0) * smoothstep(-0.14, 0.0, line) * step(uShow, 0.999);
+    gl_FragColor = vec4(c, 1.0);
+    #include <colorspace_fragment>
   }`;
 
 // Light falling from the street lamps, which stand every 13 m on either side.
@@ -65,28 +119,17 @@ export const LAMPS = `
 /** Plain placement for the other sculpts, which share his light. */
 const thingVert = `
   attribute vec4 extra;
-  varying vec3 vN, vW, vV, vP, vIn; varying float vPart, vOpen, vFront; varying vec2 vMore;
+  varying vec3 vN, vW, vV, vP, vIn; varying float vPart, vOpen; varying vec2 vMore;
   void main(){
-    vP = position; vPart = extra.x; vOpen = extra.y; vMore = extra.zw; vFront = 0.0;
+    vP = position; vPart = extra.x; vOpen = extra.y; vMore = extra.zw;
     vec4 w = modelMatrix * vec4(position, 1.0);
     vW = w.xyz; vV = cameraPosition - w.xyz; vN = mat3(modelMatrix) * normal; vIn = vV * mat3(modelMatrix);
     gl_Position = projectionMatrix * viewMatrix * w;
   }`;
 
-const figureFrag = `
-  uniform sampler2D uFace; uniform float uShow, uLift, uHas; varying vec3 vN, vW, vV, vP; varying float vPart, vOpen, vFront; varying vec2 vMore; uniform float uTime;
-  float hash(vec3 p){ return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.5); }
-  float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); vec2 e = vec2(0.0, 1.0);
-    return mix(mix(mix(hash(i), hash(i+e.yxx), f.x), mix(hash(i+e.xyx), hash(i+e.yyx), f.x), f.y), mix(mix(hash(i+e.xxy), hash(i+e.yxy), f.x), mix(hash(i+e.xyy), hash(i+e.yyy), f.x), f.y), f.z); }
-  // A dark room: one soft white panel above, blue light behind and low.
-  vec3 room(vec3 r, float soft){
-    vec3 c = mix(vec3(0.012, 0.016, 0.04), vec3(0.05, 0.07, 0.17), 0.5 + 0.5 * r.y);
-    float top = smoothstep(0.55 - soft, 0.75 + soft, dot(r, normalize(vec3(0.35, 0.75, 0.6))));
-    float strip = smoothstep(0.16 + soft, 0.06, abs(r.x + 0.62)) * smoothstep(-0.5, 0.1, r.y) * smoothstep(-0.3, 0.3, r.z);
-    float back = smoothstep(0.1 - soft, 0.9, -r.z) ;
-    return c + vec3(1.0, 0.98, 0.95) * top * 1.5 + vec3(0.45, 0.58, 1.0) * strip * 0.9 + vec3(0.1, 0.2, 1.0) * back * 1.3;
-  }
-  #ifdef THING
+const thingFrag = `
+  varying vec3 vN, vW, vV, vP; varying float vPart, vOpen; varying vec2 vMore;
+  ${NOISE}
   uniform vec3 uPaint; uniform float uBrake; varying vec3 vIn;
   ${LAMPS}
   // The street as the paint sees it: lamps passing overhead, a lit skyline
@@ -120,109 +163,56 @@ const figureFrag = `
     }
     return c;
   }
-  #endif
   void main(){
-    // He is built from the boots up; the raised visor dissolves.
-    float line = vP.y + 4.3 - uShow * 4.5;
-    if (line > 0.0) discard;
-    float grain = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453);
-    if (vPart > 5.5 && vPart < 7.5 && grain < smoothstep(0.35, 0.95, uLift)) discard;
     vec3 n = normalize(vN), v = normalize(vV), r = reflect(-v, n);
     float part = floor(vPart + 0.5), ao = vOpen * vOpen * 0.85 + 0.15;
     vec3 base = vec3(0.009, 0.01, 0.015); float gloss = 0.03, soft = 0.45;
     if (part == 1.0) { base = vec3(0.016, 0.018, 0.026); gloss = 0.075; soft = 0.16; }
-    #ifndef THING
-    // One orange band on his upper arm, the colour of his car.
-    if (part == 1.0 && vP.x < -0.36 && abs(vP.y + 1.33) < 0.034) base = vec3(0.75, 0.13, 0.02);
-    #endif
     if (part == 2.0) { base = vec3(0.045, 0.049, 0.065); gloss = 0.24; soft = 0.14; }
-    #ifndef THING
-    // The scarf: a coarse twill.
-    if (part == 9.0) { base = vec3(0.03, 0.034, 0.05) * (0.6 + 0.8 * step(0.5, fract((vP.y + vP.x) * 46.0))) * (0.75 + 0.5 * noise(vP * 60.0)); gloss = 0.006; soft = 0.6; }
-    #endif
-    if (part == 6.0) { base = vec3(0.004, 0.005, 0.01); gloss = 0.3; soft = 0.03; }
-    if (part == 4.0) { base = vec3(0.56, 0.3, 0.19); gloss = 0.03; }
     float edge = smoothstep(0.1, 0.55, vMore.x) * smoothstep(0.25, 0.6, noise(vP * 34.0) + 0.2);
     float grain2 = noise(vP * vec3(90.0, 90.0, 90.0));
     if (part < 3.0) { base *= 0.8 + 0.4 * grain2; gloss *= 0.75 + 0.5 * noise(vP * 13.0); }
     // Cloth has a weave, plates wear at their edges.
     if (part == 0.0) base *= 0.75 + 0.5 * step(0.5, fract(vP.y * 60.0)) * step(0.5, fract((vP.x + vP.z) * 60.0));
     if (part == 1.0) { base = mix(base, vec3(0.11, 0.12, 0.15), edge); gloss = mix(gloss, 0.5, edge); }
-    if (part == 10.0) { base = vec3(0.01, 0.02, 0.1); gloss = 0.06; soft = 0.05; }
-    #ifdef THING
     if (part == 6.0) { base = vec3(0.006, 0.009, 0.022); gloss = 0.07; soft = 0.03; }
-    #endif
-    #ifdef THING
     // Metallic paint under lacquer: full colour facing you, deep at the edges.
     if (part == 8.0) { float f = max(dot(n, v), 0.0); base = uPaint * (0.34 + 0.78 * f * f); gloss = 0.085; soft = 0.06; }
-    #endif
-    float lit = 1.0;
-    #ifndef THING
-    if (part == 5.0) {
-      // His head: the picture it was made from, front and back on one sheet.
-      vec2 at = vec2((vP.x + 0.35) / 1.3 + (vP.z < 0.0 ? 0.5 : 0.0), 1.0 + vP.y / 0.76);
-      vec4 f = texture2D(uFace, at);
-      if (f.a * uHas < 0.5) discard;
-      float teal = clamp((min(f.g, f.b) - f.r) * 2.2, 0.0, 1.0);
-      base = mix(f.rgb, vec3(f.r * 0.5 + 0.02, f.g * 0.24, f.b * 0.6), teal);
-      gloss = mix(0.028, 0.008, vMore.x); soft = 0.3;
-      // The picture already carries its own light.
-      lit = mix(0.3, 0.42, vMore.x);
-    }
-    #endif
-    float sun = part == 4.0 || part == 5.0 ? 0.6 + 0.4 * vMore.y : vMore.y;
-    float key = max(dot(n, normalize(vec3(0.45, 0.6, 0.75))), 0.0) * sun;
+    float key = max(dot(n, normalize(vec3(0.45, 0.6, 0.75))), 0.0) * vMore.y;
     float fill = 0.5 + 0.5 * n.y;
-    float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * (part == 5.0 ? 0.05 : 1.0);
-    vec3 c = base * mix(vec3(0.95), vec3(0.32, 0.38, 0.6) * (0.6 + fill) + vec3(1.0, 0.97, 0.92) * key * 2.1, lit) * mix(ao, 1.0, (1.0 - lit) * 0.6);
-    float fres = gloss + (1.0 - gloss) * pow(1.0 - max(dot(n, v), 0.0), 5.0) * (part == 4.0 || part == 5.0 ? 0.1 : 0.6);
-    #ifdef THING
-    c = base * ao * (0.5 + 0.35 * fill + 1.5 * pools(vW) * max(n.y * 0.7 + 0.3, 0.0) + 0.5 * key * vec3(0.8, 0.88, 1.0));
-    fres = gloss + (1.0 - gloss) * pow(1.0 - max(dot(n, v), 0.0), 5.0) * 0.85;
+    vec3 c = base * ao * (0.5 + 0.35 * fill + 1.5 * pools(vW) * max(n.y * 0.7 + 0.3, 0.0) + 0.5 * key * vec3(0.8, 0.88, 1.0));
+    float fres = gloss + (1.0 - gloss) * pow(1.0 - max(dot(n, v), 0.0), 5.0) * 0.85;
     if (part == 6.0) c = cabin();
     c += street(r, soft) * fres * (0.35 + 0.65 * ao) * (part == 0.0 ? 0.4 : 1.0);
     // The sky is a broad soft light along every upper edge.
     if (part == 8.0) c += (uPaint * 0.8 + 0.06) * vec3(0.5, 0.66, 1.0) * smoothstep(0.35, 1.0, n.y) * 0.5 * ao;
-    rim *= 0.12;
     // The tail light colours the paint beside it.
     if (part == 8.0 || part == 0.0) c += vec3(0.5, 0.012, 0.01) * smoothstep(1.8, 2.25, vP.z) * exp(-abs(vP.y - 0.8) * 20.0) * 0.25 * uBrake;
-    #else
-    c += room(r, soft) * fres * ao * (0.45 + 0.55 * sun) * (part == 6.0 ? 1.0 : 0.8);
-    #endif
-    c += vec3(0.08, 0.17, 1.0) * rim * ao * (0.35 + 0.65 * smoothstep(0.2, -0.7, n.z)) * 1.1;
-    #ifdef THING
+    c += vec3(0.08, 0.17, 1.0) * pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.12 * ao * (0.35 + 0.65 * smoothstep(0.2, -0.7, n.z)) * 1.1;
     if (part == 9.0) c = vec3(1.9, 0.05, 0.03) * uBrake;
-    #endif
-    if (part == 3.0 || part == 7.0) c = vec3(0.16, 0.34, 1.0) * 1.5 + 0.32 * max(dot(n, v), 0.0);
-    // The floor lights his boots.
-    c += vec3(0.05, 0.1, 0.6) * smoothstep(-3.0, -4.2, vP.y) * (0.5 - 0.5 * n.y) * 0.35;
-    c += vec3(0.25, 0.42, 1.0) * smoothstep(-0.14, 0.0, line) * step(uShow, 0.999);
-    #ifdef THING
+    if (part == 3.0) c = vec3(0.16, 0.34, 1.0) * 1.5 + 0.32 * max(dot(n, v), 0.0);
     c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14);
-    #endif
     gl_FragColor = vec4(c, 1.0);
     #include <colorspace_fragment>
   }`;
 
-export type FigureUniforms = { uTime: { value: number }; uWave: { value: number }; uLift: { value: number }; uLook: { value: THREE.Vector2 }; uShow: { value: number }; uHas: { value: number }; uFace: { value: THREE.Texture | null } };
+export type FigureUniforms = { uTime: { value: number }; uWave: { value: number }; uLook: { value: THREE.Vector2 }; uShow: { value: number }; uHas: { value: number }; uSkin: { value: THREE.Texture | null } };
 
 export function figureMaterial() {
   return new THREE.ShaderMaterial({
     vertexShader: figureVert,
     fragmentShader: figureFrag,
-    uniforms: { uTime: { value: 0 }, uWave: { value: 0 }, uLift: { value: 0 }, uLook: { value: new THREE.Vector2() }, uShow: { value: 1 }, uHas: { value: 0 }, uFace: { value: null } } satisfies FigureUniforms,
+    uniforms: { uTime: { value: 0 }, uWave: { value: 0 }, uLook: { value: new THREE.Vector2() }, uShow: { value: 1 }, uHas: { value: 0 }, uSkin: { value: null } } satisfies FigureUniforms,
   });
 }
 
 /** For the car and its wheels. */
 export function thingMaterial() {
-  const m = figureMaterial();
-  m.vertexShader = thingVert;
-  m.defines = { THING: 1 };
-  m.uniforms.uShow.value = 9;
-  m.uniforms.uPaint = { value: new THREE.Color(PAINTS[0].color) };
-  m.uniforms.uBrake = { value: 1 };
-  return m;
+  return new THREE.ShaderMaterial({
+    vertexShader: thingVert,
+    fragmentShader: thingFrag,
+    uniforms: { uTime: { value: 0 }, uPaint: { value: new THREE.Color(PAINTS[0].color) }, uBrake: { value: 1 } },
+  });
 }
 
 /** Feet to hair is 4.2 units; the origin is the top of his head. */

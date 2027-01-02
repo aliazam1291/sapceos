@@ -1,40 +1,28 @@
 /*
- * Photographs the home page's 3D scenes into public/play/, for the moment
- * before they load and for visitors who never get them.
- *   node tools/play-stills.mjs http://localhost:3210/
+ * Photographs the first view of the game and the road into public/play, where
+ * the pictures hold the place while the 3D loads and stay without it.
+ *   node tools/play-stills.mjs http://localhost:3210 [fly|road]
  */
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-const url = process.argv[2] ?? "http://localhost:3210/";
+const [base = "http://localhost:3210", only] = process.argv.slice(2);
 const browser = await chromium.launch({ channel: "chrome" });
-const hide = `*,*::before,*::after{background:transparent!important;border-color:transparent!important;box-shadow:none!important;transition:none!important}
-  body *{visibility:hidden!important} canvas{visibility:visible!important;opacity:1!important}`;
-
-async function open(width, height) {
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1.5 });
-  await page.goto(url, { waitUntil: "load" });
-  await page.waitForSelector("section[data-play]", { timeout: 30000 });
-  return page;
+for (const [name, path, stage] of [["fly", "/fly", "[data-play] > [data-stage]"], ["road", "/", "[data-road] div:has(> picture)"]]) {
+  if (only && only !== name) continue;
+  for (const phone of [false, true]) {
+    const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, deviceScaleFactor: phone ? 2 : 1.25, isMobile: phone, hasTouch: phone });
+    await page.goto(base + path);
+    const box = page.locator(stage.replace("[data-play] ", "div ")).first();
+    await box.scrollIntoViewIfNeeded();
+    await page.waitForSelector(name === "fly" ? stage : "[data-road][data-play]", { timeout: 45000 });
+    if (name === "road") await page.locator("[data-road]").getByRole("button", { name: "Sorted" }).click();
+    await page.waitForTimeout(name === "road" ? 7000 : 3000);
+    const clip = await box.boundingBox();
+    await page.addStyleTag({ content: "body *{visibility:hidden!important} canvas{visibility:visible!important}" });
+    await sharp(await page.screenshot({ clip })).resize({ width: phone ? 640 : 1600 }).webp({ quality: 78 }).toFile(`public/play/${name}${phone ? "-phone" : ""}.webp`);
+    await page.close();
+    console.log(name, phone ? "phone" : "desktop");
+  }
 }
-const save = (png, name, width) => sharp(png).resize({ width }).webp({ quality: 80, alphaQuality: 85 }).toFile(`public/play/${name}.webp`);
-
-await Promise.all(
-  [["hero", 1440, 900, 1600], ["hero-phone", 375, 812, 640]].map(async ([name, w, h, out]) => {
-    const page = await open(w, h);
-    await page.waitForTimeout(4500);
-    const box = await page.locator("[data-stage]").boundingBox();
-    await page.addStyleTag({ content: hide });
-    await save(await page.screenshot({ omitBackground: true, clip: { ...box, height: Math.min(box.height, h - box.y) } }), name, out);
-    // The road, sorted, as it stands at the first sign.
-    await page.reload();
-    await page.waitForSelector("section[data-play]");
-    await page.locator("[data-road]").evaluate((e) => e.scrollIntoView());
-    await page.waitForSelector("[data-road][data-play]", { timeout: 40000 });
-    await page.waitForTimeout(9500);
-    const road = await page.locator("[data-road] canvas").boundingBox();
-    await page.addStyleTag({ content: hide });
-    await save(await page.screenshot({ clip: road }), name.replace("hero", "road"), out);
-  }),
-);
 await browser.close();

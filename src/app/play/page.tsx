@@ -69,6 +69,7 @@ export default function PlayPage() {
         <ToolShelf tools={toolkit} />
       </section>
 
+      <NextStep href="/fly" title="Clear the sky" premise="A jet, an AI co-pilot and twelve problems to bring down. Each one is a piece of my work." />
       <NextStep href="/galaxy" title="A galaxy of my projects" premise="The 3D star map from an earlier version of this site. Each star is a project." />
     </div>
   );

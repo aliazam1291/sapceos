@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/_vercel/**", (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
 });
 
-const ROUTES = ["/", "/missions", "/missions/vahan-shakti", "/field-notes", "/field-notes/uber-driver-retention", "/writing", "/writing/ai-agent-frameworks", "/about", "/decisions", "/contact", "/faq", "/hire", "/lab", "/flight-data", "/mission-history", "/tools", "/tools/claude-md-generator", "/tools/rice-score-calculator", "/field-notes/quick-commerce-drip-pricing", "/missions/driver-safety", "/missions/mappls-shop-admin", "/writing/agentic-checkout-upi", "/tools/impact-effort-matrix", "/tools/prd-generator", "/tools/color-contrast-checker", "/tools/meeting-cost-calculator", "/play", "/studio", "/smaak", "/dumbmoney"];
+const ROUTES = ["/", "/missions", "/missions/vahan-shakti", "/field-notes", "/field-notes/uber-driver-retention", "/writing", "/writing/ai-agent-frameworks", "/about", "/decisions", "/contact", "/faq", "/hire", "/lab", "/flight-data", "/mission-history", "/tools", "/tools/claude-md-generator", "/tools/rice-score-calculator", "/field-notes/quick-commerce-drip-pricing", "/missions/driver-safety", "/missions/mappls-shop-admin", "/writing/agentic-checkout-upi", "/tools/impact-effort-matrix", "/tools/prd-generator", "/tools/color-contrast-checker", "/tools/meeting-cost-calculator", "/fly", "/play", "/studio", "/smaak", "/dumbmoney"];
 
 for (const route of ROUTES) {
   test(`axe: ${route}`, async ({ page }) => {

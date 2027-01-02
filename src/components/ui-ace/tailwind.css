@@ -5,7 +5,9 @@
 @import "tailwindcss/utilities.css" source(none);
 @source "./";
 @source "../play";
+@source "../fly";
 @source "../../app/page.tsx";
+@source "../../app/fly/page.tsx";
 @custom-variant dark (&);
 @theme {
   --color-hot: #94a6ff;
@@ -19,4 +21,14 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .rings-rise { animation: rings-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+/* Juno’s voice, in the game at /fly. */
+.juno i {
+  animation: juno 0.9s ease-in-out infinite alternate;
+}
+@keyframes juno {
+  from {
+    transform: scaleY(0.2);
+  }
 }

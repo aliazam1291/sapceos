@@ -139,9 +139,12 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
       made.push(t);
       gl.initTexture(t);
     };
+    // Four load side by side, but only one is handed over per frame.
+    let turn: Promise<unknown> = Promise.resolve();
     const picture = async (src: string) => {
       const t = new THREE.Texture(await loader.loadAsync(src));
       t.flipY = false;
+      await (turn = turn.then(() => new Promise((r) => requestAnimationFrame(r))));
       put(t);
       return t;
     };
@@ -267,7 +270,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     groundMat.uniforms.uDown.value = ease(a, 0.35, 0.95);
 
     // He builds up from the floor as the camera lands, says hello with the
-    // visor up, and rides his pad from ring to ring.
+    // waves, and rides his pad from ring to ring.
     const m = man.current!, u = body.uniforms;
     const show = geometry ? ease(a, 0.16, 0.55) : 0;
     m.visible = show > 0;
@@ -277,7 +280,6 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     u.uShow.value = show;
     pad.uniforms.uShow.value = show;
     u.uWave.value += ((hello ? 1 : 0) - u.uWave.value) * k(5);
-    u.uLift.value += ((show > 0.97 ? 1 : 0) - u.uLift.value) * k(4);
     (u.uLook.value as THREE.Vector2).set(s.x * 0.5, -s.y * 0.22);
     m.position.set(0, -0.33 + level * STEP, 1.1);
     m.rotation.y = -0.18 + s.x * 0.4;
