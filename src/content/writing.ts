@@ -44,6 +44,68 @@ const HOME_GUIDES = ["ai-prototyping-tools-for-product-managers", "write-a-prd-w
 
 export const writing: Piece[] = [
   /*
+   * Case study 04 (2026-12-16). Ali, after the maps piece came down: "find
+   * someother topic ... something like this but other field or sector".
+   * Healthcare, read from two dated papers, checked on the day:
+   * arXiv 2612.13360 (AIG Hospitals, Stanford, Microsoft Research India;
+   * dated 08 Dec 2026): 18 weeks, 134 physicians, 8,818 consultations, two
+   * tertiary hospitals in Hyderabad, 11 Indian languages plus English; of 15
+   * physicians interviewed in Dec 2025, 7 had stopped, 5 had narrowed use, 3
+   * still used it; 55 system-linked changes to practice. The first author
+   * was on the team that built the scribe, and the paper says so.
+   * arXiv 2609.17355 (Ashoka University, Microsoft Research India; 15 Sep
+   * 2026): Indian OPD visits average about 2 minutes against about 18; in
+   * Hindi conversations 62% of clinician turns are directives against about
+   * 20% in Western datasets. No employer, no maps, and the billing line is
+   * labelled as a lesson that travels, not a claim about his product.
+   */
+  {
+    title: "What the AI scribe couldn't hear",
+    outlet: "Space OS",
+    date: "2026-12-16",
+    slug: "ai-scribe-indian-hospitals",
+    href: "/writing/ai-scribe-indian-hospitals",
+    cover: "/writing/ai-scribe-indian-hospitals.jpg",
+    status: "published",
+    kind: "case study",
+    line: "An AI scribe recorded 8,818 consultations in two Indian hospitals, and many doctors stopped using it. What that says about AI in real workflows, and how to measure the job rather than the note.",
+    keywords: [
+      "AI medical scribe India",
+      "ambient clinical documentation India",
+      "AI scribe adoption doctors",
+      "ambient AI scribe study 2026",
+      "AI in Indian healthcare",
+      "multilingual AI scribe Hinglish",
+      "AI workflow adoption product design",
+      "product manager case study AI",
+    ],
+    body: [
+      "An AI scribe listened to 8,818 outpatient consultations at two Indian hospitals over 18 weeks. When researchers later interviewed 15 of the doctors, 7 had stopped using it and 5 had narrowed where they used it. The interesting part is not that the AI made mistakes. It is what the AI showed about how a medical note actually gets written.",
+      "## What happened",
+      "[Ambient Scribing as a Contrast Agent for Clinical Documentation](https://arxiv.org/abs/2612.13360), by researchers from AIG Hospitals, Stanford and Microsoft Research India, was posted in December 2026. It follows a custom scribe deployed in the outpatient departments of two tertiary hospitals in Hyderabad, across 18 specialities. 134 physicians recorded consultations in eleven Indian languages and English, often mixed in one sentence. The scribe turned speech into a draft note in about 20 seconds after recording stopped, written into the hospital record's sections.",
+      "Use rose from about 1,700 consultations in May to about 3,200 in July, then fell to about 2,100 in August. 29 regular users made about 80% of the recordings. In interviews, physicians described 55 separate changes they made to their own practice to work with the system.",
+      "The authors are open about the limits: one system, one hospital group, interviews with 15 doctors who knew the research team built it. Treat it as a careful field report, not a verdict on every scribe.",
+      "## Why the note was harder than the conversation",
+      "The scribe only captures what is said out loud, and the paper's point is that much of a note is never spoken. The examination happens in silence. Reports arrive on paper in the patient's hand. Residents and assistants write parts before the doctor sees the patient. Earlier notes matter. Diagnoses and medicines have to match the hospital's coded lists. The authors compare the scribe to a contrast agent in imaging: it lit up all the parts of documentation that were otherwise hard to see.",
+      "So the scribe automated one source of the note and added work of its own: waiting for the draft, checking it, restructuring it, and converting text into coded entries. One physician estimated a consultation took about 5 minutes without the system and 15 to 20 minutes with it. Doctors adapted by speaking more for the system, choosing which patients to use it with, and moving documentation elsewhere.",
+      "India makes this sharper. A separate study, [Evaluating Ambient Clinical Scribes in India](https://arxiv.org/abs/2609.17355) from Ashoka University and Microsoft Research India (September 2026), notes that Indian outpatient visits average about 2 minutes, against about 18 in the countries most scribes are built for. In Hindi consultations it found 62% of clinician turns were directives, against about 20% in the Western datasets, and interruptions in 12% of turns. A product trained on long, polite, English conversations is solving a different problem.",
+      "## The product lesson: measure the job, not the output",
+      "Most AI features are evaluated on their output: is the summary accurate, is the draft good, how much time does generation take. This study shows why that is the wrong unit. The paper's argument is that the draft was only part of the story: what changed for the doctors was the whole job of finishing a note. I would use three checks before shipping any AI that writes something for a user.",
+      "### 1. Map every source, not just the one you automate",
+      "Before building, list everywhere the finished thing comes from: what is said, what is seen, what is typed, what is pasted from elsewhere, and who else contributes. The scribe's own authors now suggest taking in photos of medicine strips and printed reports, and forms for examination findings. That list should exist before the model does.",
+      "### 2. Count the work you add",
+      "Waiting, checking, fixing and re-formatting are part of the feature. Time the whole task end to end, from starting to finished and accepted, with and without the AI. If the AI saves typing but adds review, the user feels the total, not the part you demoed.",
+      "### 3. Let people choose the scope",
+      "Doctors already chose which patients and which sections to use it for. Build that choice in: let people switch the AI on for the parts it is good at, and show where every line came from, so checking is fast.",
+      "## My lens",
+      "I work on in-app subscription billing, not healthcare, but the lesson travels. Any time an AI step takes over part of a task, I now ask where the rest of the work went, and whether the person doing the task would say the whole thing got shorter.",
+      "## What I would measure",
+      "Time to a finished, accepted note, not time to a draft. The share of each note written by the AI and kept without edits. Edits per note, by section. How many consultations people choose to use it for, week by week, because a falling share is the earliest sign of trouble. And whether regular users are still using it two months in, because this deployment's use peaked in July and then fell.",
+      "## Three things to keep",
+      "An AI that captures one input reveals every input it misses. Users judge the whole job, so measure the whole job. And when adoption falls, read the workarounds people invent: they are the roadmap.",
+    ],
+  },
+  /*
    * AI case studies (2026-12-14). Ali: "WRITE TRENDING CASE STUDIES AND
    * POST IT ON WEBSITE AND LINKEDIN CASE STUDIES RELATED TO AI NOT GENERIC",
    * then "Publish on my website then linkedin". Each is a trend read from
