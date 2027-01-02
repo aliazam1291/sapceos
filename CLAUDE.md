@@ -56,6 +56,18 @@
   with no files to load. Nobody can lose. Sound and her voice (the browser's own)
   are asked for first. Without 3D or with reduced motion the work is a list on the
   same page. Phones drag to steer and fire by themselves.
+- **He is a man** ("looks like girl", 2027-01-02): the generated shape has a
+  pinched waist and wide hips, so `build()` in `figure.ts` gives him broad
+  shoulders, a deep chest, a straight waist, narrow hips and strong arms as he is
+  drawn (the picture still lands, since it is looked up by the old place). Never
+  show him without it.
+- **Real, not glassy** ("better render real and navbar", 2027-01-02): the jet is
+  satin grey paint with wear, panel gaps, missiles, petals and baked shade
+  (`shade()` in `jet.ts`); the clouds are a landscape each pixel walks along
+  (`sky.ts`). One sun, `SUN`, lights both. Keep the dusk dark enough for white
+  words. The header is one floating dark pane, without blur (it would redraw the
+  3D under it); a page that opens on a scene marks it `data-scene` and the header
+  floats over it.
 - **Four messes, sorted** (Ali, from a before/after brand board: "our messes,
   sorted this part too, add 3d vehicle and maybe road"): `RoadScene.tsx`, one
   looping road with a sign per project. "The mess" breaks the road, tilts the

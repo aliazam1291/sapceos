@@ -42,7 +42,7 @@ export default function SiteHeader({ calendly }: { calendly: string }) {
   }, []);
   useEffect(() => menu.current?.close(), [path]);
   // Anything else that sticks to the top makes room for it (ReportNav).
-  useEffect(() => document.documentElement.style.setProperty("--header", at === "up" ? "69px" : "0px"), [at]);
+  useEffect(() => document.documentElement.style.setProperty("--header", at === "up" ? "84px" : "0px"), [at]);
 
   const links = (onClick?: () => void) =>
     items.map((n) => (
@@ -50,22 +50,38 @@ export default function SiteHeader({ calendly }: { calendly: string }) {
         {n.label}
       </Link>
     ));
+  // A soft light slides to the link under the pointer, and goes home after.
+  const glide = (e: React.PointerEvent<HTMLElement>) => {
+    const a = (e.target as Element).closest("a"), nav = e.currentTarget;
+    if (!a) return;
+    nav.style.setProperty("--x", `${a.offsetLeft}px`);
+    nav.style.setProperty("--w", `${a.offsetWidth}px`);
+  };
   const close = () => menu.current!.close();
 
   return (
     <header className={styles.header} data-at={at}>
-      <Link href="/" className={styles.name}>
-        Ali Azam Kazmi
-      </Link>
-      <nav className={styles.nav} aria-label="Main">
-        {links()}
-      </nav>
-      <button type="button" data-search className={styles.search} aria-keyshortcuts="Control+K Meta+K" onClick={() => window.dispatchEvent(new Event("site:search"))}>
-        Search
-      </button>
-      <button type="button" className={`${styles.search} ${styles.open}`} aria-haspopup="dialog" onClick={() => menu.current!.showModal()}>
-        Menu
-      </button>
+      <div className={styles.bar}>
+        <Link href="/" className={styles.name}>
+          Ali Azam Kazmi
+        </Link>
+        <nav className={styles.nav} aria-label="Main" onPointerOver={glide}>
+          {links()}
+        </nav>
+        <button type="button" data-search className={styles.search} aria-keyshortcuts="Control+K Meta+K" onClick={() => window.dispatchEvent(new Event("site:search"))}>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="7" cy="7" r="4.6" />
+            <path d="M10.6 10.6 14 14" />
+          </svg>
+          Search
+        </button>
+        <a href={calendly} target="_blank" rel="noreferrer" className={styles.call}>
+          Book a call
+        </a>
+        <button type="button" className={`${styles.search} ${styles.open}`} aria-haspopup="dialog" onClick={() => menu.current!.showModal()}>
+          Menu
+        </button>
+      </div>
       <dialog ref={menu} className={styles.menu} aria-label="Menu">
         <button type="button" className={`${styles.search} ${styles.close}`} onClick={close}>
           Close

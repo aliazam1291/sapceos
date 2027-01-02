@@ -145,9 +145,21 @@ arm = np.where(y < 0.3, hang, step(-0.172, -0.2, x + 0.35 * np.clip(0.36 - y, -0
 
 # Nothing joins his fingers to his leg.
 tri = tri[~((y[tri] < 0.3).all(1) & (np.ptp(arm[tri], axis=1) > 0.5))]
+# His left hand is grown into his thigh, so it goes from the cuff down and the
+# clean one is mirrored over it, as a piece of its own.
+side, tall = (x - mid) * SCALE, (y - TOP) * SCALE
+given = tri[((arm[tri] > 0.99) & (tall[tri] < -1.97)).all(1)][:, ::-1]
+used, given = np.unique(given, return_inverse=True)
+given = given.reshape(-1, 3)
+tri = tri[~((tall[tri] < -2.0) & (tall[tri] > -2.66) & (side[tri] > np.where(tall[tri] > -2.15, 0.53, 0.492))).any(1)]
+# Whatever that left loose goes.
+_, piece = connected_components(coo_matrix((np.ones(len(tri) * 2), (np.r_[tri[:, 0], tri[:, 1]], np.r_[tri[:, 1], tri[:, 2]])), (len(pos),) * 2), False)
+tri = tri[np.bincount(piece[tri[:, 0]], minlength=piece.max() + 1)[piece[tri[:, 0]]] > 4000]
 
 q = (pos - [0, TOP, 0]) * SCALE
 save(f"{OUT}/0-body.raw", q, nor, np.stack([open_, np.where(head > 0, head, -arm), front]), tri)
+flip = pos[used] * [-1, 1, 1] + [2 * mid, 0, 0]
+save(f"{OUT}/2-hand.raw", (flip - [0, TOP, 0]) * SCALE, nor[used] * [-1, 1, 1], np.stack([open_[used], 0 * used, front[used]]), given)
 wear, worn, rim = glasses(base)
 one = np.ones(len(wear))
 save(f"{OUT}/1-glasses.raw", (wear - [0, TOP, 0]) * SCALE, worn, np.stack([one, one, one]), rim)

@@ -1,12 +1,36 @@
 import * as THREE from "three";
 import { SKY, TONE } from "./jet";
 
-/** Smooth noise in a small repeating picture: one look-up instead of a page of maths. */
-function noise() {
-  const n = 128, data = new Uint8Array(n * n);
+/**
+ * Cloud tops as a repeating picture: heaped round puffs at three sizes in red,
+ * where there is cloud at all in green. Made once, in about a tenth of a second.
+ */
+function puffs() {
+  const n = 256, data = new Uint8Array(n * n * 4);
   let seed = 7;
-  for (let i = 0; i < data.length; i++) data[i] = (seed = (seed * 16807) % 2147483647) & 255;
-  const t = new THREE.DataTexture(data, n, n, THREE.RedFormat);
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cells = (k: number) => {
+    const at = Float32Array.from({ length: k * k * 2 }, next), out = new Float32Array(n * n);
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++) {
+        const u = (x / n) * k, v = (y / n) * k, cu = Math.floor(u), cv = Math.floor(v);
+        let near = 9;
+        for (let j = -1; j < 2; j++)
+          for (let i = -1; i < 2; i++) {
+            const c = (((cv + j + k) % k) * k + ((cu + i + k) % k)) * 2, dx = cu + i + at[c] - u, dy = cv + j + at[c + 1] - v;
+            near = Math.min(near, dx * dx + dy * dy);
+          }
+        out[y * n + x] = Math.max(0, 1 - near);
+      }
+    return out;
+  };
+  const a = cells(7), b = cells(16), c = cells(37), wide = cells(3);
+  for (let i = 0; i < n * n; i++) {
+    data[i * 4] = 255 * Math.min(1, a[i] * 0.56 + b[i] * 0.29 + c[i] * 0.15);
+    data[i * 4 + 1] = 255 * Math.min(1, wide[i]);
+    data[i * 4 + 3] = 255;
+  }
+  const t = new THREE.DataTexture(data, n, n, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.magFilter = THREE.LinearFilter;
@@ -15,33 +39,65 @@ function noise() {
   return t;
 }
 
-/** Evening above a sea of cloud, drawn on the inside of a ball round the camera. */
-export function skyMaterial() {
+/**
+ * Evening above a sea of cloud, drawn on the inside of a ball round the camera.
+ * The cloud tops are a landscape: each pixel walks along its line of sight until
+ * it meets one, then asks whether the sun reaches that point.
+ */
+export function skyMaterial(steps = 16) {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
     depthTest: false,
-    uniforms: { uNoise: { value: noise() }, uWay: { value: 0 }, uSide: { value: new THREE.Vector2() }, uClear: { value: 0 } },
+    defines: { STEPS: steps },
+    uniforms: { uPuffs: { value: puffs() }, uWay: { value: 0 }, uSide: { value: new THREE.Vector2() }, uClear: { value: 0 } },
     vertexShader: `varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }`,
     fragmentShader: `
-      uniform sampler2D uNoise; uniform float uWay, uClear; uniform vec2 uSide; varying vec3 vD;
+      uniform sampler2D uPuffs; uniform float uWay, uClear; uniform vec2 uSide; varying vec3 vD;
       ${SKY}
-      float cloud(vec2 p){
-        float s = 0.0, a = 0.52; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
-        for (int i = 0; i < 5; i++) { vec2 q = p, c = floor(q), f = fract(q); f = f * f * (3.0 - 2.0 * f); s += a * texture2D(uNoise, (c + f + 0.5) / 128.0).r; p = m * p; a *= 0.5; }
-        return s;
+      // How high the cloud stands here, 0 to 1. Two sizes that never line up.
+      float top(vec2 p, float lod){
+        vec2 far = textureLod(uPuffs, p * 0.0031 + 0.37, lod - 2.0).rg; float near = textureLod(uPuffs, mat2(0.8, 0.6, -0.6, 0.8) * p * 0.0132, lod).r;
+        return clamp((far.r * 0.62 + near * 0.42 - 0.34) * 1.45 * smoothstep(0.02, 0.5, far.g + far.r * 0.3), 0.0, 1.0);
       }
       void main(){
-        vec3 d = normalize(vD), c = sky(vec3(d.x, max(d.y, 0.0), d.z));
-        // Stars, high up.
+        vec3 d = normalize(vD), c = sky(d);
+        float sun = max(dot(d, SUN), 0.0);
+        c += vec3(1.0, 0.72, 0.42) * smoothstep(0.99988, 0.99996, sun) * 9.0;
+        // First stars, and ice cloud combed thin by the wind.
         vec2 g = d.xz / (d.y + 0.25) * 70.0, cell = floor(g); float pick = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5);
-        c += vec3(0.75, 0.85, 1.0) * smoothstep(0.16, 0.0, length(fract(g) - 0.5)) * step(0.975, pick) * smoothstep(0.18, 0.55, d.y) * 0.9;
-        if (d.y < 0.0) {
-          float t = (11.0 + uSide.y) / -d.y; vec2 p = (d.xz * t + vec2(uSide.x, -uWay)) * 0.045;
-          float a = cloud(p), b = cloud(p + vec2(0.05, -0.45)), lit = clamp((a - b) * 2.6 + 0.42, 0.0, 1.0), sun = pow(max(dot(normalize(vec3(d.x, 0.0, d.z)), vec3(0.1, 0.0, -1.0)), 0.0), 3.0);
-          vec3 s = mix(vec3(0.005, 0.009, 0.06), mix(vec3(0.05, 0.09, 0.5), vec3(0.95, 0.24, 0.07), sun * 0.8), lit * smoothstep(0.25, 0.75, a));
-          s = mix(vec3(0.002, 0.004, 0.02), s, smoothstep(0.28, 0.52, a));
-          c = mix(s, c, smoothstep(40.0, 420.0, t));
+        c += vec3(0.75, 0.85, 1.0) * smoothstep(0.14, 0.0, length(fract(g) - 0.5)) * step(0.98, pick) * smoothstep(0.25, 0.7, d.y) * 0.45;
+        if (d.y > 0.0) {
+          vec2 p = d.xz / (d.y + 0.12); float ice = texture2D(uPuffs, vec2(p.x * 0.035 + p.y * 0.012, p.y * 0.19)).r * texture2D(uPuffs, p * 0.06 + 0.2).r;
+          c += mix(vec3(0.03, 0.04, 0.08), vec3(0.5, 0.2, 0.09), pow(sun, 3.0)) * smoothstep(0.22, 0.6, ice) * smoothstep(0.02, 0.2, d.y) * 0.5;
+        } else {
+          const float DEEP = 9.0;
+          float high = 13.0 + uSide.y, t0 = high / -d.y, t1 = (high + DEEP) / -d.y, grain = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
+          vec2 from = vec2(uSide.x, -uWay);
+          vec3 haze = sky(normalize(vec3(d.x, 0.015, d.z)));
+          float fog = 1.0 - exp(-pow(t0 / 620.0, 1.5));
+          if (fog < 0.985) {
+            float lod = max(0.0, log2(t0 * 0.0062)), t = t0, step_ = (t1 - t0) / float(STEPS), h = 0.0, y = 1.0, was = t0;
+            t += step_ * (grain * 0.16 - 0.16);
+            for (int i = 0; i < STEPS; i++) {
+              was = t; t += step_; y = 1.0 - (t - t0) / (t1 - t0); h = top(d.xz * t + from, lod);
+              if (h > y) break;
+            }
+            // Closer in between the last two steps.
+            for (int i = 0; i < 6; i++) { float m = 0.5 * (was + t); y = 1.0 - (m - t0) / (t1 - t0); h = top(d.xz * m + from, lod); if (h > y) t = m; else was = m; }
+            vec2 p = d.xz * t + from; h = top(p, lod); float e = 1.6 + t * 0.012;
+            vec3 n = normalize(vec3((h - top(p + vec2(e, 0.0), lod)) * DEEP, e, (h - top(p + vec2(0.0, e), lod)) * DEEP));
+            // Towards the sun: anything higher in the way?
+            float lit = 1.0;
+            for (int i = 1; i < 5; i++) { float s = float(i * i) * 2.1; lit = min(lit, 1.0 - clamp((top(p + SUN.xz * s, lod + 0.5) * DEEP - h * DEEP - SUN.y * s * 1.25) * 0.3, 0.0, 1.0)); }
+            // Light goes round in cloud: soft on the near side, bright at thin edges facing the sun.
+            float wrap = clamp((dot(n, SUN) + 0.35) / 1.35, 0.0, 1.0), thin = pow(sun, 4.0) * smoothstep(0.25, 0.9, h);
+            vec3 s = mix(vec3(0.19, 0.085, 0.085), vec3(0.6, 0.235, 0.09), pow(max(dot(normalize(vec3(d.x, 0.0, d.z)), vec3(0.468, 0.0, -0.884)), 0.0), 3.0)) * wrap * wrap * lit * 1.15 + vec3(1.0, 0.4, 0.15) * thin * (0.25 + 0.5 * lit);
+            s += mix(vec3(0.005, 0.01, 0.036), vec3(0.022, 0.036, 0.1), smoothstep(0.0, 0.85, h)) * (0.65 + 0.35 * n.y);
+            // Down in the gaps: blue evening air.
+            s = mix(vec3(0.003, 0.007, 0.03), s, smoothstep(0.0, 0.22, h));
+            c = mix(s, haze, fog);
+          } else c = haze;
         }
         c += vec3(1.0, 0.7, 0.45) * uClear;
         ${TONE}

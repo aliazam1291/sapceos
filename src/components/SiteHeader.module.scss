@@ -4,15 +4,10 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 0 clamp(var(--space-4), 2.2vw, var(--space-8));
-  padding: var(--space-3) var(--band-pad);
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--line);
-  transition:
-    transform 0.35s var(--ease-out),
-    background-color 0.35s;
+  padding: var(--space-3) max(var(--space-3), (100% - 80rem) / 2);
+  // Only the bar itself takes clicks; what shows round it stays usable.
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
 
   &[data-at="down"]:not(:focus-within) {
     transform: translateY(-101%);
@@ -23,11 +18,6 @@
   :global(body:has([data-scene])) & {
     position: fixed;
     inset: 0 0 auto;
-    border: 0;
-
-    &[data-at="top"] {
-      background: none;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,61 +25,145 @@
   }
 }
 
+// One dark pane, lit along its upper edge. No blur: it would redraw the whole
+// 3D scene behind it on every frame.
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding: 0 var(--space-2) 0 var(--space-5);
+  border-radius: 999px;
+  background: linear-gradient(rgb(19 24 46 / 0.9), rgb(8 11 24 / 0.9));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 14px 36px -14px rgb(0 0 0 / 0.7);
+  pointer-events: auto;
+
+  // Words pass under it once the page moves.
+  .header:not([data-at="top"]) & {
+    background: #0b0f20;
+  }
+}
+
 .name {
   margin-right: auto;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .nav {
+  position: relative;
   display: flex;
-  gap: inherit;
-}
 
-.name,
-.link,
-.search {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  min-height: 44px;
-  color: var(--ink);
-  text-decoration: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 2px;
+    left: 0;
+    width: var(--w, 0);
+    border-radius: 999px;
+    background: rgb(148 166 255 / 0.2);
+    opacity: 0;
+    transform: translateX(var(--x, 0));
+    transition:
+      transform 0.3s var(--ease-out),
+      width 0.3s var(--ease-out),
+      opacity 0.2s;
+  }
 
   @include hover-only {
-    &:hover {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
     }
   }
 }
 
-.link {
-  font-weight: 500;
+.name,
+.link,
+.search,
+.call {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
 
-  &[aria-current] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+.link {
+  padding-inline: 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// Where you are.
+.nav .link[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.8rem 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: #94a6ff;
+}
+
+.search,
+.call {
+  border: 0;
+  border-radius: 999px;
+  padding: 0 var(--space-4);
+  background: rgb(148 166 255 / 0.14);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  @include hover-only {
+    &:hover {
+      background: rgb(148 166 255 / 0.3);
+    }
   }
 }
 
-.search {
-  border-radius: 999px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--line-strong);
-  background: none;
-  font-weight: 500;
-  cursor: pointer;
+.call {
+  background: var(--signal);
+  color: var(--on-signal);
+
+  @include hover-only {
+    &:hover {
+      background: var(--ink);
+      color: var(--bg-primary);
+    }
+  }
+
+  @media (max-width: 1119px) {
+    display: none;
+  }
 }
 
 .open,
 .menu {
+  // The header lets clicks through; its menu must not.
+  pointer-events: auto;
   display: none;
 }
 
-@media (max-width: 860px) {
-  .header {
-    gap: var(--space-2);
+@media (max-width: 979px) {
+  .bar {
+    padding-left: var(--space-4);
   }
 
   .nav {
@@ -99,7 +173,6 @@
   .open {
     display: inline-flex;
     background: var(--ink);
-    border-color: var(--ink);
     color: var(--bg-primary);
   }
 

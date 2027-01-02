@@ -76,7 +76,8 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
       onPointerMove={(e) => {
         const c = card.current;
         if (!c) return;
-        const right = e.clientX > innerWidth - 340;
+        // On whichever side leaves his face clear.
+        const x = e.clientX, middle = innerWidth / 2, right = x > innerWidth - 340 || (x < middle && x > Math.max(340, middle - 400));
         c.style.transform = `translate(${e.clientX + (right ? -320 : 22)}px, ${Math.min(e.clientY + 18, innerHeight - 150)}px)`;
       }}
     >

@@ -203,7 +203,7 @@ export default function FlyPlay({ waves, actions, children }: { waves: Wave[]; a
   }, [phase]);
 
   return (
-    <div ref={host} data-play={play.ready || undefined} className="relative h-[calc(100svh-4.25rem)] min-h-[34rem]">
+    <div ref={host} data-scene data-play={play.ready || undefined} className="relative h-svh min-h-[34rem]">
       <div
         ref={stage}
         tabIndex={-1}

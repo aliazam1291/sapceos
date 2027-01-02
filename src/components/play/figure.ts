@@ -14,8 +14,36 @@ const figureVert = `
   varying vec3 vN, vW, vV, vP, vO; varying float vOpen, vFront, vHead, vPart;
   vec3 turn(vec3 p, vec3 o, vec3 k, float a){ p -= o; float c = cos(a), s = sin(a); return o + p * c + cross(k, p) * s + k * dot(k, p) * (1.0 - c); }
   vec3 spin(vec3 n, vec3 k, float a){ return turn(n, vec3(0.0), k, a); }
+  // His build. The generated shape came out slight, with a pinched waist and wide
+  // hips; this gives him broad shoulders, a deep chest, a straight waist, narrow
+  // hips and stronger arms. Returns the new x and z, and how much each was scaled.
+  float ramp(float a, float b, float y){ return smoothstep(0.0, 1.0, (y - a) / (b - a)); }
+  vec4 build(vec3 p){
+    float x = p.x + 0.027, wide = abs(x), y = p.y;
+    float s = 1.0 + 0.24 * ramp(-0.78, -1.05, y) + 0.04 * ramp(-1.25, -1.42, y);
+    s = mix(mix(mix(s, 0.98, ramp(-1.38, -1.85, y)), 0.88, ramp(-1.85, -2.2, y)), 1.0, ramp(-2.35, -3.0, y));
+    // Beyond this line it is an arm, which moves out with the shoulder and thickens.
+    float edge = mix(mix(0.365, 0.53, clamp((-1.35 - y) / 0.7, 0.0, 1.0)), 0.52, ramp(-2.1, -2.3, y));
+    float soft = mix(0.05, 0.008, ramp(-1.25, -1.45, y));
+    float arm = smoothstep(edge - soft, edge + soft, wide) * ramp(-1.2, -1.42, y) * step(-2.66, y);
+    // The waving arm is already marked; its fingers rest on his thigh.
+    if (x < 0.0 && y < -2.1) arm = step(0.5, -extra.z);
+    // The other hand is a piece of its own.
+    if (x > 0.0 && y < -1.9) arm = max(arm * step(-2.1, y), step(1.5, extra.x));
+    float mid = mix(0.535, 0.68, clamp((-1.4 - y) / 0.6, 0.0, 1.0)) - 0.06 * ramp(-2.1, -2.5, y);
+    float there = mid + mix(0.105, 0.05, ramp(-1.5, -2.4, y)) + (wide - mid) * 1.14;
+    float deep = mix(1.0 + 0.12 * ramp(-0.85, -1.15, y) * ramp(-2.1, -1.6, y), 1.1, arm);
+    return vec4(sign(x) * mix(wide * s, there, arm) - 0.027, p.z * deep, mix(s, 1.14, arm), deep);
+  }
+  vec3 built(vec3 p){ vec4 b = build(p); return vec3(b.x, p.y, b.y); }
   void main(){
     vec3 p = position, n = normal; vO = normal; vP = position; vOpen = extra.y; vFront = extra.w; vHead = max(extra.z, 0.0); vPart = extra.x;
+    vec4 b = build(p);
+    vec2 lean = (build(p + vec3(0.0, 0.004, 0.0)).xy - b.xy) / 0.004;
+    n.xz /= b.zw; n.y -= dot(n.xz, clamp(lean, -1.5, 1.5)); n = normalize(n);
+    p.xz = b.xy;
+    // A smaller head on wider shoulders.
+    p = mix(p, vec3(-0.02, -0.74, -0.06) + (p - vec3(-0.02, -0.74, -0.06)) * 0.95, vHead);
     // Breathing.
     p += n * smoothstep(-1.7, -1.3, p.y) * smoothstep(-0.9, -1.1, p.y) * 0.006 * sin(uTime * 1.6);
     // The head looks at the pointer.
@@ -28,12 +56,12 @@ const figureVert = `
       vec3 z = vec3(0.0, 0.0, 1.0), along = normalize(vec3(-0.13, -0.99, 0.06));
       // The palm turns to face you.
       float palm = -1.3 * uWave * smoothstep(-1.62, -2.05, position.y);
-      p = turn(p, vec3(-0.66, -1.75, 0.0), along, palm); n = spin(n, along, palm);
+      p = turn(p, built(vec3(-0.66, -1.75, 0.0)), along, palm); n = spin(n, along, palm);
       float fore = smoothstep(-1.4, -1.62, position.y) * uWave;
       float a = -(2.0 + 0.2 * sin(uTime * 6.0)) * fore;
-      p = turn(p, vec3(-0.6, -1.5, -0.07), z, a); n = spin(n, z, a);
+      p = turn(p, built(vec3(-0.6, -1.5, -0.07)), z, a); n = spin(n, z, a);
       float up = -0.62 * uWave * arm;
-      p = turn(p, vec3(-0.44, -1.12, -0.08), z, up); n = spin(n, z, up);
+      p = turn(p, built(vec3(-0.44, -1.12, -0.08)), z, up); n = spin(n, z, up);
     }
     vec4 w = modelMatrix * vec4(p, 1.0);
     vW = w.xyz; vV = cameraPosition - w.xyz; vN = mat3(modelMatrix) * n;
@@ -99,7 +127,7 @@ const figureFrag = `
     c += vec3(0.08, 0.17, 1.0) * pow(1.0 - facing, 3.0) * ao * (0.35 + 0.45 * smoothstep(0.2, -0.7, n.z)) * mix(1.0, 0.3, head) * (1.0 - skin);
     c = mix(c, vec3(0.16, 0.42, 1.0) * 1.45 + 0.34 * facing, glow);
     // His glasses: black metal.
-    if (vPart > 0.5) c = vec3(0.006, 0.006, 0.008) + room(r, 0.12) * (0.05 + 0.3 * pow(1.0 - facing, 5.0));
+    if (vPart > 0.5 && vPart < 1.5) c = vec3(0.006, 0.006, 0.008) + room(r, 0.12) * (0.05 + 0.3 * pow(1.0 - facing, 5.0));
     // The floor lights his boots.
     c += vec3(0.05, 0.1, 0.6) * smoothstep(-3.0, -4.2, vP.y) * (0.5 - 0.5 * n.y) * 0.2;
     c += vec3(0.25, 0.42, 1.0) * smoothstep(-0.14, 0.0, line) * step(uShow, 0.999);
