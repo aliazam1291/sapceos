@@ -4,11 +4,12 @@ A plain diary of the rebuild: newest first, what changed and why. How the code
 works is in `CLAUDE.md`; the story on the home page is in `JOURNEY.md`;
 how to add or change things yourself is in `CREATE.md`.
 
-Nothing below is on the live site yet. It is on the review branch
-`claude/aceternity-home`, waiting for a yes.
+Everything below went live on 3 January 2027.
 
 ## 3 January 2027
 
+- **The new site is live**, with Ali's yes. 227 old addresses were checked before and after, and every one still works.
+- **Next for the game: mountains and space.** The home page has them, the game does not yet. The steps are in `CREATE.md`.
 - **`CREATE.md`.** A short guide to changing the site: the story, a new article, a cover, and how it goes online.
 - **The plan for what comes next** is in `CREATE.md` too: a better Juno, a better and easier to find jet game, a simpler menu, and more that responds to you.
 
@@ -45,6 +46,5 @@ Nothing below is on the live site yet. It is on the review branch
 
 ## Still open
 
-- Put this version on the live site (Ali's call).
 - A Juno that can talk about anything would need a paid AI account. Today's Juno is free.
-- Ask Google to look at the site again after it goes live. Only Ali can sign in to do that.
+- Ask Google to look at the site again now that it is live. Only Ali can sign in to do that.

@@ -102,7 +102,7 @@ This catches missing pictures, broken links and unfinished text.
 If the words changed, set today's date in `CONTENT_DATE` in `src/app/sitemap.ts`
 so Google knows to look again.
 
-## What to make better next
+## Next steps and enhancements
 
 Written on 3 January 2027, after using each part the way a visitor would.
 Nothing in this section is built yet.
@@ -113,9 +113,9 @@ recruiter must still reach the résumé in one click.
 
 ### 1. A better chatbot (Juno)
 
-What is wrong today, from asking Juno 29 ordinary questions:
+What is wrong today, from asking Juno 30 ordinary questions:
 
-- Seven got no answer, among them "does he know SQL" and "what did he do at MapMyIndia".
+- Six got no answer, among them "does he know SQL" and "what did he do at MapMyIndia".
 - Some got the wrong one. "Show me a case study" talks about education. "Can you build me a website" talks about WatchSense.
 - Juno forgets the last question, so "tell me more" goes nowhere.
 
@@ -137,7 +137,20 @@ for every chat and must still be held to the facts on this site.
 What is wrong today: you fly in one place while the jets come to you, every
 jet behaves much the same, and the sky hardly changes.
 
-- [ ] Places to fly through: a canyon, a storm, a city of clouds, then space.
+**First: mountains and space are not in the game yet.** The home page has both.
+The game is clouds from start to end. One place for each wave:
+
+- [ ] Wave 1, Products: above the clouds, as now.
+- [ ] Wave 2, Case studies: between snowy mountains. Fly the valley and do not hit the rock.
+- [ ] Wave 3, Free tools: climb until the sky turns black and the stars come out.
+- [ ] Wave 4, Design: in orbit, with the Earth below, the moon ahead and drifting rocks to dodge.
+- [ ] The big mess: the last fight, in front of the moon.
+- [ ] You fly the climb from one place to the next, with Juno talking you through it.
+- [ ] Solid mountains. The ones on the site now (`src/components/world/Mountains.tsx`) are a flat picture, so they cannot be flown between.
+- [ ] Still smooth on this laptop and on a phone.
+
+Then the enhancements:
+
 - [ ] Different enemies: fast ones, armoured ones, groups, and a real boss for each wave.
 - [ ] Moves worth learning: a barrel roll that dodges, a boost, missiles that lock on.
 - [ ] Bigger hits: better explosions, smoke, a moment of slow motion, camera shake.
@@ -185,7 +198,7 @@ ask for less motion, and keep pages smooth on this laptop.
 
 1. Juno's answers and the menu bar. Recruiters use these first.
 2. Make the game easy to find.
-3. The game itself. This is the biggest piece.
+3. The game itself, mountains and space first. This is the biggest piece.
 4. Cards, buttons and page changes.
 
 It is finished when Juno gives a right or honest answer to all 100 questions,
