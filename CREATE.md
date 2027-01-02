@@ -102,6 +102,96 @@ This catches missing pictures, broken links and unfinished text.
 If the words changed, set today's date in `CONTENT_DATE` in `src/app/sitemap.ts`
 so Google knows to look again.
 
+## What to make better next
+
+Written on 3 January 2027, after using each part the way a visitor would.
+Nothing in this section is built yet.
+
+**The direction:** you fly through my work instead of reading a list of it. The
+jet, Juno, the map and the buttons should all feel like one aircraft. A busy
+recruiter must still reach the résumé in one click.
+
+### 1. A better chatbot (Juno)
+
+What is wrong today, from asking Juno 29 ordinary questions:
+
+- Seven got no answer, among them "does he know SQL" and "what did he do at MapMyIndia".
+- Some got the wrong one. "Show me a case study" talks about education. "Can you build me a website" talks about WatchSense.
+- Juno forgets the last question, so "tell me more" goes nowhere.
+
+What to build:
+
+- [ ] Answers for every job, product, skill and case study on the site, and a test that asks at least 100 real questions.
+- [ ] Follow-ups: "tell me more", "what was the result", "show me".
+- [ ] Replies that show things: a cover, a number, a button, not only a line of text.
+- [ ] Juno knows which page you are on and offers a question about it.
+- [ ] Juno can take you places: "show me the design work" flies you there.
+- [ ] A recruiter mode: role, proof, résumé and a call in four taps.
+- [ ] When there is no answer, say so and offer to email me the question.
+
+A choice for later: a paid AI model would let Juno talk freely. It costs money
+for every chat and must still be held to the facts on this site.
+
+### 2. A better jet game
+
+What is wrong today: you fly in one place while the jets come to you, every
+jet behaves much the same, and the sky hardly changes.
+
+- [ ] Places to fly through: a canyon, a storm, a city of clouds, then space.
+- [ ] Different enemies: fast ones, armoured ones, groups, and a real boss for each wave.
+- [ ] Moves worth learning: a barrel roll that dodges, a boost, missiles that lock on.
+- [ ] Bigger hits: better explosions, smoke, a moment of slow motion, camera shake.
+- [ ] Score, combos, medals, and a card of your result to share.
+- [ ] Each jet you bring down shows the problem, what I did and the result, and is kept in a collection.
+- [ ] Simple on a phone: one thumb flies, the jet fires by itself.
+- [ ] A thirty-second version for people in a hurry.
+
+### 3. Make the game easy to find
+
+What is wrong today: in the menu it is one small word, "Play". On the home page
+it is a button and a card a long way down.
+
+- [ ] A jet button in the menu that moves when you point at it.
+- [ ] A short playable piece of the game on the home page, high up.
+- [ ] Its own picture when the link is shared, showing the jet and the score.
+- [ ] "Beat my score" links to send to friends.
+- [ ] Links from my other profiles: LinkedIn Featured, the GitHub page, Behance. Only I can add those.
+
+### 4. A better menu bar
+
+What is wrong today: eleven things in one row, all the same weight, so nothing
+stands out.
+
+- [ ] Five at most: Work, Design, Writing, About, Play. The rest go in the map.
+- [ ] Opening Work shows the real covers, with the result of each.
+- [ ] One clear main button for recruiters.
+- [ ] A marker that slides to the page you are on, and a thin line for how far you have read.
+- [ ] On a phone: a bar at the bottom, in reach of a thumb.
+
+### 5. Buttons, cards and sections that respond
+
+- [ ] Cards tilt toward the pointer and the light moves across them.
+- [ ] The object on a cover moves when you point at it.
+- [ ] Buttons pull gently toward the pointer and give when pressed.
+- [ ] Numbers count up once, when you reach them.
+- [ ] Before and after sliders in the case studies.
+- [ ] Moving between pages feels like flying, with no blank moment.
+- [ ] Small sounds, off until someone turns them on.
+
+Every one of these must work by keyboard and touch, stay still for people who
+ask for less motion, and keep pages smooth on this laptop.
+
+### The order to do it in
+
+1. Juno's answers and the menu bar. Recruiters use these first.
+2. Make the game easy to find.
+3. The game itself. This is the biggest piece.
+4. Cards, buttons and page changes.
+
+It is finished when Juno gives a right or honest answer to all 100 questions,
+a new visitor finds the résumé within ten seconds and the game within thirty,
+and every test still passes.
+
 ## House rules
 
 - Facts only. No invented numbers, and no amount of money.

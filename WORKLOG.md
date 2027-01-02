@@ -10,6 +10,7 @@ Nothing below is on the live site yet. It is on the review branch
 ## 3 January 2027
 
 - **`CREATE.md`.** A short guide to changing the site: the story, a new article, a cover, and how it goes online.
+- **The plan for what comes next** is in `CREATE.md` too: a better Juno, a better and easier to find jet game, a simpler menu, and more that responds to you.
 
 ## 2 January 2027
 
