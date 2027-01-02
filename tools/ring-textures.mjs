@@ -8,7 +8,7 @@ import sharp from "sharp";
 
 const from = {
   // Shot by tools/covers3d.mjs.
-  posters: (await readdir("public/posters")).map((n) => `posters/${n}`),
+  posters: (await readdir("public/covers")).map((n) => `covers/${n}`),
   studio: ["sunder-masala-case.webp", "wolf-casa-site.webp", "leanmultiverse-logo-and-branding.png", "tedx-srmist-web-design-app-design.png", "talent-connect-logo-brand-identity-visua.png", "rois-logo-clothing-brand.png", "web3-nft-marketplace-ui-multi-page-figma.png", "dark-health-dashboard-ui.png", "vivo-mood-board-ui-inspiration-design-mo.png"].map((n) => `studio/${n}`),
 };
 await mkdir("public/rings", { recursive: true });

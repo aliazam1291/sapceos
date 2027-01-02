@@ -187,7 +187,7 @@ export default function Home() {
               <li key={w.href}>
                 <Link href={w.href} className="group/w block text-white no-underline">
                   <span className="block overflow-hidden rounded-xl">
-                    <Image src={`/posters/${w.href.split("/").pop()}.webp`} alt="" width={1200} height={796} sizes="(max-width: 768px) 92vw, 400px" className="block h-auto w-full transition-transform duration-500 ease-out group-hover/w:scale-[1.04]" />
+                    <Image src={`/covers/${w.href.split("/").pop()}.webp`} alt="" width={1200} height={796} sizes="(max-width: 768px) 92vw, 400px" className="block h-auto w-full transition-transform duration-500 ease-out group-hover/w:scale-[1.04]" />
                   </span>
                   <span className="mt-4 block text-xl leading-snug font-medium underline-offset-4 group-hover/w:underline md:text-2xl">{w.title}</span>
                 </Link>

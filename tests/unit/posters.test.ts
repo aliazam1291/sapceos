@@ -13,5 +13,5 @@ test("every piece on a ring has its picture, small and full size", () => {
 
 test("every tool and every pick on the home page has a poster", () => {
   const ids = [...tools.map((t) => t.slug), skillsLibrary.slug, ...writingPicks.map((w) => w.href.split("/").pop()!)];
-  expect(ids.filter((id) => !there(`/posters/${id}.webp`))).toEqual([]);
+  expect(ids.filter((id) => !there(`/covers/${id}.webp`))).toEqual([]);
 });

@@ -11,7 +11,7 @@ export type Panel = { id: string; title: string; kind: string; line: string; hre
 export type Ring = { id: string; name: string; text: string; href: string; panels: Panel[] };
 
 /** Its picture is a small 3D set shot by tools/covers3d.mjs, or the real thing. */
-const poster = (id: string) => ({ img: `/rings/${id}.webp`, full: `/posters/${id}.webp` });
+const poster = (id: string) => ({ img: `/rings/${id}.webp`, full: `/covers/${id}.webp` });
 const bake = (src: string) => `/rings/${src.split("/").pop()!.replace(/\.\w+$/, ".webp")}`;
 
 const slugOf = (title: string) => title.toLowerCase().replace(/\W+/g, "-");

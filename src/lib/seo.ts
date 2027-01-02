@@ -274,7 +274,7 @@ export function caseStudyTitle(title: string, max = 62) {
 }
 
 /** A cover as link previews want it: a 1200 x 630 JPEG, shot with it by tools/covers3d.mjs. */
-export const shareImage = (cover?: string) => cover?.replace(/^\/posters\/(.+)\.webp$/, "/share/$1.jpg");
+export const shareImage = (cover?: string) => cover?.replace(/^\/covers\/(.+)\.webp$/, "/share/$1.jpg");
 
 /** The share card for an entry with no cover of its own (app/og/[kind]/[slug]). */
 export const shareCard = (kind: "writing" | "missions", slug: string) => `/og/${kind}/${slug}`;

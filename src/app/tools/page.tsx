@@ -62,7 +62,7 @@ export default function ToolsPage() {
               .filter((t) => t.group === g)
               .map((t) => (
                 <li key={t.slug} className={styles.card}>
-                  <Image src={`/posters/${t.slug}.webp`} alt="" width={1200} height={796} sizes="(max-width: 700px) 92vw, 400px" />
+                  <Image src={`/covers/${t.slug}.webp`} alt="" width={1200} height={796} sizes="(max-width: 700px) 92vw, 400px" />
                   <h3 className={styles.cardName}>
                     <Link href={`/tools/${t.slug}`} className={styles.cardLink}>
                       {t.name}
@@ -76,7 +76,7 @@ export default function ToolsPage() {
               ))}
             {g === "claude" ? (
               <li className={styles.card}>
-                <Image src={`/posters/${skillsLibrary.slug}.webp`} alt="" width={1200} height={796} sizes="(max-width: 700px) 92vw, 400px" />
+                <Image src={`/covers/${skillsLibrary.slug}.webp`} alt="" width={1200} height={796} sizes="(max-width: 700px) 92vw, 400px" />
                 <h3 className={styles.cardName}>
                   <Link href={`/tools/${skillsLibrary.slug}`} className={styles.cardLink}>
                     {skillsLibrary.name}

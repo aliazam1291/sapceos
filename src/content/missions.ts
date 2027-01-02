@@ -76,7 +76,7 @@ const missionList: Mission[] = [
   },
   {
     slug: "mappls-shop-admin",
-    cover: "/posters/mappls-shop.webp",
+    cover: "/covers/mappls-shop.webp",
     group: "owned",
     seo: {
       description: "Mappls Shop case study: subscription billing that cut manual ops work 80% and grew collections 4×. Product owner Ali Azam Kazmi, MapMyIndia.",
@@ -387,7 +387,7 @@ const missionList: Mission[] = [
       { value: "50,000", label: "Designed headroom" },
       { value: "Live", label: "On the Play Store" },
     ],
-    cover: "/posters/intouch.webp",
+    cover: "/covers/intouch.webp",
     title: "Mappls Intouch",
     org: "MapMyIndia [Gtropy]",
     role: "Product owner · Frontend · UI/UX · Driver Safety PRD",
@@ -614,7 +614,7 @@ const missionList: Mission[] = [
   },
   {
     slug: "indane-yatra-mitra",
-    cover: "/posters/indane-yatra-mitra.webp",
+    cover: "/covers/indane-yatra-mitra.webp",
     group: "owned",
     featured: true,
     seo: {

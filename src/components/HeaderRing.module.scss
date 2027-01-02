@@ -45,7 +45,16 @@
     display: flex;
     width: 100%;
     height: 100%;
-    border-radius: calc(var(--u) * 0.12);
+    // A lit edge, like a sheet of glass, so dark pictures hold against a dark sky.
+    border: 1px solid rgb(176 194 255 / 0.34);
+    border-top-color: rgb(226 233 255 / 0.62);
+    border-radius: calc(var(--u) * 0.14);
     object-fit: cover;
+  }
+
+  @include hover-only {
+    &:hover img {
+      border-color: #fff;
+    }
   }
 }

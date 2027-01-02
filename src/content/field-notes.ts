@@ -26,7 +26,7 @@ export const fieldNotes: FieldNote[] = [
      * (₹32 milk, ₹97 bill) is the arXiv participants' own example.
      */
     slug: "quick-commerce-drip-pricing",
-    cover: "/posters/quick-commerce-drip-pricing.webp",
+    cover: "/covers/quick-commerce-drip-pricing.webp",
     title: "Drip Pricing in Quick Commerce Checkout",
     kind: "case-study",
     premise: "A ₹32 packet of milk, a ₹97 bill. Redesigning checkout so the price arrives before the decision.",
@@ -470,7 +470,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "linear-vs-jira",
-    cover: "/posters/linear-vs-jira.webp",
+    cover: "/covers/linear-vs-jira.webp",
     title: "Linear vs Jira",
     kind: "case-study",
     premise: "Two tools for the same job, built on opposite beliefs about what a team is.",
@@ -497,7 +497,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "ai-code-assistant-adoption-paradox",
-    cover: "/posters/ai-code-assistant-adoption-paradox.webp",
+    cover: "/covers/ai-code-assistant-adoption-paradox.webp",
     title: "The AI Code Assistant Adoption Paradox",
     kind: "case-study",
     premise: "Everyone has one. Fewer people can say what changed.",
@@ -520,7 +520,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "apple-ecosystem-fragmentation",
-    cover: "/posters/apple-ecosystem-fragmentation.webp",
+    cover: "/covers/apple-ecosystem-fragmentation.webp",
     title: "Apple Ecosystem Fragmentation",
     kind: "case-study",
     premise: "The company most associated with coherence, examined at its seams.",
@@ -542,7 +542,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "flipkart-product-discovery",
-    cover: "/posters/flipkart-product-discovery.webp",
+    cover: "/covers/flipkart-product-discovery.webp",
     title: "Flipkart Product Discovery",
     kind: "case-study",
     premise: "Discovery at catalogue scale, where the shelf is infinite and attention is not.",
@@ -563,7 +563,7 @@ export const fieldNotes: FieldNote[] = [
   },
   {
     slug: "uber-driver-retention",
-    cover: "/posters/uber-driver-retention.webp",
+    cover: "/covers/uber-driver-retention.webp",
     title: "Uber Driver Retention",
     kind: "case-study",
     premise: "A two-sided marketplace where one side can leave on any given Tuesday.",

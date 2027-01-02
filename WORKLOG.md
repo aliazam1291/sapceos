@@ -11,6 +11,7 @@ Nothing below is on the live site yet. It is on the review branch
 - **Every page is a place.** The site has a small planet with a light on it for each of the 14 main pages. Spin it, point at a light to see the route, choose it and the jet flies you there. It is the menu on every page (the Map button) and a section on the home page.
 - **A reason to see everything.** The places you have seen turn orange and get counted. See all 14 and your jet turns gold. This is remembered only in your own browser.
 - **Live skies.** Each inner page opens under its own sky (mountains, sunset, orbit, the moon), and the jet in it follows your pointer. Press the sky and it rolls.
+- **Covers reshot, the same day.** The first set looked like plastic on flat colour and fought the dark sky. All 41 now stand on a dark stage: metal, glass and porcelain, a coloured light behind, a polished floor. The cards have a thin lit edge.
 - **New covers.** All 41 flat posters became small 3D scenes, one idea each. Every guide and essay now has one, and each has a version for link previews.
 - **The journey.** The home page flies through eleven stops, from 2020 to now, climbing from the clouds past mountains into space. The words are in `JOURNEY.md`: edit the file and the site changes.
 - **Juno on every page, day and night.** Ask about the work, the numbers or how to get in touch. Juno answers only from facts already on the site, so it cannot make things up.

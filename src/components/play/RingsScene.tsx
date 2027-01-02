@@ -59,7 +59,7 @@ const panelFrag = `
     if (a < 0.01) discard;
     vec3 c = texture2D(map, vUv).rgb * uLight;
     float rim = smoothstep(-0.016, -0.004, d);
-    c = mix(c, mix(vec3(0.16, 0.2, 0.42), vec3(1.0), uOver), rim * mix(0.5, 1.0, uOver));
+    c = mix(c, mix(vec3(0.3, 0.38, 0.85), vec3(1.0), uOver), rim * mix(0.6, 1.0, uOver));
     gl_FragColor = vec4(c, a);
     #include <colorspace_fragment>
   }`;

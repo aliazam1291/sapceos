@@ -14,7 +14,7 @@
 - **What hangs there** is `content/rings.ts`, nine real pieces a ring, all from
   existing content. Work with no picture of its own gets a poster (2027-01-02:
   a title and one bold drawing of the idea, in blue, white, navy or orange),
-  drawn by `tools/posters.mjs` into `public/posters/`, then baked for the rings
+  drawn by `tools/posters.mjs` into `public/covers/`, then baked for the rings
   by `tools/ring-textures.mjs`. No stock photos, no cropped screenshots, and
   neighbours on a ring never share a colour. The same posters head the inner
   pages, the tool cards and the home page's writing. No maps or logistics.
@@ -148,9 +148,10 @@ Keep `WORKLOG.md` up to date after each piece of work: plain words, newest first
 - **Places.** `content/places.ts` (14 pages, lat/long). `world/Globe.tsx` draws them; `world/WorldMap.tsx` is the one menu, a `<dialog aria-label="Menu">` opened by the header's Map/Menu button; the globe is mounted only while it is open. The labels are real links and are all there is without WebGL or with reduced motion. `lib/seen.ts` keeps the seen places in localStorage; all seen makes the jet gold. A new main page needs an entry here.
 - **Skies.** `content/skies.ts` holds the eight; `PageHeader sky="..."` shows the photo (`public/skies`, `tools/skies.mjs`) and then `world/LiveSkyScene.tsx` flies it live. Change a sky: rerun the tool, or the picture jumps when the live one arrives.
 - **Speed.** `fly/SkyDome.tsx` draws the clouds small and stretches them; `world/Mountains.tsx` paints the mountains once and slides the picture. No `mask-image` or `filter` on the turning ring (`HeaderRing`): with them off, and the clouds cheaper, Writing went from 20 to 56 fps. Look at what else is using the graphics chip before trusting an fps number.
+- **Covers are a dark stage.** `tools/covers3d/studio.ts`: each colour is a material (white porcelain, blue and orange metal, sky glass, navy/ink chrome), strips of light to reflect, a mirror floor, one coloured glow behind. Never back to matte objects on a flat bright ground (Ali, 2027-01-02: "make these look better"). `SAMPLES=16` for a quick look, 44 to keep; then `node tools/ring-textures.mjs` and, with the production server up, `tools/play-stills.mjs`.
 - **Journey.** `JOURNEY.md` is parsed by `content/journey.ts` into the home page's stops (`play/SkyScene.tsx`). Facts from PROFILE.md.
 - **Juno.** `content/juno-brain.ts` answers from `juno-facts.ts` only, in the browser, no model and no key.
-- **Covers.** `tools/covers3d/scenes.ts` is one 3D set per picture, `studio.ts` the lights; `node tools/covers3d.mjs [id]` writes `public/posters` and `public/share` (link previews, `shareImage()` in seo.ts), then `node tools/ring-textures.mjs`. A new guide or tool needs a row in scenes.ts. Numbers on a cover must already be on the site.
+- **Covers.** `tools/covers3d/scenes.ts` is one 3D set per picture, `studio.ts` the lights; `node tools/covers3d.mjs [id]` writes `public/covers` and `public/share` (link previews, `shareImage()` in seo.ts), then `node tools/ring-textures.mjs`. A new guide or tool needs a row in scenes.ts. Numbers on a cover must already be on the site.
 - `slab` and `slab-row` in tokens.scss are the inner pages' panels. A module that uses them must `@use` tokens, or every page is a 500.
 
 # History: SPACE OS (superseded 2026-12-31)

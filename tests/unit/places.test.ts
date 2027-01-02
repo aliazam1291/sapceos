@@ -17,5 +17,5 @@ it("finds the place a deeper page belongs to", () => {
 
 it("every sky has its photograph, and every shot cover its link preview", () => {
   for (const s of Object.keys(skies)) expect(existsSync(`public/skies/${s}.webp`), s).toBe(true);
-  for (const w of hostedWriting) if (w.cover?.startsWith("/posters/")) expect(existsSync(`public/share/${w.slug}.jpg`), w.slug).toBe(true);
+  for (const w of hostedWriting) if (w.cover?.startsWith("/covers/")) expect(existsSync(`public/share/${w.slug}.jpg`), w.slug).toBe(true);
 });
