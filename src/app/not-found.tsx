@@ -4,7 +4,7 @@ export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <PageHeader scene="products" ali="stand"
+    <PageHeader scene="products" ali
       title="This page doesn’t exist"
       lede="The link may be old, or the address may have a typo in it. Search is at the top of the page."
       actions={

@@ -44,12 +44,12 @@ export default function NextStop() {
     <nav ref={host} aria-label="Next page" className={s.stop} data-there={there || undefined}>
       <Link href={next.href} className={s.link}>
         <span className={s.words}>
-          Next stop: <em>{next.label}</em>
+          Next up: <em>{next.label}</em>
         </span>
-        <span aria-hidden="true" className={s.road}>
-          <span className={s.drive}>
+        <span aria-hidden="true" className={s.sky}>
+          <span className={s.fly}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/play/car-top.webp" alt="" width={220} height={480} loading="lazy" className={s.car} />
+            <img src="/play/jet-top.webp" alt="" width={400} height={640} loading="lazy" className={s.jet} />
           </span>
         </span>
       </Link>

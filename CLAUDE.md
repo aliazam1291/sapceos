@@ -27,25 +27,19 @@
 - **Look, whole site:** blue-black `#060810`, white, one electric blue
   (`--signal` fill, `--accent` text). Geist, with Instrument Serif italic for a
   word or two in the headline only.
-- **Ali in 3D** ("create my 3d standing model"; "this isn't me"; "we need a
-  better 3d model", 2027-01-02): a generated model, not a hand-sculpted one.
-  His own character picture (`public/images/ali-astronaut.webp`) was continued
-  down to the boots (`tools/figure/source/full.png`, FLUX Kontext) and turned
-  into a shape (`source/shape.glb`, Hunyuan3D-2, both free Hugging Face Spaces,
-  limited per day). `tools/figure/paint.py` makes the colour sheet
-  (`public/figure/ali-skin.webp`; face and chest come from the original picture,
-  with the near-black hair and short beard he has now drawn on), `face.py` gives
-  him a real nose, sockets and lips (points move front to back only, so the
-  picture still lands) and his black square glasses, as a frame of their own.
-  He sent photographs as a guide for this ("that's me"): features were measured
-  from them, no photograph is used or stored.
-  `body.py` cleans the shape (the slow part is kept in `clean.npz`) and works out what follows the head and the waving
-  arm, `pack.mjs` packs it, `still.mjs` takes the fallback picture.
-  `components/play/figure.ts` projects the picture on from the front and lights
-  and moves him. Never go back to modelled features, hair or armour; for a better
-  shape, generate again and rerun the scripts. Look at both sides, the back, the
-  wave and a turned head after any change. `<Ali>` puts him on a page; in the
-  rings he rides a lit pad up the levels.
+- **Ali in 3D** ("my modal looks too bad", 2027-01-02): the figure IS his own
+  character art, never a generated or modelled body. Earlier tries projected the
+  art on a generated mesh, with a painted beard and added glasses; he turned every
+  one down. `tools/figure/relief.py` lays the sharp bust
+  (`public/images/ali-astronaut.webp`) over the full-length picture drawn from it
+  (`source/full.png`), makes the same man with his visor down (`ali-masked.webp`),
+  and writes how far forward each point stands. `components/play/figure.ts` pushes
+  the sheet out to that depth, so it turns and lights like a solid. It is a front
+  only: never turn him past `TURN`, never show his back. He arrives with his visor
+  down and it opens; a click shuts it. Shoulders are drawn a little broader and
+  hips narrower ("i am a man looks like girl"). `still.mjs` takes the fallback
+  picture. `<Ali>` puts him on a page; in the rings he rides a lit pad.
+  His photographs were a guide only; none is used or stored.
 - **The game at /fly** ("an interactive top gun kinda game for my entire
   portfolio", "fighter jets and a story like Tony Stark's Jarvis", 2027-01-02):
   twelve orange jets in four waves (`content/flight.ts`, the first three panels of
@@ -56,17 +50,6 @@
   with no files to load. Nobody can lose. Sound and her voice (the browser's own)
   are asked for first. Without 3D or with reduced motion the work is a list on the
   same page. Phones drag to steer and fire by themselves.
-- **He is a man** ("looks like girl", 2027-01-02): the generated shape has a
-  pinched waist and wide hips, so `build()` in `figure.ts` gives him broad
-  shoulders, a deep chest, a straight waist, narrow hips and strong arms as he is
-  drawn (the picture still lands, since it is looked up by the old place). Never
-  show him without it.
-- **His face** ("face is not proper", 2027-01-02): his chin is at 104 mm on
-  `face.py`'s own grid, and the beard must end there; drawn lower it makes the face
-  long and boxy. The generated jaw hung 30 mm lower, so `jaw()` lifts it to his.
-  `paint.py` evens the sunset light into one skin colour. The picture cannot show
-  the sides of his head, so the shader gives them plain skin, and beard from the
-  jaw up into the sideburns. His head, tilted in the picture, stands level.
 - **Real, not glassy** ("better render real and navbar", 2027-01-02): the jet is
   satin grey paint with wear, panel gaps, missiles, petals and baked shade
   (`shade()` in `jet.ts`); the clouds are a landscape each pixel walks along
@@ -74,46 +57,23 @@
   words. The header is one floating dark pane, without blur (it would redraw the
   3D under it); a page that opens on a scene marks it `data-scene` and the header
   floats over it.
-- **Four messes, sorted** (Ali, from a before/after brand board: "our messes,
-  sorted this part too, add 3d vehicle and maybe road"): `RoadScene.tsx`, one
-  looping road with a sign per project. "The mess" breaks the road, tilts the
-  signs and sets them in four clashing styles; "Sorted" mends it, nearest the
-  car first, and the signs show the result. It sorts itself once after 3 s.
-  Project buttons drive the car there. The car is
-  sculpted by `tools/figure/car.py` and packed as `car` and `wheel`. Signs must
-  stand further apart than STOP plus the camera's distance, or the one behind
-  blocks the view. The text below it is the real content, and needs no script.
+- **The car is gone** ("why is the car design still there, I told aircraft game",
+  2027-01-02): the whole site flies. No road, car or road signs, in pictures or words.
+- **Four messes, sorted** (`SkyPlay`, `SkyScene`): each project is an orange tangle
+  ahead of the game's jet. "Sort it", or a click on the tangle, pulls it into a
+  ring; the jet flies through and the result is shown. The first sorts itself
+  after 5 s. The same results stand below as plain text, and need no script.
 - **One world on every page:** `PageHeader scene="products|cases|tools|design"`
   opens the page with that ring seen from inside (`HeaderRing`, CSS 3D, drag to
-  spin), blue floor light and the last word in Instrument Serif. `ali="stand"`
-  or `"wave"` stands him in it: about, hire, contact, 404 and the end of home.
+  spin), blue floor light and the last word in Instrument Serif. `ali`
+  stands him in it: about, hire, contact, 404 and the end of home.
   Single articles, projects and tools keep their own picture. Buttons are pills.
-- **The car** (Ali: "we need better interaction in the car … search awards"):
-  a low orange coupé with seats behind its glass (`cabin()` in `figure.ts`).
-  It opens on the car's face and the camera swings round. Dragging walks round
-  the car, clicking it honks, four paints (`paints.ts`). "Take the wheel" makes
-  every sign a mess again and reaching one sorts it; boxes fly when hit; all
-  four ends on "Bring me yours". Borrowed from award-winning driving sites:
-  controls shown in words, touch as one finger, play leads to the work. Rules:
-  arrow keys act only while driving, Escape leaves, the page never loses its
-  scroll, every project stays a real link in HTML, sound only from a click.
-  Paint and glass need smooth normals (`smooth=` in `sdf.py`, 16-bit in the
-  packed file). After changing the car retake the stills and `car-top.webp`.
-- **Continuous** (Ali: "the website should feel continuous"): the 3D road comes
-  out of the scene as `RoadLine`, seen from above, and runs down the whole home
-  page to Ali at the end. It plots itself from each section's top padding, so a
-  section inside `<RoadLine>` needs that gap (or a `data-stop` child) for the
-  road to cross in. No boxed sections there.
-  Each stop is something that stands by a road (`Stops.tsx`): results on gantry
-  signs, steps as turn signs, tools on a direction board, design on billboards,
-  jobs as milestones, the playground as a detour. The place's name is painted
-  where the road crosses. Lamps and signs (`data-sign`) light as the car comes;
-  their words are readable without it. `NextStop` (layout) ends every
-  other page with the same road and car, pointing at the next page on one route.
-- **Render** (Ali: "better render"): the street is wet and mirrors the scene
-  (`RoadScene`, a second view from under the ground at 45% size, drawn as if to
-  the screen so it reuses the same shaders). Windows, tarmac, lamp pools and
-  car reflections are all in shaders; no picture files.
+- **Continuous** ("the website should feel continuous"): `FlightLine` flies the jet
+  (`jet-top.webp`, from `tools/jet-top.mjs`) down the home page with its vapour
+  behind it. It plots itself from each section's top padding, so a section inside
+  `<FlightLine>` needs that gap (or a `data-stop` child) to cross in. `Stops.tsx`
+  is type, hairlines and pictures on the night sky: no boxes. `NextStop` (layout)
+  ends every other page with the same jet, pointing at the next page on one route.
 - **3D contract:** `usePlay` mounts a scene when idle and near, never for
   reduced motion, data saver or software rendering. The page then keeps a
   still and its normal height. `tools/play-stills.mjs` retakes the stills.
@@ -136,7 +96,7 @@ approves this look.
 "Make it better, interactive 3D" (2027-01-01): the first screen is a real scene
 (`components/play/HeroScene.tsx`), his work on a laptop, a phone and slabs that
 can be grabbed, thrown, and clicked to come closer. The switch changes the
-light. The four project cards with one object each are gone; see the road above. The marquee moved down to Design work. Everything is modelled in code;
+light. The four project cards with one object each are gone; see "Four messes" above. The marquee moved down to Design work. Everything is modelled in code;
 nothing is downloaded. Stills in `public/play/` show first, and stay for
 reduced motion, data saver, no script or no graphics chip. After changing an
 object, its place or the lights, run `node tools/play-stills.mjs <url>`.

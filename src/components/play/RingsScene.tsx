@@ -110,7 +110,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
   const st = useRef({
     p: 0, t: 0, frames: 0, ring: -1, hover: -1, held: -1, heldPanel: -1, moved: 0, last: 0, lx: 0, ly: 0,
     spin: rings.map((_, i) => ({ a: i * 0.35, v: (i % 2 ? -1 : 1) * 1.6 })),
-    x: 0, y: 0, over: false, here: 0,
+    x: 0, y: 0, shut: false, here: 0,
   });
 
   const mats = useMemo(
@@ -269,20 +269,19 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
     groundMat.uniforms.uOpen.value = ease(a, 0.005, 0.1);
     groundMat.uniforms.uDown.value = ease(a, 0.35, 0.95);
 
-    // He builds up from the floor as the camera lands, says hello with the
-    // waves, and rides his pad from ring to ring.
+    // He builds up from the floor as the camera lands, opens his visor
+    // and rides his pad from ring to ring.
     const m = man.current!, u = body.uniforms;
-    const show = geometry ? ease(a, 0.16, 0.55) : 0;
+    const show = geometry ? ease(a, 0.62, 0.92) : 0;
     m.visible = show > 0;
     s.here = a > 0.97 && geometry ? s.here + dt : 0;
-    const hello = s.here > 0.3 && s.here < 4;
     u.uTime.value = pad.uniforms.uTime.value = s.t;
     u.uShow.value = show;
     pad.uniforms.uShow.value = show;
-    u.uWave.value += ((hello ? 1 : 0) - u.uWave.value) * k(5);
-    (u.uLook.value as THREE.Vector2).set(s.x * 0.5, -s.y * 0.22);
+    u.uVisor.value = clamp(u.uVisor.value + (s.shut || s.here < 0.3 ? dt : -dt) * 0.95);
+    (u.uLook.value as THREE.Vector2).set(s.x * 0.2, -s.y * 0.1);
     m.position.set(0, -0.33 + level * STEP, 1.1);
-    m.rotation.y = -0.18 + s.x * 0.4;
+    m.rotation.y = s.x * 0.2;
     dust.current!.rotation.y = s.t * 0.02;
     dust.current!.position.y = (s.t * 0.05) % 1;
     if (++s.frames === 3) onReady();
@@ -332,7 +331,7 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
       ))}
       <group ref={man} visible={false}>
         <group scale={MAN} position-y={FIGURE_HEIGHT * MAN}>
-          {geometry ? <mesh geometry={geometry} material={body} /> : null}
+          {geometry ? <mesh geometry={geometry} material={body} renderOrder={2} /> : null}
         </group>
         <mesh material={pad} rotation-x={-Math.PI / 2}>
           <circleGeometry args={[0.95, 64]} />
@@ -344,9 +343,12 @@ function World({ host, rings, onHover, onOpen, onRing, onReady }: Props & { onRe
             if (!man.current!.visible) return;
             e.stopPropagation();
             point(-1);
-            st.current.over = true;
           }}
-          onPointerOut={() => void (st.current.over = false)}
+          onClick={(e) => {
+            if (!man.current!.visible) return;
+            e.stopPropagation();
+            st.current.shut = !st.current.shut;
+          }}
         >
           <boxGeometry args={[0.8, 2.7, 0.5]} />
           <meshBasicMaterial colorWrite={false} depthWrite={false} />

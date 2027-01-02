@@ -90,12 +90,15 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
           {play.mount ? <RingsScene host={host} rings={rings} onHover={setHover} onOpen={onOpen} onRing={setRing} live={play.near && open === null} onLive={play.onReady} onLost={play.onLost} /> : null}
         </div>
 
-        <div className="pointer-events-none absolute inset-0 transition duration-500 group-data-left/hero:invisible group-data-left/hero:scale-110 group-data-left/hero:opacity-0">{children}</div>
+        <div className="pointer-events-none absolute inset-0 transition duration-500 group-data-left/hero:invisible group-data-left/hero:scale-110 group-data-left/hero:opacity-0">
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-linear-to-t from-ground from-45% to-transparent md:max-xl:block" />
+          {children}
+        </div>
 
         {play.ready ? (
           <>
             <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ground from-15% to-transparent transition-opacity duration-500 ${ring < 0 ? "opacity-0" : ""}`} />
-            <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-white transition-opacity group-data-left/hero:opacity-0 max-md:hidden">
+            <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-white transition-opacity group-data-left/hero:opacity-0 max-xl:hidden">
               Scroll to step inside
             </p>
             {rings.map((r, i) => (
@@ -109,7 +112,7 @@ export default function RingsPlay({ rings, children }: { rings: Ring[]; children
                 </p>
               </div>
             ))}
-            <nav aria-label="Rings of work" className="absolute inset-x-5 bottom-5 flex flex-wrap transition-opacity max-md:invisible max-md:opacity-0 max-md:group-data-left/hero:visible max-md:group-data-left/hero:opacity-100 items-center gap-2 md:inset-x-10 md:bottom-8">
+            <nav aria-label="Rings of work" className="absolute inset-x-5 bottom-5 flex flex-wrap transition-opacity max-xl:invisible max-xl:opacity-0 max-xl:group-data-left/hero:visible max-xl:group-data-left/hero:opacity-100 items-center gap-2 md:inset-x-10 md:bottom-8">
               {rings.map((r, i) => (
                 <button key={r.id} type="button" aria-current={ring === i || undefined} onClick={() => visit(i)} className={`${pill} max-md:px-4 ${ring === i ? "bg-white text-black" : "bg-[#151c3a] text-white hover:bg-signal"}`}>
                   {r.name}

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import * as THREE from "three";
 import { quietGL } from "@/lib/gl";
 import { decidePerfLevel } from "@/lib/perf";
-import { figureMaterial, padMaterial, sculpt } from "./figure";
+import { figure, figureMaterial, padMaterial, TURN } from "./figure";
 import { Pace, Warm } from "./parts";
 
 /** Loads the shape and its colours into a material; the scene places the meshes. */
@@ -16,36 +16,34 @@ export function useFigure() {
   const [geometry, setGeometry] = useState<THREE.BufferGeometry | null>(null);
   useEffect(() => {
     let live = true;
-    let skin: THREE.Texture | null = null;
-    let shape: THREE.BufferGeometry | null = null;
-    Promise.all([sculpt("ali"), new THREE.TextureLoader().loadAsync("/figure/ali-skin.webp")]).then(
-      ([g, t]) => {
-        if (!live) return void (g.dispose(), t.dispose());
-        t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = 4;
-        gl.initTexture(t);
-        body.uniforms.uSkin.value = skin = t;
+    let drop = () => {};
+    figure(gl).then(
+      (f) => {
+        drop = () => [f.geometry, f.art, f.mask].forEach((x) => x.dispose());
+        if (!live) return drop();
+        body.uniforms.uArt.value = f.art;
+        body.uniforms.uMask.value = f.mask;
         body.uniforms.uHas.value = 1;
-        setGeometry((shape = g));
+        setGeometry(f.geometry);
       },
       () => null,
     );
     return () => {
       live = false;
-      skin?.dispose();
-      shape?.dispose();
+      drop();
     };
   }, [gl, body]);
   useEffect(() => () => (body.dispose(), pad.dispose()), [body, pad]);
   return { body, pad, geometry };
 }
 
-function Man({ host, wave, onReady }: { host: RefObject<HTMLElement | null>; wave: boolean; onReady: () => void }) {
+function Man({ host, onReady }: { host: RefObject<HTMLElement | null>; onReady: () => void }) {
   const { body, pad, geometry } = useFigure();
   const group = useRef<THREE.Group>(null);
-  const s = useRef({ t: 0, frames: 0, x: 0, y: 0, tx: 0, ty: 0, over: false, held: false, lx: 0, turn: 0, v: 0 });
+  const s = useRef({ t: 0, frames: 0, x: 0, y: 0, tx: 0, ty: 0, held: false, lx: 0, moved: 0, turn: 0, shut: false });
 
-  // He watches the pointer anywhere on the page; dragging him turns him round.
+  // He watches the pointer anywhere on the page; dragging him turns him, a click
+  // shuts his visor or opens it.
   useEffect(() => {
     const el = host.current!;
     const move = (e: PointerEvent) => {
@@ -54,28 +52,27 @@ function Man({ host, wave, onReady }: { host: RefObject<HTMLElement | null>; wav
       q.tx = THREE.MathUtils.clamp((e.clientX - b.left - b.width / 2) / innerWidth, -0.5, 0.5) * 2;
       q.ty = THREE.MathUtils.clamp((e.clientY - b.top - b.height * 0.2) / innerHeight, -0.5, 0.5) * 2;
       if (q.held) {
-        q.v = (e.clientX - q.lx) * 0.01;
-        q.turn += q.v;
+        q.turn = THREE.MathUtils.clamp(q.turn + (e.clientX - q.lx) * 0.004, -TURN, TURN);
+        q.moved += Math.abs(e.clientX - q.lx);
         q.lx = e.clientX;
       }
     };
-    const down = (e: PointerEvent) => void Object.assign(s.current, { held: true, lx: e.clientX });
-    const up = () => void (s.current.held = false);
-    const enter = () => void (s.current.over = true);
-    const leave = () => void (s.current.over = false);
+    const down = (e: PointerEvent) => void Object.assign(s.current, { held: true, moved: 0, lx: e.clientX });
+    const up = () => {
+      const q = s.current;
+      if (q.held && q.moved < 5) q.shut = !q.shut;
+      q.held = false;
+    };
+    const off = () => void (s.current.held = false);
     el.addEventListener("pointerdown", down);
-    el.addEventListener("pointerenter", enter);
-    el.addEventListener("pointerleave", leave);
     addEventListener("pointermove", move);
     addEventListener("pointerup", up);
-    addEventListener("pointercancel", up);
+    addEventListener("pointercancel", off);
     return () => {
       el.removeEventListener("pointerdown", down);
-      el.removeEventListener("pointerenter", enter);
-      el.removeEventListener("pointerleave", leave);
-      removeEventListener("pointermove", move);
+          removeEventListener("pointermove", move);
       removeEventListener("pointerup", up);
-      removeEventListener("pointercancel", up);
+      removeEventListener("pointercancel", off);
     };
   }, [host]);
 
@@ -87,18 +84,14 @@ function Man({ host, wave, onReady }: { host: RefObject<HTMLElement | null>; wav
     q.t += dt;
     q.x += (q.tx - q.x) * k(4);
     q.y += (q.ty - q.y) * k(4);
-    if (!q.held) {
-      q.turn += q.v;
-      q.v *= Math.exp(-dt * 3);
-      // Left alone, he comes back to face the front.
-      q.turn -= Math.atan2(Math.sin(q.turn), Math.cos(q.turn)) * k(0.9);
-    }
+    // Left alone, he comes back to face the front.
+    if (!q.held) q.turn -= q.turn * k(1.6);
     const u = body.uniforms;
     u.uTime.value = pad.uniforms.uTime.value = q.t;
-    const hi = wave && ((q.t > 0.7 && q.t < 4.2) || q.over);
-    u.uWave.value += ((hi && !q.held ? 1 : 0) - u.uWave.value) * k(5);
-    (u.uLook.value as THREE.Vector2).set(q.x * 0.45, q.y * 0.2);
-    group.current!.rotation.y = -0.2 + q.x * 0.22 + q.turn;
+    // He arrives with his visor down, then shows his face.
+    u.uVisor.value = THREE.MathUtils.clamp(u.uVisor.value + (q.shut || q.t < 0.9 ? dt : -dt) * 0.95, 0, 1);
+    (u.uLook.value as THREE.Vector2).set(q.x * 0.2, q.y * 0.1);
+    group.current!.rotation.y = THREE.MathUtils.clamp(q.x * 0.16 + q.turn, -TURN, TURN);
     if (++q.frames === 2) onReady();
   });
 
@@ -118,7 +111,7 @@ function Man({ host, wave, onReady }: { host: RefObject<HTMLElement | null>; wav
   );
 }
 
-export default function FigureScene({ live, onLive, onLost, host, wave }: { live: boolean; onLive: () => void; onLost: () => void; host: RefObject<HTMLElement | null>; wave: boolean }) {
+export default function FigureScene({ live, onLive, onLost, host }: { live: boolean; onLive: () => void; onLost: () => void; host: RefObject<HTMLElement | null> }) {
   const [warm, setWarm] = useState(false);
   const onWarm = useCallback(() => setWarm(true), []);
   return (
@@ -133,7 +126,7 @@ export default function FigureScene({ live, onLive, onLost, host, wave }: { live
       }}
       style={{ touchAction: "pan-y" }}
     >
-      <Man host={host} wave={wave} onReady={onLive} />
+      <Man host={host} onReady={onLive} />
       <Pace />
       <Warm onWarm={onWarm} />
     </Canvas>

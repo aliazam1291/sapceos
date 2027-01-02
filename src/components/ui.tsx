@@ -35,13 +35,13 @@ export function SectionHead({ title, action }: { title: string; action?: ReactNo
 
 /** Every inner page opens the same way: a yellow band, a plain title, one or two sentences. */
 /** A ring of work, with or without Ali standing in it. */
-export function Scene({ ring, ali, centre, first }: { ring: Ring["id"]; first?: number; ali?: "stand" | "wave"; centre?: boolean }) {
+export function Scene({ ring, ali, centre, first }: { ring: Ring["id"]; first?: number; ali?: boolean; centre?: boolean }) {
   return (
-    <div className={styles.pageScene} data-ali={ali} data-centre={centre || undefined}>
+    <div className={styles.pageScene} data-ali={ali || undefined} data-centre={centre || undefined}>
       <HeaderRing panels={rings.find((r) => r.id === ring)!.panels} first={first} />
       {ali ? (
         <div className={styles.pageAli}>
-          <Ali wave={ali === "wave"} priority={!centre} />
+          <Ali priority={!centre} />
         </div>
       ) : null}
     </div>
@@ -66,13 +66,13 @@ export function PageHeader({
   actions?: ReactNode;
   /** Which of the home page's rings turns behind this page's title. */
   scene?: Ring["id"];
-  /** Ali stands in the ring; "wave" says hello. */
-  ali?: "stand" | "wave";
+  /** Ali stands in the ring. */
+  ali?: boolean;
 }) {
   const words = title.split(" ");
   const last = scene && words.length > 1 ? words.splice(words[words.length - 1].length < 4 && words.length > 3 ? -2 : -1).join(" ") : null;
   return (
-    <div className={styles.pageHeader} data-figure={figure ? "" : undefined} data-scene={scene} data-ali={ali}>
+    <div className={styles.pageHeader} data-figure={figure ? "" : undefined} data-scene={scene} data-ali={ali || undefined}>
       <div className={styles.pageText}>
         {label ? <p className={styles.pageLabel}>{label}</p> : null}
         <h1 className={styles.pageTitle}>

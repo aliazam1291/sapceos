@@ -6,9 +6,9 @@ import { skillsLibrary, tools } from "@/content/tools";
 import { ContainerScroll } from "@/components/ui-ace/container-scroll-animation";
 import { Scene } from "@/components/ui";
 import { MotionRoot } from "@/components/ui-ace/motion-root";
-import { Billboards, Detour, DirectionBoard, Milestones, SmallGantry, Turns } from "@/components/play/Stops";
-import RoadLine from "@/components/play/RoadLine";
-import RoadPlay from "@/components/play/RoadPlay";
+import { Gallery, Logbook, SmallResults, Steps, Takeoff, ToolList } from "@/components/play/Stops";
+import FlightLine from "@/components/play/FlightLine";
+import SkyPlay from "@/components/play/SkyPlay";
 import RingsPlay from "@/components/play/RingsPlay";
 import { designPicks, method, moreProblems, problems, writingPicks } from "@/content/problems";
 import { education, links, lookingFor, profile } from "@/content/profile";
@@ -56,14 +56,14 @@ export default function Home() {
               the <em className="font-serif tracking-[-0.03em]">mess.</em>
             </h1>
           </div>
-          <p className="absolute left-5 max-w-[24ch] text-white max-md:hidden md:top-1/2 md:left-10 md:-translate-y-1/2 lg:text-lg">
+          <p className="absolute left-5 max-w-[24ch] text-white max-xl:hidden xl:top-1/2 xl:left-10 xl:-translate-y-1/2 xl:text-lg">
             Product owner in New Delhi. I find the real problem, design the answer and ship it.
           </p>
-          <div className="absolute inset-x-5 bottom-6 md:inset-x-auto md:top-1/2 md:right-10 md:bottom-auto md:max-w-[15rem] md:-translate-y-1/2 [&_a]:pointer-events-auto">
-            <p className="text-white max-md:mx-auto max-md:max-w-[34ch] max-md:text-center lg:text-lg">
-              <span className="md:hidden">Product owner in New Delhi. </span>Looking for {lookingFor}.
+          <div className="absolute inset-x-5 bottom-6 xl:inset-x-auto xl:top-1/2 xl:right-10 xl:bottom-auto xl:max-w-[15rem] xl:-translate-y-1/2 [&_a]:pointer-events-auto">
+            <p className="text-white max-xl:mx-auto max-xl:max-w-[34ch] md:max-xl:max-w-[60ch] max-xl:text-center xl:text-lg">
+              <span className="xl:hidden">Product owner in New Delhi. </span>Looking for {lookingFor}.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 max-md:justify-center">
+            <div className="mt-4 flex flex-wrap gap-2 max-xl:justify-center">
               <a href="/Ali_Azam_Kazmi_.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-medium text-black no-underline transition-colors hover:bg-hot">
                 Résumé (PDF)
               </a>
@@ -77,21 +77,21 @@ export default function Home() {
           </div>
         </RingsPlay>
 
-        <RoadLine>
+        <FlightLine>
         <section id="work" data-section="Work" className="pt-12 md:pt-20">
           <div className={`${shell} relative z-10 mb-4 flex flex-wrap items-end justify-between gap-x-12 gap-y-4`}>
             <h2 className={h2}>
               Four messes, <em className="font-serif font-normal">sorted</em>
             </h2>
-            <p className="max-w-[34ch] text-lg">Flip the switch to put the road back together, or take the wheel and sort each one yourself.</p>
+            <p className="max-w-[34ch] text-lg">Each tangle is a real problem. Sort it, and fly through what it turns into.</p>
           </div>
-          <RoadPlay />
+          <SkyPlay />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(workListJsonLd(problems)) }} />
         </section>
 
-        <section data-section="Results" data-stop="More results" className={`${shell} pt-28 md:pt-40`}>
+        <section data-section="Results" className={`${shell} pt-28 md:pt-40`}>
           <div>
-          <SmallGantry items={moreProblems.map((p) => ({ value: p.change, text: `${p.problem}. ${p.did}` }))} />
+          <SmallResults items={moreProblems.map((p) => ({ value: p.change, text: `${p.problem}. ${p.did}` }))} />
           <Link href="/missions" className={`${more} mt-6`}>
             All projects <span aria-hidden="true">→</span>
           </Link>
@@ -100,7 +100,7 @@ export default function Home() {
 
         <section id="method" data-section="Method" className={`${shell} pt-28 md:pt-40`}>
           <h2 className={h2}>How I sort one out</h2>
-          <Turns items={method} />
+          <Steps items={method} />
           <Link href="/decisions" className={`${more} mt-8`}>
             Seven decisions, and what each one was based on <span aria-hidden="true">→</span>
           </Link>
@@ -114,7 +114,7 @@ export default function Home() {
             Use it with your own list <span aria-hidden="true">→</span>
           </Link>
           <div className="mt-16 md:mt-24">
-            <DirectionBoard
+            <ToolList
               items={[
                 ...[...tools.filter((t) => t.group !== "claude"), ...tools.filter((t) => t.group === "claude"), skillsLibrary].map((t) => ({
                   href: `/tools/${t.slug}`,
@@ -148,7 +148,7 @@ export default function Home() {
         <section id="design" data-section="Design" className="pt-28 md:pt-40">
           <div className={shell}>
           <h2 className={h2}>Design, up close</h2>
-          <Billboards items={design.map((p) => ({ slug: p.slug, cover: p.cover!, title: p.title, alt: `${p.title}: ${p.brief}`, text: `${p.brief} ${p.status === "client" ? "Client work." : "Independent project."}` }))} />
+          <Gallery items={design.map((p) => ({ slug: p.slug, cover: p.cover!, title: p.title, alt: `${p.title}: ${p.brief}`, text: `${p.brief} ${p.status === "client" ? "Client work." : "Independent project."}` }))} />
           <Link href="/studio" className={`${more} mt-6`}>
             All design work <span aria-hidden="true">→</span>
           </Link>
@@ -157,14 +157,14 @@ export default function Home() {
 
         <section id="experience" data-section="Experience" className={`${shell} pt-28 md:pt-40`}>
           <h2 className={h2}>Where I’ve worked</h2>
-          <Milestones items={work} />
+          <Logbook items={work} />
           <Link href="/mission-history" className={more}>
             Every role in detail <span aria-hidden="true">→</span>
           </Link>
         </section>
 
         <section data-section="Playground" className={`${shell} pt-28 md:pt-40`}>
-          <Detour href="/fly" title="Rather fly through all this?" text="Twelve jets, each carrying a problem I’ve worked on. Bring them down with Juno, my AI co-pilot." action="Take off" />
+          <Takeoff href="/fly" title="Rather fly through all this?" text="Twelve jets, each carrying a problem I’ve worked on. Bring them down with Juno, my AI co-pilot." action="Take off" />
           <Link href="/play" className={`${more} mt-6`}>
             More things I made just to play with <span aria-hidden="true">→</span>
           </Link>
@@ -208,9 +208,9 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Scene ring="design" ali="wave" centre />
+          <Scene ring="design" ali centre />
         </section>
-        </RoadLine>
+        </FlightLine>
       </div>
     </MotionRoot>
   );

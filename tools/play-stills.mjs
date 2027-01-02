@@ -26,15 +26,15 @@ await Promise.all(
     const box = await page.locator("[data-stage]").boundingBox();
     await page.addStyleTag({ content: hide });
     await save(await page.screenshot({ omitBackground: true, clip: { ...box, height: Math.min(box.height, h - box.y) } }), name, out);
-    // The road, sorted, as it stands at the first sign.
+    // The first tangle, before it is sorted.
     await page.reload();
     await page.waitForSelector("section[data-play]");
-    await page.locator("[data-road]").evaluate((e) => e.scrollIntoView());
-    await page.waitForSelector("[data-road][data-play]", { timeout: 40000 });
-    await page.waitForTimeout(9500);
-    const road = await page.locator("[data-road] canvas").boundingBox();
+    await page.locator("[data-sky]").evaluate((e) => e.scrollIntoView());
+    await page.waitForSelector("[data-sky][data-play]", { timeout: 40000 });
+    await page.waitForTimeout(2800);
+    const ahead = await page.locator("[data-sky] canvas").boundingBox();
     await page.addStyleTag({ content: hide });
-    await save(await page.screenshot({ clip: road }), name.replace("hero", "road"), out);
+    await save(await page.screenshot({ clip: ahead }), name.replace("hero", "sky"), out);
     // The game's first view.
     await page.goto(new URL("/fly", url).href);
     await page.waitForSelector("[data-play] > [data-stage]", { timeout: 40000 });
